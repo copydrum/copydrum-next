@@ -25,8 +25,9 @@ export const FREE_LESSONS_PUBLIC_ENABLED = true;
 /**
  * 고객-facing 사이트에서 나만의 악보집(/my-book) 노출 여부.
  * 원화 결제만 지원하므로 한국어(ko) 사이트에서만 노출한다. isMyBookVisible 로 판단.
+ * 2026-12-07 출시 후 고객 주문이 없어 숨김 (/my-book URL·관리자 수동 제작·기존 구매자 다운로드는 유지).
  */
-export const MY_BOOK_PUBLIC_ENABLED = true;
+export const MY_BOOK_PUBLIC_ENABLED = false;
 
 export const isMyBookVisible = (locale: string | null | undefined): boolean =>
   MY_BOOK_PUBLIC_ENABLED && (locale ?? '').toLowerCase().startsWith('ko');
