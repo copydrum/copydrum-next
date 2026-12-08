@@ -19,6 +19,7 @@ export default function FreeLessonsHomeSection() {
       .from('free_lessons')
       .select(FREE_LESSON_CARD_COLUMNS)
       .eq('is_published', true)
+      .lte('published_at', new Date().toISOString()) // 예약 공개: 공개 시각 전에는 숨김
       .order('published_at', { ascending: false })
       .limit(40)
       .then(({ data, error }) => {

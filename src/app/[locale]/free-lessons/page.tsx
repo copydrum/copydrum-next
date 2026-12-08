@@ -26,6 +26,7 @@ async function getPublishedLessons(): Promise<FreeLessonCardData[]> {
       .from('free_lessons')
       .select(FREE_LESSON_CARD_COLUMNS)
       .eq('is_published', true)
+      .lte('published_at', new Date().toISOString()) // 예약 공개: 공개 시각 전에는 숨김
       .limit(500);
     if (error) {
       console.error('[free-lessons] 목록 조회 실패:', error.message);

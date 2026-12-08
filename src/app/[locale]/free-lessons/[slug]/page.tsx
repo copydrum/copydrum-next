@@ -33,6 +33,7 @@ const getLesson = cache(async (slug: string): Promise<FreeLessonDetailData | nul
       .select(FREE_LESSON_PUBLIC_COLUMNS)
       .eq('slug', slug)
       .eq('is_published', true)
+      .lte('published_at', new Date().toISOString()) // 예약 공개: 공개 시각 전에는 숨김
       .maybeSingle();
     if (error || !data) return null;
     const row = data as unknown as LessonRow;
@@ -49,6 +50,7 @@ async function getRelatedLessons(lesson: FreeLessonDetailData): Promise<FreeLess
       .from('free_lessons')
       .select(FREE_LESSON_CARD_COLUMNS)
       .eq('is_published', true)
+      .lte('published_at', new Date().toISOString()) // 예약 공개: 공개 시각 전에는 숨김
       .neq('id', lesson.id)
       .limit(200);
     const others = sortLessonsDefault((data ?? []) as FreeLessonCardData[]);

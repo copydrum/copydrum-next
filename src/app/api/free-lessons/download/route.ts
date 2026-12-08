@@ -30,14 +30,16 @@ export async function POST(request: NextRequest) {
 
   const { data: lesson, error: lessonError } = await supabase
     .from('free_lessons')
-    .select('id, title, pdf_path, pdf_file_name, is_published')
+    .select('id, title, pdf_path, pdf_file_name, is_published, published_at')
     .eq('id', lessonId)
     .maybeSingle();
   if (lessonError) {
     console.error('[free-lesson-download] 레슨 조회 실패:', lessonError);
     return NextResponse.json({ error: 'SERVER_ERROR' }, { status: 500 });
   }
-  if (!lesson || !lesson.is_published || !lesson.pdf_path) {
+  // 예약 공개: 공개 시각 전에는 다운로드도 막는다
+  const notYet = Boolean(lesson?.published_at && new Date(lesson.published_at) > new Date());
+  if (!lesson || !lesson.is_published || notYet || !lesson.pdf_path) {
     return NextResponse.json({ error: 'NOT_FOUND' }, { status: 404 });
   }
 
