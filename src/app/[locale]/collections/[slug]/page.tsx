@@ -15,6 +15,13 @@ interface PageProps {
 // Generate metadata for SEO
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  // 한글 slug 는 퍼센트 인코딩된 채로 들어오므로 DB 조회 전에 디코딩한다 (drum-sheet 페이지와 동일).
+  let decodedSlug = slug;
+  try {
+    decodedSlug = decodeURIComponent(slug);
+  } catch {
+    // 잘못된 인코딩이면 원래 값으로 조회
+  }
   const locale = await getLocaleFromHeaders();
   const relativePath = `/collections/${slug}`;
   const canonical = canonicalFor(locale, relativePath);
@@ -34,7 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { data: collection } = await supabase
     .from('collections')
     .select('id, title, description, title_translations, description_translations, thumbnail_url, sale_price, original_price')
-    .eq('slug', slug)
+    .eq('slug', decodedSlug)
     .eq('is_active', true)
     .single();
 
