@@ -4,10 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/lib/supabase';
-import { removeLocaleFromPathname } from '@/lib/localeUrl';
+import { getLocalizedUrl, removeLocaleFromPathname } from '@/lib/localeUrl';
 import { isChatOnline } from '@/lib/chat/online';
 import { OPEN_CHAT_EVENT } from '@/lib/chat/openChat';
 import { getChatStrings } from '@/lib/chat/strings';
+import { CHAT_TOPICS, getChatTopicStrings, type ChatTopic } from '@/lib/chat/topicStrings';
 import {
   getChatWelcomeMessage,
   getChatOfflineMessage,
@@ -32,8 +33,10 @@ import {
   guestUnreadCount,
   uploadChatImage,
   requestAutoReply,
+  getLatestCustomOrder,
   MAX_ATTACHMENT_BYTES,
   type GuestSession,
+  type LatestCustomOrder,
 } from '@/lib/chat/client';
 import type { ChatMessage } from '@/lib/chat/types';
 
@@ -90,6 +93,7 @@ export default function ChatWidget({ hideLauncher = false, hideLauncherOnMobile 
   const pathname = usePathname();
   const lang = i18n.language;
   const t = useMemo(() => getChatStrings(lang), [lang]);
+  const tt = useMemo(() => getChatTopicStrings(lang), [lang]);
   const [settings, setSettings] = useState<ChatSettings | null>(null);
   const welcomeText = useMemo(() => getChatWelcomeMessage(lang, settings), [lang, settings]);
   const offlineText = useMemo(() => getChatOfflineMessage(lang, settings), [lang, settings]);
@@ -122,6 +126,9 @@ export default function ChatWidget({ hideLauncher = false, hideLauncherOnMobile 
   const [unread, setUnread] = useState(0);
   const [showTeaser, setShowTeaser] = useState(false);
   const guestSessionRef = useRef<GuestSession | null>(null);
+  // 주제 버튼: 누르면 안내만 보여 주고, 고객이 쓴 첫 질문에 주제를 붙여 보낸다
+  const [topic, setTopic] = useState<ChatTopic | null>(null);
+  const [customOrder, setCustomOrder] = useState<LatestCustomOrder | null>(null);
 
   // 비회원: 이메일 요청 카드 ('required' = 대화 생성 전, 'optional' = 대화 생성 후 알림용)
   const pendingRef = useRef<string[]>([]);
@@ -209,6 +216,8 @@ export default function ChatWidget({ hideLauncher = false, hideLauncherOnMobile 
     setConversationId(null);
     setUnread(0);
     setEmailCard(null);
+    setTopic(null);
+    setCustomOrder(null);
     pendingRef.current = [];
   }, [userId]);
 
@@ -421,6 +430,8 @@ export default function ChatWidget({ hideLauncher = false, hideLauncherOnMobile 
           const msgs = await guestFetch(session);
           if (cancelled) return;
           setMessages(msgs);
+          // 질문만 남기고 나갔다 돌아온 비회원에게 이메일을 한 번 더 요청 (건너뛴 경우는 제외)
+          if (!session.email && !session.emailAsked && msgs.length > 0) setEmailCard('optional');
           scrollToBottom();
         }
       } catch (err) {
@@ -540,6 +551,31 @@ export default function ChatWidget({ hideLauncher = false, hideLauncherOnMobile 
     [sending, userId, startGuestConversation, ensureMemberConversation, appendUnique, t.sendFailed],
   );
 
+  const handleTopic = useCallback(
+    (next: ChatTopic) => {
+      setTopic(next);
+      scrollToBottom();
+      textareaRef.current?.focus();
+      if (next === 'custom' && userId) {
+        getLatestCustomOrder(userId)
+          .then((order) => {
+            setCustomOrder(order);
+            scrollToBottom();
+          })
+          .catch(() => {});
+      }
+    },
+    [userId, scrollToBottom],
+  );
+
+  /** 입력창에서 보내기: 주제를 고른 첫 질문이면 담당자가 알 수 있게 주제를 앞에 붙인다 */
+  const submitInput = useCallback(() => {
+    const body = input.trim();
+    if (!body) return;
+    const label = topic && messagesRef.current.length === 0 ? t.quickReplies[CHAT_TOPICS.indexOf(topic)] : null;
+    sendText(label && !body.startsWith(`[${label}]`) ? `[${label}]\n${body}` : body);
+  }, [input, topic, sendText, t.quickReplies]);
+
   const handleEmailSubmit = useCallback(async () => {
     const email = emailInput.trim();
     if (!EMAIL_RE.test(email)) {
@@ -626,6 +662,29 @@ export default function ChatWidget({ hideLauncher = false, hideLauncherOnMobile 
 
   const greeting = online ? welcomeText : offlineText;
   const showQuickReplies = messages.length === 0 && !emailCard;
+  const guestLinks = [
+    { label: tt.linkLogin, path: '/auth/login' },
+    { label: tt.linkSetPassword, path: '/auth/forgot-password' },
+  ];
+  const topicLinks: { label: string; path: string }[] =
+    topic === 'payment'
+      ? userId
+        ? [{ label: tt.linkPurchases, path: '/purchases' }]
+        : guestLinks
+      : topic === 'custom'
+        ? [
+            { label: tt.linkCustomNew, path: '/custom-order' },
+            ...(userId ? [{ label: tt.linkCustomStatus, path: '/custom-orders' }] : guestLinks),
+          ]
+        : topic === 'other'
+          ? [{ label: tt.linkFaq, path: '/customer-support' }]
+          : [];
+  const customOrderText =
+    topic === 'custom' && customOrder
+      ? { quoted: tt.orderQuoted, in_progress: tt.orderInProgress, completed: tt.orderCompleted }[
+          customOrder.status
+        ].replace('{title}', () => customOrder.title)
+      : null;
   const statusLine = online
     ? t.statusOnline
     : businessHoursHint
@@ -688,18 +747,52 @@ export default function ChatWidget({ hideLauncher = false, hideLauncherOnMobile 
               <div className="pl-10">
                 <p className="mb-1.5 text-xs text-gray-400">{t.quickRepliesTitle}</p>
                 <div className="flex flex-wrap gap-1.5">
-                  {t.quickReplies.map((q) => (
+                  {CHAT_TOPICS.map((key, i) => (
                     <button
-                      key={q}
-                      onClick={() => sendText(q)}
+                      key={key}
+                      onClick={() => handleTopic(key)}
                       disabled={sending}
-                      className="rounded-full border border-indigo-200 bg-white px-3 py-1.5 text-sm text-indigo-700 transition hover:border-indigo-400 hover:bg-indigo-50 disabled:opacity-50"
+                      aria-pressed={topic === key}
+                      className={`rounded-full border px-3 py-1.5 text-sm transition disabled:opacity-50 ${
+                        topic === key
+                          ? 'border-indigo-600 bg-indigo-600 text-white'
+                          : 'border-indigo-200 bg-white text-indigo-700 hover:border-indigo-400 hover:bg-indigo-50'
+                      }`}
                     >
-                      {q}
+                      {t.quickReplies[i]}
                     </button>
                   ))}
                 </div>
               </div>
+            )}
+
+            {showQuickReplies && topic && (
+              <AgentBubble name={t.agentName}>
+                {customOrderText && customOrder && (
+                  <div className="mb-2.5 rounded-xl bg-indigo-50 px-3 py-2.5">
+                    <p className="font-medium text-indigo-900">{customOrderText}</p>
+                    <a
+                      href={getLocalizedUrl(`/custom-order-detail/${customOrder.id}`, lang)}
+                      className="mt-1.5 inline-block font-semibold text-indigo-700 underline underline-offset-2"
+                    >
+                      {tt.linkOrderDetail}
+                    </a>
+                  </div>
+                )}
+                <p>{tt.guide[topic]}</p>
+                {!userId && topic !== 'other' && <p className="mt-2 text-gray-600">{tt.guestNote}</p>}
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {topicLinks.map((link) => (
+                    <a
+                      key={link.path}
+                      href={getLocalizedUrl(link.path, lang)}
+                      className="rounded-lg border border-indigo-200 px-2.5 py-1.5 text-sm font-medium text-indigo-700 hover:bg-indigo-50"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </AgentBubble>
             )}
 
             {messages.map((m) => (
@@ -796,14 +889,14 @@ export default function ChatWidget({ hideLauncher = false, hideLauncherOnMobile 
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
                     e.preventDefault();
-                    sendText(input);
+                    submitInput();
                   }
                 }}
                 placeholder={t.inputPlaceholder}
                 className="max-h-28 flex-1 resize-none bg-transparent py-1.5 text-[15px] leading-5 text-gray-900 placeholder:text-gray-400 focus:outline-none"
               />
               <button
-                onClick={() => sendText(input)}
+                onClick={submitInput}
                 disabled={sending || !input.trim()}
                 aria-label={t.send}
                 className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-indigo-600 text-white transition hover:bg-indigo-700 disabled:bg-gray-200 disabled:text-gray-400"

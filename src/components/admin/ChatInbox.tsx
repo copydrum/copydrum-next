@@ -417,18 +417,19 @@ export default function ChatInbox() {
               ))}
             </div>
             {replyEmailNote && <p className="px-3 pt-1 text-[11px] text-emerald-600">{replyEmailNote}</p>}
-            <div className="flex items-center gap-2 p-2">
-              <input
+            <div className="flex items-end gap-2 p-2">
+              <textarea
+                rows={3}
                 value={reply}
                 onChange={(e) => setReply(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' && !e.shiftKey) {
+                  if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
                     e.preventDefault();
                     handleSend();
                   }
                 }}
-                placeholder="답변을 입력하세요"
-                className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                placeholder="답변을 입력하세요 (Enter 전송, Shift+Enter 줄바꿈)"
+                className="flex-1 resize-y rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
               />
               <button
                 onClick={handleSend}

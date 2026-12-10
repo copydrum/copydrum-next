@@ -38,11 +38,81 @@ const ACK: Record<string, { base: string; withEmail: string; needEmail: string }
     withEmail: 'この画面を閉じても大丈夫です。返信が届いたらメールでお知らせします。',
     needEmail: 'メールアドレスを残していただければ、画面を閉じても返信をお知らせします。',
   },
+  'zh-CN': {
+    base: "已收到您的消息。我们看到后会尽快回复。",
+    withEmail: "您可以关闭窗口。我们回复后会发邮件通知您。",
+    needEmail: "留下邮箱后，即使关闭窗口，我们回复时也会通知您。",
+  },
+  'zh-TW': {
+    base: "已收到您的訊息。我們看到後會盡快回覆。",
+    withEmail: "您可以關閉視窗。我們回覆後會寄信通知您。",
+    needEmail: "留下電子郵件後，即使關閉視窗，我們回覆時也會通知您。",
+  },
+  de: {
+    base: "Nachricht erhalten. Wir antworten, sobald unser Team sie sieht.",
+    withEmail: "Sie können dieses Fenster schließen. Wir schreiben Ihnen eine E-Mail, wenn wir antworten.",
+    needEmail: "Hinterlassen Sie Ihre E-Mail-Adresse, dann benachrichtigen wir Sie auch nach dem Schließen des Fensters.",
+  },
+  fr: {
+    base: "Message bien reçu. Nous répondrons dès que notre équipe l'aura vu.",
+    withEmail: "Vous pouvez fermer cette fenêtre. Nous vous enverrons un e-mail quand nous répondrons.",
+    needEmail: "Laissez votre e-mail et nous vous préviendrons, même si vous fermez cette fenêtre.",
+  },
+  es: {
+    base: "Recibimos tu mensaje. Te responderemos en cuanto nuestro equipo lo vea.",
+    withEmail: "Puedes cerrar esta ventana. Te enviaremos un correo cuando respondamos.",
+    needEmail: "Deja tu correo y te avisaremos cuando respondamos, aunque cierres esta ventana.",
+  },
+  vi: {
+    base: "Chúng tôi đã nhận được tin nhắn và sẽ trả lời ngay khi xem được.",
+    withEmail: "Bạn có thể đóng cửa sổ này. Chúng tôi sẽ gửi email khi trả lời.",
+    needEmail: "Hãy để lại email, chúng tôi sẽ báo cho bạn khi trả lời ngay cả khi bạn đóng cửa sổ này.",
+  },
+  th: {
+    base: "ได้รับข้อความแล้ว ทีมงานจะตอบกลับทันทีที่เห็น",
+    withEmail: "ปิดหน้าต่างนี้ได้เลย เราจะส่งอีเมลแจ้งเมื่อตอบกลับ",
+    needEmail: "ฝากอีเมลไว้ แม้ปิดหน้าต่างนี้ เราก็จะแจ้งให้ทราบเมื่อตอบกลับ",
+  },
+  hi: {
+    base: "आपका संदेश मिल गया। हमारी टीम देखते ही जवाब देगी।",
+    withEmail: "आप यह विंडो बंद कर सकते हैं। जवाब देने पर हम ईमेल भेजेंगे।",
+    needEmail: "अपना ईमेल दें, विंडो बंद करने पर भी जवाब आने पर हम आपको बताएँगे।",
+  },
+  id: {
+    base: "Pesan Anda sudah kami terima. Kami akan membalas begitu tim kami melihatnya.",
+    withEmail: "Anda boleh menutup jendela ini. Kami akan mengirim email saat membalas.",
+    needEmail: "Tinggalkan email Anda dan kami akan memberi tahu saat membalas, meski jendela ini ditutup.",
+  },
+  pt: {
+    base: "Recebemos sua mensagem. Responderemos assim que nossa equipe a vir.",
+    withEmail: "Você pode fechar esta janela. Enviaremos um e-mail quando respondermos.",
+    needEmail: "Deixe seu e-mail e avisaremos quando respondermos, mesmo que você feche esta janela.",
+  },
+  ru: {
+    base: "Мы получили ваше сообщение и ответим, как только увидим его.",
+    withEmail: "Можете закрыть это окно. Мы напишем на email, когда ответим.",
+    needEmail: "Оставьте email, и мы сообщим об ответе, даже если вы закроете это окно.",
+  },
+  it: {
+    base: "Abbiamo ricevuto il tuo messaggio. Risponderemo appena il nostro team lo vedrà.",
+    withEmail: "Puoi chiudere questa finestra. Ti scriveremo via email quando risponderemo.",
+    needEmail: "Lascia la tua email e ti avviseremo quando risponderemo, anche se chiudi questa finestra.",
+  },
+  tr: {
+    base: "Mesajınızı aldık. Ekibimiz görür görmez yanıtlayacağız.",
+    withEmail: "Bu pencereyi kapatabilirsiniz. Yanıtladığımızda e-posta göndereceğiz.",
+    needEmail: "E-postanızı bırakın, pencereyi kapatsanız bile yanıtladığımızda haber verelim.",
+  },
+  uk: {
+    base: "Ми отримали ваше повідомлення й відповімо, щойно побачимо його.",
+    withEmail: "Можете закрити це вікно. Ми напишемо на email, коли відповімо.",
+    needEmail: "Залиште email, і ми повідомимо про відповідь, навіть якщо ви закриєте це вікно.",
+  },
 };
 
 export function buildAckMessage(locale: string | null | undefined, hasEmail: boolean): string {
-  const key = (locale ?? 'ko').split('-')[0];
-  const copy = ACK[key] ?? ACK.en;
+  const key = locale ?? 'ko';
+  const copy = ACK[key] ?? ACK[key.split('-')[0]] ?? ACK.en;
   return `${copy.base}\n${hasEmail ? copy.withEmail : copy.needEmail}`;
 }
 

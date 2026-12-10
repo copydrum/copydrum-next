@@ -284,6 +284,28 @@ export async function guestUnreadCount(session: GuestSession): Promise<number> {
   return data.unread ?? 0;
 }
 
+// ── 회원의 최근 주문제작 상태 (주제 버튼 안내용) ─────────────────────────────
+export interface LatestCustomOrder {
+  id: string;
+  title: string;
+  status: 'quoted' | 'in_progress' | 'completed';
+}
+
+/** 가장 최근 주문제작 1건. 접수·취소 상태면 안내할 것이 없으므로 null */
+export async function getLatestCustomOrder(userId: string): Promise<LatestCustomOrder | null> {
+  const { data, error } = await supabase
+    .from('custom_orders')
+    .select('id, song_title, status')
+    .eq('user_id', userId)
+    .or('order_type.is.null,order_type.neq.book')
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw error;
+  if (!data || !['quoted', 'in_progress', 'completed'].includes(data.status)) return null;
+  return { id: data.id, title: data.song_title, status: data.status as LatestCustomOrder['status'] };
+}
+
 // ── 자동 응답 (자동 안내 / AI 첫 응답) ───────────────────────────────────────
 /** 고객 메시지를 보낸 직후 호출. 응답은 일반 메시지처럼 폴링/Realtime 으로 도착한다. 실패해도 무시. */
 export async function requestAutoReply(conversationId: string, guestSession: GuestSession | null): Promise<void> {

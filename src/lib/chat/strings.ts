@@ -1,4 +1,6 @@
 import type { ChatTypicalReply } from '@/lib/settings';
+import { EXTRA_CHAT_STRINGS } from './stringsExtra';
+import { getChatTopicStrings } from './topicStrings';
 
 // 채팅 위젯 UI 다국어 문자열(자체 사전). 관리자 작성 환영/오프라인 문구는 설정값을 그대로 사용.
 export interface ChatStrings {
@@ -171,9 +173,13 @@ function pickLocale(map: Record<string, string>, locale: string): string {
 
 export function getChatStrings(lang?: string): ChatStrings {
   const locale = lang ?? 'en';
-  const base = DICT[locale] ?? DICT[locale.split('-')[0]] ?? en;
+  const base: ChatStrings =
+    DICT[locale] ??
+    DICT[locale.split('-')[0]] ??
+    { ...en, ...(EXTRA_CHAT_STRINGS[locale] ?? EXTRA_CHAT_STRINGS[locale.split('-')[0]] ?? {}) };
   return {
     ...base,
+    emailAskOptional: getChatTopicStrings(locale).emailAskOptional,
     sendFailed: pickLocale(SEND_FAILED, locale),
   };
 }
