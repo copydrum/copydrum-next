@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { supabase } from '@/lib/supabase';
 import { getLocalizedUrl, removeLocaleFromPathname } from '@/lib/localeUrl';
 import { isChatOnline } from '@/lib/chat/online';
+import LinkifiedText from '@/components/chat/LinkifiedText';
 import { OPEN_CHAT_EVENT } from '@/lib/chat/openChat';
 import { getChatStrings } from '@/lib/chat/strings';
 import { CHAT_TOPICS, getChatTopicStrings, type ChatTopic } from '@/lib/chat/topicStrings';
@@ -1008,7 +1009,7 @@ function MessageBubble({
     // AI 첫 응답: 담당자 말풍선과 같은 모양, 이름에 AI 표시
     return (
       <AgentBubble name={`${agentName} AI`} time={time}>
-        {message.body}
+        <LinkifiedText text={message.body} />
       </AgentBubble>
     );
   }
@@ -1023,7 +1024,7 @@ function MessageBubble({
     return (
       <AgentBubble name={agentName} time={time}>
         {message.attachment_url && <Attachment url={message.attachment_url} alt={imageAlt} />}
-        {message.body}
+        <LinkifiedText text={message.body} />
       </AgentBubble>
     );
   }
