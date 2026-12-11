@@ -24,6 +24,9 @@ export async function POST(request: Request) {
     const body = await request.json().catch(() => ({}));
     const conversationId = String(body?.conversationId ?? '').trim();
     const guestToken = String(body?.guestToken ?? '').trim();
+    // 지금 보고 있는 사이트 언어. 예전 대화를 이어가면 conv.locale 은 처음 채팅했을 때의 언어라서 다를 수 있다.
+    const rawLocale = String(body?.locale ?? '').trim();
+    const pageLocale = /^[a-z]{2}(-[A-Za-z]{2,4})?$/.test(rawLocale) ? rawLocale : null;
     if (!conversationId) {
       return NextResponse.json({ success: false, error: 'Missing conversationId' }, { status: 400 });
     }
@@ -36,6 +39,7 @@ export async function POST(request: Request) {
       .eq('id', conversationId)
       .maybeSingle();
     if (!conv) return NextResponse.json({ success: false, error: 'Not found' }, { status: 404 });
+    const locale: string | null = pageLocale ?? conv.locale ?? null;
 
     // ── 소유자 확인 ──
     let authorized = false;
@@ -97,7 +101,7 @@ export async function POST(request: Request) {
 
       if (convBotCount < AI_PER_CONVERSATION_PER_HOUR && (globalBotCount ?? 0) < AI_GLOBAL_PER_HOUR) {
         replyBody = await generateAiReply(service, history, {
-          locale: conv.locale ?? null,
+          locale,
           isMember: !!conv.user_id,
           isFirstAiReply: !recent.some((m) => m.sender_type === 'bot'),
         });
@@ -111,7 +115,7 @@ export async function POST(request: Request) {
       );
       if (!answeredRecently) {
         const hasEmail = !!conv.user_id || !!conv.guest_email;
-        replyBody = buildAckMessage(conv.locale, hasEmail);
+        replyBody = buildAckMessage(locale, hasEmail);
         senderType = 'system';
       }
     }

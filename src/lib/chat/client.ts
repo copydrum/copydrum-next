@@ -308,7 +308,11 @@ export async function getLatestCustomOrder(userId: string): Promise<LatestCustom
 
 // ── 자동 응답 (자동 안내 / AI 첫 응답) ───────────────────────────────────────
 /** 고객 메시지를 보낸 직후 호출. 응답은 일반 메시지처럼 폴링/Realtime 으로 도착한다. 실패해도 무시. */
-export async function requestAutoReply(conversationId: string, guestSession: GuestSession | null): Promise<void> {
+export async function requestAutoReply(
+  conversationId: string,
+  guestSession: GuestSession | null,
+  locale: string,
+): Promise<void> {
   try {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
     if (!guestSession) {
@@ -319,7 +323,7 @@ export async function requestAutoReply(conversationId: string, guestSession: Gue
     await fetch('/api/chat/auto-reply', {
       method: 'POST',
       headers,
-      body: JSON.stringify({ conversationId, guestToken: guestSession?.token ?? null }),
+      body: JSON.stringify({ conversationId, guestToken: guestSession?.token ?? null, locale }),
       keepalive: true,
     });
   } catch {

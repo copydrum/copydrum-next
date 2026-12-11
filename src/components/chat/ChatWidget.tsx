@@ -496,7 +496,7 @@ export default function ChatWidget({ hideLauncher = false, hideLauncherOnMobile 
       try {
         const session = await guestStart({ firstMessage, locale: lang });
         guestSessionRef.current = session;
-        void requestAutoReply(session.conversationId, session);
+        void requestAutoReply(session.conversationId, session, lang);
         pendingRef.current = [];
         setConversationId(session.conversationId);
         const msgs = await guestFetch(session);
@@ -534,12 +534,12 @@ export default function ChatWidget({ hideLauncher = false, hideLauncherOnMobile 
           const convId = await ensureMemberConversation();
           const msg = await sendUserMessage(convId, userId, body);
           appendUnique([msg]);
-          void requestAutoReply(convId, null);
+          void requestAutoReply(convId, null, lang);
         } else {
           const session = guestSessionRef.current!;
           await guestSend(session, body);
           appendUnique([localMessage(session.conversationId, body)]);
-          void requestAutoReply(session.conversationId, session);
+          void requestAutoReply(session.conversationId, session, lang);
         }
       } catch (err) {
         console.error('[chat] send failed', err);
@@ -549,7 +549,7 @@ export default function ChatWidget({ hideLauncher = false, hideLauncherOnMobile 
         setSending(false);
       }
     },
-    [sending, userId, startGuestConversation, ensureMemberConversation, appendUnique, t.sendFailed],
+    [sending, userId, startGuestConversation, ensureMemberConversation, appendUnique, lang, t.sendFailed],
   );
 
   const handleTopic = useCallback(
@@ -598,7 +598,7 @@ export default function ChatWidget({ hideLauncher = false, hideLauncherOnMobile 
         guestSessionRef.current = session;
         pendingRef.current = [];
         setConversationId(session.conversationId);
-        void requestAutoReply(session.conversationId, session);
+        void requestAutoReply(session.conversationId, session, lang);
         const msgs = await guestFetch(session);
         setMessages(msgs);
         scrollToBottom();
@@ -639,14 +639,14 @@ export default function ChatWidget({ hideLauncher = false, hideLauncherOnMobile 
           const url = await uploadChatImage(file, convId, null);
           const msg = await sendUserMessage(convId, userId, '', url);
           appendUnique([msg]);
-          void requestAutoReply(convId, null);
+          void requestAutoReply(convId, null, lang);
         } else {
           const session = guestSessionRef.current;
           if (!session) return;
           const url = await uploadChatImage(file, session.conversationId, session);
           await guestSend(session, '', url);
           appendUnique([localMessage(session.conversationId, '', url)]);
-          void requestAutoReply(session.conversationId, session);
+          void requestAutoReply(session.conversationId, session, lang);
         }
       } catch (err) {
         console.error('[chat] attach failed', err);
@@ -656,7 +656,7 @@ export default function ChatWidget({ hideLauncher = false, hideLauncherOnMobile 
         if (fileInputRef.current) fileInputRef.current.value = '';
       }
     },
-    [userId, ensureMemberConversation, appendUnique, t.attachTooLarge, t.attachFailed],
+    [userId, ensureMemberConversation, appendUnique, lang, t.attachTooLarge, t.attachFailed],
   );
 
   if (!settings || !settings.enabled) return null;
