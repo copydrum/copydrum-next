@@ -6,6 +6,7 @@
   "top5": "TOP 5",
   "loadingSheets": "Đang tải bản nhạc...",
   "noSearchResults": "Không tìm thấy kết quả tìm kiếm.",
+  "fuzzyNotice": "Không có kết quả khớp chính xác cho \"{{query}}\". Đang hiển thị bài hát tương tự.",
   "noSheets": "Không có bản nhạc nào.",
   "tryDifferentSearch": "Thử từ khóa tìm kiếm hoặc bộ lọc khác.",
   "albumInfoNotAvailable": "Thông tin album không có sẵn",

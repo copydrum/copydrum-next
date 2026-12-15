@@ -6,6 +6,7 @@
   "top5": "TOP 5",
   "loadingSheets": "Cargando partituras...",
   "noSearchResults": "No se encontraron resultados de búsqueda.",
+  "fuzzyNotice": "No hay coincidencias exactas para \"{{query}}\". Mostrando canciones similares.",
   "noSheets": "No hay partituras disponibles.",
   "tryDifferentSearch": "Intente un término de búsqueda o filtro diferente.",
   "albumInfoNotAvailable": "Información del álbum no disponible",

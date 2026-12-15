@@ -94,6 +94,8 @@ const CategoriesPage: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [drumSheets, setDrumSheets] = useState<DrumSheet[]>([]);
+  // 일반 검색이 0곡이라 '비슷한 곡'(오타 허용)으로 보여 주는 중인 검색어
+  const [fuzzyQuery, setFuzzyQuery] = useState('');
   const [reviewStats, setReviewStats] = useState<ReviewStatsMap>({});
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<string>(() => searchParams.get('category') || '');
@@ -425,7 +427,7 @@ const CategoriesPage: React.FC = () => {
   };
 
   /** 검색어·결과 수 기록 (곡 선정 자료). 같은 브라우저 탭에서 같은 검색어는 한 번만. 실패해도 검색에 영향 없음 */
-  const logSearch = (query: string, resultCount: number) => {
+  const logSearch = (query: string, resultCount: number, exactCount: number, isFuzzy: boolean) => {
     try {
       const key = `cd_search_logged:${query.toLowerCase()}`;
       if (typeof window === 'undefined' || sessionStorage.getItem(key)) return;
@@ -434,7 +436,7 @@ const CategoriesPage: React.FC = () => {
       fetch('/api/search-log', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query, resultCount, locale: i18n.language, device, isMember: Boolean(user) }),
+        body: JSON.stringify({ query, resultCount, exactCount, isFuzzy, locale: i18n.language, device, isMember: Boolean(user) }),
         keepalive: true,
       }).catch(() => undefined);
     } catch {
@@ -669,8 +671,36 @@ const CategoriesPage: React.FC = () => {
           if (scored === null) return;
         }
 
+        // 그래도 0곡이면 오타를 허용해 비슷한 곡을 찾는다 (superstision → Superstition, 지난낧 → 지난날)
+        let usedFuzzy = false;
+        if (scored.length === 0) {
+          const fuzzyTerm = (coreWords.length > 0 ? coreWords : firstWords).join(' ');
+          const { data: fuzzyHits, error: fuzzyError } = await supabase.rpc('search_sheets_fuzzy', {
+            q: fuzzyTerm,
+            max_results: 30,
+          });
+          if (fetchId !== fetchIdRef.current) return;
+          if (!fuzzyError && Array.isArray(fuzzyHits) && fuzzyHits.length > 0) {
+            const order = new Map<string, number>(fuzzyHits.map((hit: { id: string }, index: number) => [hit.id, index]));
+            const { data: fuzzySheets, error: fuzzySheetsError } = await supabase
+              .from('drum_sheets')
+              .select(baseSelect)
+              .in('id', Array.from(order.keys()))
+              .eq('is_active', true);
+            if (fetchId !== fetchIdRef.current) return;
+            if (!fuzzySheetsError && fuzzySheets && fuzzySheets.length > 0) {
+              scored = [...fuzzySheets].sort((a: any, b: any) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
+              usedFuzzy = true;
+            }
+          } else if (fuzzyError) {
+            console.warn('비슷한 곡 검색 실패:', fuzzyError.message);
+          }
+        }
+
+        setFuzzyQuery(usedFuzzy ? trimmedSearch : '');
         setDrumSheets(normalizeSheets(scored));
-        logSearch(trimmedSearch, scored.length);
+        // 정확히 맞은 곡 수와 '비슷한 곡' 여부를 따로 남긴다 (사이트에 없는 곡을 뽑기 위해)
+        logSearch(trimmedSearch, scored.length, usedFuzzy ? 0 : scored.length, usedFuzzy);
       } else if (selectedArtist || selectedAlbum) {
         // 아티스트나 앨범 필터가 있을 때는 카테고리 제한 없이 모든 곡을 가져옴
         let query = supabase
@@ -780,6 +810,11 @@ const CategoriesPage: React.FC = () => {
   // (Spotify에서 썸네일을 못 가져온 곡이 회색 기본 그림으로만 보이지 않게)
   const getThumbnailUrl = (sheet: DrumSheet): string => {
     if (sheet.thumbnail_url) {
+      // 유튜브 maxresdefault 는 고화질 원본이 없는 영상이면 회색 '…' 그림(120px)이나 빈칸이 된다.
+      // 목록 썸네일은 작게 보이므로 항상 있는 hqdefault 로 바꿔 쓴다.
+      if (/(ytimg\.com|img\.youtube\.com)\/vi\//.test(sheet.thumbnail_url)) {
+        return sheet.thumbnail_url.replace(/\/(maxresdefault|sddefault)\.(jpg|webp)/, '/hqdefault.jpg').replace('/vi_webp/', '/vi/');
+      }
       return sheet.thumbnail_url;
     }
     const videoId = extractYouTubeVideoId(sheet.youtube_url);
@@ -1399,6 +1434,12 @@ const CategoriesPage: React.FC = () => {
                 </button>
               )}
             </p>
+            {isSearchMode && !listLoading && fuzzyQuery && fuzzyQuery === searchTerm.trim() && filteredSheets.length > 0 && (
+              <p className="mt-1 text-sm text-amber-700">
+                <i className="ri-information-line mr-1 align-[-2px]" />
+                {t('categoriesPage.fuzzyNotice', { query: fuzzyQuery })}
+              </p>
+            )}
           </div>
           <div className="flex flex-shrink-0 items-center gap-2">
             <button
@@ -1547,6 +1588,13 @@ const CategoriesPage: React.FC = () => {
                         onError={(event) => {
                           (event.target as HTMLImageElement).src = generateDefaultThumbnail(200, 200);
                         }}
+                        onLoad={(event) => {
+                          // 유튜브가 그림 없는 영상에 주는 회색 '…' 그림(가로 120px)이면 기본 그림으로
+                          const img = event.currentTarget;
+                          if (img.naturalWidth > 0 && img.naturalWidth <= 120 && /ytimg\.com|img\.youtube\.com/.test(img.src)) {
+                            img.src = generateDefaultThumbnail(200, 200);
+                          }
+                        }}
                       />
                       <span className="min-w-0">
                         <span className="line-clamp-2 break-words text-[15px] font-semibold leading-snug text-gray-900">{sheet.title}</span>
@@ -1591,6 +1639,12 @@ const CategoriesPage: React.FC = () => {
                                 className="h-12 w-12 rounded-lg border border-gray-100 object-cover"
                                 onError={(event) => {
                                   (event.target as HTMLImageElement).src = generateDefaultThumbnail(200, 200);
+                                }}
+                                onLoad={(event) => {
+                                  const img = event.currentTarget;
+                                  if (img.naturalWidth > 0 && img.naturalWidth <= 120 && /ytimg\.com|img\.youtube\.com/.test(img.src)) {
+                                    img.src = generateDefaultThumbnail(200, 200);
+                                  }
                                 }}
                               />
                             </button>

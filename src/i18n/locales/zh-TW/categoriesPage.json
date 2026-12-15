@@ -6,6 +6,7 @@
   "top5": "前 5 名",
   "loadingSheets": "正在載入樂譜...",
   "noSearchResults": "找不到搜尋結果。",
+  "fuzzyNotice": "沒有與「{{query}}」完全相符的曲目，為您顯示相似的曲目。",
   "noSheets": "沒有可用的樂譜。",
   "tryDifferentSearch": "請嘗試不同的搜尋詞或篩選條件。",
   "albumInfoNotAvailable": "專輯資訊不可用",

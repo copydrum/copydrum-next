@@ -11,6 +11,7 @@ import { CashChargeMobileHeaderButton } from '../cash/CashChargeEntry';
 import { SignupBonusBadge } from '../auth/SignupBonus';
 import MobileQuickNav from './MobileQuickNav';
 import BrandLogo from '../common/BrandLogo';
+import { SuggestionList, useSearchSuggestions, type SheetSuggestion } from '../search/SearchSuggestions';
 
 interface MobileHeaderProps {
   user?: User | null;
@@ -31,6 +32,23 @@ export default function MobileHeader({
   const searchParams = useSearchParams();
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
+  // 입력 중 곡 추천 (헤더가 overflow-hidden 이라 화면 기준 fixed 로 띄운다)
+  const [suggestOpen, setSuggestOpen] = useState(false);
+  const [suggestTyped, setSuggestTyped] = useState(false);
+  const [suggestTop, setSuggestTop] = useState(0);
+  const { suggestions } = useSearchSuggestions(searchQuery, suggestOpen && suggestTyped);
+  const showSuggestions = suggestOpen && suggestTyped && suggestions.length > 0;
+  useEffect(() => {
+    if (showSuggestions && searchInputRef.current) {
+      setSuggestTop(searchInputRef.current.getBoundingClientRect().bottom + 6);
+    }
+  }, [showSuggestions, suggestions]);
+  const selectSuggestion = (item: SheetSuggestion) => {
+    setSuggestOpen(false);
+    setSuggestTyped(false);
+    searchInputRef.current?.blur();
+    router.push(`/drum-sheet/${item.slug}`);
+  };
   const { cartItems } = useCart();
 
   const isCategoriesPage = removeLocaleFromPathname(pathname).startsWith('/categories');
@@ -67,6 +85,8 @@ export default function MobileHeader({
       return;
     }
     const searchParams = new URLSearchParams({ search: trimmed });
+    setSuggestOpen(false);
+    setSuggestTyped(false);
     router.push(`/categories?${searchParams.toString()}`);
     searchInputRef.current?.blur();
   };
@@ -160,7 +180,14 @@ export default function MobileHeader({
                 enterKeyHint="search"
                 placeholder={t('sidebar.search.placeholder')}
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setSuggestTyped(true);
+                  setSuggestOpen(true);
+                }}
+                onFocus={() => setSuggestOpen(true)}
+                onBlur={() => setSuggestOpen(false)}
+                autoComplete="off"
                 onKeyDown={handleKeyPress}
                 tabIndex={collapsed ? -1 : undefined}
                 className="h-10 w-full rounded-full border-0 bg-white pl-11 pr-10 text-base text-gray-900 placeholder-gray-400 shadow-sm focus:outline-none focus:ring-4 focus:ring-white/30 [&::-webkit-search-cancel-button]:hidden"
@@ -184,6 +211,15 @@ export default function MobileHeader({
           </div>
           <MobileQuickNav />
         </div>
+        {showSuggestions && !collapsed && (
+          <SuggestionList
+            items={suggestions}
+            activeIndex={-1}
+            onSelect={selectSuggestion}
+            className="fixed left-3 right-3 z-[70] max-h-[60vh] overflow-y-auto rounded-2xl border border-gray-100 bg-white py-1 shadow-xl"
+            style={{ top: suggestTop }}
+          />
+        )}
       </div>
     </header>
   );

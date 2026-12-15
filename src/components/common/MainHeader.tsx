@@ -23,6 +23,7 @@ import {
 } from '@/config/featureFlags';
 import { CashChargeHeaderButton } from '@/components/cash/CashChargeEntry';
 import { SignupBonusBadge } from '@/components/auth/SignupBonus';
+import { SuggestionList, useSearchSuggestions, type SheetSuggestion } from '@/components/search/SearchSuggestions';
 
 interface MainHeaderProps {
   user?: User | null;
@@ -112,6 +113,21 @@ export default function MainHeader({ user: userProp }: MainHeaderProps) {
 
   const [searchQuery, setSearchQuery] = useState(urlSearchQuery);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  // 입력 중 곡 추천
+  const [suggestOpen, setSuggestOpen] = useState(false);
+  const [suggestTyped, setSuggestTyped] = useState(false);
+  const [activeSuggestion, setActiveSuggestion] = useState(-1);
+  const { suggestions } = useSearchSuggestions(searchQuery, suggestOpen && suggestTyped);
+  const showSuggestions = suggestOpen && suggestTyped && suggestions.length > 0;
+  useEffect(() => {
+    setActiveSuggestion(-1);
+  }, [suggestions]);
+  const selectSuggestion = (item: SheetSuggestion) => {
+    setSuggestOpen(false);
+    setSuggestTyped(false);
+    searchInputRef.current?.blur();
+    router.push(`/drum-sheet/${item.slug}`);
+  };
   const [categoryOpen, setCategoryOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const categoryRef = useRef<HTMLDivElement>(null);
@@ -233,6 +249,12 @@ export default function MainHeader({ user: userProp }: MainHeaderProps) {
       searchInputRef.current?.focus();
       return;
     }
+    if (showSuggestions && activeSuggestion >= 0 && suggestions[activeSuggestion]) {
+      selectSuggestion(suggestions[activeSuggestion]);
+      return;
+    }
+    setSuggestOpen(false);
+    setSuggestTyped(false);
     router.push(`/categories?search=${encodeURIComponent(trimmed)}`);
     searchInputRef.current?.blur();
   };
@@ -298,7 +320,30 @@ export default function MainHeader({ user: userProp }: MainHeaderProps) {
                 type="search"
                 enterKeyHint="search"
                 value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
+                onChange={(event) => {
+                  setSearchQuery(event.target.value);
+                  setSuggestTyped(true);
+                  setSuggestOpen(true);
+                }}
+                onFocus={() => setSuggestOpen(true)}
+                onBlur={() => setSuggestOpen(false)}
+                onKeyDown={(event) => {
+                  if (!showSuggestions) return;
+                  if (event.key === 'ArrowDown') {
+                    event.preventDefault();
+                    setActiveSuggestion((index) => (index + 1) % suggestions.length);
+                  } else if (event.key === 'ArrowUp') {
+                    event.preventDefault();
+                    setActiveSuggestion((index) => (index <= 0 ? suggestions.length - 1 : index - 1));
+                  } else if (event.key === 'Escape') {
+                    setSuggestOpen(false);
+                  }
+                }}
+                role="combobox"
+                aria-expanded={showSuggestions}
+                aria-controls="header-search-suggestions"
+                aria-autocomplete="list"
+                autoComplete="off"
                 placeholder={t('sidebar.search.placeholder')}
                 aria-label={t('sidebar.search.placeholder')}
                 className="h-11 w-full rounded-full border-0 bg-white pl-11 pr-24 text-[15px] text-gray-900 placeholder-gray-400 shadow-sm outline-none transition-shadow focus:ring-4 focus:ring-white/30 [&::-webkit-search-cancel-button]:hidden"
@@ -328,6 +373,16 @@ export default function MainHeader({ user: userProp }: MainHeaderProps) {
               >
                 <i className="ri-search-line text-lg" />
               </button>
+              {showSuggestions && (
+                <SuggestionList
+                  listId="header-search-suggestions"
+                  items={suggestions}
+                  activeIndex={activeSuggestion}
+                  onHover={setActiveSuggestion}
+                  onSelect={selectSuggestion}
+                  className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[70vh] overflow-y-auto rounded-2xl border border-gray-100 bg-white py-2 shadow-xl"
+                />
+              )}
             </form>
 
             <div className="ml-auto flex flex-shrink-0 items-center gap-1" suppressHydrationWarning>

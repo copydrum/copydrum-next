@@ -18,6 +18,7 @@
   "top5": "TOP 5",
   "loadingSheets": "악보를 불러오는 중입니다...",
   "noSearchResults": "검색 결과가 없습니다.",
+  "fuzzyNotice": "'{{query}}'와 똑같은 곡이 없어 비슷한 곡을 보여 드려요.",
   "searchResultsTitle": "'{{query}}' 검색 결과",
   "searchResultsCount": "{{count}}개",
   "cartShort": "장바구니",

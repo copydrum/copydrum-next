@@ -6,6 +6,7 @@
   "top5": "TOP 5",
   "loadingSheets": "正在加载乐谱...",
   "noSearchResults": "未找到搜索结果。",
+  "fuzzyNotice": "没有与“{{query}}”完全匹配的曲目，为您显示相似的曲目。",
   "noSheets": "没有可用的乐谱。",
   "tryDifferentSearch": "尝试不同的搜索词或筛选条件。",
   "albumInfoNotAvailable": "专辑信息不可用",

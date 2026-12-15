@@ -6,6 +6,7 @@
   "top5": "TOP 5",
   "loadingSheets": "Memuat lembaran musik...",
   "noSearchResults": "Tidak ada hasil pencarian ditemukan.",
+  "fuzzyNotice": "Tidak ada hasil yang sama persis untuk \"{{query}}\". Menampilkan lagu serupa.",
   "noSheets": "Tidak ada lembaran musik tersedia.",
   "tryDifferentSearch": "Coba istilah pencarian atau filter yang berbeda.",
   "albumInfoNotAvailable": "Informasi album tidak tersedia",

@@ -18,6 +18,7 @@
   "top5": "TOP 5",
   "loadingSheets": "Loading sheet music...",
   "noSearchResults": "No search results found.",
+  "fuzzyNotice": "No exact match for \"{{query}}\". Showing similar songs.",
   "searchResultsTitle": "Results for \"{{query}}\"",
   "searchResultsCount": "{{count}} results",
   "cartShort": "Cart",

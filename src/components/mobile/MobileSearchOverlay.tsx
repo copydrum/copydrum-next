@@ -3,6 +3,7 @@ import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { useTranslation } from 'react-i18next';
+import { SuggestionList, useSearchSuggestions } from '../search/SearchSuggestions';
 
 interface MobileSearchOverlayProps {
   isOpen: boolean;
@@ -23,10 +24,14 @@ export default function MobileSearchOverlay({
   const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false);
   const hasFetchedRef = useRef(false);
   const { t } = useTranslation();
+  // 입력 중 곡 추천 (처음 열 때 채워진 검색어로는 띄우지 않고, 직접 입력하면 띄운다)
+  const [typed, setTyped] = useState(false);
+  const { suggestions } = useSearchSuggestions(query, isOpen && typed);
 
   useEffect(() => {
     if (isOpen) {
       setQuery(initialQuery);
+      setTyped(false);
       const timer = setTimeout(() => {
         inputRef.current?.focus();
       }, 150);
@@ -121,7 +126,11 @@ export default function MobileSearchOverlay({
                 type="search"
                 value={query}
                 placeholder={t('search.placeholder')}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setTyped(true);
+                }}
+                autoComplete="off"
                 className="w-full rounded-full bg-gray-100 py-3 pl-12 pr-12 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
               <i className="ri-search-line absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg" />
@@ -139,6 +148,19 @@ export default function MobileSearchOverlay({
           </form>
         </div>
 
+        {typed && query.trim().length >= 2 && suggestions.length > 0 ? (
+          <div className="flex-1 overflow-y-auto py-2">
+            <SuggestionList
+              items={suggestions}
+              activeIndex={-1}
+              onSelect={(item) => {
+                router.push(`/drum-sheet/${item.slug}`);
+                onClose();
+              }}
+              className="divide-y divide-gray-100"
+            />
+          </div>
+        ) : (
         <div className="flex-1 overflow-y-auto px-6 py-8 space-y-8">
           <div>
             <p className="text-sm font-semibold text-gray-900">{t('mobile.search.topSheets')}</p>
@@ -209,6 +231,7 @@ export default function MobileSearchOverlay({
             </div>
           </div>
         </div>
+        )}
       </div>
     </div>
   );

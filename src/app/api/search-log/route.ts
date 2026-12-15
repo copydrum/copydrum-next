@@ -23,6 +23,13 @@ export async function POST(request: NextRequest) {
       typeof body.resultCount === 'number' && Number.isFinite(body.resultCount)
         ? Math.max(0, Math.min(100000, Math.round(body.resultCount)))
         : 0;
+    const isFuzzy = body.isFuzzy === true;
+    const exactCount =
+      typeof body.exactCount === 'number' && Number.isFinite(body.exactCount)
+        ? Math.max(0, Math.min(100000, Math.round(body.exactCount)))
+        : isFuzzy
+          ? 0
+          : resultCount;
     const locale = typeof body.locale === 'string' ? body.locale.slice(0, 10) : null;
     const device = body.device === 'mobile' ? 'mobile' : 'desktop';
     const isMember = body.isMember === true;
@@ -38,6 +45,8 @@ export async function POST(request: NextRequest) {
       query,
       query_normalized: normalize(query),
       result_count: resultCount,
+      exact_count: exactCount,
+      is_fuzzy: isFuzzy,
       locale,
       device,
       is_member: isMember,

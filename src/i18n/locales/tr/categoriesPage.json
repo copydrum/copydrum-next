@@ -6,6 +6,7 @@
   "top5": "TOP 5",
   "loadingSheets": "Notalar yükleniyor...",
   "noSearchResults": "Arama sonucu bulunamadı.",
+  "fuzzyNotice": "\"{{query}}\" için tam eşleşme yok. Benzer şarkılar gösteriliyor.",
   "noSheets": "Nota mevcut değil.",
   "tryDifferentSearch": "Farklı bir arama terimi veya filtre deneyin.",
   "albumInfoNotAvailable": "Albüm bilgisi mevcut değil",

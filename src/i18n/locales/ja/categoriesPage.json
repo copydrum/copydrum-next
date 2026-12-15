@@ -6,6 +6,7 @@
   "top5": "TOP 5",
   "loadingSheets": "楽譜を読み込み中...",
   "noSearchResults": "検索結果が見つかりません。",
+  "fuzzyNotice": "「{{query}}」に一致する曲がないため、似た曲を表示しています。",
   "noSheets": "楽譜がありません。",
   "tryDifferentSearch": "別の検索語やフィルターをお試しください。",
   "albumInfoNotAvailable": "アルバム情報が利用できません",

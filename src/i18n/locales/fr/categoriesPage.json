@@ -6,6 +6,7 @@
   "top5": "TOP 5",
   "loadingSheets": "Chargement des partitions...",
   "noSearchResults": "Aucun résultat de recherche trouvé.",
+  "fuzzyNotice": "Aucun résultat exact pour « {{query}} ». Voici des morceaux similaires.",
   "noSheets": "Aucune partition disponible.",
   "tryDifferentSearch": "Essayez un terme de recherche ou un filtre différent.",
   "albumInfoNotAvailable": "Informations sur l'album non disponibles",

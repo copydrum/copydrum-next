@@ -115,6 +115,12 @@ function MobileSheetCardInfo({ sheet, event }: { sheet: DrumSheet; event: EventD
   );
 }
 
+// 유튜브 maxresdefault 는 고화질 원본이 없는 영상이면 회색 그림(120px)이나 빈칸이 된다 → 항상 있는 hqdefault 로
+const toSafeYouTubeThumb = (url: string | null | undefined): string | null | undefined => {
+  if (!url || !/(ytimg\.com|img\.youtube\.com)\/vi/.test(url)) return url;
+  return url.replace(/\/(maxresdefault|sddefault)\.(jpg|webp)/, '/hqdefault.jpg').replace('/vi_webp/', '/vi/');
+};
+
 export default function Home() {
   // LCP 개선: 최상단 히어로 배너 이미지를 우선 프리로드
   preload('/banner1.jpg', { as: 'image', fetchPriority: 'high' });
@@ -682,7 +688,7 @@ export default function Home() {
   };
 
   const getYouTubeThumbnailUrl = (sheet: DrumSheet): string => {
-    if (sheet.thumbnail_url) return sheet.thumbnail_url;
+    if (sheet.thumbnail_url) return toSafeYouTubeThumb(sheet.thumbnail_url) as string;
     if (sheet.youtube_url) {
       const videoId = extractVideoId(sheet.youtube_url);
       if (videoId) return `https://i.ytimg.com/vi/${videoId}/hq720.jpg`;
@@ -705,11 +711,11 @@ export default function Home() {
     if (sheet.youtube_url) {
       const videoId = extractVideoId(sheet.youtube_url);
       if (videoId) {
-        return `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+        return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
       }
     }
     if (sheet.thumbnail_url) {
-      return sheet.thumbnail_url;
+      return toSafeYouTubeThumb(sheet.thumbnail_url) as string;
     }
     // 이미지가 없을 경우 기본 썸네일 생성
     return generateDefaultThumbnail(400, 400);
@@ -1611,7 +1617,7 @@ export default function Home() {
                           {/* Book Cover (3:4 portrait) */}
                           <div className="relative aspect-[3/4] bg-gradient-to-br from-amber-50 to-orange-50 overflow-hidden">
                             <img
-                              src={sheet.thumbnail_url || generateDefaultThumbnail(600, 800)}
+                              src={toSafeYouTubeThumb(sheet.thumbnail_url) || generateDefaultThumbnail(600, 800)}
                               alt={getFreeLessonSheetTitle(sheet)}
                               className="w-full h-full object-cover"
                               onError={(e) => {
@@ -1680,7 +1686,7 @@ export default function Home() {
                         {/* Book Cover (3:4 portrait) */}
                         <div className="relative aspect-[3/4] bg-gradient-to-br from-amber-50 to-orange-50 overflow-hidden">
                           <img
-                            src={sheet.thumbnail_url || generateDefaultThumbnail(600, 800)}
+                            src={toSafeYouTubeThumb(sheet.thumbnail_url) || generateDefaultThumbnail(600, 800)}
                             alt={getFreeLessonSheetTitle(sheet)}
                             className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                             onError={(e) => {
@@ -1921,7 +1927,7 @@ export default function Home() {
                         >
                           <div className="relative aspect-[3/4] bg-gradient-to-br from-emerald-50 to-teal-50 overflow-hidden">
                             <img
-                              src={sheet.thumbnail_url || generateDefaultThumbnail(600, 800)}
+                              src={toSafeYouTubeThumb(sheet.thumbnail_url) || generateDefaultThumbnail(600, 800)}
                               alt={getFreeLessonSheetTitle(sheet)}
                               className="w-full h-full object-cover"
                               onError={(e) => {
@@ -1979,7 +1985,7 @@ export default function Home() {
                       >
                         <div className="relative aspect-[3/4] bg-gradient-to-br from-emerald-50 to-teal-50 overflow-hidden">
                           <img
-                            src={sheet.thumbnail_url || generateDefaultThumbnail(600, 800)}
+                            src={toSafeYouTubeThumb(sheet.thumbnail_url) || generateDefaultThumbnail(600, 800)}
                             alt={getFreeLessonSheetTitle(sheet)}
                             className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                             onError={(e) => {
@@ -2071,7 +2077,7 @@ export default function Home() {
                         >
                           <div className="relative aspect-[3/4] bg-gradient-to-br from-indigo-50 to-violet-50 overflow-hidden">
                             <img
-                              src={book.thumbnail_url || generateDefaultThumbnail(600, 800)}
+                              src={toSafeYouTubeThumb(book.thumbnail_url) || generateDefaultThumbnail(600, 800)}
                               alt={getSheetBookTitle(book)}
                               className="w-full h-full object-cover"
                               onError={(e) => {
@@ -2134,7 +2140,7 @@ export default function Home() {
                       >
                         <div className="relative aspect-[3/4] bg-gradient-to-br from-indigo-50 to-violet-50 overflow-hidden">
                           <img
-                            src={book.thumbnail_url || generateDefaultThumbnail(600, 800)}
+                            src={toSafeYouTubeThumb(book.thumbnail_url) || generateDefaultThumbnail(600, 800)}
                             alt={getSheetBookTitle(book)}
                             className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                             onError={(e) => {

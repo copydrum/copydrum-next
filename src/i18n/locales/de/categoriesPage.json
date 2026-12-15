@@ -6,6 +6,7 @@
   "top5": "TOP 5",
   "loadingSheets": "Notenblätter werden geladen...",
   "noSearchResults": "Keine Suchergebnisse gefunden.",
+  "fuzzyNotice": "Kein exakter Treffer für „{{query}}“. Ähnliche Songs werden angezeigt.",
   "noSheets": "Keine Notenblätter verfügbar.",
   "tryDifferentSearch": "Versuchen Sie einen anderen Suchbegriff oder Filter.",
   "albumInfoNotAvailable": "Album-Informationen nicht verfügbar",

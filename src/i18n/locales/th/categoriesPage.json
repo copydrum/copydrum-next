@@ -6,6 +6,7 @@
   "top5": "TOP 5",
   "loadingSheets": "กำลังโหลดแผ่นเพลง...",
   "noSearchResults": "ไม่พบผลการค้นหา",
+  "fuzzyNotice": "ไม่พบเพลงที่ตรงกับ \"{{query}}\" กำลังแสดงเพลงที่ใกล้เคียง",
   "noSheets": "ไม่มีแผ่นเพลง",
   "tryDifferentSearch": "ลองใช้คำค้นหาหรือตัวกรองอื่น",
   "albumInfoNotAvailable": "ข้อมูลอัลบั้มไม่พร้อมใช้งาน",
