@@ -79,3 +79,15 @@ export function buildLanguageAlternates(relativePath: string): Record<string, st
   langs['x-default'] = `${BASE_URL}/en${relativePath}`;
   return langs;
 }
+
+/**
+ * 현재 언어 주소를 canonical 로, 17개 언어 + x-default(en) 를 hreflang 으로.
+ * 악보 상세와 같은 규칙. relativePath 는 '/' 로 시작 (홈은 '').
+ */
+export async function selfAlternates(relativePath: string) {
+  const locale = await getLocaleFromHeaders();
+  return {
+    canonical: canonicalFor(locale, relativePath),
+    languages: buildLanguageAlternates(relativePath),
+  };
+}

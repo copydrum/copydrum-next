@@ -73,9 +73,9 @@ export default function Seo({
     } else if (!finalCanonicalUrl) {
       finalCanonicalUrl = window.location.href.split('?')[0];
     }
-    if (finalCanonicalUrl) {
-      setLink('canonical', finalCanonicalUrl);
-    }
+    // canonical 은 서버(generateMetadata)가 정한다. 여기서 덮어쓰면 구글이 JS 실행 뒤
+    // 다른 값(/en/, ?category=…)을 보게 되므로 건드리지 않는다.
+    void setLink;
 
     // OG image URL
     let finalOgImageUrl = ogImageUrl;

@@ -38,29 +38,8 @@ export const metadata: Metadata = {
       'p:domain_verify': '9e40cd0675293ed6bb3bc9006a2a9a46',
     },
   },
-  alternates: {
-    canonical: 'https://www.copydrum.com',
-    languages: {
-      'en': 'https://www.copydrum.com/en',
-      'ko': 'https://www.copydrum.com/ko',
-      'ja': 'https://www.copydrum.com/ja',
-      'de': 'https://www.copydrum.com/de',
-      'es': 'https://www.copydrum.com/es',
-      'fr': 'https://www.copydrum.com/fr',
-      'hi': 'https://www.copydrum.com/hi',
-      'id': 'https://www.copydrum.com/id',
-      'it': 'https://www.copydrum.com/it',
-      'pt': 'https://www.copydrum.com/pt',
-      'ru': 'https://www.copydrum.com/ru',
-      'th': 'https://www.copydrum.com/th',
-      'tr': 'https://www.copydrum.com/tr',
-      'uk': 'https://www.copydrum.com/uk',
-      'vi': 'https://www.copydrum.com/vi',
-      'zh-Hans': 'https://www.copydrum.com/zh-cn',
-      'zh-Hant': 'https://www.copydrum.com/zh-tw',
-      'x-default': 'https://www.copydrum.com/en',
-    },
-  },
+  // canonical·hreflang 은 각 페이지가 자기 주소로 정한다. (예전엔 여기서 홈으로 고정돼
+  // 설정이 없는 페이지가 모두 canonical=홈 으로 나갔다)
 };
 
 export default async function RootLayout({

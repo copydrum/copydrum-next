@@ -10,14 +10,14 @@ import {
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocaleFromHeaders();
   const seo = getServerHomeSeo(locale);
-  const canonical = canonicalFor(locale, '/');
+  const canonical = canonicalFor(locale, '');
 
   return {
     title: { absolute: seo.title },
     description: seo.description,
     alternates: {
       canonical,
-      languages: buildLanguageAlternates('/'),
+      languages: buildLanguageAlternates(''),
     },
     openGraph: {
       title: seo.title,

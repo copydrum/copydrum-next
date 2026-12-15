@@ -1,34 +1,29 @@
-import { createClient } from '@/lib/supabase/server';
-import type { Metadata } from 'next';
-import SheetDetailClient from './SheetDetailClient';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { localeFromPathSegment, localeToPath } from '@/lib/seo/hreflang';
+import { createPublicServerClient } from '@/lib/supabase/publicServer';
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-  const { id } = await params;
-  const supabase = await createClient();
-  const { data: sheet } = await supabase
-    .from('drum_sheets')
-    .select('title, artist, thumbnail_url, preview_image_url')
-    .eq('id', id)
-    .single();
+// 옛 주소 /{언어}/sheet-detail/{id} → /{언어}/drum-sheet/{slug} 로 영구 이동(308).
+// 없는 id 는 404 상태 코드. (예전엔 200 으로 열리고 canonical 이 홈이라 중복·Soft 404 가 생겼다)
 
-  if (!sheet) {
-    return { title: 'Sheet Not Found' };
-  }
-
-  return {
-    title: `${sheet.title} - ${sheet.artist} | Drum Sheet Music PDF`,
-    description: `Download the drum sheet music for ${sheet.title} by ${sheet.artist}. High-quality PDF drum score, instant download.`,
-    openGraph: {
-      title: `${sheet.title} - ${sheet.artist}`,
-      description: `Drum sheet music for ${sheet.title} by ${sheet.artist}`,
-      images: sheet.preview_image_url || sheet.thumbnail_url
-        ? [{ url: sheet.preview_image_url || sheet.thumbnail_url }]
-        : [],
-    },
-  };
+function isUUID(str: string) {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(str);
 }
 
-export default async function SheetDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  return <SheetDetailClient id={id} />;
+export default async function SheetDetailRedirect({
+  params,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+}) {
+  const { locale: localePath, id: rawId } = await params;
+  const id = decodeURIComponent(rawId);
+  const localeSegment = localeToPath[localeFromPathSegment(localePath)] || 'en';
+
+  if (!isUUID(id)) notFound();
+
+  const supabase = createPublicServerClient();
+  const { data: sheet } = await supabase.from('drum_sheets').select('slug').eq('id', id).maybeSingle();
+
+  if (!sheet) notFound();
+
+  permanentRedirect(`/${localeSegment}/drum-sheet/${encodeURIComponent(sheet.slug || id)}`);
 }
