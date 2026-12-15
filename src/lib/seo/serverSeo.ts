@@ -148,9 +148,29 @@ interface ServerSeoSheet {
 /**
  * 서버에서 drum-sheet 상세 페이지의 localized SEO 문자열(title/description/keywords)을 생성한다.
  */
+// DB 카테고리 이름(한국어) → categoriesPage.json 의 categories.* 키
+const GENRE_KEY_BY_KO_NAME: Record<string, string> = {
+  '가요': 'kpop', '팝': 'pop', '락': 'rock', 'CCM': 'ccm', '트로트/성인가요': 'trot',
+  '재즈': 'jazz', 'J-POP': 'jpop', 'OST': 'ost', '드럼솔로': 'drumSolo', '드럼커버': 'drumCover',
+  '드럼레슨': 'drumLesson', '루디먼트': 'drumLesson', '드럼테크닉': 'drumLesson',
+  '기초/입문': 'drumLesson', '리듬패턴': 'drumLesson', '필인': 'drumLesson',
+  '악보집': 'other', '기타': 'other',
+};
+
+/** 장르 이름을 그 언어로. (예전엔 외국어 설명에도 "팝"·"가요" 가 한국어로 들어갔다) */
+function localizeGenre(locale: string, koName: string): string {
+  if (!koName || locale === 'ko') return koName;
+  const key = GENRE_KEY_BY_KO_NAME[koName];
+  if (!key) return /[가-힣]/.test(koName) ? '' : koName;
+  const cats = ((CATEGORIES_PAGE_BY_LOCALE[locale] || CATEGORIES_PAGE_BY_LOCALE.en).categories || {}) as Record<string, string>;
+  const fb = (CATEGORIES_PAGE_BY_LOCALE.en.categories || {}) as Record<string, string>;
+  return cats[key] || fb[key] || '';
+}
+
 export function getServerDetailSeo(locale: string, sheet: ServerSeoSheet) {
   const t = createServerT(locale);
-  return buildDetailSeoStrings(sheet as any, t);
+  const genre = localizeGenre(locale, sheet.categories?.name || '');
+  return buildDetailSeoStrings({ ...sheet, categories: genre ? { name: genre } : null } as any, t);
 }
 
 interface PageSeo {

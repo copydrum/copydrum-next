@@ -1,7 +1,7 @@
 {
-  "detailTitle": "{{title}} – {{artist}} | Schlagzeugnoten PDF | COPYDRUM",
-  "detailDescription": "Lade die Schlagzeugnoten zu \"{{title}}\" von {{artist}} als hochwertiges PDF herunter. {{genre}}-Drumpartitur mit {{pages}} Seiten, {{bpm}} BPM, Schwierigkeitsgrad: {{difficulty}}.",
-  "detailKeywords": "{{title}}, {{artist}}, Schlagzeugnoten, Drum Sheet Music, Drum Transcription, COPYDRUM",
+  "detailTitle": "{{title}} – {{artist}} | Schlagzeug Noten PDF | COPYDRUM",
+  "detailDescription": "Schlagzeug Noten zu \"{{title}}\" von {{artist}} als hochwertiges PDF herunterladen. {{genre}}-Drumpartitur mit {{pages}} Seiten, {{bpm}} BPM, Schwierigkeitsgrad: {{difficulty}}.",
+  "detailKeywords": "{{title}}, {{artist}}, Schlagzeug Noten, Schlagzeugnoten, Drum Sheet Music, Drum Transcription, COPYDRUM",
   "homeTitle": "COPYDRUM | Schlagzeugnoten-Shop",
   "homeDescription": "Hochwertige Schlagzeugnoten für Pop, Rock, K-POP, CCM und mehr als PDF zum Sofort-Download für Drummer weltweit.",
   "categoryTitle": "{{category}} Schlagzeugnoten | COPYDRUM",
