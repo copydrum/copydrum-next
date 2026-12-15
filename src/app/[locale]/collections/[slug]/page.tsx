@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { createClient } from '@supabase/supabase-js';
+import { notFound } from 'next/navigation';
 import CollectionDetailClient from '@/_pages/collections/detail';
 import { buildCollectionDetailSeoStrings } from '@/lib/seo';
 import {
@@ -7,6 +8,10 @@ import {
   canonicalFor,
   buildLanguageAlternates,
 } from '@/lib/seo/hreflang';
+
+function isUUID(str: string) {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(str);
+}
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -86,6 +91,25 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function CollectionDetailPage({ params }: PageProps) {
   const { slug } = await params;
+
+  // 없거나 내린 컬렉션은 404 상태 코드 (예전엔 "Collection Not Found" 를 200 으로 보여 Soft 404 가 됐다)
+  let decodedSlug = slug;
+  try {
+    decodedSlug = decodeURIComponent(slug);
+  } catch {
+    // 잘못된 인코딩이면 원래 값으로 조회
+  }
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (supabaseUrl && supabaseKey) {
+    const { data: found, error } = await createClient(supabaseUrl, supabaseKey)
+      .from('collections')
+      .select('id')
+      .eq(isUUID(decodedSlug) ? 'id' : 'slug', decodedSlug)
+      .eq('is_active', true)
+      .maybeSingle();
+    if (!error && !found) notFound();
+  }
 
   return <CollectionDetailClient slug={slug} />;
 }

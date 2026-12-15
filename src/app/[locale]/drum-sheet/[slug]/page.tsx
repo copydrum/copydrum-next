@@ -1,4 +1,4 @@
-import { notFound, redirect } from 'next/navigation';
+import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import { cache } from 'react';
 import SheetDetailClient from './SheetDetailClient';
 import type { Metadata } from 'next';
@@ -161,8 +161,20 @@ export default async function SheetDetailPage({ params }: PageProps) {
   // Use cached function to fetch sheet (shared with generateMetadata)
   const { sheet, error, isUUID: isUUIDParam } = await getSheetBySlugOrId(decodedSlug);
 
-  // Show 404 if sheet not found
+  // 없는 slug: 옛 slug 기록표에 있으면 그 곡의 지금 주소로 영구 이동(308), 없으면 404.
+  // (실제 곡을 먼저 찾고 없을 때만 표를 보므로 실제 곡이 항상 우선한다)
   if (error || !sheet) {
+    if (!isUUIDParam) {
+      const { data: moved } = await createPublicServerClient()
+        .from('drum_sheet_slug_redirects')
+        .select('drum_sheets(slug)')
+        .eq('old_slug', decodedSlug)
+        .maybeSingle();
+      const target = (moved as { drum_sheets?: { slug?: string | null } | null } | null)?.drum_sheets?.slug;
+      if (target && target !== decodedSlug) {
+        permanentRedirect(`/${localePathSegment}/drum-sheet/${encodeURIComponent(target)}`);
+      }
+    }
     return notFound();
   }
 
