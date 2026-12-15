@@ -28,6 +28,7 @@
   "filter": "フィルター",
   "sort": "並び替え",
   "sortLabel": "並び替え:",
+  "sortRelevance": "関連度順",
   "sortNewest": "新着順",
   "sortPopular": "人気順",
   "sortPriceLow": "価格: 安い順",

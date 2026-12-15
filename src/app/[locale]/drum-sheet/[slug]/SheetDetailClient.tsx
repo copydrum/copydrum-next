@@ -745,10 +745,42 @@ export default function SheetDetailClient({ sheet }: { sheet: DrumSheet }) {
                 </button>
               </section>
             )}
+
+            {/* 연주 영상: 미리보기 악보 바로 아래 (전에는 페이지 맨 아래라 잘 안 보였음) */}
+            {sheet.youtube_url && videoId && (
+              <section id="video" className="scroll-mt-[180px] rounded-2xl border border-gray-100 p-4 lg:scroll-mt-[140px] lg:p-6">
+                <div className="mb-3 flex items-center justify-between gap-3">
+                  <h2 className="flex items-center gap-1.5 text-base font-bold text-gray-900 lg:text-lg">
+                    <i className="ri-youtube-fill text-xl text-rose-600" />
+                    {isBookProduct ? t('freeSheets.actions.viewYoutubeLesson') : t('sheetDetail.performanceVideo')}
+                  </h2>
+                  <a
+                    href={sheet.youtube_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex flex-shrink-0 items-center gap-1 text-xs font-semibold text-gray-600 hover:text-gray-900 lg:text-sm"
+                  >
+                    {t('sheetDetail.watchOnYouTubeShort')}
+                    <i className="ri-external-link-line" />
+                  </a>
+                </div>
+                <div className="aspect-video overflow-hidden rounded-xl bg-gray-100">
+                  <iframe
+                    src={`https://www.youtube.com/embed/${videoId}`}
+                    title={`${displaySheetTitle} - ${sheet.artist} ${t('sheetDetail.performanceVideo')}`}
+                    className="h-full w-full"
+                    frameBorder="0"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </section>
+            )}
           </div>
         </div>
 
-        {/* 상세 설명 · 목차 · 영상 */}
+        {/* 상세 설명 · 목차 */}
         <div className="mt-6 space-y-6 lg:mt-12">
           {/* 모바일은 미리보기를 먼저 보여 주고 확인사항은 그 아래에 둔다 */}
           <div className="lg:hidden">{includesCard}</div>
@@ -773,36 +805,6 @@ export default function SheetDetailClient({ sheet }: { sheet: DrumSheet }) {
             </section>
           )}
 
-          {sheet.youtube_url && videoId && (
-            <section id="video" className="scroll-mt-[180px] rounded-2xl border border-gray-100 p-4 lg:scroll-mt-[140px] lg:p-6">
-              <div className="mb-3 flex items-center justify-between gap-3">
-                <h2 className="flex items-center gap-1.5 text-base font-bold text-gray-900 lg:text-lg">
-                  <i className="ri-youtube-fill text-xl text-rose-600" />
-                  {isBookProduct ? t('freeSheets.actions.viewYoutubeLesson') : t('sheetDetail.performanceVideo')}
-                </h2>
-                <a
-                  href={sheet.youtube_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex flex-shrink-0 items-center gap-1 text-xs font-semibold text-gray-600 hover:text-gray-900 lg:text-sm"
-                >
-                  {t('sheetDetail.watchOnYouTubeShort')}
-                  <i className="ri-external-link-line" />
-                </a>
-              </div>
-              <div className="aspect-video overflow-hidden rounded-xl bg-gray-100">
-                <iframe
-                  src={`https://www.youtube.com/embed/${videoId}`}
-                  title={`${displaySheetTitle} - ${sheet.artist} ${t('sheetDetail.performanceVideo')}`}
-                  className="h-full w-full"
-                  frameBorder="0"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
-              </div>
-            </section>
-          )}
         </div>
       </main>
 

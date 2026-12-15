@@ -45,6 +45,7 @@
   "filter": "Filter",
   "sort": "Sort",
   "sortLabel": "Sort:",
+  "sortRelevance": "Best match",
   "sortNewest": "Newest",
   "sortPopular": "Popular",
   "sortPriceLow": "Price: Low to High",

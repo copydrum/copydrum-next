@@ -28,6 +28,7 @@
   "filter": "Фильтр",
   "sort": "Сортировка",
   "sortLabel": "Сортировка:",
+  "sortRelevance": "По релевантности",
   "sortNewest": "Новейшие",
   "sortPopular": "Популярные",
   "sortPriceLow": "Цена: от низкой к высокой",

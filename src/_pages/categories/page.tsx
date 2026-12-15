@@ -57,6 +57,9 @@ interface DrumSheet {
   page_count?: number;
   sales_type?: 'INSTANT' | 'PREORDER';
   youtube_url?: string | null;
+  sales_count?: number | null;
+  view_count_7d?: number | null;
+  view_count_total?: number | null;
   category_ids?: string[]; // drum_sheet_categories에서 가져온 추가 카테고리 ID 목록
   slug: string;
 }
@@ -65,8 +68,23 @@ interface DrumSheet {
 const DIFFICULTY_CODES: Record<string, string> = { 초급: 'beginner', 중급: 'intermediate', 고급: 'advanced' };
 const normalizeDifficulty = (value: string | null | undefined) => (value ? DIFFICULTY_CODES[value.trim()] ?? value : '');
 
-/** 인기 지표가 없어 '인기순'은 제공하지 않는다. 예전 링크의 sort=popular는 최신순으로 처리 */
-const parseSortParam = (value: string | null | undefined) => (!value || value === 'popular' ? 'newest' : value);
+/** 정렬 값. 비어 있으면 화면에 따라 기본값(검색: 관련도순, 목록: 최신순)을 쓴다 */
+const SORT_VALUES = ['relevance', 'popular', 'newest', 'oldest', 'price-low', 'price-high'];
+const parseSortParam = (value: string | null | undefined) => (value && SORT_VALUES.includes(value) ? value : '');
+
+/**
+ * 검색어에서 빼고 찾는 말. 구글에서 "곡명 + drum sheet" 처럼 검색하던 습관대로 쳐도 찾히게 한다.
+ * 곡명·가수가 이 말을 포함하면(예: "Cover Me") 원래 검색어 그대로 맞는 곡이 맨 위에 온다.
+ */
+// 곡명일 리가 거의 없는 말: 항상 뺀다
+const SEARCH_FILLER_WORDS = new Set([
+  'drum', 'drums', 'drummer', 'sheet', 'sheets', 'score', 'scores', 'pdf', 'tab', 'tabs',
+  'notation', 'notations', 'transcription', 'transcriptions',
+  'partitura', 'partition', 'noten', 'schlagzeug', 'batteria', 'bateria', 'batterie',
+  '악보', '드럼', '드럼악보', '드럼보', '채보', 'ドラム', '楽譜', 'ドラム譜', '譜面', '鼓谱', '架子鼓', '乐谱', '鼓譜', '樂譜',
+]);
+// 곡명에도 쓰이는 말("Cover Me", "Music"): 이것까지 뺀 결과는 뒤로 보낸다
+const SEARCH_WEAK_FILLER_WORDS = new Set(['music', 'cover', 'covers', 'chart', 'charts']);
 
 const CategoriesPage: React.FC = () => {
   // ... existing code ...
@@ -406,6 +424,24 @@ const CategoriesPage: React.FC = () => {
     return Array.from(sheetMap.values());
   };
 
+  /** 검색어·결과 수 기록 (곡 선정 자료). 같은 브라우저 탭에서 같은 검색어는 한 번만. 실패해도 검색에 영향 없음 */
+  const logSearch = (query: string, resultCount: number) => {
+    try {
+      const key = `cd_search_logged:${query.toLowerCase()}`;
+      if (typeof window === 'undefined' || sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+      const device = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'mobile' : 'desktop';
+      fetch('/api/search-log', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, resultCount, locale: i18n.language, device, isMember: Boolean(user) }),
+        keepalive: true,
+      }).catch(() => undefined);
+    } catch {
+      // 기록 실패는 무시
+    }
+  };
+
   const loadDrumSheets = async () => {
     const trimmedSearch = searchTerm.trim();
     const requestKey = listKey;
@@ -420,7 +456,7 @@ const CategoriesPage: React.FC = () => {
     setLoading(true);
 
     const baseSelect =
-      'id, title, artist, difficulty, price, category_id, tempo, pdf_url, preview_image_url, youtube_url, is_featured, created_at, thumbnail_url, album_name, page_count, slug, sales_type, categories (name), drum_sheet_categories (category_id)';
+      'id, title, artist, difficulty, price, category_id, tempo, pdf_url, preview_image_url, youtube_url, is_featured, created_at, thumbnail_url, album_name, page_count, slug, sales_type, sales_count, view_count_7d, view_count_total, categories (name), drum_sheet_categories (category_id)';
 
     try {
       if (trimmedSearch) {
@@ -451,9 +487,14 @@ const CategoriesPage: React.FC = () => {
           /[()[\]{},.!?;:'"\-_~`@#$^&*+=|<>/\\·•∙ㆍ]/g,
           ' ',
         );
-        const searchWords = cleanQuery
+        const rawWords = cleanQuery
           .split(/\s+/)
           .filter((w) => w.length > 0);
+        // "superstition drum sheet" 처럼 곡명 뒤에 붙이는 말은 빼고 찾는다.
+        // 1차: drum·sheet·pdf·악보 같은 말만 빼고 찾는다. 0건이면 2차: music·cover 까지 빼고 다시 찾는다.
+        // 다 빼면 아무것도 안 남는 검색어("drum", "악보")는 원래 검색어 그대로 찾는다.
+        const level1Words = rawWords.filter((w) => !SEARCH_FILLER_WORDS.has(w.toLowerCase()));
+        const coreWords = level1Words.filter((w) => !SEARCH_WEAK_FILLER_WORDS.has(w.toLowerCase()));
 
         // normalized_key 컬럼과 동일한 방식으로 검색어 정규화
         // (괄호/대괄호 내용 제거 + 모든 공백 제거 + 한/영/숫자만 유지)
@@ -465,7 +506,18 @@ const CategoriesPage: React.FC = () => {
             .replace(/\s+/g, '')
             .replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/g, '');
 
-        const normalizedSearchQuery = normalize(trimmedSearch);
+        const runSearch = async (searchWords: string[]): Promise<any[] | null> => {
+        const coreQuery = searchWords.join(' ');
+        // 빼는 말을 덜 뺀 검색어(원래 검색어 등). 이게 곡명·가수에 그대로 맞는 곡이 맨 위
+        const priorityPhrases = Array.from(
+          new Set([rawWords.join(' '), level1Words.join(' ')].filter((phrase) => phrase && phrase !== coreQuery)),
+        );
+        const hasFiller = priorityPhrases.length > 0;
+
+        // 덜 뺀 검색어들의 정규화 값 (곡명이 "Cover Me", "Music" 처럼 빼는 말을 포함한 경우 대비)
+        const priorityNormalized = priorityPhrases.map((phrase) => normalize(phrase));
+        // 빼는 말을 뺀 검색어 기준
+        const normalizedSearchQuery = normalize(coreQuery);
 
         // ── A) DB 광범위 OR 조회 (후보군 확보) ──────────────────
         const orConditions: string[] = [];
@@ -484,12 +536,17 @@ const CategoriesPage: React.FC = () => {
           orConditions.push(`normalized_key.ilike.${normalizedPattern}`);
         }
 
-        if (orConditions.length === 0) {
-          if (fetchId !== fetchIdRef.current) return;
-          setDrumSheets([]);
-          setLoading(false);
-          return;
-        }
+        // 빼는 말이 있으면, 원래 검색어 전체가 곡명·가수에 그대로 들어간 곡도 후보로 가져온다
+        priorityPhrases.forEach((phrase, index) => {
+          const phrasePattern = `%${escapePattern(phrase)}%`;
+          orConditions.push(`title.ilike.${phrasePattern}`);
+          orConditions.push(`artist.ilike.${phrasePattern}`);
+          if (priorityNormalized[index]) {
+            orConditions.push(`normalized_key.ilike.%${escapePattern(priorityNormalized[index])}%`);
+          }
+        });
+
+        if (orConditions.length === 0) return [];
 
         const { data, error } = await supabase
           .from('drum_sheets')
@@ -503,11 +560,12 @@ const CategoriesPage: React.FC = () => {
           throw error;
         }
 
-        if (fetchId !== fetchIdRef.current) return;
+        if (fetchId !== fetchIdRef.current) return null;
 
         // ── B) 클라이언트 정밀 채점 & 필터링 ─────────────────────
-        const exactLower = trimmedSearch.toLowerCase();
-        const noSpacesLower = trimmedSearch.replace(/\s+/g, '').toLowerCase();
+        const exactLower = coreQuery.toLowerCase();
+        const noSpacesLower = coreQuery.replace(/\s+/g, '').toLowerCase();
+        const priorityLower = priorityPhrases.map((phrase) => phrase.toLowerCase());
 
         const scored = (data || [])
           .map((sheet: any) => {
@@ -575,6 +633,21 @@ const CategoriesPage: React.FC = () => {
               }
             }
 
+            // 원래 검색어(빼는 말 포함)가 곡명·가수에 그대로 들어간 곡은 맨 위로
+            if (hasFiller) {
+              for (let i = 0; i < priorityPhrases.length; i += 1) {
+                const base = 200 - i * 20;
+                const phraseLower = priorityLower[i];
+                const phraseN = priorityNormalized[i];
+                let bonus = 0;
+                if (titleLower.includes(phraseLower) || (phraseN && titleN.includes(phraseN))) bonus = base;
+                else if (artistLower.includes(phraseLower) || (phraseN && artistN.includes(phraseN))) bonus = base - 5;
+                else if (phraseN && (combinedAT.includes(phraseN) || combinedTA.includes(phraseN))) bonus = base - 10;
+                if (bonus > score) score = bonus;
+                if (bonus > 0) break;
+              }
+            }
+
             return { sheet, score };
           })
           .filter((item) => item.score > 0)
@@ -585,8 +658,19 @@ const CategoriesPage: React.FC = () => {
                 new Date(a.sheet.created_at).getTime(),
           )
           .map((item) => item.sheet);
+        return scored;
+        };
+
+        const firstWords = level1Words.length > 0 ? level1Words : rawWords;
+        let scored = await runSearch(firstWords);
+        if (scored === null) return;
+        if (scored.length === 0 && coreWords.length > 0 && coreWords.length < firstWords.length) {
+          scored = await runSearch(coreWords);
+          if (scored === null) return;
+        }
 
         setDrumSheets(normalizeSheets(scored));
+        logSearch(trimmedSearch, scored.length);
       } else if (selectedArtist || selectedAlbum) {
         // 아티스트나 앨범 필터가 있을 때는 카테고리 제한 없이 모든 곡을 가져옴
         let query = supabase
@@ -641,7 +725,7 @@ const CategoriesPage: React.FC = () => {
               drum_sheets!inner (
                 id, title, artist, difficulty, price, category_id, tempo, pdf_url,
                 preview_image_url, youtube_url, is_featured, created_at, thumbnail_url,
-                album_name, page_count, slug, sales_type,
+                album_name, page_count, slug, sales_type, sales_count, view_count_7d, view_count_total,
                 categories (name)
               )
             `)
@@ -691,11 +775,15 @@ const CategoriesPage: React.FC = () => {
   };
 
 
+  // 썸네일 순서: 등록 썸네일 → 유튜브 영상 썸네일 → 기본 그림
+  // (미리보기 악보는 작게 줄이면 흰 종이로만 보여 쓰지 않는다)
+  // (Spotify에서 썸네일을 못 가져온 곡이 회색 기본 그림으로만 보이지 않게)
   const getThumbnailUrl = (sheet: DrumSheet): string => {
     if (sheet.thumbnail_url) {
       return sheet.thumbnail_url;
     }
-    // Spotify에서 썸네일을 가져오지 못한 경우 기본 썸네일 생성
+    const videoId = extractYouTubeVideoId(sheet.youtube_url);
+    if (videoId) return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
     return generateDefaultThumbnail(400, 400);
   };
 
@@ -875,6 +963,9 @@ const CategoriesPage: React.FC = () => {
   };
 
   const isSearchMode = Boolean(searchTerm.trim());
+  // 정렬 기본값: 검색 결과는 관련도순, 장르·카테고리 목록은 최신순
+  const defaultSort = isSearchMode ? 'relevance' : 'newest';
+  const effectiveSort = sortBy || defaultSort;
 
   // Filtered sheets based on search, category, difficulty, price range, artist, album
   const filteredSheets = React.useMemo(() => {
@@ -924,7 +1015,16 @@ const CategoriesPage: React.FC = () => {
 
     // Sort
     let sorted = [...filtered];
-    switch (sortBy) {
+    switch (effectiveSort) {
+      case 'popular':
+        // 판매 수 많은 순 → 최근 7일 조회수 → 전체 조회수. 모두 같으면 원래 순서(검색: 관련도, 목록: 최신) 유지
+        sorted.sort(
+          (a, b) =>
+            (b.sales_count ?? 0) - (a.sales_count ?? 0) ||
+            (b.view_count_7d ?? 0) - (a.view_count_7d ?? 0) ||
+            (b.view_count_total ?? 0) - (a.view_count_total ?? 0),
+        );
+        break;
       case 'newest':
         sorted.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
         break;
@@ -942,7 +1042,7 @@ const CategoriesPage: React.FC = () => {
     }
 
     return sorted;
-  }, [drumSheets, searchTerm, selectedCategory, selectedDifficulty, priceRange, sortBy, selectedArtist, selectedAlbum, showInstantOnly, currency, i18n.language]);
+  }, [drumSheets, searchTerm, selectedCategory, selectedDifficulty, priceRange, effectiveSort, selectedArtist, selectedAlbum, showInstantOnly, currency, i18n.language]);
 
   const isYouTubeCategoryForLayout = (() => {
     if (!selectedCategory) return false;
@@ -1043,7 +1143,7 @@ const CategoriesPage: React.FC = () => {
   const changeSort = (value: string) => {
     setSortBy(value);
     setCurrentPage(1);
-    updateQueryParams({ sort: value === 'newest' ? null : value, page: null });
+    updateQueryParams({ sort: value === defaultSort ? null : value, page: null });
   };
 
   const activeFilters: { key: string; label: string; onRemove: () => void }[] = [
@@ -1286,9 +1386,9 @@ const CategoriesPage: React.FC = () => {
         </nav>
 
         {/* 제목 · 결과 수 · 필터 · 정렬 */}
-        <div className="mt-5 flex items-end justify-between gap-3 md:mt-6">
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between md:mt-6">
           <div className="min-w-0">
-            <h1 className="truncate text-xl font-extrabold text-gray-900 md:text-3xl">{headingTitle}</h1>
+            <h1 className="line-clamp-2 break-words text-xl font-extrabold text-gray-900 sm:truncate md:text-3xl">{headingTitle}</h1>
             <p className="mt-0.5 text-sm text-gray-500" suppressHydrationWarning>
               {listLoading
                 ? '\u00a0'
@@ -1319,11 +1419,13 @@ const CategoriesPage: React.FC = () => {
             </button>
             <div className="relative">
               <select
-                value={sortBy}
+                value={effectiveSort}
                 onChange={(e) => changeSort(e.target.value)}
                 aria-label={t('categoriesPage.sort')}
                 className="h-10 appearance-none rounded-full border border-gray-200 bg-white pl-3.5 pr-8 text-sm font-semibold text-gray-700 outline-none hover:bg-gray-50 focus:ring-2 focus:ring-blue-100"
               >
+                {isSearchMode && <option value="relevance">{t('categoriesPage.sortRelevance')}</option>}
+                <option value="popular">{t('categoriesPage.sortPopular')}</option>
                 <option value="newest">{t('categoriesPage.sortNewest')}</option>
                 <option value="price-low">{t('categoriesPage.sortPriceLow')}</option>
                 <option value="price-high">{t('categoriesPage.sortPriceHigh')}</option>
@@ -1447,7 +1549,7 @@ const CategoriesPage: React.FC = () => {
                         }}
                       />
                       <span className="min-w-0">
-                        <span className="block truncate text-[15px] font-semibold text-gray-900">{sheet.title}</span>
+                        <span className="line-clamp-2 break-words text-[15px] font-semibold leading-snug text-gray-900">{sheet.title}</span>
                         <span className="block truncate text-xs text-gray-500">{sheet.artist}</span>
                         <span className="mt-0.5 flex items-center gap-2">
                           <SalePrice

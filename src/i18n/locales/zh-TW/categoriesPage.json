@@ -28,6 +28,7 @@
   "filter": "篩選",
   "sort": "排序",
   "sortLabel": "排序：",
+  "sortRelevance": "相關度",
   "sortNewest": "最新",
   "sortPopular": "熱門",
   "sortPriceLow": "價格：低到高",

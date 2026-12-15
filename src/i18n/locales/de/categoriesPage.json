@@ -28,6 +28,7 @@
   "filter": "Filter",
   "sort": "Sortieren",
   "sortLabel": "Sortieren:",
+  "sortRelevance": "Relevanz",
   "sortNewest": "Neueste",
   "sortPopular": "Beliebteste",
   "sortPriceLow": "Preis: Niedrig bis Hoch",

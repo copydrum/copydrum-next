@@ -28,6 +28,7 @@
   "filter": "筛选",
   "sort": "排序",
   "sortLabel": "排序：",
+  "sortRelevance": "相关度",
   "sortNewest": "最新",
   "sortPopular": "热门",
   "sortPriceLow": "价格：从低到高",
