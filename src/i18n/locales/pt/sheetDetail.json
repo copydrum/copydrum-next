@@ -77,5 +77,7 @@
   },
   "customOrderCta": "Procura outra música ou versão?",
   "customOrderCtaDesc": "Nossa equipe pode criar uma transcrição de bateria personalizada para qualquer música que você quiser.",
-  "customOrderCtaButton": "Solicitar transcrição personalizada"
+  "customOrderCtaButton": "Solicitar transcrição personalizada",
+  "saleEndedTitle": "Esta partitura não está mais à venda",
+  "saleEndedDesc": "Se você já comprou, pode baixá-la novamente no histórico de compras."
 }

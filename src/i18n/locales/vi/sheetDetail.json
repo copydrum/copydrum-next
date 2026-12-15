@@ -77,5 +77,7 @@
   },
   "customOrderCta": "Bạn muốn bài hát hoặc phiên bản khác?",
   "customOrderCtaDesc": "Đội ngũ của chúng tôi có thể tạo bản ký âm trống tùy chỉnh cho bất kỳ bài hát nào bạn muốn.",
-  "customOrderCtaButton": "Yêu cầu ký âm tùy chỉnh"
+  "customOrderCtaButton": "Yêu cầu ký âm tùy chỉnh",
+  "saleEndedTitle": "Bản nhạc này đã ngừng bán",
+  "saleEndedDesc": "Nếu bạn đã mua, bạn có thể tải lại trong lịch sử mua hàng."
 }

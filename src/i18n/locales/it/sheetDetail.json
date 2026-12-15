@@ -77,5 +77,7 @@
   "tableOfContents": "Indice",
   "customOrderCta": "Cerchi un'altra canzone o versione?",
   "customOrderCtaDesc": "Il nostro team può creare una trascrizione di batteria personalizzata per qualsiasi canzone desideri.",
-  "customOrderCtaButton": "Richiedi una trascrizione personalizzata"
+  "customOrderCtaButton": "Richiedi una trascrizione personalizzata",
+  "saleEndedTitle": "Questo spartito non è più in vendita",
+  "saleEndedDesc": "Se l'hai già acquistato, puoi scaricarlo di nuovo dalla cronologia acquisti."
 }

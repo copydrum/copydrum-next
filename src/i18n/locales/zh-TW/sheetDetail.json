@@ -77,5 +77,7 @@
   },
   "customOrderCta": "想要不同的歌曲或版本？",
   "customOrderCtaDesc": "無論您想要什麼歌曲，我們的團隊都能為您客製鼓譜。",
-  "customOrderCtaButton": "申請客製編譜"
+  "customOrderCtaButton": "申請客製編譜",
+  "saleEndedTitle": "此樂譜已停止販售",
+  "saleEndedDesc": "如您已購買，可在購買紀錄中再次下載。"
 }

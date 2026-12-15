@@ -77,5 +77,7 @@
   "tableOfContents": "İçindekiler",
   "customOrderCta": "Farklı bir şarkı veya versiyon mu arıyorsunuz?",
   "customOrderCtaDesc": "Ekibimiz istediğiniz herhangi bir şarkı için özel bir davul transkripsiyonu oluşturabilir.",
-  "customOrderCtaButton": "Özel transkripsiyon talep et"
+  "customOrderCtaButton": "Özel transkripsiyon talep et",
+  "saleEndedTitle": "Bu nota artık satışta değil",
+  "saleEndedDesc": "Daha önce satın aldıysanız Satın Alma Geçmişi'nden tekrar indirebilirsiniz."
 }

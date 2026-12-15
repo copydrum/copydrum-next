@@ -77,5 +77,7 @@
   },
   "customOrderCta": "別の曲やバージョンをお探しですか？",
   "customOrderCtaDesc": "ご希望のどんな曲でも、専門家がドラム譜をオーダーメイドで制作します。",
-  "customOrderCtaButton": "オーダーメイド制作を申請"
+  "customOrderCtaButton": "オーダーメイド制作を申請",
+  "saleEndedTitle": "販売が終了した楽譜です",
+  "saleEndedDesc": "ご購入済みの方は購入履歴から再ダウンロードできます。"
 }

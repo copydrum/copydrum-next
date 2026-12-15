@@ -77,5 +77,7 @@
   },
   "customOrderCta": "想要不同的歌曲或版本？",
   "customOrderCtaDesc": "无论您想要什么歌曲，我们的团队都能为您定制鼓谱。",
-  "customOrderCtaButton": "申请定制打谱"
+  "customOrderCtaButton": "申请定制打谱",
+  "saleEndedTitle": "该乐谱已停止销售",
+  "saleEndedDesc": "如您已购买，可在购买记录中再次下载。"
 }

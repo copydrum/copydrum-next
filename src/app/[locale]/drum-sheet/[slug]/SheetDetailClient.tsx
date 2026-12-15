@@ -44,6 +44,7 @@ interface DrumSheet {
   slug?: string;
   categories?: { name: string } | null;
   sales_type?: 'INSTANT' | 'PREORDER';
+  is_active?: boolean | null;
   description?: string | null;
   table_of_contents?: string | null;
   title_translations?: Record<string, string> | null;
@@ -463,6 +464,8 @@ export default function SheetDetailClient({ sheet }: { sheet: DrumSheet }) {
 
   const inCart = isInCart(sheet.id);
   const isPreorder = sheet.sales_type === 'PREORDER';
+  // 판매 중지(is_active=false) 악보: 가격·장바구니·바로구매 대신 판매 종료 안내 (이미 산 손님은 다시 받기 버튼 그대로)
+  const isSaleEnded = sheet.is_active === false;
   const videoId = sheet.youtube_url ? extractVideoId(sheet.youtube_url) : '';
   const categoryHref = isSheetBook
     ? '/sheet-books'
@@ -522,6 +525,16 @@ export default function SheetDetailClient({ sheet }: { sheet: DrumSheet }) {
     >
       <i className={`ri-heart-${isFavoriteSheet ? 'fill' : 'line'} text-xl`} />
     </button>
+  );
+
+  const saleEndedNotice = (compact: boolean) => (
+    <div className={`flex items-start gap-2 rounded-xl border border-gray-200 bg-white ${compact ? 'px-3 py-2.5' : 'p-4'}`}>
+      <i className="ri-information-line mt-px text-lg leading-none text-gray-500" />
+      <div className="min-w-0">
+        <p className={`break-keep font-bold text-gray-900 ${compact ? 'text-sm' : 'text-base'}`}>{t('sheetDetail.saleEndedTitle')}</p>
+        <p className="mt-0.5 break-keep text-xs text-gray-500">{t('sheetDetail.saleEndedDesc')}</p>
+      </div>
+    </div>
   );
 
   const purchasedNotice = (
@@ -639,6 +652,8 @@ export default function SheetDetailClient({ sheet }: { sheet: DrumSheet }) {
                     {downloadingFree ? '...' : t('freeSheets.actions.viewFreeSheet') || '무료 다운로드'}
                   </button>
                 </>
+              ) : isSaleEnded && !purchased ? (
+                saleEndedNotice(false)
               ) : (
                 <>
                   <SalePrice
@@ -687,10 +702,12 @@ export default function SheetDetailClient({ sheet }: { sheet: DrumSheet }) {
                   <AddToMyBookButton sheet={sheet} />
                 </>
               )}
-              <p className="flex items-start gap-1.5 break-keep text-xs leading-relaxed text-gray-500">
-                <i className="ri-shield-check-line mt-px text-sm text-blue-600" />
-                {t('sheetDetail.paymentInfo')}
-              </p>
+              {!(isSaleEnded && !purchased) && (
+                <p className="flex items-start gap-1.5 break-keep text-xs leading-relaxed text-gray-500">
+                  <i className="ri-shield-check-line mt-px text-sm text-blue-600" />
+                  {t('sheetDetail.paymentInfo')}
+                </p>
+              )}
             </div>
 
             <div className="hidden lg:block">{includesCard}</div>
@@ -846,7 +863,7 @@ export default function SheetDetailClient({ sheet }: { sheet: DrumSheet }) {
                 >
                   {t('sheetDetail.purchasedCta')}
                 </LocaleLink>
-              ) : (
+              ) : isSaleEnded ? null : (
                 <button
                   type="button"
                   onClick={() => {
@@ -896,10 +913,12 @@ export default function SheetDetailClient({ sheet }: { sheet: DrumSheet }) {
         data-mobile-purchase-bar
         className="fixed bottom-0 left-0 right-0 z-40 border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_12px_rgba(0,0,0,0.08)] lg:hidden"
       >
-        <p className="flex items-center justify-center gap-1.5 border-b border-gray-100 px-4 py-1.5 text-[11px] text-gray-500">
-          <i className="ri-shield-check-line text-blue-600" />
-          {t('home.trust.securePayment')} · {t('home.trust.instantDownload')}
-        </p>
+        {!(isSaleEnded && !purchased) && (
+          <p className="flex items-center justify-center gap-1.5 border-b border-gray-100 px-4 py-1.5 text-[11px] text-gray-500">
+            <i className="ri-shield-check-line text-blue-600" />
+            {t('home.trust.securePayment')} · {t('home.trust.instantDownload')}
+          </p>
+        )}
         {isFreeSheet ? (
           <div className="flex items-center gap-3 px-4 py-3">
             <span className="text-lg font-extrabold text-blue-600">FREE</span>
@@ -924,6 +943,8 @@ export default function SheetDetailClient({ sheet }: { sheet: DrumSheet }) {
             </LocaleLink>
             {favoriteButton('lg')}
           </div>
+        ) : isSaleEnded ? (
+          <div className="px-4 py-3">{saleEndedNotice(true)}</div>
         ) : (
           <div className="flex items-center gap-2 px-4 py-3">
             <div className="min-w-0 flex-shrink-0">
