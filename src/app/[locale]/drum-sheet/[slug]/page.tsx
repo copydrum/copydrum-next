@@ -120,6 +120,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: { absolute: seoStrings.title },
+    // 판매 중지(is_active=false) 악보는 페이지는 열어 두되 검색에서 뺀다. 다시 판매하면 자동으로 빠진다.
+    ...(sheet.is_active === false ? { robots: { index: false, follow: true } } : {}),
     description: seoStrings.description,
     keywords: seoStrings.keywords,
     alternates: {
