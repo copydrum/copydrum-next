@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import type { ChatConversation, ChatMessage } from '@/lib/chat/types';
 import ChatCustomerContext from './ChatCustomerContext';
@@ -20,6 +20,17 @@ type MemberProfile = { email: string; name: string | null };
 function convDisplayName(c: ChatConversation, profiles: Record<string, MemberProfile>): string {
   const member = c.user_id ? profiles[c.user_id] : null;
   return c.guest_name || member?.name || c.guest_email || member?.email || (c.user_id ? '회원' : '게스트');
+}
+
+/** 메시지 날짜 구분선 문구 (한국 시간 기준): 예) 2026년 12월 16일 (수) */
+function chatDayLabel(iso: string): string {
+  return new Date(iso).toLocaleDateString('ko-KR', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    weekday: 'short',
+  });
 }
 
 function convDisplayEmail(c: ChatConversation, profiles: Record<string, MemberProfile>): string | null {
@@ -375,8 +386,20 @@ export default function ChatInbox() {
             </div>
 
             <div className="flex-1 space-y-2 overflow-y-auto bg-gray-50 p-3">
-              {messages.map((m) => (
-                <div key={m.id} className={`flex ${m.sender_type === 'admin' ? 'justify-end' : 'justify-start'}`}>
+              {messages.map((m, i) => {
+                // 날짜가 바뀌는 곳마다 구분선을 넣어 예전 대화와 오늘 대화가 섞여 보이지 않게 한다
+                const day = chatDayLabel(m.created_at);
+                const showDay = i === 0 || chatDayLabel(messages[i - 1].created_at) !== day;
+                return (
+                <Fragment key={m.id}>
+                {showDay && (
+                  <div className="flex items-center gap-2 py-1 text-[11px] text-gray-400">
+                    <div className="h-px flex-1 bg-gray-200" />
+                    <span>{day}</span>
+                    <div className="h-px flex-1 bg-gray-200" />
+                  </div>
+                )}
+                <div className={`flex ${m.sender_type === 'admin' ? 'justify-end' : 'justify-start'}`}>
                   <div
                     className={`max-w-[75%] whitespace-pre-wrap break-words rounded-2xl px-3 py-2 text-sm ${
                       m.sender_type === 'admin'
@@ -396,11 +419,19 @@ export default function ChatInbox() {
                     {m.sender_type === 'system' && <div className="mb-1 text-[10px] font-semibold text-gray-400">자동 안내</div>}
                     {m.body}
                     <div className={`mt-1 text-[10px] ${m.sender_type === 'admin' ? 'text-indigo-200' : 'text-gray-400'}`}>
-                      {new Date(m.created_at).toLocaleTimeString('ko-KR')}
+                      {new Date(m.created_at).toLocaleString('ko-KR', {
+                        timeZone: 'Asia/Seoul',
+                        month: 'numeric',
+                        day: 'numeric',
+                        hour: 'numeric',
+                        minute: '2-digit',
+                      })}
                     </div>
                   </div>
                 </div>
-              ))}
+                </Fragment>
+                );
+              })}
               <div ref={endRef} />
             </div>
 

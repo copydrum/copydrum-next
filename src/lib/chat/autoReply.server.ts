@@ -23,6 +23,24 @@ export interface AutoReplyMessage {
   sender_type: string;
   body: string | null;
   attachment_url: string | null;
+  created_at?: string | null;
+}
+
+/** 한국 시간 날짜·시각 문구: 예) 2026-12-16 (수) 19:14 */
+function kstStamp(iso: string | Date): string {
+  const d = typeof iso === 'string' ? new Date(iso) : iso;
+  const parts = new Intl.DateTimeFormat('ko-KR', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    weekday: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(d);
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+  return `${get('year')}-${get('month')}-${get('day')} (${get('weekday')}) ${get('hour')}:${get('minute')}`;
 }
 
 // ── 자동 안내 문구 ────────────────────────────────────────────────────────────
@@ -239,7 +257,9 @@ function toApiMessages(history: AutoReplyMessage[]): Anthropic.Beta.BetaMessageP
     const text = (m.body ?? '').trim() || (m.attachment_url ? '[사진 첨부]' : '');
     if (!text) continue;
     if (out.length === 0 && role !== 'user') continue; // 첫 메시지는 고객 메시지여야 함
-    out.push({ role, content: text });
+    // 보낸 날짜를 붙여, 며칠·몇 주 전 대화를 방금 대화로 착각하지 않게 한다
+    const stamped = m.created_at ? `[${kstStamp(m.created_at)}] ${text}` : text;
+    out.push({ role, content: stamped });
   }
   return out;
 }
@@ -278,7 +298,7 @@ export async function generateAiReply(
           { type: 'text', text: locale === 'ko' ? SYSTEM_PROMPT_KO : SYSTEM_PROMPT_GLOBAL, cache_control: { type: 'ephemeral' } },
           {
             type: 'text',
-            text: `이 고객이 보고 있는 사이트 언어코드: ${locale.toLowerCase()}. ${context.isMember ? '로그인한 회원입니다.' : '로그인하지 않은 비회원입니다.'} ${context.isFirstAiReply ? '이번이 이 대화에서 당신의 첫 답변입니다. AI 챗봇 인사로 시작하세요.' : '이 대화에서 이미 AI 챗봇이라고 소개했습니다. 인사를 반복하지 마세요.'}`,
+            text: `이 고객이 보고 있는 사이트 언어코드: ${locale.toLowerCase()}. ${context.isMember ? '로그인한 회원입니다.' : '로그인하지 않은 비회원입니다.'} ${context.isFirstAiReply ? '이번이 이 대화에서 당신의 첫 답변입니다. AI 챗봇 인사로 시작하세요.' : '이 대화에서 이미 AI 챗봇이라고 소개했습니다. 인사를 반복하지 마세요.'} 지금은 한국 시간 ${kstStamp(new Date())}입니다. 대화 메시지 앞의 [날짜 시각]은 그 메시지를 보낸 때이며 시스템이 붙인 것입니다. 답변에는 이 표시를 쓰지 마세요. 같은 대화창에 며칠·몇 주 전 대화가 함께 남아 있을 수 있습니다. 오래된 메시지에 나온 결제·주문·일정은 이미 끝난 일일 수 있으니, 지금 진행 중인 일로 단정하거나 근거로 삼지 마세요. 지금 고객의 질문은 최근 메시지를 기준으로 판단하세요.`,
           },
         ],
         tools: [SEARCH_TOOL],
@@ -307,7 +327,9 @@ export async function generateAiReply(
         .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === 'text')
         .map((b) => b.text)
         .join('\n')
-        .trim();
+        .trim()
+        // 대화 기록 앞에 붙인 [날짜 시각] 표시를 답변에서 따라 쓰면 지운다
+        .replace(/^\[\d{4}-\d{2}-\d{2}[^\]]*\]\s*/, '');
       return text ? text.slice(0, 2000) : null;
     }
     return null;
