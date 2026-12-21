@@ -9,37 +9,28 @@ import { generateDefaultThumbnail } from '@/lib/defaultThumbnail';
 import StarRating from '@/components/reviews/StarRating';
 import SalePrice from '@/components/event-sale/SalePrice';
 import { useEventSales } from '@/hooks/useEventSales';
+import { fetchRelatedSheets, type RelatedSheet } from '@/lib/relatedSheets';
 import { fetchReviewStatsMap, type ReviewStatsMap } from '@/lib/reviews/reviewStats';
-
-interface RelatedSheet {
-  id: string;
-  slug: string | null;
-  title: string;
-  title_translations?: Record<string, string> | null;
-  artist: string;
-  price: number | null;
-  thumbnail_url: string | null;
-  preview_image_url: string | null;
-}
 
 interface RelatedSheetsProps {
   currentSheetId: string;
   artist: string;
   categoryId?: string | null;
+  /** 서버에서 미리 읽은 추천 악보. 있으면 첫 HTML 에 링크가 들어간다. */
+  initialSheets?: RelatedSheet[] | null;
 }
-
-const MAX_ITEMS = 8;
 
 export default function RelatedSheets({
   currentSheetId,
   artist,
   categoryId,
+  initialSheets = null,
 }: RelatedSheetsProps) {
   const { i18n } = useTranslation();
   const pathname = usePathname();
-  const [sheets, setSheets] = useState<RelatedSheet[]>([]);
+  const [sheets, setSheets] = useState<RelatedSheet[]>(initialSheets ?? []);
   const [reviewStats, setReviewStats] = useState<ReviewStatsMap>({});
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initialSheets);
   const eventSales = useEventSales();
 
   // 현재 URL 의 첫 세그먼트(= locale path)를 그대로 사용해 리다이렉트 hop 을 방지
@@ -49,47 +40,9 @@ export default function RelatedSheets({
     let active = true;
 
     const load = async () => {
-      const supabase = createClient();
-      const SELECT =
-        'id, slug, title, title_translations, artist, price, thumbnail_url, preview_image_url';
-      const collected = new Map<string, RelatedSheet>();
-
-      // 1) 같은 아티스트
-      if (artist) {
-        const { data } = await supabase
-          .from('drum_sheets')
-          .select(SELECT)
-          .eq('is_active', true)
-          .eq('artist', artist)
-          .neq('id', currentSheetId)
-          .not('slug', 'is', null)
-          .order('view_count_total', { ascending: false, nullsFirst: false })
-          .order('created_at', { ascending: false })
-          .limit(MAX_ITEMS);
-        for (const row of (data as RelatedSheet[]) || []) {
-          if (row.slug) collected.set(row.id, row);
-        }
-      }
-
-      // 2) 부족하면 같은 카테고리로 보충
-      if (collected.size < MAX_ITEMS && categoryId) {
-        const { data } = await supabase
-          .from('drum_sheets')
-          .select(SELECT)
-          .eq('is_active', true)
-          .eq('category_id', categoryId)
-          .neq('id', currentSheetId)
-          .not('slug', 'is', null)
-          .order('view_count_total', { ascending: false, nullsFirst: false })
-          .order('created_at', { ascending: false })
-          .limit(MAX_ITEMS * 2);
-        for (const row of (data as RelatedSheet[]) || []) {
-          if (collected.size >= MAX_ITEMS) break;
-          if (row.slug && !collected.has(row.id)) collected.set(row.id, row);
-        }
-      }
-
-      const finalSheets = Array.from(collected.values()).slice(0, MAX_ITEMS);
+      const finalSheets =
+        initialSheets ??
+        (await fetchRelatedSheets(createClient(), { currentSheetId, artist, categoryId }));
 
       if (active) {
         setSheets(finalSheets);
@@ -107,7 +60,7 @@ export default function RelatedSheets({
     return () => {
       active = false;
     };
-  }, [currentSheetId, artist, categoryId]);
+  }, [currentSheetId, artist, categoryId, initialSheets]);
 
   if (loading || sheets.length === 0) {
     return null;

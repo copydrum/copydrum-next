@@ -11,6 +11,7 @@ import { generateDefaultThumbnail } from '../../lib/defaultThumbnail';
 import { fetchUserFavorites, toggleFavorite } from '../../lib/favorites';
 import MainHeader from '../../components/common/MainHeader';
 import Footer from '../../components/common/Footer';
+import LocaleLink from '../../components/common/LocaleLink';
 import { processCashPurchase } from '../../lib/cashPurchases';
 import { hasPurchasedSheet } from '../../lib/purchaseCheck';
 import StarRating from '../../components/reviews/StarRating';
@@ -1314,7 +1315,6 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
       : []),
   ];
 
-  const goToSheet = (sheet: DrumSheet) => router.push(`/drum-sheet/${sheet.slug}`);
 
   const renderCartButton = (sheet: DrumSheet, variant: 'icon' | 'compact') => {
     const inCart = isInCart(sheet.id);
@@ -1651,7 +1651,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
                 const videoId = extractYouTubeVideoId(sheet.youtube_url);
                 return (
                   <div key={sheet.id} className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-shadow hover:shadow-md">
-                    <button type="button" onClick={() => goToSheet(sheet)} className="relative block text-left" aria-label={sheet.title}>
+                    <LocaleLink href={`/drum-sheet/${sheet.slug}`} prefetch={false} className="relative block text-left" aria-label={sheet.title}>
                       <img
                         src={getYouTubeThumbnailUrl(sheet)}
                         alt=""
@@ -1667,12 +1667,12 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
                           <i className={`${videoId ? 'ri-play-fill' : 'ri-music-2-line'} text-xl md:text-2xl`} />
                         </span>
                       </span>
-                    </button>
+                    </LocaleLink>
                     <div className="flex flex-1 flex-col p-3 md:p-4">
-                      <button type="button" onClick={() => goToSheet(sheet)} className="text-left">
+                      <LocaleLink href={`/drum-sheet/${sheet.slug}`} prefetch={false} className="text-left">
                         <h3 className="line-clamp-2 text-sm font-bold leading-snug text-gray-900 group-hover:text-blue-700 md:text-base">{sheet.title}</h3>
                         <p className="mt-0.5 truncate text-xs text-gray-500 md:text-sm">{sheet.artist}</p>
-                      </button>
+                      </LocaleLink>
                       <div className="mt-auto flex items-center justify-between gap-2 pt-2">
                         <SalePrice
                           price={getDisplayPrice(sheet)}
@@ -1697,7 +1697,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
               <ul className="divide-y divide-gray-100 rounded-2xl border border-gray-100 bg-white px-3 shadow-sm md:hidden">
                 {paginatedSheets.map((sheet) => (
                   <li key={sheet.id} className="flex items-center gap-3 py-2.5">
-                    <button type="button" onClick={() => goToSheet(sheet)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
+                    <LocaleLink href={`/drum-sheet/${sheet.slug}`} prefetch={false} className="flex min-w-0 flex-1 items-center gap-3 text-left">
                       <img
                         src={getThumbnailUrl(sheet)}
                         alt=""
@@ -1727,7 +1727,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
                           <StarRating rating={reviewStats[sheet.id]?.avgRating ?? 0} count={reviewStats[sheet.id]?.reviewCount ?? 0} />
                         </span>
                       </span>
-                    </button>
+                    </LocaleLink>
                     {renderCartButton(sheet, 'icon')}
                   </li>
                 ))}
@@ -1749,7 +1749,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
                       <tr key={sheet.id} className="group transition-colors hover:bg-gray-50/70">
                         <td className="px-5 py-3">
                           <div className="flex min-w-0 items-center gap-3">
-                            <button type="button" onClick={() => goToSheet(sheet)} className="flex-shrink-0" aria-label={sheet.title}>
+                            <LocaleLink href={`/drum-sheet/${sheet.slug}`} prefetch={false} className="flex-shrink-0" aria-label={sheet.title}>
                               <img
                                 src={getThumbnailUrl(sheet)}
                                 alt=""
@@ -1765,16 +1765,14 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
                                   }
                                 }}
                               />
-                            </button>
+                            </LocaleLink>
                             <div className="min-w-0">
-                              <button
-                                type="button"
-                                onClick={() => goToSheet(sheet)}
+                              <LocaleLink href={`/drum-sheet/${sheet.slug}`} prefetch={false}
                                 title={sheet.title}
                                 className="block max-w-full truncate text-left text-[15px] font-semibold text-gray-900 hover:text-blue-700"
                               >
                                 {sheet.title}
-                              </button>
+                              </LocaleLink>
                               <div className="flex min-w-0 items-center gap-2">
                                 <button
                                   type="button"

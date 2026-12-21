@@ -9,6 +9,8 @@ import { generateDefaultThumbnail } from '../../lib/defaultThumbnail';
 import { fetchUserFavorites, toggleFavorite } from '../../lib/favorites';
 import MainHeader from '../../components/common/MainHeader';
 import Footer from '../../components/common/Footer';
+import LocaleLink from '../../components/common/LocaleLink';
+import type { HomeInitialData } from '@/lib/home/serverInitial';
 import HomeEventSaleSection from '../../components/event-sale/HomeEventSaleSection';
 import SalePrice from '../../components/event-sale/SalePrice';
 import { useEventSales } from '../../hooks/useEventSales';
@@ -121,19 +123,28 @@ const toSafeYouTubeThumb = (url: string | null | undefined): string | null | und
   return url.replace(/\/(maxresdefault|sddefault)\.(jpg|webp)/, '/hqdefault.jpg').replace('/vi_webp/', '/vi/');
 };
 
-export default function Home() {
+// 카드 전체를 덮는 진짜 링크(a 태그). 구글이 곡 페이지를 따라가고 손님은 새 탭으로 열 수 있다. 하트 버튼은 z-10 으로 이 위에 둔다.
+function SheetCardLink({ sheet }: { sheet: DrumSheet }) {
+  return (
+    <LocaleLink href={`/drum-sheet/${sheet.slug}`} prefetch={false} className="absolute inset-0 z-[1]">
+      <span className="sr-only">{`${sheet.title} - ${sheet.artist}`}</span>
+    </LocaleLink>
+  );
+}
+
+export default function Home({ initialData = null }: { initialData?: HomeInitialData | null }) {
   // LCP 개선: 최상단 히어로 배너 이미지를 우선 프리로드
   preload('/banner1.jpg', { as: 'image', fetchPriority: 'high' });
 
   const eventSales = useEventSales();
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [latestSheets, setLatestSheets] = useState<DrumSheet[]>([]);
-  const [latestGenreTab, setLatestGenreTab] = useState<string>('');
+  const [loading, setLoading] = useState(!initialData);
+  const [latestSheets, setLatestSheets] = useState<DrumSheet[]>(initialData?.latestSheets ?? []);
+  const [latestGenreTab, setLatestGenreTab] = useState<string>(initialData ? 'all' : '');
   const [youtubeLatestSheets, setYoutubeLatestSheets] = useState<DrumSheet[]>([]);
-  const [popularSheets, setPopularSheets] = useState<DrumSheet[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [selectedGenre, setSelectedGenre] = useState<string>('');
+  const [popularSheets, setPopularSheets] = useState<DrumSheet[]>(initialData?.popularSheets ?? []);
+  const [categories, setCategories] = useState<Category[]>(initialData?.categories ?? []);
+  const [selectedGenre, setSelectedGenre] = useState<string>(initialData?.popularGenreId ?? '');
   const [collections, setCollections] = useState<HomeCollection[]>([]);
   const [collectionSlideIndex, setCollectionSlideIndex] = useState(0);
   const youtubeSliderRef = useRef<HTMLDivElement>(null);
@@ -957,9 +968,9 @@ export default function Home() {
                   return (
                     <div
                       key={sheet.id}
-                      onClick={() => router.push(`/drum-sheet/${sheet.slug}`)}
                       className="relative flex cursor-pointer flex-col"
                     >
+                        <SheetCardLink sheet={sheet} />
                       <div className="relative aspect-square overflow-hidden rounded-2xl">
                         <img
                           src={getThumbnailUrl(sheet)}
@@ -977,7 +988,7 @@ export default function Home() {
                             handleToggleFavorite(sheet.id);
                           }}
                           disabled={isFavoriteLoading}
-                          className={`absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-sm transition-colors ${isFavorite
+                          className={`absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-sm transition-colors ${isFavorite
                             ? 'border-red-200 bg-red-50/90 text-red-500'
                             : 'border-white/60 bg-black/30 text-white'
                             } ${isFavoriteLoading ? 'opacity-60 cursor-not-allowed' : ''}`}
@@ -1042,9 +1053,9 @@ export default function Home() {
                   return (
                     <div
                       key={sheet.id}
-                      onClick={() => router.push(`/drum-sheet/${sheet.slug}`)}
                       className="relative aspect-square cursor-pointer group overflow-hidden rounded-lg"
                     >
+                        <SheetCardLink sheet={sheet} />
                       <img
                         src={getThumbnailUrl(sheet)}
                         alt={sheet.title}
@@ -1061,7 +1072,7 @@ export default function Home() {
                           handleToggleFavorite(sheet.id);
                         }}
                         disabled={isFavoriteLoading}
-                        className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-sm transition-colors ${isFavorite
+                        className={`absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-sm transition-colors ${isFavorite
                           ? 'border-red-200 bg-red-50/90 text-red-500'
                           : 'border-white/60 bg-black/30 text-white hover:border-red-200 hover:text-red-500 hover:bg-red-50/80'
                           } ${isFavoriteLoading ? 'opacity-60 cursor-not-allowed' : ''}`}
@@ -1095,9 +1106,9 @@ export default function Home() {
                   return (
                     <div
                       key={sheet.id}
-                      onClick={() => router.push(`/drum-sheet/${sheet.slug}`)}
                       className="relative flex cursor-pointer flex-col"
                     >
+                        <SheetCardLink sheet={sheet} />
                       <div className="relative aspect-square overflow-hidden rounded-2xl">
                         <img
                           src={getThumbnailUrl(sheet)}
@@ -1115,7 +1126,7 @@ export default function Home() {
                             handleToggleFavorite(sheet.id);
                           }}
                           disabled={isFavoriteLoading}
-                          className={`absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-sm transition-colors ${isFavorite
+                          className={`absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-sm transition-colors ${isFavorite
                             ? 'border-red-200 bg-red-50 text-red-500'
                             : 'border-white/60 bg-black/30 text-white'
                             } ${isFavoriteLoading ? 'opacity-60 cursor-not-allowed' : ''}`}
@@ -1242,9 +1253,9 @@ export default function Home() {
                     return (
                       <div
                         key={sheet.id}
-                        onClick={() => router.push(`/drum-sheet/${sheet.slug}`)}
-                        className="group flex items-center justify-between gap-4 rounded-lg p-3 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg cursor-pointer"
+                        className="relative group flex items-center justify-between gap-4 rounded-lg p-3 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg cursor-pointer"
                       >
+                          <SheetCardLink sheet={sheet} />
                         <div className="flex min-w-0 flex-1 items-center gap-4">
                           <div className="relative flex-shrink-0">
                             {isTop3 && (
@@ -1286,7 +1297,7 @@ export default function Home() {
                             handleToggleFavorite(sheet.id);
                           }}
                           disabled={isFavoriteLoading}
-                          className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${isFavorite
+                          className={`relative z-10 flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${isFavorite
                             ? 'border-red-200 bg-red-50 text-red-500'
                             : 'border-gray-200 text-gray-400 hover:border-red-200 hover:text-red-500'
                             } ${isFavoriteLoading ? 'opacity-60 cursor-not-allowed' : ''}`}
@@ -1306,9 +1317,9 @@ export default function Home() {
                     return (
                       <div
                         key={sheet.id}
-                        onClick={() => router.push(`/drum-sheet/${sheet.slug}`)}
-                        className="group flex items-center justify-between gap-4 rounded-lg p-3 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg cursor-pointer"
+                        className="relative group flex items-center justify-between gap-4 rounded-lg p-3 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg cursor-pointer"
                       >
+                          <SheetCardLink sheet={sheet} />
                         <div className="flex min-w-0 flex-1 items-center gap-4">
                           <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center">
                             <span className="text-2xl font-bold text-gray-600 transition-colors duration-300 group-hover:text-gray-800">
@@ -1340,7 +1351,7 @@ export default function Home() {
                             handleToggleFavorite(sheet.id);
                           }}
                           disabled={isFavoriteLoading}
-                          className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${isFavorite
+                          className={`relative z-10 flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${isFavorite
                             ? 'border-red-200 bg-red-50 text-red-500'
                             : 'border-gray-200 text-gray-400 hover:border-red-200 hover:text-red-500'
                             } ${isFavoriteLoading ? 'opacity-60 cursor-not-allowed' : ''}`}
@@ -1609,9 +1620,9 @@ export default function Home() {
                         key={sheet.id}
                         className="flex-shrink-0 w-[44%] snap-start"
                       >
-                        <button
-                          type="button"
-                          onClick={() => router.push(`/drum-sheet/${sheet.slug}`)}
+                        <LocaleLink
+                          href={`/drum-sheet/${sheet.slug}`}
+                          prefetch={false}
                           className="block w-full text-left bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow"
                         >
                           {/* Book Cover (3:4 portrait) */}
@@ -1652,7 +1663,7 @@ export default function Home() {
                               {isFree ? t('freeSheets.price.free') : formatCurrency(price)}
                             </div>
                           </div>
-                        </button>
+                        </LocaleLink>
                       </div>
                     );
                   })}
@@ -1677,11 +1688,11 @@ export default function Home() {
                     const price = Math.max(0, sheet.price ?? 0);
                     const isFree = price === 0;
                     return (
-                      <button
+                      <LocaleLink
                         key={sheet.id}
-                        type="button"
-                        onClick={() => router.push(`/drum-sheet/${sheet.slug}`)}
-                        className="text-left bg-white rounded-2xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+                        href={`/drum-sheet/${sheet.slug}`}
+                        prefetch={false}
+                        className="block text-left bg-white rounded-2xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
                       >
                         {/* Book Cover (3:4 portrait) */}
                         <div className="relative aspect-[3/4] bg-gradient-to-br from-amber-50 to-orange-50 overflow-hidden">
@@ -1723,7 +1734,7 @@ export default function Home() {
                             {isFree ? t('freeSheets.price.free') : formatCurrency(price)}
                           </div>
                         </div>
-                      </button>
+                      </LocaleLink>
                     );
                   })}
                 </div>
@@ -1764,9 +1775,9 @@ export default function Home() {
                     return (
                       <div
                         key={sheet.id}
-                        onClick={() => router.push(`/drum-sheet/${sheet.slug}`)}
                         className="group relative flex-shrink-0 w-[85%] snap-center cursor-pointer overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm"
                       >
+                          <SheetCardLink sheet={sheet} />
                         <div className="relative">
                           <div
                             className="aspect-video w-full bg-gray-200"
@@ -1834,9 +1845,9 @@ export default function Home() {
                     return (
                       <div
                         key={sheet.id}
-                        onClick={() => router.push(`/drum-sheet/${sheet.slug}`)}
                         className="group relative cursor-pointer overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all hover:shadow-lg"
                       >
+                          <SheetCardLink sheet={sheet} />
                         <div className="relative">
                           <div
                             className="aspect-video w-full bg-gray-200 transition duration-300 group-hover:brightness-95"
@@ -1920,9 +1931,9 @@ export default function Home() {
                     const isFree = price === 0;
                     return (
                       <div key={sheet.id} className="flex-shrink-0 w-[44%] snap-start">
-                        <button
-                          type="button"
-                          onClick={() => router.push(`/drum-sheet/${sheet.slug}`)}
+                        <LocaleLink
+                          href={`/drum-sheet/${sheet.slug}`}
+                          prefetch={false}
                           className="block w-full text-left bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow"
                         >
                           <div className="relative aspect-[3/4] bg-gradient-to-br from-emerald-50 to-teal-50 overflow-hidden">
@@ -1953,7 +1964,7 @@ export default function Home() {
                               {isFree ? t('freeSheets.price.free') : formatCurrency(price)}
                             </div>
                           </div>
-                        </button>
+                        </LocaleLink>
                       </div>
                     );
                   })}
@@ -1977,11 +1988,11 @@ export default function Home() {
                     const price = Math.max(0, sheet.price ?? 0);
                     const isFree = price === 0;
                     return (
-                      <button
+                      <LocaleLink
                         key={sheet.id}
-                        type="button"
-                        onClick={() => router.push(`/drum-sheet/${sheet.slug}`)}
-                        className="text-left bg-white rounded-2xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+                        href={`/drum-sheet/${sheet.slug}`}
+                        prefetch={false}
+                        className="block text-left bg-white rounded-2xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
                       >
                         <div className="relative aspect-[3/4] bg-gradient-to-br from-emerald-50 to-teal-50 overflow-hidden">
                           <img
@@ -2016,7 +2027,7 @@ export default function Home() {
                             {isFree ? t('freeSheets.price.free') : formatCurrency(price)}
                           </div>
                         </div>
-                      </button>
+                      </LocaleLink>
                     );
                   })}
                 </div>
@@ -2070,9 +2081,9 @@ export default function Home() {
                     const primaryGenre = book.genres[0];
                     return (
                       <div key={book.id} className="flex-shrink-0 w-[44%] snap-start">
-                        <button
-                          type="button"
-                          onClick={() => router.push(`/drum-sheet/${book.slug}`)}
+                        <LocaleLink
+                          href={`/drum-sheet/${book.slug}`}
+                          prefetch={false}
                           className="block w-full text-left bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow"
                         >
                           <div className="relative aspect-[3/4] bg-gradient-to-br from-indigo-50 to-violet-50 overflow-hidden">
@@ -2108,7 +2119,7 @@ export default function Home() {
                               {isFree ? t('sheetBooks.price.free') : formatCurrency(price)}
                             </div>
                           </div>
-                        </button>
+                        </LocaleLink>
                       </div>
                     );
                   })}
@@ -2132,11 +2143,11 @@ export default function Home() {
                     const isFree = price === 0;
                     const primaryGenre = book.genres[0];
                     return (
-                      <button
+                      <LocaleLink
                         key={book.id}
-                        type="button"
-                        onClick={() => router.push(`/drum-sheet/${book.slug}`)}
-                        className="text-left bg-white rounded-2xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+                        href={`/drum-sheet/${book.slug}`}
+                        prefetch={false}
+                        className="block text-left bg-white rounded-2xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
                       >
                         <div className="relative aspect-[3/4] bg-gradient-to-br from-indigo-50 to-violet-50 overflow-hidden">
                           <img
@@ -2171,7 +2182,7 @@ export default function Home() {
                             {isFree ? t('sheetBooks.price.free') : formatCurrency(price)}
                           </div>
                         </div>
-                      </button>
+                      </LocaleLink>
                     );
                   })}
                 </div>

@@ -7,6 +7,7 @@ import { getServerDetailSeo } from '@/lib/seo/serverSeo';
 import { getSiteCurrency, convertFromKrw } from '@/lib/currency';
 import { buildDigitalOfferMerchantExtras } from '@/lib/seo/productOfferSchema';
 import { localeToPath, localeFromPathSegment } from '@/lib/seo/hreflang';
+import { fetchRelatedSheets } from '@/lib/relatedSheets';
 import { createPublicServerClient } from '@/lib/supabase/publicServer';
 
 /** ISR: cache HTML at CDN; re-fetch from DB at most once per hour. */
@@ -200,7 +201,15 @@ export default async function SheetDetailPage({ params }: PageProps) {
       : Number(convertFromKrw(price, offerCurrency, locale).toFixed(2));
 
   // 리뷰 통계 (있을 때만 aggregateRating 노출 → 리치 결과 자격)
-  const reviewStats = await getReviewStats(sheet.id);
+  // 추천 악보도 서버에서 읽어 첫 HTML 에 곡 링크로 넣는다 (못 읽거나 비면 null → 브라우저에서 다시 읽음)
+  const [reviewStats, relatedSheets] = await Promise.all([
+    getReviewStats(sheet.id),
+    fetchRelatedSheets(createPublicServerClient(), {
+      currentSheetId: sheet.id,
+      artist: sheet.artist,
+      categoryId: sheet.category_id,
+    }).then((rows) => (rows.length > 0 ? rows : null), () => null),
+  ]);
 
   const refundPolicyUrl = `${BASE_URL}/${localePathSegment}/policy/refund`;
   const merchantOfferExtras = buildDigitalOfferMerchantExtras(
@@ -275,7 +284,7 @@ export default async function SheetDetailPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <SheetDetailClient sheet={sheet} />
+      <SheetDetailClient sheet={sheet} relatedSheets={relatedSheets} />
     </>
   );
 }

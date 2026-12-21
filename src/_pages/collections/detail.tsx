@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 import { formatCurrency, getSiteCurrency, convertFromKrw } from '@/lib/currency';
 import MainHeader from '@/components/common/MainHeader';
+import LocaleLink from '@/components/common/LocaleLink';
 import { useDialogStore } from '@/stores/dialogStore';
 import { useAuthStore } from '@/stores/authStore';
 import type { User } from '@supabase/supabase-js';
@@ -302,10 +303,6 @@ export default function CollectionDetailClient({ slug, initialCollection = null,
     }
   };
 
-  const handleSheetClick = (sheetSlug: string) => {
-    router.push(`/drum-sheet/${sheetSlug}`);
-  };
-
   const handleBackToList = () => {
     router.push('/collections');
   };
@@ -556,10 +553,11 @@ export default function CollectionDetailClient({ slug, initialCollection = null,
                 ) : (
                   <div className="space-y-3">
                     {sheets.map((sheet) => (
-                      <div
+                      <LocaleLink
                         key={sheet.id}
-                        className="border rounded-md p-3 sm:p-4 hover:bg-gray-50 transition-colors cursor-pointer"
-                        onClick={() => handleSheetClick(sheet.slug)}
+                        href={`/drum-sheet/${sheet.slug}`}
+                        prefetch={false}
+                        className="block border rounded-md p-3 sm:p-4 hover:bg-gray-50 transition-colors cursor-pointer"
                       >
                         {/* Mobile Layout (< sm) */}
                         <div className="sm:hidden">
@@ -597,12 +595,11 @@ export default function CollectionDetailClient({ slug, initialCollection = null,
 
                           {/* Action - separate row */}
                           <div className="flex items-center justify-end mt-2.5 pt-2.5 border-t border-gray-100">
-                            <button
-                              onClick={(e) => { e.stopPropagation(); handleSheetClick(sheet.slug); }}
+                            <span
                               className="px-3 py-1.5 bg-blue-600 text-white text-xs font-medium rounded hover:bg-blue-700 transition-colors"
                             >
                               {t('collectionsDetail.viewSheet') || '악보보기'}
-                            </button>
+                            </span>
                           </div>
                         </div>
 
@@ -640,15 +637,14 @@ export default function CollectionDetailClient({ slug, initialCollection = null,
 
                           {/* Action */}
                           <div className="flex-shrink-0 flex items-center">
-                            <button
-                              onClick={(e) => { e.stopPropagation(); handleSheetClick(sheet.slug); }}
+                            <span
                               className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded hover:bg-blue-700 transition-colors whitespace-nowrap"
                             >
                               {t('collectionsDetail.viewSheet') || '보러가기'}
-                            </button>
+                            </span>
                           </div>
                         </div>
-                      </div>
+                      </LocaleLink>
                     ))}
                   </div>
                 )}

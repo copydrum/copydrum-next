@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Home from '@/_pages/home/page';
+import { loadHomeInitialData } from '@/lib/home/serverInitial';
 import { getServerHomeSeo } from '@/lib/seo/serverSeo';
 import {
   getLocaleFromHeaders,
@@ -35,5 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function LocalePage() {
-  return <Home />;
+  const locale = await getLocaleFromHeaders();
+  const initialData = await loadHomeInitialData(locale);
+  return <Home initialData={initialData} />;
 }

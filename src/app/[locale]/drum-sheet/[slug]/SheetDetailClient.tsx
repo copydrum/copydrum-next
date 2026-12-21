@@ -18,6 +18,7 @@ import { useBuyNow } from '@/hooks/useBuyNow';
 import { useUserCredits } from '@/hooks/useUserCredits';
 import { sanitizeLessonDetailHtml } from '@/lib/sanitizeLessonDetailHtml';
 import RelatedSheets from './RelatedSheets';
+import type { RelatedSheet } from '@/lib/relatedSheets';
 import ReviewSection from './ReviewSection';
 import { generateDefaultThumbnail } from '@/lib/defaultThumbnail';
 import { useEventSales } from '@/hooks/useEventSales';
@@ -73,7 +74,13 @@ function LessonBookDetailBody({ raw }: { raw: string }) {
   );
 }
 
-export default function SheetDetailClient({ sheet }: { sheet: DrumSheet }) {
+export default function SheetDetailClient({
+  sheet,
+  relatedSheets = null,
+}: {
+  sheet: DrumSheet;
+  relatedSheets?: RelatedSheet[] | null;
+}) {
   const supabase = createClient();
   const [user, setUser] = useState<User | null>(null);
   const [showPreviewModal, setShowPreviewModal] = useState(false);
@@ -885,7 +892,7 @@ export default function SheetDetailClient({ sheet }: { sheet: DrumSheet }) {
       <ReviewSection sheetId={sheet.id} user={user} />
 
       {/* 추천 악보 (같은 아티스트 → 같은 카테고리) */}
-      <RelatedSheets currentSheetId={sheet.id} artist={sheet.artist} categoryId={sheet.category_id} />
+      <RelatedSheets currentSheetId={sheet.id} artist={sheet.artist} categoryId={sheet.category_id} initialSheets={relatedSheets} />
 
       {/* 주문제작 CTA — 원하는 곡/버전이 없을 때 요청 유도 */}
       <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
