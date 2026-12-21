@@ -6,6 +6,7 @@ import { I18nextProvider } from 'react-i18next';
 import i18n from '@/i18n';
 import { useRouter, usePathname } from 'next/navigation';
 import GlobalDialog from '@/components/ui/GlobalDialog';
+import DownloadHelpDialog from '@/components/ui/DownloadHelpDialog';
 import GuestCheckoutModal from '@/components/checkout/GuestCheckoutModal';
 import CashChargeModalHost from '@/components/cash/CashChargeModalHost';
 import { supabase, IS_PASSWORD_RECOVERY_CODE_LINK } from '@/lib/supabase';
@@ -100,6 +101,7 @@ export function Providers({
       <I18nextProvider i18n={i18n}>
         <RecoveryRedirector />
         <GlobalDialog />
+        <DownloadHelpDialog />
         <GuestCheckoutModal />
         <CashChargeModalHost />
         {children}

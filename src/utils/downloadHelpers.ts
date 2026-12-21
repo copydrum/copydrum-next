@@ -1,4 +1,5 @@
 import { isLegacyOrderItemId, parseLegacyOrderItemId } from '@/lib/legacyPurchases';
+import { useDownloadHelpStore } from '@/stores/downloadHelpStore';
 
 export const buildDownloadKey = (orderId: string | null | undefined, itemId: string) =>
   `${orderId ?? 'unknown-order'}-${itemId}`;
@@ -115,12 +116,46 @@ const isSecureContext = (): boolean => {
   return window.isSecureContext ?? window.location.protocol === 'https:' ?? window.location.hostname === 'localhost';
 };
 
+const RETRY_WINDOW_MS = 60 * 60 * 1000;
+
+/** 한 시간 안에 같은 파일을 또 받는지 (= 앞에서 저장이 안 됐을 가능성이 크다) */
+const isRepeatDownload = (fileName: string): boolean => {
+  try {
+    const key = `cd_dl:${fileName}`;
+    const last = Number(localStorage.getItem(key)) || 0;
+    localStorage.setItem(key, String(Date.now()));
+    return Date.now() - last < RETRY_WINDOW_MS;
+  } catch {
+    return false;
+  }
+};
+
+/** 공유 창으로 저장할 수 있게 PDF 를 미리 받아 둔다. 10초 안에 못 받으면 포기한다. */
+const fetchPdfFile = async (url: string, fileName: string): Promise<File | null> => {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10_000);
+  try {
+    const response = await fetch(url, { mode: 'cors', credentials: 'omit', signal: controller.signal });
+    if (!response.ok) return null;
+    return new File([await response.blob()], fileName, { type: 'application/pdf' });
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+};
+
 export const downloadFile = async (url: string, fileName: string) => {
   try {
     // 모바일 환경: Supabase 서명 URL에 이미 download=파일명 쿼리가 포함되어
     // Content-Disposition: attachment 헤더가 설정되므로 직접 이동만으로 다운로드 가능.
     // anchor.download + cross-origin HTTPS URL은 모바일 브라우저에서 보안 오류 발생 가능.
     if (isMobileDevice()) {
+      // 두 번째부터는 다운로드를 그대로 하면서 저장 방법 안내창도 띄운다.
+      if (isRepeatDownload(fileName)) {
+        const file = await fetchPdfFile(url, fileName);
+        useDownloadHelpStore.getState().show(file);
+      }
       window.location.href = url;
       return;
     }
