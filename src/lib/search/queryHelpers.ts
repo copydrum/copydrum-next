@@ -45,6 +45,12 @@ function editDistance(a: string, b: string, max: number): number {
 }
 
 const HAS_HANGUL = /[가-힣]/;
+/** 영문 이름을 검색 낱말로. 쉼표·슬래시 같은 기호는 검색 조건을 깨뜨리니 빈칸으로 (AC/DC → AC DC, Earth, Wind & Fire → Earth Wind Fire) */
+const toWords = (value: string) =>
+  value
+    .replace(/[()[\]{},.!?;:'"\-_~`@#$^&*+=|<>/\\·•’]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
 const squash = (s: string) => s.toLowerCase().replace(/[\s\-·.,'’&()]+/g, '');
 
 type AliasEntry = { key: string; jamo: string; value: string };
@@ -83,14 +89,14 @@ function lookupAlias(token: string): string | null {
 export function expandKoreanAliases(words: string[]): string[] | null {
   if (!words.some((w) => HAS_HANGUL.test(w))) return null;
   const whole = lookupAlias(words.join(''));
-  if (whole) return whole.split(/\s+/);
+  if (whole) return toWords(whole);
 
   let changed = false;
   const out: string[] = [];
   for (const word of words) {
     const direct = lookupAlias(word);
     if (direct) {
-      out.push(...direct.split(/\s+/));
+      out.push(...toWords(direct));
       changed = true;
       continue;
     }
@@ -101,7 +107,7 @@ export function expandKoreanAliases(words: string[]): string[] | null {
       for (let i = 2; i <= key.length - 2 && !split; i += 1) {
         const a = ALIAS_BY_KEY.get(key.slice(0, i));
         const b = ALIAS_BY_KEY.get(key.slice(i));
-        if (a && b) split = [...a.split(/\s+/), ...b.split(/\s+/)];
+        if (a && b) split = [...toWords(a), ...toWords(b)];
       }
     }
     if (split) {
