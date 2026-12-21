@@ -56,14 +56,18 @@ interface DrumSheet {
 
 interface CollectionDetailClientProps {
   slug: string;
+  /** 서버에서 미리 읽은 컬렉션·곡 목록. 있으면 첫 HTML 에 바로 그려져 구글이 빈 페이지(Soft 404)로 보지 않는다 */
+  initialCollection?: Collection | null;
+  initialSheets?: DrumSheet[];
 }
 
-export default function CollectionDetailClient({ slug }: CollectionDetailClientProps) {
+export default function CollectionDetailClient({ slug, initialCollection = null, initialSheets }: CollectionDetailClientProps) {
   const { t, i18n } = useTranslation();
   const router = useLocaleRouter();
-  const [collection, setCollection] = useState<Collection | null>(null);
-  const [sheets, setSheets] = useState<DrumSheet[]>([]);
-  const [loading, setLoading] = useState(true);
+  const hasInitialData = Boolean(initialCollection);
+  const [collection, setCollection] = useState<Collection | null>(initialCollection);
+  const [sheets, setSheets] = useState<DrumSheet[]>(initialSheets ?? []);
+  const [loading, setLoading] = useState(!hasInitialData);
   const [user, setUser] = useState<User | null>(null);
   const { showAlert } = useDialogStore();
   const { user: authUser } = useAuthStore();
@@ -79,6 +83,11 @@ export default function CollectionDetailClient({ slug }: CollectionDetailClientP
   }, []);
 
   useEffect(() => {
+    if (hasInitialData) {
+      // 서버에서 이미 받았으면 로그인 정보만 가져온다
+      supabase.auth.getUser().then(({ data }) => setUser(data.user)).catch(() => undefined);
+      return;
+    }
     fetchUserAndCollection();
   }, [slug]);
 

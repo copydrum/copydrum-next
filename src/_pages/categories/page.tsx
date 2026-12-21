@@ -31,6 +31,12 @@ import { useUserCredits } from '../../hooks/useUserCredits';
 import Seo from '../../components/Seo';
 import { buildCategorySeoStrings } from '../../lib/seo';
 import { languageDomainMap } from '../../config/languageDomainMap';
+import {
+  cleanYouTubeTitle,
+  expandKoreanAliases,
+  parseYouTubeVideoId,
+  stripGluedFillers,
+} from '../../lib/search/queryHelpers';
 
 interface Category {
   id: string;
@@ -86,19 +92,62 @@ const SEARCH_FILLER_WORDS = new Set([
 // 곡명에도 쓰이는 말("Cover Me", "Music"): 이것까지 뺀 결과는 뒤로 보낸다
 const SEARCH_WEAK_FILLER_WORDS = new Set(['music', 'cover', 'covers', 'chart', 'charts']);
 
-const CategoriesPage: React.FC = () => {
+/** DB 행을 목록용 악보로 정리한다 (서버 첫 화면과 브라우저 조회가 같이 쓴다) */
+function normalizeSheetRows(data: any[]): DrumSheet[] {
+  const sheetMap = new Map<string, DrumSheet>();
+
+  data.forEach((sheet: any) => {
+    const normalizedCategory =
+      Array.isArray(sheet?.categories) && sheet.categories.length > 0
+        ? sheet.categories[0]
+        : sheet?.categories ?? null;
+
+    const relationCategoryIds = Array.isArray(sheet?.drum_sheet_categories)
+      ? sheet.drum_sheet_categories
+          .map((relation: any) => relation?.category_id)
+          .filter((id: string | null | undefined): id is string => Boolean(id))
+      : [];
+
+    const existing = sheetMap.get(sheet.id);
+    const mergedCategoryIds = new Set<string>([
+      ...(existing?.category_ids || []),
+      ...relationCategoryIds,
+    ]);
+
+    sheetMap.set(sheet.id, {
+      ...existing,
+      ...sheet,
+      categories: normalizedCategory ? { name: normalizedCategory.name ?? '' } : null,
+      category_ids: Array.from(mergedCategoryIds),
+    } as DrumSheet);
+  });
+
+  return Array.from(sheetMap.values());
+}
+
+/** 서버에서 미리 읽은 첫 화면 자료. 있으면 첫 HTML 에 장르·곡 목록이 바로 들어간다 (구글 Soft 404 방지) */
+export interface CategoriesInitialData {
+  categories: Category[];
+  sheets: any[];
+  /** 첫 화면에 보여 준 장르 (slug 또는 id) */
+  categoryParam: string;
+}
+
+const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> = ({ initialData = null }) => {
   // ... existing code ...
 
   const searchParams = useSearchParams();
   const router = useLocaleRouter();
   const [user, setUser] = useState<User | null>(null);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [drumSheets, setDrumSheets] = useState<DrumSheet[]>([]);
+  const [categories, setCategories] = useState<Category[]>(() => initialData?.categories ?? []);
+  const [drumSheets, setDrumSheets] = useState<DrumSheet[]>(() => (initialData ? normalizeSheetRows(initialData.sheets) : []));
   // 일반 검색이 0곡이라 '비슷한 곡'(오타 허용)으로 보여 주는 중인 검색어
   const [fuzzyQuery, setFuzzyQuery] = useState('');
   const [reviewStats, setReviewStats] = useState<ReviewStatsMap>({});
-  const [loading, setLoading] = useState(true);
-  const [selectedCategory, setSelectedCategory] = useState<string>(() => searchParams.get('category') || '');
+  const [loading, setLoading] = useState(!initialData);
+  const [selectedCategory, setSelectedCategory] = useState<string>(
+    () => searchParams.get('category') || (initialData && !searchParams.get('search') ? initialData.categoryParam : ''),
+  );
   const [searchTerm, setSearchTerm] = useState<string>(() => searchParams.get('search') || '');
   const [showFilters, setShowFilters] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<string>(() => parseSortParam(searchParams.get('sort')));
@@ -130,7 +179,11 @@ const CategoriesPage: React.FC = () => {
   const genreNavRef = useRef<HTMLElement>(null);
   const [mounted, setMounted] = useState(false);
   const listKey = [selectedCategory, searchTerm.trim(), selectedArtist, selectedAlbum].join('|');
-  const [loadedListKey, setLoadedListKey] = useState<string | null>(null);
+  const [loadedListKey, setLoadedListKey] = useState<string | null>(() =>
+    initialData ? [initialData.categoryParam, '', '', ''].join('|') : null,
+  );
+  // 서버가 첫 목록을 이미 보냈으면 같은 목록을 처음 한 번은 다시 읽지 않는다
+  const skipFirstFetchRef = useRef(Boolean(initialData));
 
   useEffect(() => {
     setMounted(true);
@@ -246,12 +299,16 @@ const CategoriesPage: React.FC = () => {
 
   useEffect(() => {
     checkAuth();
-    loadCategories();
+    if (!initialData) loadCategories();
   }, []);
 
   useEffect(() => {
     if (!searchTerm.trim() && !selectedCategory && !selectedArtist && !selectedAlbum) {
       return;
+    }
+    if (skipFirstFetchRef.current) {
+      skipFirstFetchRef.current = false;
+      if (initialData && listKey === [initialData.categoryParam, '', '', ''].join('|')) return;
     }
     // categories가 로드된 후에만 실행 (slug 변환을 위해 필요)
     if (categories.length > 0 || !selectedCategory) {
@@ -394,37 +451,7 @@ const CategoriesPage: React.FC = () => {
     }
   };
 
-  const normalizeSheets = (data: any[]): DrumSheet[] => {
-    const sheetMap = new Map<string, DrumSheet>();
-
-    data.forEach((sheet: any) => {
-      const normalizedCategory =
-        Array.isArray(sheet?.categories) && sheet.categories.length > 0
-          ? sheet.categories[0]
-          : sheet?.categories ?? null;
-
-      const relationCategoryIds = Array.isArray(sheet?.drum_sheet_categories)
-        ? sheet.drum_sheet_categories
-            .map((relation: any) => relation?.category_id)
-            .filter((id: string | null | undefined): id is string => Boolean(id))
-        : [];
-
-      const existing = sheetMap.get(sheet.id);
-      const mergedCategoryIds = new Set<string>([
-        ...(existing?.category_ids || []),
-        ...relationCategoryIds,
-      ]);
-
-      sheetMap.set(sheet.id, {
-        ...existing,
-        ...sheet,
-        categories: normalizedCategory ? { name: normalizedCategory.name ?? '' } : null,
-        category_ids: Array.from(mergedCategoryIds),
-      } as DrumSheet);
-    });
-
-    return Array.from(sheetMap.values());
-  };
+  const normalizeSheets = normalizeSheetRows;
 
   /** 검색어·결과 수 기록 (곡 선정 자료). 같은 브라우저 탭에서 같은 검색어는 한 번만. 실패해도 검색에 영향 없음 */
   const logSearch = (query: string, resultCount: number, exactCount: number, isFuzzy: boolean) => {
@@ -550,17 +577,42 @@ const CategoriesPage: React.FC = () => {
 
         if (orConditions.length === 0) return [];
 
-        const { data, error } = await supabase
-          .from('drum_sheets')
-          .select(baseSelect)
-          .eq('is_active', true)
-          .or(orConditions.join(','))
-          .order('created_at', { ascending: false })
-          .limit(500); // 안전 상한선
-
-        if (error) {
-          throw error;
+        // 여러 낱말 검색은 낱말마다 넓게 찾다 보니("wipe out" 의 "out") 최신 500곡 안에 맞는 곡이 못 들어올 수 있다.
+        // 검색어 전체가 곡명·가수에 그대로 들어간 곡은 따로 먼저 가져와 합친다.
+        const phraseConditions: string[] = [];
+        if (searchWords.length > 1) {
+          const phrasePattern = `%${escapePattern(coreQuery)}%`;
+          phraseConditions.push(`title.ilike.${phrasePattern}`, `artist.ilike.${phrasePattern}`);
+          if (normalizedSearchQuery.length > 0) {
+            phraseConditions.push(`normalized_key.ilike.%${escapePattern(normalizedSearchQuery)}%`);
+          }
         }
+        const [broadResult, phraseResult] = await Promise.all([
+          supabase
+            .from('drum_sheets')
+            .select(baseSelect)
+            .eq('is_active', true)
+            .or(orConditions.join(','))
+            .order('created_at', { ascending: false })
+            .limit(500), // 안전 상한선
+          phraseConditions.length > 0
+            ? supabase
+                .from('drum_sheets')
+                .select(baseSelect)
+                .eq('is_active', true)
+                .or(phraseConditions.join(','))
+                .limit(200)
+            : Promise.resolve({ data: [] as any[], error: null }),
+        ]);
+
+        if (broadResult.error) {
+          throw broadResult.error;
+        }
+        const mergedById = new Map<string, any>();
+        for (const row of [...((phraseResult.data as any[]) || []), ...((broadResult.data as any[]) || [])]) {
+          if (row?.id && !mergedById.has(row.id)) mergedById.set(row.id, row);
+        }
+        const data = Array.from(mergedById.values());
 
         if (fetchId !== fetchIdRef.current) return null;
 
@@ -664,16 +716,82 @@ const CategoriesPage: React.FC = () => {
         };
 
         const firstWords = level1Words.length > 0 ? level1Words : rawWords;
-        let scored = await runSearch(firstWords);
-        if (scored === null) return;
-        if (scored.length === 0 && coreWords.length > 0 && coreWords.length < firstWords.length) {
-          scored = await runSearch(coreWords);
+        let scored: any[] | null = [];
+        const youTubeId = parseYouTubeVideoId(trimmedSearch);
+        // 유튜브 영상 제목만으로 찾은 결과는 정확한 곡이 아니라 '비슷한 곡'으로 알린다
+        let youTubeLoose = false;
+
+        if (youTubeId) {
+          // 유튜브 주소를 붙여 넣은 검색: ① 그 영상이 걸린 악보 ② 없으면 영상 제목·채널 이름으로 찾는다
+          const { data: videoHits } = await supabase
+            .from('drum_sheets')
+            .select(baseSelect)
+            .eq('is_active', true)
+            .ilike('youtube_url', `%${youTubeId}%`)
+            .limit(20);
+          if (fetchId !== fetchIdRef.current) return;
+          scored = videoHits || [];
+          if (scored.length === 0) {
+            try {
+              const res = await fetch(`/api/youtube-title?id=${encodeURIComponent(youTubeId)}`);
+              const info = res.ok ? ((await res.json()) as { title?: string; author?: string }) : null;
+              if (fetchId !== fetchIdRef.current) return;
+              const titleWords = cleanYouTubeTitle(info?.title || '').split(/\s+/).filter(Boolean);
+              const authorWords = (info?.author || '')
+                .replace(/\s*-\s*topic$/i, '')
+                .replace(/vevo$/i, '')
+                .split(/\s+/)
+                .filter(Boolean);
+              if (titleWords.length > 0) {
+                scored = await runSearch([...authorWords, ...titleWords]);
+                if (scored === null) return;
+                if (scored.length === 0) {
+                  scored = await runSearch(titleWords);
+                  if (scored === null) return;
+                  youTubeLoose = scored.length > 0;
+                }
+              }
+            } catch {
+              // 제목을 못 받으면 0건으로 둔다
+            }
+          }
+        } else {
+          scored = await runSearch(firstWords);
           if (scored === null) return;
+          if (scored.length === 0 && coreWords.length > 0 && coreWords.length < firstWords.length) {
+            scored = await runSearch(coreWords);
+            if (scored === null) return;
+          }
+          const baseWords = coreWords.length > 0 ? coreWords : firstWords;
+          // 한글로 쓴 해외 가수·곡 (와이프아웃 → wipe out, 티나터너 → tina turner)
+          if (scored.length === 0) {
+            const aliasWords = expandKoreanAliases(baseWords);
+            if (aliasWords) {
+              scored = await runSearch(aliasWords);
+              if (scored === null) return;
+            }
+          }
+          // 뒤에 붙여 쓴 '드럼·악보' 떼기 (체념드럼 → 체념)
+          if (scored.length === 0) {
+            const stripped = stripGluedFillers(baseWords);
+            if (stripped && stripped.length > 0) {
+              scored = await runSearch(stripped);
+              if (scored === null) return;
+              if (scored.length === 0) {
+                const aliasStripped = expandKoreanAliases(stripped);
+                if (aliasStripped) {
+                  scored = await runSearch(aliasStripped);
+                  if (scored === null) return;
+                }
+              }
+            }
+          }
         }
 
+        if (scored === null) return;
         // 그래도 0곡이면 오타를 허용해 비슷한 곡을 찾는다 (superstision → Superstition, 지난낧 → 지난날)
-        let usedFuzzy = false;
-        if (scored.length === 0) {
+        let usedFuzzy = youTubeLoose;
+        if (scored.length === 0 && !youTubeId) {
           const fuzzyTerm = (coreWords.length > 0 ? coreWords : firstWords).join(' ');
           const { data: fuzzyHits, error: fuzzyError } = await supabase.rpc('search_sheets_fuzzy', {
             q: fuzzyTerm,

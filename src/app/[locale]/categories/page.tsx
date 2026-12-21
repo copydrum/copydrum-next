@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import CategoriesPage from '@/_pages/categories/page';
+import { loadCategoriesInitialData } from '@/lib/categories/serverInitial';
 import { getServerCategoriesPageSeo } from '@/lib/seo/serverSeo';
 import {
   getLocaleFromHeaders,
@@ -34,6 +35,19 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function Categories() {
-  return <CategoriesPage />;
+export default async function Categories({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const sp = await searchParams;
+  const pick = (key: string) => (typeof sp[key] === 'string' ? (sp[key] as string) : undefined);
+  const locale = await getLocaleFromHeaders();
+  const initialData = await loadCategoriesInitialData(locale, {
+    category: pick('category'),
+    search: pick('search'),
+    artist: pick('artist'),
+    album: pick('album'),
+  });
+  return <CategoriesPage initialData={initialData} />;
 }

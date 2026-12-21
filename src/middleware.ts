@@ -107,6 +107,21 @@ export default function middleware(request: NextRequest) {
   }
 
   // ===========================================
+  // 1-1. 옛 사이트 주소는 410(영구 삭제)으로 끝낸다
+  //    /46?idx=245611, /26, /shop_view/123 (언어 경로가 붙은 /en/26 도 같음).
+  //    예전엔 302 로 /en/26 에 보낸 뒤 404 가 나서 구글이 Soft 404·404 로 오래 붙들고 있었다.
+  // ===========================================
+  const pathWithoutLocalePrefix = getLocaleFromPath(pathname)
+    ? '/' + pathname.split('/').filter(Boolean).slice(1).join('/')
+    : pathname;
+  if (/^\/\d+\/?$/.test(pathWithoutLocalePrefix) || /^\/shop_view(\/|$)/.test(pathWithoutLocalePrefix)) {
+    return new NextResponse('410 Gone', {
+      status: 410,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' },
+    });
+  }
+
+  // ===========================================
   // 2. AUTOMATIC LANGUAGE DETECTION & REDIRECT
   //    (locale이 없는 경로 → /{locale}/ 로 리다이렉트)
   // ===========================================

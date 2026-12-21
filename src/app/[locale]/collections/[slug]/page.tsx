@@ -101,15 +101,30 @@ export default async function CollectionDetailPage({ params }: PageProps) {
   }
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (supabaseUrl && supabaseKey) {
-    const { data: found, error } = await createClient(supabaseUrl, supabaseKey)
-      .from('collections')
-      .select('id')
-      .eq(isUUID(decodedSlug) ? 'id' : 'slug', decodedSlug)
-      .eq('is_active', true)
-      .maybeSingle();
-    if (!error && !found) notFound();
+  if (!supabaseUrl || !supabaseKey) {
+    return <CollectionDetailClient slug={slug} />;
   }
 
-  return <CollectionDetailClient slug={slug} />;
+  const supabase = createClient(supabaseUrl, supabaseKey);
+  const { data: found, error } = await supabase
+    .from('collections')
+    .select('*')
+    .eq(isUUID(decodedSlug) ? 'id' : 'slug', decodedSlug)
+    .eq('is_active', true)
+    .maybeSingle();
+  if (!error && !found) notFound();
+  if (error || !found) {
+    // 조회 실패 시에는 예전처럼 브라우저에서 읽는다
+    return <CollectionDetailClient slug={slug} />;
+  }
+
+  // 곡 목록도 서버에서 읽어 첫 HTML 에 넣는다 (예전엔 "불러오는 중..." 만 있어 구글이 Soft 404 로 판정)
+  const { data: collectionSheets, error: sheetsError } = await supabase
+    .from('collection_sheets')
+    .select('drum_sheet_id, drum_sheets (id, title, artist, price, thumbnail_url, preview_image_url, difficulty, slug, sales_type)')
+    .eq('collection_id', found.id);
+  if (sheetsError) return <CollectionDetailClient slug={slug} />;
+  const initialSheets = (collectionSheets || []).map((cs: any) => cs.drum_sheets).filter(Boolean);
+
+  return <CollectionDetailClient slug={slug} initialCollection={found} initialSheets={initialSheets} />;
 }
