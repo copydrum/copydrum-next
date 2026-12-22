@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { getCustomOrderFilePath } from '@/lib/customOrderDownload';
 import { SHEET_PDF_BUCKET, adminSheetPdfHref } from '@/lib/sheetPdf';
 import { applyMosaicToImageData } from '../../lib/admin/uploadSheetPdf';
 import { supabase } from '../../lib/supabase';
@@ -5412,6 +5413,12 @@ const AdminPage: React.FC = () => {
 
     if (!newSheet.pdf_url) {
       alert('PDF 파일을 업로드해주세요.');
+      return;
+    }
+
+    // 주문제작 완성본 주소로는 구매자가 악보를 받을 수 없다
+    if (getCustomOrderFilePath(newSheet.pdf_url)) {
+      alert('주문 제작 원본 파일을 내려받은 뒤, PDF 파일로 다시 업로드해주세요.');
       return;
     }
 

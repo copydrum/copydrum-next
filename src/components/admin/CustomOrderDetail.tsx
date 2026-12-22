@@ -3,6 +3,7 @@ import { supabase } from '../../lib/supabase';
 import { useAuthStore } from '../../stores/authStore';
 import MyBookOrderInfo, { isMyBookOrder, type MyBookOrderFields } from '../myBook/MyBookOrderInfo';
 import MyBookBuilderPanel from './MyBookBuilderPanel';
+import { adminCustomOrderFileHref, normalizeCompletedFiles } from '../../lib/customOrderDownload';
 import { MY_BOOK_RECOVERED_MESSAGE, MY_BOOK_REPLACED_MESSAGE } from '../../lib/myBook/messages';
 
 type StatusOptionValue = 'pending' | 'quoted' | 'payment_confirmed' | 'in_progress' | 'completed' | 'cancelled';
@@ -95,41 +96,6 @@ const formatDateTime = (value: string | null | undefined) => {
 
 const getStatusMeta = (status: StatusOptionValue) => {
   return STATUS_OPTIONS.find((option) => option.value === normalizeAdminSelectableStatus(status)) ?? STATUS_OPTIONS[0];
-};
-
-const normalizeCompletedFiles = (order: Pick<OrderDetail, 'completed_pdf_url' | 'completed_pdf_filename'>) => {
-  const encoded = order.completed_pdf_filename?.trim();
-  if (encoded && encoded.startsWith('[')) {
-    try {
-      const parsed = JSON.parse(encoded) as Array<{ url?: string; filename?: string; uploaded_at?: string }>;
-      const files = Array.isArray(parsed)
-        ? parsed
-          .filter((file) => file && typeof file.url === 'string' && file.url.trim())
-          .map((file) => ({
-            url: file.url as string,
-            filename: file.filename || '완성된 악보.pdf',
-            uploaded_at: file.uploaded_at,
-          }))
-        : [];
-
-      if (files.length > 0) {
-        return files;
-      }
-    } catch (error) {
-      console.warn('completed_pdf_filename JSON 파싱 실패:', error);
-    }
-  }
-
-  if (order.completed_pdf_url) {
-    return [
-      {
-        url: order.completed_pdf_url,
-        filename: order.completed_pdf_filename || '완성된 악보.pdf',
-      },
-    ];
-  }
-
-  return [];
 };
 
 export default function CustomOrderDetail({ orderId, onClose, onUpdated }: CustomOrderDetailProps) {
@@ -661,7 +627,7 @@ export default function CustomOrderDetail({ orderId, onClose, onUpdated }: Custo
                         {completedFiles.map((file, index) => (
                           <li key={`${file.url}-${index}`}>
                             <a
-                              href={file.url}
+                              href={adminCustomOrderFileHref(file.url)}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="text-xs text-green-600 hover:underline"

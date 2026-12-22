@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
 import { useLocaleRouter } from '../../hooks/useLocaleRouter';
 import {
+  customOrderCoverHref,
   downloadCustomOrderFile,
   getCustomOrderDownloadBlock,
   normalizeCompletedFiles,
@@ -68,20 +69,11 @@ export default function MyBookPurchaseList({ userId }: { userId: string }) {
 
   if (orders.length === 0) return null;
 
-  const handleDownload = async (order: MyBookPurchaseRow, fileUrl: string, fileName: string, key: string) => {
+  const handleDownload = async (order: MyBookPurchaseRow, fileIndex: number, key: string) => {
     setDownloadingKey(key);
     try {
-      await downloadCustomOrderFile({
-        orderId: order.id,
-        userId,
-        currentCount: order.download_count ?? 0,
-        fileUrl,
-        fileName,
-        fetchFailedMessage: t('customOrders.detail.downloadFetchFailed'),
-      });
-      setOrders((prev) =>
-        prev.map((row) => (row.id === order.id ? { ...row, download_count: (row.download_count ?? 0) + 1 } : row))
-      );
+      const downloadCount = await downloadCustomOrderFile({ orderId: order.id, fileIndex, t });
+      setOrders((prev) => prev.map((row) => (row.id === order.id ? { ...row, download_count: downloadCount } : row)));
     } catch (error) {
       console.error('[my-book] 악보집 다운로드 실패:', error);
       alert(error instanceof Error ? error.message : t('customOrders.alerts.downloadFailed'));
@@ -111,7 +103,7 @@ export default function MyBookPurchaseList({ userId }: { userId: string }) {
           const limit = order.max_download_count;
           const coverUrl =
             order.cover_file_path && /\.(jpe?g|png)$/i.test(order.cover_file_path)
-              ? supabase.storage.from('custom-orders').getPublicUrl(order.cover_file_path).data.publicUrl
+              ? customOrderCoverHref(order.id)
               : null;
 
           return (
@@ -175,14 +167,14 @@ export default function MyBookPurchaseList({ userId }: { userId: string }) {
                     {t('myBook.purchases.building')}
                   </span>
                 ) : (
-                  files.map((file, index) => {
+                  files.map((_file, index) => {
                     const key = `${order.id}-${index}`;
                     const busy = downloadingKey === key;
                     return (
                       <button
                         key={key}
                         type="button"
-                        onClick={() => void handleDownload(order, file.url, file.filename, key)}
+                        onClick={() => void handleDownload(order, index, key)}
                         disabled={block !== null || busy}
                         className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300 sm:flex-none"
                       >

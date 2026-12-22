@@ -236,7 +236,7 @@ export default function CustomOrderDetail({ orderId, onBookOrderChange }: Custom
     return t('customOrders.detail.downloadUsageUnlimited', { used: usedCount });
   }, [order, t]);
 
-  const handleDownload = async (fileUrl: string, fileName: string, fileIndex: number) => {
+  const handleDownload = async (fileUrl: string, fileIndex: number) => {
     if (!order || !user) return;
     if (!canDownload) {
       const message = downloadRestrictionMessage || t('customOrders.detail.downloadUnavailable');
@@ -247,15 +247,8 @@ export default function CustomOrderDetail({ orderId, onBookOrderChange }: Custom
     const fileKey = `${fileUrl}-${fileIndex}`;
     setDownloadingFileKey(fileKey);
     try {
-      await downloadCustomOrderFile({
-        orderId: order.id,
-        userId: user.id,
-        currentCount: order.download_count ?? 0,
-        fileUrl,
-        fileName: fileName || `${order.song_title}_${fileIndex + 1}_${t('customOrders.order.sheetMusicSuffix')}.pdf`,
-        fetchFailedMessage: t('customOrders.detail.downloadFetchFailed'),
-      });
-      setOrder((prev) => (prev ? { ...prev, download_count: (prev.download_count ?? 0) + 1 } : prev));
+      const downloadCount = await downloadCustomOrderFile({ orderId: order.id, fileIndex, t });
+      setOrder((prev) => (prev ? { ...prev, download_count: downloadCount } : prev));
     } catch (downloadError: any) {
       console.error('다운로드 실패:', downloadError);
       alert(downloadError?.message ?? t('customOrders.alerts.downloadFailed'));
@@ -527,7 +520,7 @@ export default function CustomOrderDetail({ orderId, onBookOrderChange }: Custom
                       </p>
                       <button
                         type="button"
-                        onClick={() => handleDownload(file.url, file.filename || '', index)}
+                        onClick={() => handleDownload(file.url, index)}
                         disabled={!canDownload || isDownloading}
                         className="inline-flex items-center justify-center rounded-md bg-purple-600 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-700 disabled:bg-purple-300"
                       >

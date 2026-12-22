@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { customOrderCoverHref } from '@/lib/customOrderDownload';
 import { adminSheetPdfHref } from '@/lib/sheetPdf';
 import { supabase } from '../../lib/supabase';
 import { fetchBytes, getCoverKind, mapWithConcurrency, MY_BOOK_FONT_FILES } from '../../lib/myBook/bookAssets';
@@ -177,8 +178,7 @@ export default function MyBookBuilderPanel({ order, hasCompletedFiles, onUploadB
       const coverKind = getCoverKind(order.cover_file_path);
       if (order.cover_file_path && coverKind) {
         try {
-          const coverUrl = supabase.storage.from('custom-orders').getPublicUrl(order.cover_file_path).data.publicUrl;
-          cover = { bytes: await fetchBytes(coverUrl), kind: coverKind };
+          cover = { bytes: await fetchBytes(customOrderCoverHref(order.id)), kind: coverKind };
         } catch {
           warnings.push('표지 파일을 불러오지 못해 기본 표지로 만들었습니다.');
         }
@@ -205,7 +205,7 @@ export default function MyBookBuilderPanel({ order, hasCompletedFiles, onUploadB
     } finally {
       setLocalBusy(null);
     }
-  }, [items, replacements, order.cover_file_path, order.book_cover_theme, bookTitle, buyerName]);
+  }, [items, replacements, order.id, order.cover_file_path, order.book_cover_theme, bookTitle, buyerName]);
 
   const handleUpload = async () => {
     if (!built) return;

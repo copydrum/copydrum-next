@@ -1,3 +1,5 @@
+import { adminCustomOrderFileHref } from './customOrderDownload';
+
 /** 유료 악보 PDF 가 들어가는 비공개 버킷. 고객은 서명 주소로만 받는다. */
 export const SHEET_PDF_BUCKET = 'sheet-pdfs';
 /** 예전에 PDF 를 함께 넣어 두던 공개 버킷 (지금은 썸네일·미리보기 그림용) */
@@ -22,8 +24,8 @@ export function getSheetPdfPath(raw: string | null | undefined): string | null {
   }
 }
 
-/** 관리자 화면에서 PDF 를 열거나 읽을 주소. 우리 버킷 파일이 아니면(주문제작 완성본 등) 원래 주소를 쓴다. */
+/** 관리자 화면에서 PDF 를 열거나 읽을 주소. 주문제작 완성본도 열리며, 우리 버킷 파일이 아니면 원래 주소를 쓴다. */
 export const adminSheetPdfHref = (raw: string): string => {
   const path = getSheetPdfPath(raw);
-  return path ? `/api/admin/sheet-pdf?path=${encodeURIComponent(path)}` : raw;
+  return path ? `/api/admin/sheet-pdf?path=${encodeURIComponent(path)}` : adminCustomOrderFileHref(raw);
 };

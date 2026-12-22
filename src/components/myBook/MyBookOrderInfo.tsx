@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { customOrderCoverHref } from '@/lib/customOrderDownload';
 import { adminSheetPdfHref } from '@/lib/sheetPdf';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
@@ -74,10 +75,7 @@ export default function MyBookOrderInfo({ order, admin = false }: MyBookOrderInf
     };
   }, [order.id, admin]);
 
-  const coverUrl = useMemo(() => {
-    if (!order.cover_file_path) return null;
-    return supabase.storage.from('custom-orders').getPublicUrl(order.cover_file_path).data.publicUrl;
-  }, [order.cover_file_path]);
+  const coverUrl = order.cover_file_path ? customOrderCoverHref(order.id) : null;
 
   const isImageCover = /\.(jpe?g|png)$/i.test(order.cover_file_path ?? '');
   const coverTheme = getMyBookCoverTheme(order.book_cover_theme);

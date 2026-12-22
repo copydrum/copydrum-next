@@ -3,6 +3,7 @@ import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 import { useState, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
+import { downloadCustomOrderFile, normalizeCompletedFiles } from '../../lib/customOrderDownload';
 import type { User } from '@supabase/supabase-js';
 import MainHeader from '../../components/common/MainHeader';
 import Footer from '../../components/common/Footer';
@@ -153,54 +154,15 @@ const CustomOrdersPage = () => {
   };
 
   const handleDownload = async (order: any) => {
-    if (!order.completed_pdf_url) return;
-
-    const maxDownload = order.max_download_count;
-    const usedCount = order.download_count ?? 0;
-    const hasLimit = typeof maxDownload === 'number' && maxDownload > 0;
-    if (hasLimit && usedCount >= maxDownload) {
-      alert(t('customOrders.alerts.downloadLimitExceeded'));
-      return;
-    }
-
-    if (order.download_expires_at) {
-      const expires = new Date(order.download_expires_at);
-      if (!Number.isNaN(expires.getTime()) && new Date() > expires) {
-        alert(t('customOrders.alerts.downloadExpired'));
-        return;
-      }
-    }
-
     try {
-      // 다운로드 횟수 증가
-      const { error: updateError } = await supabase
-        .from('custom_orders')
-        .update({ 
-          download_count: (order.download_count || 0) + 1 
-        })
-        .eq('id', order.id);
-
-      if (updateError) throw updateError;
-
-      // 파일 다운로드
-      const response = await fetch(order.completed_pdf_url);
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = getLatestFileName(order);
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      document.body.removeChild(a);
-
-      // 상태 새로고침
-      await fetchOrders();
-
+      // 이 화면은 가장 최근에 올린(마지막) 파일을 받는다
+      const fileIndex = Math.max(0, normalizeCompletedFiles(order).length - 1);
+      const downloadCount = await downloadCustomOrderFile({ orderId: order.id, fileIndex, t });
+      setOrders((prev) => prev.map((row) => (row.id === order.id ? { ...row, download_count: downloadCount } : row)));
       alert(t('customOrders.alerts.downloadSuccess'));
     } catch (error) {
       console.error('Error downloading file:', error);
-      alert(t('customOrders.alerts.downloadFailed'));
+      alert(error instanceof Error ? error.message : t('customOrders.alerts.downloadFailed'));
     }
   };
 
@@ -252,8 +214,9 @@ const CustomOrdersPage = () => {
             <div className="space-y-6">
               {orders.map((order) => {
                 const meta = getOrderStatusMeta(order);
-                const maxDownload = order.max_download_count ?? 5;
+                const maxDownload = order.max_download_count || null;
                 const usedCount = order.download_count ?? 0;
+                const limitReached = maxDownload !== null && usedCount >= maxDownload;
                 const downloadExpiresAt = order.download_expires_at
                   ? new Date(order.download_expires_at)
                   : null;
@@ -370,7 +333,7 @@ const CustomOrdersPage = () => {
                               </p>
                               <div className="mt-2 flex flex-wrap gap-4 text-xs text-green-700">
                                 <span>
-                                  {t('customOrders.order.downloadCount')} {usedCount}/{maxDownload}{t('customOrders.order.times')}
+                                  {t('customOrders.order.downloadCount')} {maxDownload ? `${usedCount}/${maxDownload}` : usedCount}{t('customOrders.order.times')}
                                 </span>
                                 {downloadExpiresAt && !Number.isNaN(downloadExpiresAt.getTime()) && (
                                   <span>{t('customOrders.order.expiryDate')} {downloadExpiresAt.toLocaleDateString()}</span>
@@ -380,7 +343,7 @@ const CustomOrdersPage = () => {
                           </div>
                           <button
                             onClick={() => handleDownload(order)}
-                            disabled={usedCount >= maxDownload || downloadExpired}
+                            disabled={limitReached || downloadExpired}
                             className="inline-flex items-center gap-2 rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
                           >
                             <i className="ri-download-line"></i>
@@ -388,7 +351,7 @@ const CustomOrdersPage = () => {
                           </button>
                         </div>
 
-                        {usedCount >= maxDownload && (
+                        {limitReached && (
                           <div className="mt-3 rounded border border-red-200 bg-red-50 p-2 text-xs text-red-700">
                             <i className="ri-error-warning-line mr-1"></i>
                             {t('customOrders.warnings.downloadLimitExceeded')}

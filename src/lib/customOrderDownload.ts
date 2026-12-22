@@ -1,4 +1,5 @@
-import { supabase } from './supabase';
+/** 주문제작 완성본과 악보집 표지가 들어가는 버킷. 서명 주소로만 연다. */
+export const CUSTOM_ORDER_BUCKET = 'custom-orders';
 
 export interface CustomOrderCompletedFile {
   url: string;
@@ -73,50 +74,60 @@ export function getCustomOrderDownloadBlock(order: DownloadLimitFields, fileCoun
   return null;
 }
 
+/** completed_pdf_url 에 저장된 공개 주소 형식에서 버킷 안의 경로만 꺼낸다. 이 버킷의 파일이 아니면 null. */
+export function getCustomOrderFilePath(raw: string | null | undefined): string | null {
+  const match = /^https?:\/\/[^/]+\/storage\/v1\/object\/(?:public|sign)\/custom-orders\/([^?#]+)/i.exec(raw?.trim() ?? '');
+  if (!match) return null;
+  try {
+    return decodeURIComponent(match[1]);
+  } catch {
+    return null;
+  }
+}
+
+/** 관리자 화면에서 완성본을 열 주소 */
+export const adminCustomOrderFileHref = (raw: string): string => {
+  const path = getCustomOrderFilePath(raw);
+  return path ? `/api/admin/custom-order-file?path=${encodeURIComponent(path)}` : raw;
+};
+
+/** 악보집 표지를 볼 주소 (주문한 본인과 관리자만 열린다) */
+export const customOrderCoverHref = (orderId: string): string =>
+  `/api/custom-orders/cover?orderId=${encodeURIComponent(orderId)}`;
+
+const DOWNLOAD_ERROR_KEYS: Record<string, string> = {
+  limit: 'customOrders.warnings.downloadLimitExceeded',
+  expired: 'customOrders.warnings.downloadPeriodExpired',
+  no_file: 'customOrders.detail.noFileAvailable',
+  login: 'customOrders.detail.loginRequired',
+};
+
 /**
- * 주문제작 완성 파일을 받고 다운로드 횟수를 1 올린다.
- * 모바일은 blob 저장이 불안정해 새 탭으로 열고, PC 는 파일명을 지정해 저장한다.
+ * 주문제작 완성 파일을 받는다 (브라우저 전용). 본인 주문·횟수·기간 확인과 횟수 증가는 서버가 한다.
+ * 서버가 센 새 다운로드 횟수를 돌려준다.
  */
 export async function downloadCustomOrderFile(params: {
   orderId: string;
-  userId: string;
-  currentCount: number;
-  fileUrl: string;
-  fileName: string;
-  fetchFailedMessage: string;
-}) {
-  const { orderId, userId, currentCount, fileUrl, fileName, fetchFailedMessage } = params;
-  const increment = async () => {
-    const { error } = await supabase
-      .from('custom_orders')
-      .update({ download_count: currentCount + 1 })
-      .eq('id', orderId)
-      .eq('user_id', userId);
-    if (error) throw error;
-  };
-
-  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-  if (isMobile) {
-    await increment();
-    window.open(fileUrl, '_blank');
-    return;
+  fileIndex: number;
+  t: (key: string) => string;
+}): Promise<number> {
+  const { orderId, fileIndex, t } = params;
+  const response = await fetch('/api/custom-orders/download', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ orderId, fileIndex }),
+  });
+  const payload = await response.json().catch(() => null);
+  if (!response.ok || !payload?.url) {
+    throw new Error(t(DOWNLOAD_ERROR_KEYS[payload?.code] ?? 'customOrders.alerts.downloadFailed'));
   }
 
-  const response = await fetch(fileUrl);
-  if (!response.ok) {
-    throw new Error(fetchFailedMessage);
-  }
-  const blob = await response.blob();
-
-  // 파일을 실제로 받은 뒤에만 횟수를 올린다
-  await increment();
-
-  const url = window.URL.createObjectURL(blob);
+  // 서명 주소가 첨부 파일로 응답하므로 화면은 그대로 있고 파일만 저장된다 (휴대폰 포함)
   const link = document.createElement('a');
-  link.href = url;
-  link.download = fileName;
+  link.href = payload.url;
+  link.rel = 'noopener';
   document.body.appendChild(link);
   link.click();
-  window.URL.revokeObjectURL(url);
   document.body.removeChild(link);
+  return payload.downloadCount;
 }
