@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { denyUnlessAdmin } from '@/lib/auth/requireAdmin';
 
 function createAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -21,6 +22,9 @@ export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ orderId: string }> | { orderId: string } }
 ) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     // Next.js App Router에서 params가 Promise일 수 있으므로 처리
     const resolvedParams = params instanceof Promise ? await params : params;

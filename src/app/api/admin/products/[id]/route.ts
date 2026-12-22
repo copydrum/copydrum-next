@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { denyUnlessAdmin } from '@/lib/auth/requireAdmin';
 import { revalidateDrumSheetPages } from '@/lib/revalidateSheetPage';
 import { tryGenerateNormalizedKey } from '@/lib/utils/normalizedKey';
 
@@ -27,6 +28,9 @@ export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const { id: productId } = await params;
     const updateData = await request.json();

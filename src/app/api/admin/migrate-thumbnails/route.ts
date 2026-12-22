@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { denyUnlessAdmin } from '@/lib/auth/requireAdmin';
 
 function createAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -119,6 +120,9 @@ async function downloadAndUploadImage(
  * Response: { success, stats: { migrated, failed, remaining, totalExternal } }
  */
 export async function POST(request: NextRequest) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   const startTime = Date.now();
 
   try {
@@ -243,6 +247,9 @@ export async function POST(request: NextRequest) {
  * 마이그레이션 대상 현황을 조회합니다.
  */
 export async function GET() {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const supabase = createAdminClient();
 

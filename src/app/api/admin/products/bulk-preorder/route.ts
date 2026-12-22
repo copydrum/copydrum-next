@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { denyUnlessAdmin } from '@/lib/auth/requireAdmin';
 import { generateNormalizedKey } from '@/lib/utils/normalizedKey';
 import { generateSheetSlug } from '@/lib/slugify';
 import { searchTrackAndGetCover } from '@/lib/spotify';
@@ -220,6 +221,9 @@ interface ProcessedItem extends BulkPreorderItem {
  * }
  */
 export async function POST(request: NextRequest) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const { items } = await request.json();
 

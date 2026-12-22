@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { denyUnlessAdmin } from '@/lib/auth/requireAdmin';
 
 function createAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -50,6 +51,9 @@ function getContentTypeFromResponse(
  * Body: { imageUrl: string, sheetId?: string }
  */
 export async function POST(request: NextRequest) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const { imageUrl, sheetId } = await request.json();
 

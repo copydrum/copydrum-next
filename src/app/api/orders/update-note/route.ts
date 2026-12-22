@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { getAuthenticatedUser } from '@/lib/auth/requireUser';
 
 // Service Role Key로 Admin 권한 (RLS 우회)
 function createAdminClient() {
@@ -15,7 +16,15 @@ function createAdminClient() {
 
 export async function POST(request: NextRequest) {
   try {
-    const { orderId, note, noteType } = await request.json();
+    const user = await getAuthenticatedUser();
+    if (!user) {
+      return NextResponse.json({ success: false, error: '로그인이 필요합니다.' }, { status: 401 });
+    }
+
+    const body = await request.json();
+    const orderId = body.orderId;
+    const note = String(body.note || '').slice(0, 500);
+    const noteType = String(body.noteType || '').slice(0, 30);
 
     if (!orderId) {
       return NextResponse.json(
@@ -31,6 +40,7 @@ export async function POST(request: NextRequest) {
       .from('orders')
       .select('id, metadata, payment_note')
       .eq('id', orderId)
+      .eq('user_id', user.id) // 자기 주문에만 남길 수 있다
       .maybeSingle();
 
     if (fetchError || !order) {

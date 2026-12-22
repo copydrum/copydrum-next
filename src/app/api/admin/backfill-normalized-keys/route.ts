@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { denyUnlessAdmin } from '@/lib/auth/requireAdmin';
 import { tryGenerateNormalizedKey } from '@/lib/utils/normalizedKey';
 
 function createAdminClient() {
@@ -20,6 +21,9 @@ function createAdminClient() {
  * normalized_key가 NULL인 악보 개수를 반환합니다.
  */
 export async function GET() {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const supabase = createAdminClient();
 
@@ -61,6 +65,9 @@ export async function GET() {
  *   - force: true면 NULL이 아닌 행도 artist/title 기준으로 재생성
  */
 export async function POST(request: NextRequest) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const body = await request.json().catch(() => ({}));
     const limit =

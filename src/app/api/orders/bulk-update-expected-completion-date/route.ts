@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { denyUnlessAdmin } from '@/lib/auth/requireAdmin';
 
 function createAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -21,6 +22,9 @@ function createAdminClient() {
  * 선주문 상품이 포함된 주문만 업데이트됩니다.
  */
 export async function PUT(request: NextRequest) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const { orderIds, expected_completion_date } = await request.json();
 
