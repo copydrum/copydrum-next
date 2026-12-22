@@ -489,7 +489,8 @@ export default function SheetDetailClient({
   const includes = [
     t('sheetDetail.highQualityPdf'),
     t('sheetDetail.printableFormat'),
-    t('sheetDetail.instantDownloadFeature'),
+    // 선주문은 제작 후에 받으므로 즉시 다운로드라고 안내하지 않는다
+    ...(isPreorder ? [] : [t('sheetDetail.instantDownloadFeature')]),
     t('sheetDetail.lifetimeAccess'),
     t('sheetDetail.noLyrics'),
   ];
@@ -704,7 +705,7 @@ export default function SheetDetailClient({
               {!(isSaleEnded && !purchased) && (
                 <p className="flex items-start gap-1.5 break-keep text-xs leading-relaxed text-gray-500">
                   <i className="ri-shield-check-line mt-px text-sm text-blue-600" />
-                  {t('sheetDetail.paymentInfo')}
+                  {isPreorder ? t('checkout.securePayment') : t('sheetDetail.paymentInfo')}
                 </p>
               )}
             </div>
@@ -915,7 +916,8 @@ export default function SheetDetailClient({
         {!(isSaleEnded && !purchased) && (
           <p className="flex items-center justify-center gap-1.5 border-b border-gray-100 px-4 py-1.5 text-[11px] text-gray-500">
             <i className="ri-shield-check-line text-blue-600" />
-            {t('home.trust.securePayment')} · {t('home.trust.instantDownload')}
+            {isPreorder ? t('checkout.securePayment') : t('home.trust.securePayment')}
+            {!isPreorder && <> · {t('home.trust.instantDownload')}</>}
           </p>
         )}
         {isFreeSheet ? (
