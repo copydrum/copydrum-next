@@ -25,7 +25,7 @@ import {
 
 const SHEET_SELECT_FIELDS = `
   id, title, title_translations, artist, difficulty, created_at,
-  thumbnail_url, pdf_url, page_count, slug, price, sales_type, youtube_url
+  thumbnail_url, page_count, slug, price, sales_type, youtube_url
 `;
 
 const ITEMS_PER_PAGE = 12;

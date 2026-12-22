@@ -54,7 +54,6 @@ interface DrumSheet {
   difficulty: string;
   price: number;
   tempo?: number;
-  pdf_url: string;
   preview_image_url: string;
   is_featured: boolean;
   created_at: string;
@@ -486,7 +485,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
     setLoading(true);
 
     const baseSelect =
-      'id, title, artist, difficulty, price, category_id, tempo, pdf_url, preview_image_url, youtube_url, is_featured, created_at, thumbnail_url, album_name, page_count, slug, sales_type, sales_count, view_count_7d, view_count_total, categories (name), drum_sheet_categories (category_id)';
+      'id, title, artist, difficulty, price, category_id, tempo, preview_image_url, youtube_url, is_featured, created_at, thumbnail_url, album_name, page_count, slug, sales_type, sales_count, view_count_7d, view_count_total, categories (name), drum_sheet_categories (category_id)';
 
     try {
       if (trimmedSearch) {
@@ -874,7 +873,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
             .from('drum_sheet_categories')
             .select(`
               drum_sheets!inner (
-                id, title, artist, difficulty, price, category_id, tempo, pdf_url,
+                id, title, artist, difficulty, price, category_id, tempo,
                 preview_image_url, youtube_url, is_featured, created_at, thumbnail_url,
                 album_name, page_count, slug, sales_type, sales_count, view_count_7d, view_count_total,
                 categories (name)

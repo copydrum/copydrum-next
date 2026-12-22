@@ -1,5 +1,6 @@
 'use client';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
+import { downloadFreeSheet } from '@/lib/downloadFreeSheet';
 
 import { useState, useEffect, useMemo } from 'react';
 import { useParams} from 'next/navigation';
@@ -33,7 +34,6 @@ interface DrumSheet {
   category_id: string;
   difficulty: string;
   price: number;
-  pdf_url: string;
   preview_image_url: string;
   thumbnail_url: string;
   youtube_url: string;
@@ -206,7 +206,7 @@ export default function SheetDetailPage() {
     try {
       const { data, error } = await supabase
         .from('drum_sheets')
-        .select('id, title, artist, difficulty, price, category_id, pdf_url, preview_image_url, thumbnail_url, youtube_url, album_name, page_count, tempo, is_featured, created_at, sales_type, categories (name)')
+        .select('id, title, artist, difficulty, price, category_id, preview_image_url, thumbnail_url, youtube_url, album_name, page_count, tempo, is_featured, created_at, sales_type, categories (name)')
         .eq('id', sheetId)
         .single();
 
@@ -626,7 +626,7 @@ export default function SheetDetailPage() {
   };
 
   const downloadPdf = async () => {
-    if (!sheet?.pdf_url) return;
+    if (!sheet) return;
 
     try {
       // 무료 악보인 경우 다운로드 로그 기록
@@ -637,16 +637,7 @@ export default function SheetDetailPage() {
           downloadSource: 'sheet-detail',
         });
       }
-      const response = await fetch(sheet.pdf_url);
-      const blob = await response.blob();
-
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `${sheet.title} - ${sheet.artist}.pdf`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(link.href);
+      await downloadFreeSheet(sheet.id, `${sheet.title} - ${sheet.artist}.pdf`);
     } catch (error) {
       console.error('다운로드 오류:', error);
       alert(t('sheetDetail.downloadError'));

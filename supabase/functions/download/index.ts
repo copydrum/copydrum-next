@@ -9,7 +9,10 @@ const baseCorsHeaders: Record<string, string> = {
     "authorization, x-client-info, apikey, content-type, x-supabase-auth, x-supabase-client",
 };
 
-const normalizeStoragePath = (rawPath: string | null | undefined, bucket: string): string | null => {
+// PDF 는 비공개 버킷(sheet-pdfs)으로 옮기는 중이라, 새 버킷을 먼저 찾고 없으면 예전 버킷에서 찾는다
+const SHEET_BUCKETS = ["sheet-pdfs", "drum-sheets"];
+
+const normalizeStoragePath = (rawPath: string | null | undefined): string | null => {
   if (!rawPath) {
     return null;
   }
@@ -23,7 +26,7 @@ const normalizeStoragePath = (rawPath: string | null | undefined, bucket: string
     try {
       const url = new URL(path);
       const segments = url.pathname.split("/").filter(Boolean);
-      const bucketIndex = segments.findIndex((segment) => segment === bucket);
+      const bucketIndex = segments.findIndex((segment) => SHEET_BUCKETS.includes(segment));
       if (bucketIndex >= 0 && bucketIndex < segments.length - 1) {
         path = segments.slice(bucketIndex + 1).join("/");
       } else if (segments.length > 0) {
@@ -148,8 +151,7 @@ serve(async (req) => {
       });
     }
 
-    const bucket = Deno.env.get("SHEET_PDF_BUCKET") ?? "drum-sheets";
-    const pdfPath = normalizeStoragePath(row.sheet?.pdf_url as string | null, bucket);
+    const pdfPath = normalizeStoragePath(row.sheet?.pdf_url as string | null);
 
     if (!pdfPath) {
       return new Response("File path not configured", {
@@ -191,18 +193,26 @@ serve(async (req) => {
 
     // download 옵션: Content-Disposition: attachment 헤더를 붙여
     // 아이폰(Safari), 갤럭시(Chrome) 모두에서 강제 다운로드 처리
-    const { data: signed, error: signedError } = await adminClient.storage
-      .from(bucket)
-      .createSignedUrl(pdfPath, 60, { download: downloadName });
+    let signedUrl: string | null = null;
+    for (const bucket of SHEET_BUCKETS) {
+      const { data: signed, error: signedError } = await adminClient.storage
+        .from(bucket)
+        .createSignedUrl(pdfPath, 60, { download: downloadName });
+      if (signed?.signedUrl) {
+        signedUrl = signed.signedUrl;
+        break;
+      }
+      console.warn("Failed to sign url", bucket, signedError?.message);
+    }
 
-    if (signedError || !signed?.signedUrl) {
+    if (!signedUrl) {
       return new Response("Failed to sign url", {
         status: 500,
         headers: baseCorsHeaders,
       });
     }
 
-    return new Response(JSON.stringify({ url: signed.signedUrl }), {
+    return new Response(JSON.stringify({ url: signedUrl }), {
       headers: {
         ...baseCorsHeaders,
         "Content-Type": "application/json",

@@ -25,7 +25,14 @@ export async function sendSystemEmail(email: SystemEmail): Promise<boolean> {
       signal: AbortSignal.timeout(20_000),
     });
     if (!response.ok) {
-      console.error('[sendSystemEmail] 발송 실패:', response.status, (await response.text()).slice(0, 200));
+      const detail = (await response.text()).slice(0, 200);
+      // 첨부 서명 주소는 부를 때마다 달라서, 이미 접수된 메일을 다시 보내면 Resend 가 409(같은 키·다른 내용)로 막는다.
+      // 두 번 나가지 않은 것이므로 보낸 것으로 본다.
+      if (email.idempotencyKey && detail.includes('Resend 409')) {
+        console.warn('[sendSystemEmail] 이미 접수된 메일:', email.idempotencyKey);
+        return true;
+      }
+      console.error('[sendSystemEmail] 발송 실패:', response.status, detail);
     }
     return response.ok;
   } catch (error) {

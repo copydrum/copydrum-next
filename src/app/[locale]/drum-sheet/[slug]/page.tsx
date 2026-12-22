@@ -36,7 +36,9 @@ const getSheetBySlugOrId = cache(async (slugOrId: string) => {
     query = query.eq('slug', slugOrId);
   }
 
-  const { data: sheet, error } = await query;
+  const { data, error } = await query;
+  // PDF 주소는 화면(HTML)으로 내보내지 않는다
+  const sheet = data ? { ...data, pdf_url: undefined } : null;
 
   return { sheet, error, isUUID: isUUID(slugOrId) };
 });

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { SHEET_PDF_BUCKET, adminSheetPdfHref } from '@/lib/sheetPdf';
 import { supabase } from '../../lib/supabase';
 import { pdfjsLib } from '../../lib/pdfClient';
 import RichTextEditor from './RichTextEditor';
@@ -311,12 +312,12 @@ export default function SheetBookManagement() {
       const filePath = `pdfs/${fileName}`;
 
       const { error: uploadError } = await supabase.storage
-        .from('drum-sheets')
+        .from(SHEET_PDF_BUCKET)
         .upload(filePath, file, { contentType: 'application/pdf', upsert: false });
       if (uploadError) throw uploadError;
 
-      const { data: urlData } = supabase.storage.from('drum-sheets').getPublicUrl(filePath);
-      const pdfUrl = urlData.publicUrl;
+      // 비공개 버킷이라 공개 주소가 없다. 버킷 안의 경로만 저장한다
+      const pdfUrl = filePath;
 
       let previewImageUrl = '';
       let pageUsedForPreview = Math.max(1, previewPage1Based || 1);
@@ -361,7 +362,7 @@ export default function SheetBookManagement() {
     }
     setIsUploadingPdf(true);
     try {
-      const res = await fetch(pdfUrl, { mode: 'cors' });
+      const res = await fetch(adminSheetPdfHref(pdfUrl));
       if (!res.ok) {
         throw new Error(`PDF 불러오기 실패 (${res.status})`);
       }
@@ -1321,7 +1322,7 @@ function BookFormModal({
                 {form.pdf_url && !isUploadingPdf && (
                   <p className="mt-1 text-xs text-green-700 truncate">
                     업로드 완료:{' '}
-                    <a href={form.pdf_url} target="_blank" rel="noreferrer" className="underline">
+                    <a href={adminSheetPdfHref(form.pdf_url)} target="_blank" rel="noreferrer" className="underline">
                       PDF 링크 확인
                     </a>
                   </p>

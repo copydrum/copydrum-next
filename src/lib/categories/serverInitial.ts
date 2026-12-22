@@ -3,10 +3,10 @@ import type { CategoriesInitialData } from '@/_pages/categories/page';
 
 // 브라우저 목록과 같은 칸·같은 개수 (src/_pages/categories/page.tsx 의 loadDrumSheets 와 맞춘다)
 const SHEET_SELECT =
-  'id, title, artist, difficulty, price, category_id, tempo, pdf_url, preview_image_url, youtube_url, is_featured, created_at, thumbnail_url, album_name, page_count, slug, sales_type, sales_count, view_count_7d, view_count_total, categories (name), drum_sheet_categories (category_id)';
+  'id, title, artist, difficulty, price, category_id, tempo, preview_image_url, youtube_url, is_featured, created_at, thumbnail_url, album_name, page_count, slug, sales_type, sales_count, view_count_7d, view_count_total, categories (name), drum_sheet_categories (category_id)';
 const JUNCTION_SHEET_SELECT = `
   drum_sheets!inner (
-    id, title, artist, difficulty, price, category_id, tempo, pdf_url,
+    id, title, artist, difficulty, price, category_id, tempo,
     preview_image_url, youtube_url, is_featured, created_at, thumbnail_url,
     album_name, page_count, slug, sales_type, sales_count, view_count_7d, view_count_total,
     categories (name)

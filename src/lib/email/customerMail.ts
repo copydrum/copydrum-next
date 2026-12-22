@@ -1,4 +1,5 @@
 import { CUSTOMER_MAIL_TEXT, isMailLocale, type CustomerMailText, type MailLocale } from './customerMailText';
+import { signSheetPdf } from '@/lib/sheetPdf.server';
 import { escapeHtml } from './sendSystemEmail';
 
 /** 고객·관리자 메일이 함께 쓰는 틀과 언어·첨부 규칙 */
@@ -60,14 +61,17 @@ const MAX_ATTACH_BYTES = 15 * 1024 * 1024;
 
 /** 한도 안에서 담을 수 있는 PDF 만 첨부로 만든다. 못 담은 곡은 구매내역 버튼으로 받는다. */
 export async function buildAttachments(sheets: MailSheet[]): Promise<{ attachments: MailAttachment[]; skipped: number }> {
-  const sizes = await Promise.all(
+  const files = await Promise.all(
     sheets.map(async (sheet) => {
-      if (!sheet.pdf_url) return 0;
       try {
-        const response = await fetch(sheet.pdf_url, { method: 'HEAD', signal: AbortSignal.timeout(8_000) });
-        return response.ok ? Number(response.headers.get('content-length')) || 0 : 0;
+        // 메일 서비스가 내려받을 수 있게 1시간짜리 서명 주소를 준다
+        const url = await signSheetPdf(sheet.pdf_url, { expiresIn: 3600 });
+        if (!url) return null;
+        const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(8_000) });
+        const size = response.ok ? Number(response.headers.get('content-length')) || 0 : 0;
+        return size > 0 ? { url, size } : null;
       } catch {
-        return 0;
+        return null;
       }
     }),
   );
@@ -75,12 +79,12 @@ export async function buildAttachments(sheets: MailSheet[]): Promise<{ attachmen
   const attachments: MailAttachment[] = [];
   let total = 0;
   sheets.forEach((sheet, index) => {
-    const size = sizes[index];
-    if (!sheet.pdf_url || size <= 0 || total + size > MAX_ATTACH_BYTES) return;
-    total += size;
+    const file = files[index];
+    if (!file || total + file.size > MAX_ATTACH_BYTES) return;
+    total += file.size;
     attachments.push({
       filename: `${songName(sheet).replace(/[\\/:*?"<>|\r\n]+/g, '_').slice(0, 120)}.pdf`,
-      path: sheet.pdf_url,
+      path: file.url,
     });
   });
   return { attachments, skipped: sheets.length - attachments.length };

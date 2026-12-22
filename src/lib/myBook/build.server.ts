@@ -1,4 +1,5 @@
 import { promises as fs } from 'node:fs';
+import { signSheetPdf } from '@/lib/sheetPdf.server';
 import path from 'node:path';
 import { createServiceRoleClient } from '@/lib/supabase/admin';
 import { sendMyBookBuildFailedNotification } from '@/lib/email/sendMyBookBuildFailedNotification';
@@ -140,7 +141,9 @@ export async function buildMyBook(customOrderId: string, options: { force?: bool
     const [pdfs, fonts, cover] = await Promise.all([
       mapWithConcurrency(songs, 4, async (song, index) => {
         try {
-          return await fetchBytes(song.pdfUrl!, 2);
+          const url = await signSheetPdf(song.pdfUrl, { expiresIn: 300 });
+          if (!url) throw new Error('저장소에서 파일을 찾을 수 없습니다');
+          return await fetchBytes(url, 2);
         } catch (error) {
           throw new Error(`${index + 1}번 곡 "${song.title}" PDF 다운로드 실패: ${toMessage(error)}`);
         }

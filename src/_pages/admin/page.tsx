@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { SHEET_PDF_BUCKET, adminSheetPdfHref } from '@/lib/sheetPdf';
 import { supabase } from '../../lib/supabase';
 import type { AuthChangeEvent, Session, User } from '@supabase/supabase-js';
 import { useAuthStore } from '../../stores/authStore';
@@ -5253,7 +5254,7 @@ const AdminPage: React.FC = () => {
       const filePath = `pdfs/${fileName}`;
 
       const { data: uploadData, error: uploadError } = await supabase.storage
-        .from('drum-sheets')
+        .from(SHEET_PDF_BUCKET)
         .upload(filePath, file, {
           contentType: 'application/pdf',
           upsert: false
@@ -5262,11 +5263,8 @@ const AdminPage: React.FC = () => {
       if (uploadError) throw uploadError;
 
       // 3. 업로드된 PDF의 공개 URL 가져오기
-      const { data: urlData } = supabase.storage
-        .from('drum-sheets')
-        .getPublicUrl(filePath);
-
-      const pdfUrl = urlData.publicUrl;
+      // 비공개 버킷이라 공개 주소가 없다. 버킷 안의 경로만 저장한다
+      const pdfUrl = filePath;
 
       // 4. 미리보기 이미지 생성 (클라이언트 사이드에서 PDF.js로 렌더링)
       let previewImageUrl = '';
@@ -6129,17 +6127,15 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
                 
                 const uploadPath = `pdfs/${uploadFileName}`;
                 const { error: uploadError } = await supabase.storage
-                  .from('drum-sheets')
+                  .from(SHEET_PDF_BUCKET)
                   .upload(uploadPath, matchedFile, {
                     contentType: 'application/pdf',
                     upsert: false
                   });
 
                 if (!uploadError) {
-                  const { data: urlData } = supabase.storage
-                    .from('drum-sheets')
-                    .getPublicUrl(uploadPath);
-                  pdfUrl = urlData.publicUrl;
+                  // 비공개 버킷이라 공개 주소가 없다. 버킷 안의 경로만 저장한다
+                  pdfUrl = uploadPath;
 
                   // 페이지 수 추출 (CSV에서 제공되지 않은 경우에만)
                   if (pageCount === 0) {
@@ -8989,7 +8985,7 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
                       <p className="font-semibold mb-1">ℹ️ 주문 제작된 원본 파일이 있습니다.</p>
                       <p className="mb-2">판매용 악보로 등록하려면 아래 파일을 다운로드한 후, 다시 업로드해주세요. (미리보기 생성 및 권한 설정을 위해 재업로드가 권장됩니다.)</p>
                       <a 
-                        href={newSheet.pdf_url} 
+                        href={adminSheetPdfHref(newSheet.pdf_url)} 
                         target="_blank" 
                         rel="noreferrer"
                         className="text-blue-600 hover:underline flex items-center gap-1"
@@ -9400,7 +9396,7 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
                         const filePath = `pdfs/${fileName}`;
 
                         const { error: uploadError } = await supabase.storage
-                          .from('drum-sheets')
+                          .from(SHEET_PDF_BUCKET)
                           .upload(filePath, file, {
                             contentType: 'application/pdf',
                             upsert: false
@@ -9408,11 +9404,8 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
 
                         if (uploadError) throw uploadError;
 
-                        const { data: urlData } = await supabase.storage
-                          .from('drum-sheets')
-                          .getPublicUrl(filePath);
-
-                        const pdfUrl = urlData.publicUrl;
+                        // 비공개 버킷이라 공개 주소가 없다. 버킷 안의 경로만 저장한다
+                        const pdfUrl = filePath;
 
                         // 미리보기 이미지 생성 (선택사항)
                         let previewImageUrl = '';
@@ -9487,7 +9480,7 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
                 )}
                 {editingSheetData.pdf_url && (
                   <p className="mt-1 text-sm text-gray-600">
-                    현재 PDF: <a href={editingSheetData.pdf_url} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">{editingSheetData.pdf_url}</a>
+                    현재 PDF: <a href={adminSheetPdfHref(editingSheetData.pdf_url)} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">{editingSheetData.pdf_url}</a>
                   </p>
                 )}
               </div>

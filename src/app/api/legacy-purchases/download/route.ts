@@ -1,30 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAuthenticatedUser } from '@/lib/auth/requireUser';
+import { sheetPdfFileName, signSheetPdf } from '@/lib/sheetPdf.server';
 import { createServiceRoleClient } from '@/lib/supabase/admin';
-
-const SHEET_BUCKET = 'drum-sheets';
-
-/** pdf_url 이 전체 URL 로 저장된 경우 버킷 안의 경로만 남긴다 */
-function normalizeStoragePath(rawPath: string | null | undefined): string | null {
-  let path = rawPath?.trim();
-  if (!path) return null;
-
-  if (path.startsWith('http://') || path.startsWith('https://')) {
-    try {
-      const segments = new URL(path).pathname.split('/').filter(Boolean);
-      const bucketIndex = segments.indexOf(SHEET_BUCKET);
-      if (bucketIndex >= 0 && bucketIndex < segments.length - 1) {
-        path = segments.slice(bucketIndex + 1).join('/');
-      } else if (segments.length > 0) {
-        path = segments[segments.length - 1];
-      }
-    } catch {
-      // 원래 값을 그대로 쓴다
-    }
-  }
-
-  return path.replace(/^\/+/, '');
-}
 
 /**
  * 이전 사이트(아임웹·카페24)에서 구매한 악보 다운로드.
@@ -69,21 +46,16 @@ export async function POST(request: NextRequest) {
     .select('title, artist, pdf_url')
     .eq('id', sheetId)
     .maybeSingle();
-  const pdfPath = normalizeStoragePath(sheet?.pdf_url);
-  if (!pdfPath) {
+  if (!sheet?.pdf_url) {
     return NextResponse.json({ error: '악보 파일을 찾을 수 없습니다. 고객센터로 문의해주세요.' }, { status: 404 });
   }
 
-  const nameParts = [sheet?.artist, sheet?.title].filter(Boolean).join(' - ');
-  const downloadName = nameParts ? `${nameParts.replace(/[\\/:*?"<>|]+/g, '_')}.pdf` : `sheet-${sheetId.slice(0, 8)}.pdf`;
-
-  const { data: signed, error: signedError } = await supabase.storage
-    .from(SHEET_BUCKET)
-    .createSignedUrl(pdfPath, 60, { download: downloadName });
-  if (signedError || !signed?.signedUrl) {
-    console.error('[legacy-download] 서명 URL 발급 실패:', signedError);
+  const url = await signSheetPdf(sheet.pdf_url, {
+    download: sheetPdfFileName(sheet, `sheet-${sheetId.slice(0, 8)}`),
+  });
+  if (!url) {
     return NextResponse.json({ error: '다운로드 링크를 만들지 못했습니다. 잠시 후 다시 시도해주세요.' }, { status: 500 });
   }
 
-  return NextResponse.json({ url: signed.signedUrl });
+  return NextResponse.json({ url });
 }

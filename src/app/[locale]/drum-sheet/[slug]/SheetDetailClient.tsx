@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { downloadFreeSheet } from '@/lib/downloadFreeSheet';
 import { createClient } from '@/lib/supabase/client';
 import type { User } from '@supabase/supabase-js';
 import { useCart } from '@/hooks/useCart';
@@ -33,7 +34,6 @@ interface DrumSheet {
   category_id?: string;
   difficulty: string;
   price: number;
-  pdf_url?: string;
   preview_image_url: string | null;
   thumbnail_url: string | null;
   youtube_url: string | null;
@@ -335,21 +335,9 @@ export default function SheetDetailClient({
   // 무료 악보 직접 다운로드
   const [downloadingFree, setDownloadingFree] = useState(false);
   const handleFreeDownload = async () => {
-    if (!sheet.pdf_url) {
-      alert(t('freeSheets.errors.pdfNotReady'));
-      return;
-    }
     setDownloadingFree(true);
     try {
-      const response = await fetch(sheet.pdf_url);
-      const blob = await response.blob();
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `${sheet.title} - ${sheet.artist}.pdf`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(link.href);
+      await downloadFreeSheet(sheet.id, `${sheet.title} - ${sheet.artist}.pdf`);
     } catch (error) {
       console.error('Download error:', error);
       alert(t('freeSheets.errors.pdfNotReady'));

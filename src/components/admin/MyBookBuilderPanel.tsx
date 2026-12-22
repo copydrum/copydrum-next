@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { adminSheetPdfHref } from '@/lib/sheetPdf';
 import { supabase } from '../../lib/supabase';
 import { fetchBytes, getCoverKind, mapWithConcurrency, MY_BOOK_FONT_FILES } from '../../lib/myBook/bookAssets';
 
@@ -163,7 +164,7 @@ export default function MyBookBuilderPanel({ order, hasCompletedFiles, onUploadB
         const replacement = replacements[item.id];
         const bytes = replacement
           ? new Uint8Array(await replacement.arrayBuffer())
-          : await fetchBytes(item.drum_sheets!.pdf_url!, 2).catch((error) => {
+          : await fetchBytes(adminSheetPdfHref(item.drum_sheets!.pdf_url!), 2).catch((error) => {
               throw new Error(`${item.position}번 "${item.sheet_title}" PDF를 불러오지 못했습니다: ${error.message}`);
             });
         done += 1;

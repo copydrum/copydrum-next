@@ -1,5 +1,6 @@
 'use client';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
+import { downloadFreeSheet } from '@/lib/downloadFreeSheet';
 import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from '@supabase/supabase-js';
@@ -26,7 +27,6 @@ interface SupabaseLessonBookRow {
   difficulty: string | null;
   created_at: string;
   thumbnail_url: string | null;
-  pdf_url: string;
   page_count: number | null;
   slug: string;
   price: number | null;
@@ -43,7 +43,6 @@ interface LessonBook {
   difficulty: string | null;
   createdAt: string;
   thumbnailUrl: string;
-  pdfUrl: string;
   pageCount: number | null;
   slug: string;
   price: number;
@@ -69,7 +68,6 @@ const SHEET_SELECT_FIELDS = `
   difficulty,
   created_at,
   thumbnail_url,
-  pdf_url,
   page_count,
   slug,
   price,
@@ -218,7 +216,7 @@ const LessonBooksPage = () => {
         .select(`
           drum_sheets!inner (
             id, title, title_translations, artist, difficulty, created_at, thumbnail_url,
-            pdf_url, page_count, slug, price, sales_type, youtube_url,
+            page_count, slug, price, sales_type, youtube_url,
             categories ( name )
           )
         `)
@@ -246,7 +244,6 @@ const LessonBooksPage = () => {
         difficulty: sheet.difficulty,
         createdAt: sheet.created_at,
         thumbnailUrl: sheet.thumbnail_url || generateDefaultThumbnail(800, 1067),
-        pdfUrl: sheet.pdf_url,
         pageCount: sheet.page_count,
         slug: sheet.slug,
         price: Math.max(0, sheet.price ?? 0),
@@ -327,7 +324,6 @@ const LessonBooksPage = () => {
         difficulty: sheet.difficulty,
         createdAt: sheet.created_at,
         thumbnailUrl: sheet.thumbnail_url || generateDefaultThumbnail(800, 1067),
-        pdfUrl: sheet.pdf_url,
         pageCount: sheet.page_count,
         slug: sheet.slug,
         price: Math.max(0, sheet.price ?? 0),
@@ -433,22 +429,10 @@ const LessonBooksPage = () => {
 
   // 무료 자료: 로그인·결제 없이 즉시 다운로드 (목록 카드에서 원클릭)
   const handleFreeDownload = async (book: LessonBook) => {
-    if (!book.pdfUrl) {
-      alert(t('freeSheets.errors.pdfNotReady'));
-      return;
-    }
     setDownloadingId(book.id);
     try {
       logFreeSheetDownload({ sheetId: book.id, userId: user?.id, downloadSource: 'free-sheets-page' });
-      const response = await fetch(book.pdfUrl);
-      const blob = await response.blob();
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `${book.title} - ${book.artist}.pdf`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(link.href);
+      await downloadFreeSheet(book.id, `${book.title} - ${book.artist}.pdf`);
     } catch (error) {
       console.error('Free download error:', error);
       alert(t('freeSheets.errors.pdfNotReady'));

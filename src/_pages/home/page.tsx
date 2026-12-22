@@ -74,7 +74,6 @@ interface FreeLessonSheet {
   difficulty: string | null;
   thumbnail_url: string | null;
   youtube_url: string | null;
-  pdf_url: string;
   slug: string;
   created_at: string;
   price: number | null;
@@ -501,7 +500,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
       // 2. 해당 카테고리의 활성 교재 6권 가져오기
       const { data: sheets, error: sheetsError } = await supabase
         .from('drum_sheets')
-        .select('id, title, title_translations, artist, difficulty, thumbnail_url, youtube_url, pdf_url, slug, created_at, price, page_count, categories ( name )')
+        .select('id, title, title_translations, artist, difficulty, thumbnail_url, youtube_url, slug, created_at, price, page_count, categories ( name )')
         .eq('category_id', lessonCategory.id)
         .eq('is_active', true)
         .order('created_at', { ascending: false })
@@ -535,7 +534,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
       const typeIds = typeCats.map((c: any) => c.id);
       const { data: sheets, error: sheetsError } = await supabase
         .from('drum_sheets')
-        .select('id, title, title_translations, artist, difficulty, thumbnail_url, youtube_url, pdf_url, slug, created_at, price, page_count, categories ( name )')
+        .select('id, title, title_translations, artist, difficulty, thumbnail_url, youtube_url, slug, created_at, price, page_count, categories ( name )')
         .in('category_id', typeIds)
         .eq('is_active', true)
         .order('created_at', { ascending: false })

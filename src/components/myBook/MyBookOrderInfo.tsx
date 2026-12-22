@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { adminSheetPdfHref } from '@/lib/sheetPdf';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
 import { getCoverThemeGradientCss, getMyBookCoverTheme } from '../../lib/myBook/coverThemes';
@@ -204,7 +205,7 @@ export default function MyBookOrderInfo({ order, admin = false }: MyBookOrderInf
                 </span>
                 {admin && item.drum_sheets?.pdf_url && (
                   <a
-                    href={item.drum_sheets.pdf_url}
+                    href={adminSheetPdfHref(item.drum_sheets.pdf_url)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="shrink-0 rounded border border-gray-200 px-2 py-1 text-xs text-gray-600 hover:bg-gray-50"
