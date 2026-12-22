@@ -47,9 +47,8 @@
   "creditDebitWallets": "Cartão de Crédito/Débito & Carteiras",
   "localCardsSupported": "+ Cartões locais aceitos",
   "preorderConsentTitle": "Seu carrinho contém itens de pré-encomenda.",
+  "preorderConsentAgree": "Concordar e continuar",
   "preorderConsentDescription": "Os itens em pré-venda são transcritos após o pagamento e entregues em 2–3 dias úteis (horário da Coreia). Como o trabalho começa imediatamente, não é possível cancelar nem reembolsar por desistência. Se a partitura não estiver pronta na data prevista, você pode pedir o reembolso total.",
-  "preorderConsentAgree": "Li as informações acima e concordo.",
-  "preorderConsentRequired": "Aceite o aviso acima para continuar o pagamento.",
   "cashShortBy": "Faltam {{amount}}",
   "cashRemaining": "Créditos após o pagamento",
   "cashPay": {

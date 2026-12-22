@@ -47,9 +47,8 @@
   "creditDebitWallets": "信用卡/金融卡 & 電子錢包",
   "localCardsSupported": "+ 支援當地銀行卡",
   "preorderConsentTitle": "購物車中包含預購商品。",
+  "preorderConsentAgree": "同意並繼續",
   "preorderConsentDescription": "預購商品於付款後開始製作，並在 2–3 個工作天內（韓國時間）交付。由於付款後立即開始製作，因個人因素無法取消或退款。若未能在預計日期前完成，您可以申請全額退款。",
-  "preorderConsentAgree": "我已閱讀並同意以上內容。",
-  "preorderConsentRequired": "請先同意以上說明再付款。",
   "cashShortBy": "還差 {{amount}}",
   "cashRemaining": "付款後儲值金",
   "cashPay": {

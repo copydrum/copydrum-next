@@ -47,9 +47,8 @@
   "creditDebitWallets": "クレジット/デビットカード & ウォレット",
   "localCardsSupported": "+ ローカルカード対応",
   "preorderConsentTitle": "カートに予約注文商品が含まれています。",
+  "preorderConsentAgree": "同意して続ける",
   "preorderConsentDescription": "予約商品はお支払い後に制作を開始し、2〜3営業日以内（韓国時間）にお届けします。すぐに制作を始めるため、お客様都合によるキャンセル・返金はできません。予定日までに完成しない場合は、ご請求により全額返金いたします。",
-  "preorderConsentAgree": "上記の内容を確認し、同意します。",
-  "preorderConsentRequired": "お支払いに進むには、上記の内容に同意してください。",
   "cashShortBy": "あと{{amount}}不足しています",
   "cashRemaining": "お支払い後の残高",
   "cashPay": {

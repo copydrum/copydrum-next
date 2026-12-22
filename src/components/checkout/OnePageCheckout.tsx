@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, type ReactNode } from 'react';
+import { useState, useEffect, useCallback, useRef, type MouseEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency, getSiteCurrency, convertFromKrw } from '@/lib/currency';
 import { supabase } from '@/lib/supabase';
@@ -12,6 +12,7 @@ import PayPalPaymentButton from './PayPalPaymentButton';
 import LemonSqueezyButton from './LemonSqueezyButton';
 import KakaoPayButton from './KakaoPayButton';
 import CashPaymentForm from './CashPaymentForm';
+import PreorderConsentDialog from './PreorderConsentDialog';
 import { ensureCheckoutOrder } from './ensureCheckoutOrder';
 import { openCashChargeModal } from '@/lib/cashChargeModal';
 import { formatRewardPoints, formatWalletAmount } from '@/lib/wallet/display';
@@ -65,9 +66,14 @@ export default function OnePageCheckout({
 }: OnePageCheckoutProps) {
   const { t, i18n } = useTranslation();
   const [processing, setProcessing] = useState(false);
-  const [preorderAgreed, setPreorderAgreed] = useState(false);
   const hasPreorder = items.some((item) => item.sales_type === 'PREORDER');
+  const [preorderAgreed, setPreorderAgreed] = useState(false);
+  const [consentOpen, setConsentOpen] = useState(false);
   const needsPreorderConsent = hasPreorder && !preorderAgreed;
+  // prepareOrder 가 바뀌면 PayPal 버튼이 다시 그려지므로 동의 여부는 ref 로 읽는다
+  const preorderAgreedRef = useRef(false);
+  const preparedOrderIdRef = useRef<string | null>(null);
+  const pendingPayButtonRef = useRef<HTMLButtonElement | null>(null);
   const [showCashForm, setShowCashForm] = useState(openCashPayment);
   const [cashBalance, setCashBalance] = useState(userCash);
   const [chargingShortfall, setChargingShortfall] = useState(false);
@@ -142,9 +148,60 @@ export default function OnePageCheckout({
   const cashNotice =
     openCashPayment && cashBalance >= payableAmount && payableAmount > 0 ? t('checkout.cashPay.chargedReady') : undefined;
 
+  /** 선주문 동의 시각을 주문에 남긴다. 기록에 실패해도 결제는 막지 않는다. */
+  const recordPreorderConsent = useCallback(
+    async (dbOrderId: string) => {
+      try {
+        const response = await fetch(`/api/orders/${dbOrderId}/preorder-consent`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ locale: i18n.language }),
+        });
+        if (!response.ok) console.error('[checkout] 선주문 동의 기록 실패:', response.status);
+      } catch (error) {
+        console.error('[checkout] 선주문 동의 기록 실패:', error);
+      }
+    },
+    [i18n.language],
+  );
+
+  /** 선주문 곡이 있으면 결제 버튼이 눌리기 전에 가로채 확인창을 먼저 띄운다 */
+  const askPreorderConsent = (event: MouseEvent<HTMLElement>) => {
+    if (!needsPreorderConsent) return;
+    const button = (event.target as HTMLElement).closest('button');
+    if (!button || button.disabled) return;
+    event.preventDefault();
+    event.stopPropagation();
+    pendingPayButtonRef.current = button;
+    setConsentOpen(true);
+  };
+
+  const closePreorderConsent = useCallback(() => {
+    pendingPayButtonRef.current = null;
+    setConsentOpen(false);
+  }, []);
+
+  const agreePreorder = () => {
+    preorderAgreedRef.current = true;
+    setPreorderAgreed(true);
+    setConsentOpen(false);
+    // PayPal 은 버튼을 그릴 때 이미 주문을 만들어 두므로 여기서 기록한다
+    if (preparedOrderIdRef.current) void recordPreorderConsent(preparedOrderIdRef.current);
+  };
+
+  // 동의하면 처음에 누른 결제 버튼을 이어서 누른다 (PayPal 은 결제사 버튼이라 고객이 직접 누른다)
+  useEffect(() => {
+    if (!preorderAgreed) return;
+    const button = pendingPayButtonRef.current;
+    pendingPayButtonRef.current = null;
+    button?.click();
+  }, [preorderAgreed]);
+
   /** 결제 직전 주문에 포인트를 적용하고, PG/캐쉬로 결제할 금액을 돌려준다 */
   const prepareOrder = useCallback(
     async (dbOrderId: string): Promise<number> => {
+      preparedOrderIdRef.current = dbOrderId;
+      if (preorderAgreedRef.current) await recordPreorderConsent(dbOrderId);
       // 보유 포인트가 0이어도 생략하지 않는다: 재사용된 주문에 이전 시도의 포인트가 묶여 있으면
       // 주문의 결제 금액과 PG 요청 금액이 달라져 결제 확인이 거부된다.
       const response = await fetch(`/api/orders/${dbOrderId}/points`, {
@@ -162,7 +219,7 @@ export default function OnePageCheckout({
       }
       return Number(result.payable);
     },
-    [pointsToUse, t],
+    [pointsToUse, t, recordPreorderConsent],
   );
 
   const handlePaymentStart = () => {
@@ -409,28 +466,7 @@ export default function OnePageCheckout({
                 )}
               </div>
 
-              {hasPreorder && (
-                <div className="mx-6 mt-6 rounded-xl border-2 border-amber-300 bg-amber-50 p-4">
-                  <p className="text-sm font-bold text-amber-900">{t('checkout.preorderConsentTitle')}</p>
-                  <p className="mt-1.5 break-keep text-xs leading-relaxed text-amber-900/90">{t('checkout.preorderConsentDescription')}</p>
-                  <label className="mt-3 flex cursor-pointer items-start gap-2.5">
-                    <input
-                      type="checkbox"
-                      checked={preorderAgreed}
-                      onChange={(e) => setPreorderAgreed(e.target.checked)}
-                      disabled={processing}
-                      className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-amber-600"
-                    />
-                    <span className="text-sm font-semibold text-gray-900">{t('checkout.preorderConsentAgree')}</span>
-                  </label>
-                </div>
-              )}
-              {needsPreorderConsent && (
-                <p className="mx-6 mt-4 text-center text-sm font-semibold text-amber-800">{t('checkout.preorderConsentRequired')}</p>
-              )}
-
-              {/* 선주문 안내에 동의하기 전에는 결제수단 전체를 잠근다 (inert: 클릭·키보드 모두 막음) */}
-              <div className={`p-6 space-y-5 ${needsPreorderConsent ? 'opacity-40' : ''}`} inert={needsPreorderConsent}>
+              <div className="p-6 space-y-5">
 
                 {/* ━━━ 적립 포인트 사용 (해외: Rewards 를 한 번에 적용) ━━━ */}
                 {!isKoreanCheckout && pointBalance > 0 && (
@@ -493,6 +529,7 @@ export default function OnePageCheckout({
                 {/* ━━━ 포인트로 전액 결제 ━━━ */}
                 {coveredByPoints && (
                   <button
+                    onClickCapture={askPreorderConsent}
                     onClick={handlePayWithPoints}
                     disabled={payingWithPoints}
                     className="w-full py-4 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 shadow-lg hover:shadow-xl"
@@ -523,7 +560,7 @@ export default function OnePageCheckout({
                     </span>
                   </div>
 
-                  <div className={''}>
+                  <div onClickCapture={askPreorderConsent}>
                     <CardPaymentButton
                       orderId={orderId}
                       amount={totalAmount}
@@ -565,6 +602,7 @@ export default function OnePageCheckout({
                       {t('checkout.payWithCardTitle', 'Credit / Debit Card')}
                     </span>
                   </div>
+                  <div onClickCapture={askPreorderConsent}>
                   <LemonSqueezyButton
                     orderId={orderId}
                     amount={totalAmount}
@@ -575,6 +613,7 @@ export default function OnePageCheckout({
                     onProcessing={handlePaymentStart}
                     compact
                   />
+                  </div>
                 </div>
                 )}
 
@@ -604,7 +643,16 @@ export default function OnePageCheckout({
                   </div>
 
                   {/* PayPal SPB 버튼 */}
-                  <div className={''}>
+                  <div className="relative">
+                    {/* PayPal 버튼은 결제사 화면(iframe)이라 클릭을 가로챌 수 없어 동의 전까지 투명 버튼으로 덮는다 */}
+                    {needsPreorderConsent && (
+                      <button
+                        type="button"
+                        aria-label="PayPal"
+                        onClick={() => setConsentOpen(true)}
+                        className="absolute inset-0 z-[200] cursor-pointer"
+                      />
+                    )}
                     <PayPalPaymentButton
                       key={`paypal-${pointsToUse}`}
                       orderId={orderId}
@@ -622,7 +670,7 @@ export default function OnePageCheckout({
 
                 {/* ━━━ 카카오페이 버튼 (한국어 페이지에서만 표시) ━━━ */}
                 {isKoreanCheckout && !coveredByPoints && (
-                <div className={''}>
+                <div onClickCapture={askPreorderConsent}>
                   <KakaoPayButton
                     orderId={orderId}
                     amount={totalAmount}
@@ -669,7 +717,7 @@ export default function OnePageCheckout({
                     </button>
 
                     {showCashForm && (
-                      <div className="mt-3">
+                      <div className="mt-3" onClickCapture={askPreorderConsent}>
                         <CashPaymentForm
                           orderId={orderId}
                           orderTotal={totalAmount}
@@ -738,6 +786,7 @@ export default function OnePageCheckout({
           </div>
         </div>
       </div>
+      {consentOpen && <PreorderConsentDialog onAgree={agreePreorder} onCancel={closePreorderConsent} />}
     </div>
   );
 }

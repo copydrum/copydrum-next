@@ -47,9 +47,8 @@
   "creditDebitWallets": "信用卡/借记卡 & 电子钱包",
   "localCardsSupported": "+ 支持本地银行卡",
   "preorderConsentTitle": "购物车中包含预购商品。",
+  "preorderConsentAgree": "同意并继续",
   "preorderConsentDescription": "预购商品在付款后开始制作，并在 2–3 个工作日内（韩国时间）交付。由于付款后立即开始制作，因个人原因无法取消或退款。如未能在预计日期前完成，您可以申请全额退款。",
-  "preorderConsentAgree": "我已阅读并同意以上内容。",
-  "preorderConsentRequired": "请先同意以上说明再付款。",
   "cashShortBy": "还差 {{amount}}",
   "cashRemaining": "支付后余额",
   "cashPay": {
