@@ -40,6 +40,7 @@ const load = unstable_cache(
         .select(SHEET_FIELDS)
         .eq('is_active', true)
         .in('category_id', latestIds)
+        .or('sales_type.is.null,sales_type.neq.PREORDER') // 최신 악보에는 바로 받을 수 있는 곡만
         .order('created_at', { ascending: false })
         .limit(12),
       supabase

@@ -1116,6 +1116,13 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
     return sheet.price;
   };
 
+  const renderPreorderBadge = (sheet: DrumSheet) =>
+    sheet.sales_type === 'PREORDER' ? (
+      <span className="mb-1 block w-fit rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+        {t('sheetDetail.preorderBadge')}
+      </span>
+    ) : null;
+
   const isSearchMode = Boolean(searchTerm.trim());
   // 정렬 기본값: 검색 결과는 관련도순, 장르·카테고리 목록은 최신순
   const defaultSort = isSearchMode ? 'relevance' : 'newest';
@@ -1180,7 +1187,12 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
         );
         break;
       case 'newest':
-        sorted.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+        // 최신순은 바로 받을 수 있는 곡이 먼저, 선주문 곡은 그 뒤
+        sorted.sort(
+          (a, b) =>
+            Number(a.sales_type === 'PREORDER') - Number(b.sales_type === 'PREORDER') ||
+            new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+        );
         break;
       case 'oldest':
         sorted.sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime());
@@ -1670,6 +1682,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
                     </LocaleLink>
                     <div className="flex flex-1 flex-col p-3 md:p-4">
                       <LocaleLink href={`/drum-sheet/${sheet.slug}`} prefetch={false} className="text-left">
+                        {renderPreorderBadge(sheet)}
                         <h3 className="line-clamp-2 text-sm font-bold leading-snug text-gray-900 group-hover:text-blue-700 md:text-base">{sheet.title}</h3>
                         <p className="mt-0.5 truncate text-xs text-gray-500 md:text-sm">{sheet.artist}</p>
                       </LocaleLink>
@@ -1715,6 +1728,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
                         }}
                       />
                       <span className="min-w-0">
+                        {renderPreorderBadge(sheet)}
                         <span className="line-clamp-2 break-words text-[15px] font-semibold leading-snug text-gray-900">{sheet.title}</span>
                         <span className="block truncate text-xs text-gray-500">{sheet.artist}</span>
                         <span className="mt-0.5 flex items-center gap-2">
@@ -1767,6 +1781,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
                               />
                             </LocaleLink>
                             <div className="min-w-0">
+                              {renderPreorderBadge(sheet)}
                               <LocaleLink href={`/drum-sheet/${sheet.slug}`} prefetch={false}
                                 title={sheet.title}
                                 className="block max-w-full truncate text-left text-[15px] font-semibold text-gray-900 hover:text-blue-700"

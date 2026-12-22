@@ -222,6 +222,7 @@ export async function GET() {
             .from('drum_sheets')
             .select(selectColumns)
             .eq('is_active', true)
+            .or('sales_type.is.null,sales_type.neq.PREORDER')
             .not('slug', 'is', null)
             .neq('slug', '')
             .order('id', { ascending: true })

@@ -5,6 +5,9 @@ import { generateNormalizedKey } from '@/lib/utils/normalizedKey';
 import { generateSheetSlug } from '@/lib/slugify';
 import { searchTrackAndGetCover } from '@/lib/spotify';
 
+/** 곡마다 그림을 내려받아 저장하므로 넉넉히 (화면에서 20곡씩 나눠 보낸다) */
+export const maxDuration = 300;
+
 /**
  * 유튜브 URL에서 영상 ID 추출 (기존 admin 페이지 로직과 동일)
  */
@@ -272,6 +275,14 @@ export async function POST(request: NextRequest) {
     categories?.forEach(cat => {
       categoryMap.set(cat.name.toLowerCase(), cat.id);
     });
+    // 엑셀에 흔히 적는 이름도 사이트 장르로 맞춘다
+    const CATEGORY_ALIASES: Record<string, string> = {
+      pop: '팝', rock: '락', 록: '락', 'k-pop': '가요', kpop: '가요', jazz: '재즈', jpop: 'j-pop', 트로트: '트로트/성인가요',
+    };
+    Object.entries(CATEGORY_ALIASES).forEach(([alias, name]) => {
+      const id = categoryMap.get(name);
+      if (id && !categoryMap.has(alias)) categoryMap.set(alias, id);
+    });
 
     // ============================================================
     // 2단계: 각 항목 처리 (normalized_key 생성, 엑셀 데이터 사용)
@@ -309,14 +320,11 @@ export async function POST(request: NextRequest) {
         }
 
         // 카테고리 ID 찾기
-        let categoryId: string | null = null;
-        if (item.category) {
-          const categoryName = item.category.toString().trim().toLowerCase();
-          categoryId = categoryMap.get(categoryName) || null;
-          
-          if (!categoryId) {
-            console.warn(`[bulk-preorder] ⚠️ 카테고리 "${item.category}"를 찾을 수 없습니다. null로 설정합니다.`);
-          }
+        // 장르가 없는 곡은 목록에 나오지 않으므로 등록하지 않고 알려 준다
+        const categoryId = categoryMap.get(String(item.category ?? '').trim().toLowerCase()) ?? null;
+        if (!categoryId) {
+          errors.push({ item, error: `장르 "${item.category ?? ''}"를 사이트에서 찾을 수 없어 등록하지 않음` });
+          continue;
         }
 
         // 엑셀에서 직접 받아온 album_image_url과 album_name 사용

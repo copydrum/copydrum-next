@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, after } from 'next/server';
 import { calculateExpectedCompletionDate, formatDateToYMD } from '@/utils/businessDays';
-import { sendPreorderNotification } from '@/lib/email/sendPreorderNotification';
+import { notifyAdminOfPreorder } from '@/lib/preorder/notifications.server';
 import { getAuthenticatedUser } from '@/lib/auth/requireUser';
 import { createServiceRoleClient } from '@/lib/supabase/admin';
 import {
@@ -146,52 +146,6 @@ export async function POST(request: NextRequest) {
               paymentDate: paymentConfirmedAt,
             });
 
-            // 선주문 알림 이메일 전송
-            const preorderSheetIds = new Set(
-              sheets.filter((s) => s.sales_type === 'PREORDER').map((s) => s.id)
-            );
-
-            // 주문 아이템에서 선주문 악보 정보 + 제목 조회
-            const { data: preorderOrderItems } = await supabase
-              .from('order_items')
-              .select('drum_sheet_id, sheet_title, price')
-              .eq('order_id', orderId);
-
-            const preorderItems = (preorderOrderItems || [])
-              .filter((item: any) => preorderSheetIds.has(item.drum_sheet_id))
-              .map((item: any) => ({
-                sheetId: item.drum_sheet_id,
-                sheetTitle: item.sheet_title || undefined,
-                price: item.price ?? 0,
-              }));
-
-            if (preorderItems.length > 0) {
-              // 사용자 이메일 조회
-              let userEmail: string | undefined;
-              try {
-                const { data: userProfile } = await supabase
-                  .from('profiles')
-                  .select('email')
-                  .eq('id', userId)
-                  .single();
-                userEmail = userProfile?.email || undefined;
-              } catch {
-                // 무시
-              }
-
-              sendPreorderNotification({
-                orderId,
-                userId,
-                userEmail,
-                totalAmount: serverAmount,
-                paymentMethod: 'points',
-                items: preorderItems,
-                expectedCompletionDate: expectedCompletionDateStr,
-                paymentConfirmedAt,
-              }).catch((err) => {
-                console.error('[Points Payment] 선주문 알림 이메일 전송 중 예외:', err);
-              });
-            }
           }
         } else if (sheetsError) {
           console.warn('[Points Payment] 상품 정보 조회 실패 (예상 완료일 계산 건너뜀):', sheetsError);
@@ -273,6 +227,13 @@ export async function POST(request: NextRequest) {
     } catch (purchaseErr) {
       console.error('[Points Payment] purchases 기록 중 예외:', purchaseErr);
       // 치명적이지 않으므로 결제 성공 응답은 유지
+    }
+
+    if (expectedCompletionDateStr) {
+      after(async () => {
+        const result = await notifyAdminOfPreorder(orderId).catch(() => 'failed');
+        if (result === 'failed') console.error('[Points Payment] 선주문 알림 실패:', orderId);
+      });
     }
 
     return NextResponse.json({

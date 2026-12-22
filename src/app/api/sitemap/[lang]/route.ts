@@ -116,11 +116,16 @@ export async function GET(
     let hasMore = true;
 
     while (hasMore) {
-      const { data: sheets, error } = await supabase
+      let sheetQuery = supabase
         .from('drum_sheets')
         .select('slug, updated_at')
         .eq('is_active', true)
-        .not('slug', 'is', null)
+        .not('slug', 'is', null);
+      // 선주문 곡은 한국어·영어 사이트맵에만 넣는다
+      if (lang !== 'ko' && lang !== 'en') {
+        sheetQuery = sheetQuery.or('sales_type.is.null,sales_type.neq.PREORDER');
+      }
+      const { data: sheets, error } = await sheetQuery
         .order('created_at', { ascending: true })
         .range(offset, offset + BATCH_SIZE - 1);
 

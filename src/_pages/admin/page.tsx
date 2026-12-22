@@ -212,6 +212,14 @@ interface CashChargeRow {
 type CopyrightQuickRangeKey = 'this-month' | 'last-month' | 'last-3-months' | 'this-year';
 type CopyrightRangeState = CopyrightQuickRangeKey | 'custom';
 
+/** 선주문이 들어 있던 주문인지 (제작이 끝나 일반 상품으로 바뀐 뒤에도 참) */
+const isPreorderOrder = (order: {
+  expected_completion_date?: string | null;
+  order_items?: { drum_sheets?: { sales_type?: string | null } | null }[] | null;
+}) =>
+  Boolean(order.expected_completion_date) ||
+  (order.order_items ?? []).some((item) => item.drum_sheets?.sales_type === 'PREORDER');
+
 const formatDateToYMD = (date: Date) => {
   const year = date.getFullYear();
   const month = `${date.getMonth() + 1}`.padStart(2, '0');
@@ -5861,35 +5869,45 @@ const AdminPage: React.FC = () => {
     setPreorderResult(null);
 
     try {
-      const response = await fetch('/api/admin/products/bulk-preorder', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          items: preorderParsedData,
-        }),
-      });
+      // 한 번에 보내면 중간에 끊겼을 때 한 곡도 등록되지 않으므로 20곡씩 나눠 보낸다
+      const CHUNK_SIZE = 20;
+      const total = preorderParsedData.length;
+      const summary = { total, success: 0, skipped: 0 };
+      const problems: string[] = [];
+      let stoppedAt: number | null = null;
 
-      const result = await response.json();
+      for (let start = 0; start < total; start += CHUNK_SIZE) {
+        const chunk = preorderParsedData.slice(start, start + CHUNK_SIZE);
+        try {
+          const response = await fetch('/api/admin/products/bulk-preorder', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ items: chunk }),
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.details || result.error || '대량 등록에 실패했습니다.');
 
-      if (!response.ok) {
-        throw new Error(result.error || '대량 등록에 실패했습니다.');
+          summary.success += Number(result.success) || 0;
+          summary.skipped += Number(result.skipped) || 0;
+          (result.errors ?? []).forEach((entry: any) =>
+            problems.push(`${entry.item?.artist ?? ''} - ${entry.item?.title ?? ''}: ${entry.error}`),
+          );
+          setPreorderResult({ ...summary });
+        } catch (chunkError) {
+          stoppedAt = start;
+          problems.push(chunkError instanceof Error ? chunkError.message : '알 수 없는 오류');
+          break;
+        }
       }
 
-      // skipped 값이 없으면 계산 (폴백 로직)
-      const skippedCount = result.skipped !== undefined 
-        ? result.skipped 
-        : Math.max(0, (result.total || 0) - (result.success || 0));
-
-      setPreorderResult({
-        total: result.total || 0,
-        success: result.success || 0,
-        skipped: skippedCount,
-      });
-
-      // 성공 메시지 표시
-      alert(`총 ${result.total || 0}건 중 ${result.success || 0}건 성공, ${skippedCount}건 중복 건너뜀`);
+      let message = `총 ${total}건 중 ${summary.success}건 등록, ${summary.skipped}건 중복 건너뜀`;
+      if (stoppedAt !== null) {
+        message += `\n\n${stoppedAt + 1}번째 곡부터 멈췄습니다. 같은 파일로 다시 누르면 등록된 곡은 건너뛰고 이어서 등록합니다.`;
+      }
+      if (problems.length > 0) {
+        message += `\n\n확인할 내용:\n${problems.slice(0, 10).join('\n')}${problems.length > 10 ? `\n... 외 ${problems.length - 10}건` : ''}`;
+      }
+      alert(message);
 
       // 악보 목록 새로고침
       await loadSheets();
@@ -5910,8 +5928,8 @@ const AdminPage: React.FC = () => {
       {
         아티스트: 'BTS',
         곡명: 'Butter',
-        가격: 3000,
-        장르: 'POP',
+        가격: 5000,
+        장르: '팝',
         앨범이미지URL: 'https://i.scdn.co/image/...',
         앨범명: 'Butter',
         유튜브링크: 'https://www.youtube.com/watch?v=...',
@@ -5920,8 +5938,8 @@ const AdminPage: React.FC = () => {
       {
         아티스트: 'NewJeans',
         곡명: 'OMG',
-        가격: 3500,
-        장르: 'K-POP',
+        가격: 5000,
+        장르: '가요',
         앨범이미지URL: '',
         앨범명: 'OMG',
         유튜브링크: '',
@@ -6991,9 +7009,8 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
 
     // 선주문 필터: order_items 중 하나라도 sales_type이 'PREORDER'인지 확인
     const orderItems = order.order_items ?? [];
-    const hasPreorderItems = orderItems.some(
-      (item) => item.drum_sheets?.sales_type === 'PREORDER'
-    );
+    // 완료 예정일은 선주문에만 생기고 PDF 를 올린 뒤에도 남으므로, 끝난 선주문도 찾을 수 있다
+    const hasPreorderItems = isPreorderOrder(order);
     const matchesPreorder = preorderFilter === 'all' ? true : preorderFilter === 'preorder' ? hasPreorderItems : !hasPreorderItems;
 
     const createdAt = order.created_at ? new Date(order.created_at) : null;
@@ -11184,9 +11201,7 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
                     </div>
                     {/* 선주문 상품인 경우 예상 완료일 표시 및 수정 */}
                     {(() => {
-                      const hasPreorderItems = selectedOrder.order_items?.some(
-                        (item) => item.drum_sheets?.sales_type === 'PREORDER'
-                      );
+                      const hasPreorderItems = isPreorderOrder(selectedOrder);
                       if (!hasPreorderItems) return null;
 
                       const isEditing = editingExpectedCompletionDate !== null;
@@ -11807,9 +11822,7 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
                   const getOrderTypeBadge = () => {
                     if (isProduct) {
                       // 선주문 상품 포함 여부 확인
-                      const hasPreorderItems = orderItems.some(
-                        (item) => item.drum_sheets?.sales_type === 'PREORDER'
-                      );
+                      const hasPreorderItems = isPreorderOrder(order);
                       
                       if (hasPreorderItems) {
                         return (

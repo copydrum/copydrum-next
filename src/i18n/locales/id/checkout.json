@@ -47,7 +47,9 @@
   "creditDebitWallets": "Kartu Kredit/Debit & Dompet Digital",
   "localCardsSupported": "+ Kartu lokal didukung",
   "preorderConsentTitle": "Keranjang Anda berisi item pra-pesanan.",
-  "preorderConsentDescription": "Item pra-pesanan memulai pekerjaan transkripsi kustom 1:1 segera setelah pembayaran, sehingga pembatalan pesanan dan pengembalian dana karena perubahan pikiran sederhana tidak mungkin dilakukan. Apakah Anda setuju dengan ini?",
+  "preorderConsentDescription": "Produk pre-order mulai ditranskripsi setelah pembayaran dan dikirim dalam 2–3 hari kerja (waktu Korea). Karena pengerjaan langsung dimulai, pembatalan atau pengembalian dana karena berubah pikiran tidak dapat dilakukan. Jika belum selesai pada tanggal yang dijanjikan, Anda dapat meminta pengembalian dana penuh.",
+  "preorderConsentAgree": "Saya sudah membaca dan menyetujui hal di atas.",
+  "preorderConsentRequired": "Setujui pemberitahuan di atas untuk melanjutkan pembayaran.",
   "cashShortBy": "Kurang {{amount}}",
   "cashRemaining": "Saldo setelah pembayaran",
   "cashPay": {

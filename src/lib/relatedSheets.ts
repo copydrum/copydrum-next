@@ -27,6 +27,7 @@ export async function fetchRelatedSheets(
       .select(SELECT)
       .eq('is_active', true)
       .eq(column, value)
+      .or('sales_type.is.null,sales_type.neq.PREORDER')
       .neq('id', currentSheetId)
       .not('slug', 'is', null)
       .order('view_count_total', { ascending: false, nullsFirst: false })

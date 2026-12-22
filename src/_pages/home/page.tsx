@@ -195,6 +195,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
             .select(selectFields)
             .eq('is_active', true)
             .eq('category_id', targetCategoryId)
+            .or('sales_type.is.null,sales_type.neq.PREORDER')
             .order('created_at', { ascending: false })
             .limit(12),
           supabase
@@ -214,7 +215,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
 
         const sheetMap = new Map<string, any>();
         for (const sheet of [...(primaryResult.data || []), ...junctionSheets]) {
-          if (sheet?.id && !sheetMap.has(sheet.id) && allowedCatIds.includes(sheet.category_id)) {
+          if (sheet?.id && sheet.sales_type !== 'PREORDER' && !sheetMap.has(sheet.id) && allowedCatIds.includes(sheet.category_id)) {
             sheetMap.set(sheet.id, sheet);
           }
         }
@@ -229,6 +230,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
           .select(selectFields)
           .eq('is_active', true)
           .in('category_id', allowedCatIds)
+          .or('sales_type.is.null,sales_type.neq.PREORDER')
           .order('created_at', { ascending: false })
           .limit(12);
 

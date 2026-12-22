@@ -65,6 +65,9 @@ export default function OnePageCheckout({
 }: OnePageCheckoutProps) {
   const { t, i18n } = useTranslation();
   const [processing, setProcessing] = useState(false);
+  const [preorderAgreed, setPreorderAgreed] = useState(false);
+  const hasPreorder = items.some((item) => item.sales_type === 'PREORDER');
+  const needsPreorderConsent = hasPreorder && !preorderAgreed;
   const [showCashForm, setShowCashForm] = useState(openCashPayment);
   const [cashBalance, setCashBalance] = useState(userCash);
   const [chargingShortfall, setChargingShortfall] = useState(false);
@@ -406,7 +409,28 @@ export default function OnePageCheckout({
                 )}
               </div>
 
-              <div className="p-6 space-y-5">
+              {hasPreorder && (
+                <div className="mx-6 mt-6 rounded-xl border-2 border-amber-300 bg-amber-50 p-4">
+                  <p className="text-sm font-bold text-amber-900">{t('checkout.preorderConsentTitle')}</p>
+                  <p className="mt-1.5 break-keep text-xs leading-relaxed text-amber-900/90">{t('checkout.preorderConsentDescription')}</p>
+                  <label className="mt-3 flex cursor-pointer items-start gap-2.5">
+                    <input
+                      type="checkbox"
+                      checked={preorderAgreed}
+                      onChange={(e) => setPreorderAgreed(e.target.checked)}
+                      disabled={processing}
+                      className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-amber-600"
+                    />
+                    <span className="text-sm font-semibold text-gray-900">{t('checkout.preorderConsentAgree')}</span>
+                  </label>
+                </div>
+              )}
+              {needsPreorderConsent && (
+                <p className="mx-6 mt-4 text-center text-sm font-semibold text-amber-800">{t('checkout.preorderConsentRequired')}</p>
+              )}
+
+              {/* 선주문 안내에 동의하기 전에는 결제수단 전체를 잠근다 (inert: 클릭·키보드 모두 막음) */}
+              <div className={`p-6 space-y-5 ${needsPreorderConsent ? 'opacity-40' : ''}`} inert={needsPreorderConsent}>
 
                 {/* ━━━ 적립 포인트 사용 (해외: Rewards 를 한 번에 적용) ━━━ */}
                 {!isKoreanCheckout && pointBalance > 0 && (

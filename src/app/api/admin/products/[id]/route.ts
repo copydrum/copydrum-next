@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { denyUnlessAdmin } from '@/lib/auth/requireAdmin';
 import { revalidateDrumSheetPages } from '@/lib/revalidateSheetPage';
+import { notifyPreorderCompleted } from '@/lib/preorder/notifications.server';
 import { tryGenerateNormalizedKey } from '@/lib/utils/normalizedKey';
 
 // ✅ Service Role Key가 있으면 Admin 권한으로 RLS 우회
@@ -130,95 +131,21 @@ export async function PATCH(
     // ============================================================
     // 3단계: 선주문 완료 처리 (PDF가 새로 추가되고 PREORDER였던 경우)
     // ============================================================
+    let message = '상품이 업데이트되었습니다.';
     if (wasPreorder && !hadPdfUrl && newPdfUrl && newPdfUrl.trim()) {
-      console.log(`[product-update] 🎉 선주문 완료 처리 시작: ${productId}`);
-
       try {
-        // 3-1. 해당 상품을 구매한 주문 아이템 찾기
-        // 결제 완료된 주문 중에서 해당 상품을 포함한 주문만 찾기
-        const { data: orderItems, error: orderItemsError } = await supabase
-          .from('order_items')
-          .select(`
-            id,
-            order_id,
-            drum_sheet_id,
-            orders!inner (
-              id,
-              user_id,
-              status,
-              payment_status
-            )
-          `)
-          .eq('drum_sheet_id', productId)
-          .eq('orders.payment_status', 'paid'); // 결제 완료된 주문만
-
-        // 사용자 이메일 조회 (별도 쿼리)
-        let userEmailsMap = new Map<string, string>(); // user_id -> email
-        if (orderItems && orderItems.length > 0) {
-          const userIds = [...new Set(orderItems.map((item: any) => item.orders?.user_id).filter(Boolean))];
-          
-          if (userIds.length > 0) {
-            const { data: profiles, error: profilesError } = await supabase
-              .from('profiles')
-              .select('id, email')
-              .in('id', userIds);
-
-            if (!profilesError && profiles) {
-              profiles.forEach((profile: any) => {
-                if (profile.email) {
-                  userEmailsMap.set(profile.id, profile.email);
-                }
-              });
-            }
-          }
-        }
-
-        if (orderItemsError) {
-          console.error('[product-update] ❌ 주문 아이템 조회 실패:', orderItemsError);
-          // 주문 조회 실패해도 상품 업데이트는 성공했으므로 계속 진행
-        } else if (orderItems && orderItems.length > 0) {
-          // 3-2. 주문 상태를 COMPLETED로 업데이트
-          const orderIds = [...new Set(orderItems.map((item: any) => item.order_id))];
-          
-          const { error: ordersUpdateError } = await supabase
-            .from('orders')
-            .update({ status: 'completed' })
-            .in('id', orderIds);
-
-          if (ordersUpdateError) {
-            console.error('[product-update] ❌ 주문 상태 업데이트 실패:', ordersUpdateError);
-          } else {
-            console.log(`[product-update] ✅ ${orderIds.length}개 주문 상태를 COMPLETED로 업데이트 완료`);
-          }
-
-          // 3-3. 이메일 발송 (백그라운드, 비동기)
-          // 고유한 사용자 이메일 수집
-          const userEmails = new Set<string>();
-          orderItems.forEach((item: any) => {
-            const userId = item.orders?.user_id;
-            if (userId) {
-              const email = userEmailsMap.get(userId);
-              if (email && email.trim()) {
-                userEmails.add(email.trim());
-              }
-            }
-          });
-
-          // 이메일 발송은 백그라운드에서 비동기로 처리 (응답을 블로킹하지 않음)
-          if (userEmails.size > 0) {
-            sendCompletionEmails(
-              Array.from(userEmails),
-              existingProduct.title || '악보',
-              existingProduct.artist || ''
-            ).catch((emailError) => {
-              console.error('[product-update] ❌ 이메일 발송 실패:', emailError);
-              // 이메일 발송 실패는 치명적이지 않으므로 로그만 남김
-            });
-          }
+        const { sent, failed } = await notifyPreorderCompleted({
+          id: productId,
+          title: updatedProduct.title,
+          artist: updatedProduct.artist,
+        });
+        message = `선주문이 완료 처리되었습니다. 고객 ${sent}명에게 완성 메일을 보냈습니다.`;
+        if (failed.length > 0) {
+          message += `\n\n메일을 보내지 못한 고객 (직접 알려 주세요): ${failed.join(', ')}`;
         }
       } catch (fulfillmentError) {
-        console.error('[product-update] ❌ 선주문 완료 처리 중 오류:', fulfillmentError);
-        // 완료 처리 실패해도 상품 업데이트는 성공했으므로 계속 진행
+        console.error('[product-update] ❌ 선주문 완료 알림 중 오류:', fulfillmentError);
+        message = 'PDF는 저장되었지만 고객에게 완성 메일을 보내지 못했습니다. 이 곡을 산 고객에게 직접 알려 주세요.';
       }
     }
 
@@ -229,9 +156,7 @@ export async function PATCH(
     return NextResponse.json({
       success: true,
       data: updatedProduct,
-      message: wasPreorder && !hadPdfUrl && newPdfUrl
-        ? '상품이 업데이트되었고, 선주문 완료 처리가 완료되었습니다.'
-        : '상품이 업데이트되었습니다.',
+      message,
     });
 
   } catch (error) {
@@ -244,62 +169,5 @@ export async function PATCH(
       },
       { status: 500 }
     );
-  }
-}
-
-/**
- * 이메일 발송 함수 (비동기, 백그라운드 처리)
- */
-async function sendCompletionEmails(
-  emails: string[],
-  title: string,
-  artist: string
-): Promise<void> {
-  // Supabase Edge Function을 사용하거나, 직접 이메일 서비스 호출
-  // 여기서는 Supabase Edge Function을 호출하는 방식으로 구현
-  
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-  if (!supabaseUrl || !anonKey) {
-    console.warn('[product-update] ⚠️ Supabase 설정이 없어 이메일 발송을 건너뜁니다.');
-    return;
-  }
-
-  try {
-    // 각 이메일로 발송 (배치 처리)
-    const emailPromises = emails.map(async (email) => {
-      try {
-        // Supabase Edge Function 호출 (또는 직접 이메일 서비스 API 호출)
-        const response = await fetch(`${supabaseUrl}/functions/v1/send-preorder-completion-email`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${anonKey}`,
-          },
-          body: JSON.stringify({
-            email,
-            title,
-            artist,
-          }),
-        });
-
-        if (!response.ok) {
-          const errorText = await response.text();
-          throw new Error(`이메일 발송 실패: ${errorText}`);
-        }
-
-        console.log(`[product-update] ✅ 이메일 발송 완료: ${email}`);
-      } catch (emailError) {
-        console.error(`[product-update] ❌ 이메일 발송 실패 (${email}):`, emailError);
-        // 개별 이메일 실패는 무시하고 계속 진행
-      }
-    });
-
-    await Promise.allSettled(emailPromises);
-    console.log(`[product-update] 📧 이메일 발송 처리 완료: ${emails.length}개`);
-  } catch (error) {
-    console.error('[product-update] ❌ 이메일 발송 함수 오류:', error);
-    throw error;
   }
 }

@@ -12,6 +12,7 @@ import {
   requestSignedDownloadUrl,
   downloadFile,
 } from '@/utils/downloadHelpers';
+import { formatDateToKorean } from '@/utils/businessDays';
 import { generateDefaultThumbnail } from '@/lib/defaultThumbnail';
 import PasswordSettingsCard from '@/components/account/PasswordSettingsCard';
 
@@ -50,6 +51,7 @@ interface OrderItem {
   pdf_url: string | null;
   thumbnail_url: string | null;
   preview_image_url: string | null;
+  is_preorder: boolean;
 }
 
 const METHOD_KEY_MAP: Record<string, string> = {
@@ -271,7 +273,8 @@ export default function PaymentSuccessPage() {
               artist,
               pdf_url,
               thumbnail_url,
-              preview_image_url
+              preview_image_url,
+              sales_type
             )
           `)
           .eq('order_id', orderId);
@@ -285,6 +288,7 @@ export default function PaymentSuccessPage() {
             pdf_url: item.drum_sheets?.pdf_url || null,
             thumbnail_url: item.drum_sheets?.thumbnail_url || null,
             preview_image_url: item.drum_sheets?.preview_image_url || null,
+            is_preorder: item.drum_sheets?.sales_type === 'PREORDER' && !item.drum_sheets?.pdf_url,
           }));
           setOrderItems(formattedItems);
         }
@@ -408,6 +412,7 @@ export default function PaymentSuccessPage() {
 
   // ========== Download helpers ==========
   const downloadableItems = orderItems.filter((item) => !!item.pdf_url);
+  const preorderDate = formatDateToKorean((order as { expected_completion_date?: string | null } | null)?.expected_completion_date);
 
   const downloadSingleItem = async (item: OrderItem) => {
     if (!orderId) return;
@@ -831,6 +836,11 @@ export default function PaymentSuccessPage() {
                         ? t('paymentSuccess.downloading', '다운로드 중...')
                         : t('paymentSuccess.download', '다운로드')}
                     </button>
+                  ) : item.is_preorder ? (
+                    <span className="flex-shrink-0 rounded-lg bg-amber-50 px-2.5 py-2 text-right text-xs font-semibold text-amber-800" suppressHydrationWarning>
+                      {t('mypage.downloads.preorderInProgress')}
+                      {preorderDate && <span className="block">{t('mypage.downloads.expectedCompletionDate', { date: preorderDate })}</span>}
+                    </span>
                   ) : (
                     <span className="text-sm text-gray-500" suppressHydrationWarning>
                       {t('paymentSuccess.preparing', '다운로드 준비 중')}

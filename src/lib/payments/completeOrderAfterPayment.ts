@@ -181,8 +181,8 @@ export const completeOrderAfterPayment = async (
   // 2. 악보 구매 처리 (purchases 테이블에 기록)
   // 선주문 상품의 예상 완료일 계산을 위한 변수
   let expectedCompletionDateStr: string | null = null;
-  // 선주문 알림 이메일을 위한 변수
-  let preorderSheetItems: Array<{ sheetId: string; sheetTitle?: string; price?: number }> = [];
+  // 관리자에게 선주문 알림을 보낼지
+  let hasPreorder = false;
 
   if (isSheetPurchase && orderItems) {
     // 디버깅: order_items 확인
@@ -264,10 +264,8 @@ export const completeOrderAfterPayment = async (
         );
 
         if (preorderSheetsWithoutDeadline.length > 0) {
-          // 현재 시간 + 3일 계산
-          const deadlineDate = new Date();
-          deadlineDate.setDate(deadlineDate.getDate() + 3);
-          const deadlineISO = deadlineDate.toISOString();
+          // 주문의 예상 완료일과 같은 날
+          const deadlineISO = calculateExpectedCompletionDate(paymentConfirmedAt).toISOString();
 
           const sheetIdsToUpdate = preorderSheetsWithoutDeadline.map((sheet) => sheet.id);
 
@@ -315,17 +313,7 @@ export const completeOrderAfterPayment = async (
             preorderSheetCount: sheets.filter((s) => s.sales_type === 'PREORDER').length,
           });
 
-          // 선주문 악보 정보 수집 (이메일 알림용)
-          const preorderSheetIds = new Set(
-            sheets.filter((s) => s.sales_type === 'PREORDER').map((s) => s.id)
-          );
-          preorderSheetItems = orderItems
-            .filter((item: any) => preorderSheetIds.has(item.drum_sheet_id))
-            .map((item: any) => ({
-              sheetId: item.drum_sheet_id,
-              sheetTitle: item.sheet_title || undefined,
-              price: item.price ?? 0,
-            }));
+          hasPreorder = true;
         } else {
           console.log('[completeOrderAfterPayment] ℹ️ 선주문 상품 없음 (예상 완료일 계산 건너뜀)', {
             orderId,
@@ -436,68 +424,23 @@ export const completeOrderAfterPayment = async (
     isSheetPurchase,
   });
 
-  // 5. 선주문 상품이 포함된 경우 관리자에게 이메일 알림 전송
-  if (preorderSheetItems.length > 0) {
-    // 사용자 이메일 조회 (알림에 포함)
-    let userEmail: string | undefined;
-    try {
-      const { data: userProfile } = await supabase
-        .from('profiles')
-        .select('email')
-        .eq('id', order.user_id)
-        .single();
-      userEmail = userProfile?.email || undefined;
-    } catch {
-      // 이메일 조회 실패는 무시
-    }
-
-    // 서버 사이드 API route로 알림 전송 (nodemailer는 서버에서만 실행 가능)
+  // 5. 선주문 상품이 포함된 경우 관리자에게 알림 (내용은 받는 쪽에서 DB 로 확인)
+  // 서버에서는 응답이 나가면 하던 일이 끊기므로 끝까지 기다린다. 실패해도 결제 처리에는 영향이 없다.
+  if (hasPreorder) {
     const notifyUrl =
       typeof window === 'undefined'
         ? `${getSiteUrl()}/api/notifications/preorder`
         : '/api/notifications/preorder';
-    fetch(notifyUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        orderId,
-        orderNumber: (order as any).order_number || undefined,
-        userId: order.user_id,
-        userEmail,
-        totalAmount: order.total_amount ?? 0,
-        paymentMethod: paymentMethod as string,
-        items: preorderSheetItems,
-        expectedCompletionDate: expectedCompletionDateStr,
-        paymentConfirmedAt,
-      }),
-    }).catch((err) => {
-      console.error('[completeOrderAfterPayment] 선주문 알림 API 호출 중 예외:', err);
-    });
+    try {
+      const response = await fetch(notifyUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId }),
+        signal: AbortSignal.timeout(12_000),
+      });
+      if (!response.ok) console.error('[completeOrderAfterPayment] 선주문 알림 실패:', response.status, orderId);
+    } catch (err) {
+      console.error('[completeOrderAfterPayment] 선주문 알림 호출 중 예외:', err);
+    }
   }
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

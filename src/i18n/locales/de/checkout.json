@@ -47,7 +47,9 @@
   "creditDebitWallets": "Kredit-/Debitkarte & Wallets",
   "localCardsSupported": "+ Lokale Karten unterstützt",
   "preorderConsentTitle": "Ihr Warenkorb enthält Vorbestellungsartikel.",
-  "preorderConsentDescription": "Vorbestellungsartikel beginnen die 1:1 maßgeschneiderte Transkription sofort nach Zahlung, daher sind Bestellstornierungen und Rückerstattungen aufgrund einfacher Meinungsänderung nicht möglich. Stimmen Sie dem zu?",
+  "preorderConsentDescription": "Vorbestellte Noten werden nach der Zahlung transkribiert und innerhalb von 2–3 Werktagen (koreanische Zeit) geliefert. Da wir sofort beginnen, ist eine Stornierung oder Erstattung wegen Meinungsänderung nicht möglich. Ist die Transkription zum angegebenen Termin nicht fertig, erhalten Sie auf Anfrage den vollen Betrag zurück.",
+  "preorderConsentAgree": "Ich habe den Hinweis gelesen und stimme zu.",
+  "preorderConsentRequired": "Bitte stimmen Sie dem Hinweis oben zu, um zu bezahlen.",
   "cashShortBy": "Es fehlen noch {{amount}}",
   "cashRemaining": "Guthaben nach der Zahlung",
   "cashPay": {

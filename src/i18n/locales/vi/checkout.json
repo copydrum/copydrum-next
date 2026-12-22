@@ -47,7 +47,9 @@
   "creditDebitWallets": "Thẻ Tín dụng/Ghi nợ & Ví điện tử",
   "localCardsSupported": "+ Hỗ trợ thẻ nội địa",
   "preorderConsentTitle": "Giỏ hàng của bạn chứa các sản phẩm đặt trước.",
-  "preorderConsentDescription": "Các sản phẩm đặt trước bắt đầu công việc phiên âm tùy chỉnh 1:1 ngay sau khi thanh toán, do đó việc hủy đơn hàng và hoàn tiền do đơn giản thay đổi ý định là không thể. Bạn có đồng ý với điều này không?",
+  "preorderConsentDescription": "Sản phẩm đặt trước được soạn sau khi thanh toán và gửi trong 2–3 ngày làm việc (giờ Hàn Quốc). Vì chúng tôi bắt đầu ngay nên không thể hủy hoặc hoàn tiền do đổi ý. Nếu bản nhạc chưa xong vào ngày dự kiến, bạn có thể yêu cầu hoàn tiền toàn bộ.",
+  "preorderConsentAgree": "Tôi đã đọc và đồng ý với nội dung trên.",
+  "preorderConsentRequired": "Vui lòng đồng ý với thông báo trên để tiếp tục thanh toán.",
   "cashShortBy": "Bạn còn thiếu {{amount}}",
   "cashRemaining": "Số dư sau thanh toán",
   "cashPay": {

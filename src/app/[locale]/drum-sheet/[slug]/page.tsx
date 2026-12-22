@@ -110,7 +110,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   // Build alternate language URLs (hreflang 키는 BCP-47 표준: zh-Hans/zh-Hant 등)
   const languageAlternates: Record<string, string> = {};
-  languages.forEach((lang) => {
+  // 선주문 곡은 아직 내용이 적어 한국어·영어만 검색에 올린다. PDF 가 올라오면(INSTANT) 모든 언어로 풀린다.
+  const isPreorder = sheet.sales_type === 'PREORDER';
+  const preorderHidden = isPreorder && locale !== 'ko' && locale !== 'en';
+  languages.filter((lang) => !isPreorder || lang.code === 'ko' || lang.code === 'en').forEach((lang) => {
     const langPath = localeToPath[lang.code] || lang.code.toLowerCase();
     languageAlternates[lang.hreflang] = `${BASE_URL}/${langPath}/drum-sheet/${canonicalSlug}`;
   });
@@ -122,7 +125,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: { absolute: seoStrings.title },
     // 판매 중지(is_active=false) 악보는 페이지는 열어 두되 검색에서 뺀다. 다시 판매하면 자동으로 빠진다.
-    ...(sheet.is_active === false ? { robots: { index: false, follow: true } } : {}),
+    ...(sheet.is_active === false || preorderHidden ? { robots: { index: false, follow: true } } : {}),
     description: seoStrings.description,
     keywords: seoStrings.keywords,
     alternates: {

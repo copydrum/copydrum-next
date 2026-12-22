@@ -25,73 +25,30 @@ export function isWeekend(date: Date | string): boolean {
   return day === 0 || day === 6; // 일요일(0) 또는 토요일(6)
 }
 
+// 평일 공휴일 (한국 시간, YYYY-MM-DD). 해마다 추가한다. 빠져 있으면 그날을 영업일로 센다.
+const KR_HOLIDAYS = new Set([
+  '2026-12-25',
+  '2027-01-01', '2027-02-08', '2027-02-09', '2027-03-01', '2027-05-05', '2027-05-13',
+  '2027-08-16', '2027-09-14', '2027-09-15', '2027-09-16', '2027-10-04', '2027-10-11', '2027-12-27',
+]);
+
+/** 선주문 안내 문구의 "영업일 2~3일" 중 늦은 쪽 */
+export const PREORDER_BUSINESS_DAYS = 3;
+
 /**
- * 선주문 상품의 예상 완료일을 계산
- * 
- * 규칙:
- * - 월~목요일: 17:00 이전 결제 → 다음 날 완성, 17:00 이후 → 다음 날 완성
- * - 금요일: 14:00 이전 결제 → 다음 날 완성, 14:00 이후 → 다음 주 월요일 완성
- * - 토~일요일: 시간 관계없이 모두 다음 주 월요일 완성
- * 
+ * 선주문 상품의 예상 완료일: 결제한 다음 날부터 세어 영업일 3일째 (주말·공휴일 제외)
+ *
  * @param paymentDate - 결제일 (Date 객체 또는 ISO 문자열)
- * @returns 예상 완료일 (Date 객체, 한국 시간 기준)
+ * @returns 예상 완료일 (그날 0시, 한국 시간)
  */
 export function calculateExpectedCompletionDate(
   paymentDate: Date | string
 ): Date {
-  // 결제일을 한국 시간으로 변환
-  const paymentKST = dayjs(paymentDate).tz(KST_TIMEZONE);
-  const hour = paymentKST.hour();
-  const day = paymentKST.day(); // 0=일요일, 1=월요일, ..., 6=토요일
-
-  let completionDate: dayjs.Dayjs;
-
-  if (day === 0 || day === 6) {
-    // 토~일요일: 시간 관계없이 모두 다음 주 월요일 완성
-    completionDate = paymentKST.add(1, 'day'); // 다음 날로 이동
-    // 다음 월요일까지 이동
-    while (completionDate.day() !== 1) {
-      completionDate = completionDate.add(1, 'day');
-    }
-  } else if (day === 5) {
-    // 금요일
-    if (hour < 14) {
-      // 14:00 이전: 다음 날 완성
-      // 다음 날은 토요일이므로, 월요일까지 이동
-      completionDate = paymentKST.add(1, 'day'); // 토요일
-      // 다음 월요일까지 이동
-      while (completionDate.day() !== 1) {
-        completionDate = completionDate.add(1, 'day');
-      }
-    } else {
-      // 14:00 이후: 다음 주 월요일 완성
-      completionDate = paymentKST.add(1, 'day'); // 토요일
-      // 다음 월요일까지 이동
-      while (completionDate.day() !== 1) {
-        completionDate = completionDate.add(1, 'day');
-      }
-    }
-  } else {
-    // 월~목요일: 17:00 이전/이후 모두 다음 날 완성
-    completionDate = paymentKST.add(1, 'day');
-    
-    // 다음 날이 주말이면 월요일로 이동
-    if (completionDate.day() === 0) {
-      // 일요일이면 하루 더 추가해서 월요일로
-      completionDate = completionDate.add(1, 'day');
-    } else if (completionDate.day() === 6) {
-      // 토요일이면 이틀 더 추가해서 월요일로
-      completionDate = completionDate.add(2, 'day');
-    }
-  }
-
-  // 한국 시간으로 설정된 날짜를 Date 객체로 변환
-  // 시간은 00:00:00으로 설정 (날짜만 중요)
-  return completionDate.startOf('day').toDate();
+  return calculateNextBusinessDay(paymentDate, PREORDER_BUSINESS_DAYS);
 }
 
 /**
- * 결제일 기준으로 다음 영업일을 계산 (기존 함수, 호환성 유지)
+ * 결제일 기준으로 다음 영업일을 계산
  * @param paymentDate - 결제일 (Date 객체 또는 ISO 문자열)
  * @param businessDaysToAdd - 추가할 영업일 수 (기본값: 1)
  * @returns 다음 영업일 (Date 객체)
@@ -100,12 +57,6 @@ export function calculateNextBusinessDay(
   paymentDate: Date | string,
   businessDaysToAdd: number = 1
 ): Date {
-  // 새로운 함수를 사용하되, businessDaysToAdd가 1인 경우에만
-  if (businessDaysToAdd === 1) {
-    return calculateExpectedCompletionDate(paymentDate);
-  }
-
-  // 1이 아닌 경우 기존 로직 사용 (하지만 한국 시간 기준으로)
   const kstDate = dayjs(paymentDate).tz(KST_TIMEZONE).startOf('day');
   let currentDate = kstDate;
   let daysAdded = 0;
@@ -113,8 +64,12 @@ export function calculateNextBusinessDay(
   while (daysAdded < businessDaysToAdd) {
     currentDate = currentDate.add(1, 'day');
     
-    // 주말이 아니면 영업일로 카운트
-    if (currentDate.day() !== 0 && currentDate.day() !== 6) {
+    // 주말·공휴일이 아니면 영업일로 카운트
+    if (
+      currentDate.day() !== 0 &&
+      currentDate.day() !== 6 &&
+      !KR_HOLIDAYS.has(currentDate.format('YYYY-MM-DD'))
+    ) {
       daysAdded++;
     }
   }
@@ -123,15 +78,11 @@ export function calculateNextBusinessDay(
 }
 
 /**
- * 날짜를 YYYY-MM-DD 형식의 문자열로 변환
- * @param date - 변환할 날짜
- * @returns YYYY-MM-DD 형식의 문자열
+ * 날짜를 한국 시간 기준 YYYY-MM-DD 로 변환
+ * (서버는 UTC 라서 getDate() 를 쓰면 한국 0시가 전날로 나온다)
  */
 export function formatDateToYMD(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+  return dayjs(date).tz(KST_TIMEZONE).format('YYYY-MM-DD');
 }
 
 /**

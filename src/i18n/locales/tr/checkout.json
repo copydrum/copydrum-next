@@ -47,7 +47,9 @@
   "creditDebitWallets": "Kredi/Banka Kartı & Cüzdanlar",
   "localCardsSupported": "+ Yerel kartlar desteklenir",
   "preorderConsentTitle": "Sepetinizde ön sipariş ürünleri bulunmaktadır.",
-  "preorderConsentDescription": "Ön sipariş ürünleri ödeme sonrası hemen 1:1 özel transkripsiyon çalışmasına başlar, bu nedenle basit fikir değişikliği nedeniyle sipariş iptali ve iade mümkün değildir. Buna katılıyor musunuz?",
+  "preorderConsentDescription": "Ön sipariş ürünleri ödemeden sonra hazırlanır ve 2–3 iş günü içinde (Kore saati) teslim edilir. Çalışma hemen başladığı için fikir değişikliği nedeniyle iptal veya iade yapılamaz. Nota belirtilen tarihe kadar hazır olmazsa tam iade isteyebilirsiniz.",
+  "preorderConsentAgree": "Yukarıdakileri okudum ve kabul ediyorum.",
+  "preorderConsentRequired": "Ödemeye devam etmek için yukarıdaki bildirimi kabul edin.",
   "cashShortBy": "{{amount}} eksik",
   "cashRemaining": "Ödeme sonrası bakiye",
   "cashPay": {
