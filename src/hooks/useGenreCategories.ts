@@ -69,8 +69,8 @@ export function useGenreCategories(enabled = true) {
   return categories;
 }
 
-const GENRE_ORDER_KO = ['가요', '팝', '락', 'CCM', '트로트/성인가요', '재즈', 'J-POP', 'OST', '드럼솔로', '드럼커버'];
-const GENRE_ORDER_GLOBAL = ['팝', '락', '가요', '재즈', 'J-POP', 'OST', 'CCM', '트로트/성인가요', '드럼솔로', '드럼커버'];
+const GENRE_ORDER_KO = ['가요', '팝', '락', 'CCM', '트로트/성인가요', '재즈', 'J-POP', 'C-POP', 'OST', '드럼솔로', '드럼커버'];
+const GENRE_ORDER_GLOBAL = ['팝', '락', '가요', '재즈', 'J-POP', 'C-POP', 'OST', 'CCM', '트로트/성인가요', '드럼솔로', '드럼커버'];
 
 /** 한국어는 가요 우선, 나머지 언어는 팝 우선 순서 */
 export const getGenreOrder = (language: string) => (language === 'ko' ? GENRE_ORDER_KO : GENRE_ORDER_GLOBAL);

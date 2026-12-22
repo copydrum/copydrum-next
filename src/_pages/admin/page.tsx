@@ -5985,6 +5985,8 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
         'ost': 'OST',
         'jpop': 'J-POP',
         'j-pop': 'J-POP',
+        'cpop': 'C-POP',
+        'c-pop': 'C-POP',
         'drum lesson': '드럼레슨',
         'drumlesson': '드럼레슨',
         'drum cover': '드럼커버',
@@ -14278,7 +14280,7 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
   const renderPopularityManagement = () => {
 
     // 장르 목록 가져오기
-    const genreOrder = ['가요', '팝', '락', 'CCM', '트로트/성인가요', '재즈', 'J-POP', 'OST', '드럼솔로', '드럼커버'];
+    const genreOrder = ['가요', '팝', '락', 'CCM', '트로트/성인가요', '재즈', 'J-POP', 'C-POP', 'OST', '드럼솔로', '드럼커버'];
     const excludedCategories = ['필인', '리듬패턴', '기초/입문', '드럼테크닉', '루디먼트', '드럼레슨'];
     const sortedCategories = categories.length > 0 
       ? [...categories]

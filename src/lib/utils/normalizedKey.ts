@@ -43,7 +43,7 @@ export function generateNormalizedKey(artist: string, title: string): string {
     .replace(/\([^)]*\)/g, '') // 괄호와 그 내용 제거
     .replace(/\[[^\]]*\]/g, '') // 대괄호와 그 내용 제거
     .replace(/\s+/g, '') // 모든 공백 제거
-    .replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/g, ''); // 한글, 영문, 숫자만 유지
+    .replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ一-鿿㐀-䶿々ぁ-ゖァ-ヺー]/g, ''); // 한글, 영문, 숫자, 한자, 가나 유지 (한자를 빼면 중국 곡이 모두 같은 곡이 된다)
 
   return normalized;
 }
@@ -66,5 +66,5 @@ export function validateNormalizedKey(key: string): boolean {
     return false;
   }
   // 한글, 영문자, 숫자만 포함되어야 함
-  return /^[a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]+$/.test(key);
+  return /^[a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ一-鿿㐀-䶿々ぁ-ゖァ-ヺー]+$/.test(key);
 }

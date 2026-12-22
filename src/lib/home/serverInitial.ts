@@ -2,7 +2,7 @@ import { unstable_cache } from 'next/cache';
 import { createPublicServerClient } from '@/lib/supabase/publicServer';
 
 // 홈 화면(src/_pages/home/page.tsx)과 같은 장르 순서·규칙을 쓴다. 한쪽을 바꾸면 같이 바꾼다.
-const GENRE_ORDER = ['가요', '팝', '락', 'CCM', '트로트/성인가요', '재즈', 'J-POP', 'OST', '드럼솔로', '드럼커버'];
+const GENRE_ORDER = ['가요', '팝', '락', 'CCM', '트로트/성인가요', '재즈', 'J-POP', 'C-POP', 'OST', '드럼솔로', '드럼커버'];
 const EXCLUDED = ['드럼레슨', '악보집', '루디먼트', '드럼테크닉', '기초/입문', '리듬패턴', '필인'];
 const LATEST_GENRES = ['가요', '팝', '락', '재즈', 'J-POP', 'OST'];
 const POPULAR_GENRES = ['가요', '팝', '락'];

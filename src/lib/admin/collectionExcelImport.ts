@@ -30,7 +30,7 @@ function normalizeLoose(value: string): string {
     .replace(/\([^)]*\)/g, '')
     .replace(/\[[^\]]*\]/g, '')
     .replace(/\s+/g, '')
-    .replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/g, '');
+    .replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ一-鿿㐀-䶿々ぁ-ゖァ-ヺー]/g, '');
 }
 
 function pickCell(row: Record<string, unknown>, keys: string[]): string {

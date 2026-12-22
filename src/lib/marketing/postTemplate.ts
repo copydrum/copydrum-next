@@ -259,6 +259,7 @@ const GENRE_EN: Record<string, string> = {
   '트로트/성인가요': 'Trot',
   '재즈': 'Jazz',
   'J-POP': 'J-Pop',
+  'C-POP': 'C-Pop',
   'OST': 'OST',
   '드럼솔로': 'Drum Solo',
   '드럼커버': 'Drum Cover',

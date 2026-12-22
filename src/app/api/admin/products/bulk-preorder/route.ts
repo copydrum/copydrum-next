@@ -284,7 +284,7 @@ export async function POST(request: NextRequest) {
     });
     // 엑셀에 흔히 적는 이름도 사이트 장르로 맞춘다
     const CATEGORY_ALIASES: Record<string, string> = {
-      pop: '팝', rock: '락', 록: '락', 'k-pop': '가요', kpop: '가요', jazz: '재즈', jpop: 'j-pop', 트로트: '트로트/성인가요',
+      pop: '팝', rock: '락', 록: '락', 'k-pop': '가요', kpop: '가요', jazz: '재즈', jpop: 'j-pop', cpop: 'c-pop', 트로트: '트로트/성인가요',
     };
     Object.entries(CATEGORY_ALIASES).forEach(([alias, name]) => {
       const id = categoryMap.get(name);

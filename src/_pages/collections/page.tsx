@@ -97,7 +97,7 @@ export default function CollectionsPageClient() {
       );
       
       // 모음집 카테고리 순서 정의
-      const collectionCategoryOrder = ['팝', '가요', '락', 'J-POP', '재즈', '드럼솔로', '드럼커버', 'OST', '트로트/성인가요'];
+      const collectionCategoryOrder = ['팝', '가요', '락', 'J-POP', 'C-POP', '재즈', '드럼솔로', '드럼커버', 'OST', '트로트/성인가요'];
       const sortedCategories = [...filteredCategories].sort((a, b) => {
         const indexA = collectionCategoryOrder.indexOf(a.name);
         const indexB = collectionCategoryOrder.indexOf(b.name);

@@ -311,7 +311,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
       if (error) throw error;
 
       // Genre order matching category page
-      const genreOrder = ['가요', '팝', '락', 'CCM', '트로트/성인가요', '재즈', 'J-POP', 'OST', '드럼솔로', '드럼커버'];
+      const genreOrder = ['가요', '팝', '락', 'CCM', '트로트/성인가요', '재즈', 'J-POP', 'C-POP', 'OST', '드럼솔로', '드럼커버'];
 
       // Filter out drum lesson category and non-genre categories
       const excludedCategories = ['드럼레슨', '악보집', '루디먼트', '드럼테크닉', '기초/입문', '리듬패턴', '필인'];

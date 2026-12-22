@@ -194,10 +194,10 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
   const currency = getSiteCurrency(hostname, i18n.language);
 
   // 장르 목록 (순서대로) - 한글 원본 (한글 사이트용)
-  const genreListKo = ['가요', '팝', '락', 'CCM', '트로트/성인가요', '재즈', 'J-POP', 'OST', '드럼솔로', '드럼커버'];
+  const genreListKo = ['가요', '팝', '락', 'CCM', '트로트/성인가요', '재즈', 'J-POP', 'C-POP', 'OST', '드럼솔로', '드럼커버'];
 
   // 영문 사이트용 장르 순서 (기준 순서)
-  const genreListEn = ['팝', '락', '가요', '재즈', 'J-POP', 'OST', 'CCM', '트로트/성인가요', '드럼솔로', '드럼커버'];
+  const genreListEn = ['팝', '락', '가요', '재즈', 'J-POP', 'C-POP', 'OST', 'CCM', '트로트/성인가요', '드럼솔로', '드럼커버'];
 
   // 현재 언어에 맞는 장르 목록 가져오기
   // 한국어(ko)는 genreListKo, 영어(en)는 genreListEn, 나머지 모든 언어는 genreListEn(영어 순서) 사용
@@ -517,7 +517,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
             .replace(/\([^)]*\)/g, '')
             .replace(/\[[^\]]*\]/g, '')
             .replace(/\s+/g, '')
-            .replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/g, '');
+            .replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ一-鿿㐀-䶿々ぁ-ゖァ-ヺー]/g, '');
 
         const runSearch = async (searchWords: string[]): Promise<any[] | null> => {
         const coreQuery = searchWords.join(' ');

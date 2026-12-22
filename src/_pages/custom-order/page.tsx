@@ -27,7 +27,7 @@ const normalizeKey = (value: string) =>
     .replace(/\([^)]*\)/g, '')
     .replace(/\[[^\]]*\]/g, '')
     .replace(/\s+/g, '')
-    .replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/g, '');
+    .replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ一-鿿㐀-䶿々ぁ-ゖァ-ヺー]/g, '');
 
 /** youtu.be/... 처럼 프로토콜 없이 붙여 넣어도 접수되게 한다 */
 const normalizeUrl = (value: string) => {
