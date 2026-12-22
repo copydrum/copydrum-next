@@ -146,7 +146,9 @@ async function downloadAndUploadThumbnail(
     const buf = await resp.arrayBuffer();
     if (buf.byteLength === 0 || buf.byteLength > THUMBNAIL_MAX_FILE_SIZE) return null;
     const { mime, ext } = getThumbnailContentType(ct, imageUrl);
-    const filePath = `thumbnails/thumb_${identifier}_${Date.now()}.${ext}`;
+    // 저장소는 한글이 든 파일 이름을 받지 않는다 (곡 주소에는 한글이 들어간다)
+    const safeName = identifier.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60);
+    const filePath = `thumbnails/thumb_${safeName}_${crypto.randomUUID()}.${ext}`;
     const { error } = await supabase.storage.from('drum-sheets').upload(filePath, buf, { contentType: mime, upsert: true });
     if (error) { console.error('[bulk-preorder] thumbnail upload error:', error.message); return null; }
     const { data } = supabase.storage.from('drum-sheets').getPublicUrl(filePath);
