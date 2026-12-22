@@ -94,7 +94,5 @@
   "addedToCart": "Adicionado ao carrinho com sucesso!",
   "viewDetails": "Ver Detalhes",
   "customOrderCta": "Não encontrou a música que procura?",
-  "customOrderCtaButton": "Solicitar transcrição personalizada",
-  "saleTypeAll": "Tudo",
-  "saleTypeInstant": "Download imediato"
+  "customOrderCtaButton": "Solicitar transcrição personalizada"
 }

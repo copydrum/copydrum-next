@@ -141,7 +141,6 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
   const [latestSheets, setLatestSheets] = useState<DrumSheet[]>(initialData?.latestSheets ?? []);
   const [latestGenreTab, setLatestGenreTab] = useState<string>(initialData ? 'all' : '');
   const [youtubeLatestSheets, setYoutubeLatestSheets] = useState<DrumSheet[]>([]);
-  const madeSheets: DrumSheet[] = initialData?.madeSheets ?? [];
   const [popularSheets, setPopularSheets] = useState<DrumSheet[]>(initialData?.popularSheets ?? []);
   const [categories, setCategories] = useState<Category[]>(initialData?.categories ?? []);
   const [selectedGenre, setSelectedGenre] = useState<string>(initialData?.popularGenreId ?? '');
@@ -195,7 +194,6 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
             .select(selectFields)
             .eq('is_active', true)
             .eq('category_id', targetCategoryId)
-            .or('sales_type.is.null,sales_type.neq.PREORDER')
             .order('created_at', { ascending: false })
             .limit(12),
           supabase
@@ -215,7 +213,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
 
         const sheetMap = new Map<string, any>();
         for (const sheet of [...(primaryResult.data || []), ...junctionSheets]) {
-          if (sheet?.id && sheet.sales_type !== 'PREORDER' && !sheetMap.has(sheet.id) && allowedCatIds.includes(sheet.category_id)) {
+          if (sheet?.id && !sheetMap.has(sheet.id) && allowedCatIds.includes(sheet.category_id)) {
             sheetMap.set(sheet.id, sheet);
           }
         }
@@ -230,7 +228,6 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
           .select(selectFields)
           .eq('is_active', true)
           .in('category_id', allowedCatIds)
-          .or('sales_type.is.null,sales_type.neq.PREORDER')
           .order('created_at', { ascending: false })
           .limit(12);
 
@@ -1093,112 +1090,6 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
             </div>
           </div>
         </section>
-
-        {/* 구매 후 제작하는 악보 */}
-        {madeSheets.length > 0 && (
-        <section className="pb-8 md:pb-14">
-          <div className="max-w-7xl mx-auto">
-            <h3 className="break-keep text-2xl font-bold text-gray-900 md:text-3xl">{t('home.madeAfterPurchaseTitle')}</h3>
-            <p className="mb-4 mt-1 break-keep text-sm text-gray-600 md:mb-6 md:text-base">{t('home.madeAfterPurchaseSubtitle')}</p>
-            <div className="md:hidden">
-              <div className="grid grid-cols-2 gap-3">
-                {madeSheets.slice(0, 6).map((sheet) => {
-                  const isFavorite = favoriteIds.has(sheet.id);
-                  const isFavoriteLoading = favoriteLoadingIds.has(sheet.id);
-                  return (
-                    <div
-                      key={sheet.id}
-                      className="relative flex cursor-pointer flex-col"
-                    >
-                        <SheetCardLink sheet={sheet} />
-                      <div className="relative aspect-square overflow-hidden rounded-2xl">
-                        <img
-                          src={getThumbnailUrl(sheet)}
-                          alt={sheet.title}
-                          className="h-full w-full object-cover transition-transform duration-300"
-                          onError={(e) => {
-                            const img = e.target as HTMLImageElement;
-                            img.src = generateDefaultThumbnail(400, 400);
-                          }}
-                        />
-                        <button
-                          type="button"
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            handleToggleFavorite(sheet.id);
-                          }}
-                          disabled={isFavoriteLoading}
-                          className={`absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-sm transition-colors ${isFavorite
-                            ? 'border-red-200 bg-red-50/90 text-red-500'
-                            : 'border-white/60 bg-black/30 text-white'
-                            } ${isFavoriteLoading ? 'opacity-60 cursor-not-allowed' : ''}`}
-                          aria-label={isFavorite ? t('home.unfavorite') : t('home.favorite')}
-                        >
-                          <i className={`ri-heart-${isFavorite ? 'fill' : 'line'} text-base`} />
-                        </button>
-                      </div>
-                      <MobileSheetCardInfo sheet={sheet} event={eventSales.getActiveEvent(sheet.id)} />
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="hidden md:block">
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                {madeSheets.map((sheet) => {
-                  const isFavorite = favoriteIds.has(sheet.id);
-                  const isFavoriteLoading = favoriteLoadingIds.has(sheet.id);
-                  return (
-                    <div
-                      key={sheet.id}
-                      className="relative aspect-square cursor-pointer group overflow-hidden rounded-lg"
-                    >
-                        <SheetCardLink sheet={sheet} />
-                      <img
-                        src={getThumbnailUrl(sheet)}
-                        alt={sheet.title}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        onError={(e) => {
-                          const img = e.target as HTMLImageElement;
-                          img.src = generateDefaultThumbnail(400, 400);
-                        }}
-                      />
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          handleToggleFavorite(sheet.id);
-                        }}
-                        disabled={isFavoriteLoading}
-                        className={`absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-sm transition-colors ${isFavorite
-                          ? 'border-red-200 bg-red-50/90 text-red-500'
-                          : 'border-white/60 bg-black/30 text-white hover:border-red-200 hover:text-red-500 hover:bg-red-50/80'
-                          } ${isFavoriteLoading ? 'opacity-60 cursor-not-allowed' : ''}`}
-                        aria-label={isFavorite ? t('home.unfavorite') : t('home.favorite')}
-                      >
-                        <i className={`ri-heart-${isFavorite ? 'fill' : 'line'} text-lg`} />
-                      </button>
-                      <div className="absolute bottom-0 left-0 right-0 bg-black/70 px-3 py-3 text-center">
-                        <h4 className="text-white font-bold text-sm mb-1 line-clamp-1">{sheet.title}</h4>
-                        <p className="text-white text-xs line-clamp-1">{sheet.artist}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="mt-4 flex justify-center md:mt-6">
-              <button
-                type="button"
-                onClick={() => router.push(`/categories?category=${encodeURIComponent(initialData?.madeCategoryParam ?? '')}&type=made`)}
-                className="inline-flex items-center justify-center rounded-full bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
-              >
-                {t('home.showMore')}
-              </button>
-            </div>
-          </div>
-        </section>
-        )}
 
         {/* Popular Sheets */}
         <section className="py-12 md:py-16 bg-gray-50 rounded-3xl md:rounded-none -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">

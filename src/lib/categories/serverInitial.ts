@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import type { CategoriesInitialData } from '@/_pages/categories/page';
-import { fetchGenreSheets, parseSaleType } from './genreSheets';
+import { fetchGenreSheets } from './genreSheets';
 
 const FIRST_GENRE_KO = '가요';
 const FIRST_GENRE_OTHER = '팝';
@@ -12,11 +12,9 @@ const FIRST_GENRE_OTHER = '팝';
  */
 export async function loadCategoriesInitialData(
   locale: string,
-  params: { category?: string; search?: string; artist?: string; album?: string; type?: string },
+  params: { category?: string; search?: string; artist?: string; album?: string },
 ): Promise<CategoriesInitialData | null> {
   if (params.search?.trim() || params.artist || params.album) return null;
-  // 구매 후 제작 목록은 천 곡이 넘기도 해서 첫 HTML 에 싣지 않고 브라우저에서 읽는다
-  if (parseSaleType(params.type) === 'made') return null;
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!supabaseUrl || !supabaseKey) return null;
@@ -35,9 +33,9 @@ export async function loadCategoriesInitialData(
     if (!category) return null;
     const categoryParam = params.category || category.slug || category.id;
 
-    const { sheets, hasMade } = await fetchGenreSheets(supabase, category.id);
+    const sheets = await fetchGenreSheets(supabase, category.id);
 
-    return { categories, sheets, categoryParam, hasMade };
+    return { categories, sheets, categoryParam };
   } catch {
     return null;
   }
