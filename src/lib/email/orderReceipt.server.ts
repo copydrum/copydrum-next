@@ -39,7 +39,9 @@ export async function composeOrderReceipt(order: ReceiptOrder) {
   const locales = mailLocales(order);
   const list = (sheets: MailSheet[]) => `<ul>${sheets.map((sheet) => `<li><b>${songHtml(sheet)}</b></li>`).join('')}</ul>`;
   const attached = attachments.length > 0;
-  const dueDate = order.expected_completion_date ? new Date(`${order.expected_completion_date}T00:00:00Z`) : null;
+  // DB 에서는 '2026-12-28T00:00:00+00:00' 처럼 시각까지 붙어 오므로 날짜 부분만 쓴다. 읽을 수 없으면 날짜 없는 안내로 보낸다.
+  const parsedDueDate = new Date(`${String(order.expected_completion_date ?? '').slice(0, 10)}T00:00:00Z`);
+  const dueDate = Number.isNaN(parsedDueDate.getTime()) ? null : parsedDueDate;
 
   const body = composeBody(locales, (text, locale) => {
     const { receipt } = text;

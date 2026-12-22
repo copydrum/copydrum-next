@@ -50,7 +50,7 @@ export async function notifyAdminOfPreorder(orderId: string): Promise<'sent' | '
       `<ul>${items
         .map((item, i) => `<li><b>${escapeHtml(names[i])}</b> · ${Number(item.price ?? 0).toLocaleString('ko-KR')}원</li>`)
         .join('')}</ul>
-       <p>완료 예정일: <b>${escapeHtml(order.expected_completion_date ?? '-')}</b><br/>
+       <p>완료 예정일: <b>${escapeHtml(order.expected_completion_date?.slice(0, 10) ?? '-')}</b><br/>
        주문번호: ${escapeHtml(order.order_number ?? order.id)}<br/>
        고객: ${escapeHtml(profile?.email ?? '-')}<br/>
        결제: ${escapeHtml(order.payment_method ?? '-')} · ${Number(order.total_amount ?? 0).toLocaleString('ko-KR')}원 · ${escapeHtml(paidAt)}</p>

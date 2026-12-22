@@ -12,7 +12,7 @@ import {
   requestSignedDownloadUrl,
   downloadFile,
 } from '@/utils/downloadHelpers';
-import { formatDateToKorean } from '@/utils/businessDays';
+import { formatDueDate } from '@/utils/businessDays';
 import { generateDefaultThumbnail } from '@/lib/defaultThumbnail';
 import PasswordSettingsCard from '@/components/account/PasswordSettingsCard';
 
@@ -412,7 +412,7 @@ export default function PaymentSuccessPage() {
 
   // ========== Download helpers ==========
   const downloadableItems = orderItems.filter((item) => !!item.pdf_url);
-  const preorderDate = formatDateToKorean((order as { expected_completion_date?: string | null } | null)?.expected_completion_date);
+  const preorderDate = formatDueDate((order as { expected_completion_date?: string | null } | null)?.expected_completion_date);
 
   const downloadSingleItem = async (item: OrderItem) => {
     if (!orderId) return;

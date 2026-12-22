@@ -100,6 +100,14 @@ export function formatDateToYMD(date: Date): string {
 }
 
 /**
+ * 완료 예정일 표시. DB 에는 UTC 자정('2026-12-28T00:00:00+00:00')으로 들어 있어, 그대로 바꾸면
+ * 미국처럼 UTC 보다 늦은 곳에서 하루 전으로 보인다. 시각을 떼고 날짜만 쓴다.
+ */
+export function formatDueDate(date: string | null | undefined): string {
+  return date ? formatDateToKorean(`${date.slice(0, 10)}T00:00:00`) : '';
+}
+
+/**
  * 날짜를 YYYY. M. D 형식의 문자열로 변환 (한국어 형식)
  * @param date - 변환할 날짜 (Date 객체, ISO 문자열, 또는 null/undefined)
  * @returns YYYY. M. D 형식의 문자열, null이면 빈 문자열 반환

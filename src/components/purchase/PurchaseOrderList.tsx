@@ -9,7 +9,7 @@ import LocaleLink from '@/components/common/LocaleLink';
 import { generateDefaultThumbnail } from '@/lib/defaultThumbnail';
 import { getSiteCurrency, convertFromKrw, formatCurrency } from '@/lib/currency';
 import { formatWalletAmount } from '@/lib/wallet/display';
-import { formatDateToKorean } from '@/utils/businessDays';
+import { formatDueDate } from '@/utils/businessDays';
 import { buildDownloadKey, downloadFile, getDownloadFileName, requestSignedDownloadUrl } from '@/utils/downloadHelpers';
 import {
   isAwaitingDeposit,
@@ -90,7 +90,7 @@ export default function PurchaseOrderList({ user, title }: PurchaseOrderListProp
 
   const getPreorderLabel = (order: PurchaseOrder, item: PurchaseOrderItem) => {
     if (order.expected_completion_date) {
-      const date = formatDateToKorean(order.expected_completion_date);
+      const date = formatDueDate(order.expected_completion_date);
       if (date) return t('mypage.downloads.expectedCompletionDate', { date });
     }
     const deadline = item.drum_sheets?.preorder_deadline;
