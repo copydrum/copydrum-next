@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { validateOrderPricing } from '@/lib/pricing/validateOrderPricing';
 import { getAuthenticatedUser } from '@/lib/auth/requireUser';
+import { siteLocaleMetadata } from '@/lib/email/siteLocale';
 import { releaseOrderPoints } from '@/lib/points/server';
 import { getPortOnePaymentSnapshot, type PortOnePaymentSnapshot } from '@/lib/payments/portoneStatus';
 
@@ -30,6 +31,7 @@ interface PendingOrderRow {
   transaction_id: string | null;
   payment_method: string | null;
   points_used: number | null;
+  metadata: Record<string, unknown> | null;
   order_items: { drum_sheet_id: string | null }[] | null;
 }
 
@@ -48,7 +50,7 @@ async function fetchUserPendingOrders(
   const amountFilter = Number.isFinite(amount) ? `total_amount.eq.${amount},` : '';
   const { data, error } = await supabase
     .from('orders')
-    .select('id, order_number, total_amount, transaction_id, payment_method, points_used, order_items ( drum_sheet_id )')
+    .select('id, order_number, total_amount, transaction_id, payment_method, points_used, metadata, order_items ( drum_sheet_id )')
     .eq('user_id', userId)
     .eq('status', 'pending')
     .or(`${amountFilter}points_used.gt.0`)
@@ -184,6 +186,7 @@ export async function POST(request: NextRequest) {
         .update({
           updated_at: new Date().toISOString(),
           payment_method: paymentMethod || null, // 결제수단이 바뀔 수 있으므로 갱신
+          metadata: { ...(existingOrder.metadata ?? {}), ...siteLocaleMetadata(request) },
         })
         .eq('id', existingOrder.id);
 
@@ -345,6 +348,7 @@ export async function POST(request: NextRequest) {
           metadata: {
             type: 'sheet_purchase',
             description,
+            ...siteLocaleMetadata(request),
           },
         })
         .select()

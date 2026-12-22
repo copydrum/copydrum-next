@@ -4,6 +4,7 @@ import { createServiceRoleClient } from '@/lib/supabase/admin';
 import { validateOrderPricing } from '@/lib/pricing/validateOrderPricing';
 import { generateOrderNumber } from '@/lib/payments/orderUtils';
 import { completeOrderAfterPayment } from '@/lib/payments/completeOrderAfterPayment';
+import { siteLocaleMetadata } from '@/lib/email/siteLocale';
 import {
   applyCash,
   getCashBalance,
@@ -68,7 +69,7 @@ export async function POST(request: NextRequest) {
       payment_status: 'pending',
       payment_method: 'cash',
       order_type: 'product',
-      metadata: { type: 'sheet_purchase', description },
+      metadata: { type: 'sheet_purchase', description, ...siteLocaleMetadata(request) },
     })
     .select('id')
     .single();

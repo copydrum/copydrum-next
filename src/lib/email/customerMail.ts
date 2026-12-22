@@ -1,3 +1,4 @@
+import { CUSTOMER_MAIL_TEXT, isMailLocale, type CustomerMailText, type MailLocale } from './customerMailText';
 import { escapeHtml } from './sendSystemEmail';
 
 /** 고객·관리자 메일이 함께 쓰는 틀과 언어·첨부 규칙 */
@@ -6,24 +7,37 @@ export const SITE = 'https://www.copydrum.com';
 const KOREAN_METHODS = ['card', 'kakaopay', 'inicis', 'bank_transfer', 'virtual_account'];
 const OVERSEAS_METHODS = ['paypal', 'lemonsqueezy', 'lemon_squeezy', 'dodo'];
 
-export type MailLanguage = 'ko' | 'en' | 'both';
-
-/** 결제수단으로 고객 언어를 정한다. 캐쉬·포인트 결제는 알 수 없어 두 언어를 함께 보낸다. */
-export function mailLanguage(paymentMethod: string | null | undefined): MailLanguage {
-  const method = String(paymentMethod ?? '').toLowerCase();
-  if (KOREAN_METHODS.includes(method)) return 'ko';
-  if (OVERSEAS_METHODS.includes(method)) return 'en';
-  return 'both';
+/**
+ * 고객에게 보낼 메일 언어. 주문할 때 보던 사이트 언어(metadata.site_locale)를 쓰고,
+ * 그 기록이 없는 주문만 결제수단으로 짐작한다. 짐작할 수 없으면 한국어와 영어를 함께 보낸다.
+ */
+export function mailLocales(order: { payment_method?: string | null; metadata?: unknown }): MailLocale[] {
+  const siteLocale = (order.metadata as { site_locale?: unknown } | null)?.site_locale;
+  if (isMailLocale(siteLocale)) return [siteLocale];
+  const method = String(order.payment_method ?? '').toLowerCase();
+  if (KOREAN_METHODS.includes(method)) return ['ko'];
+  if (OVERSEAS_METHODS.includes(method)) return ['en'];
+  return ['ko', 'en'];
 }
+
+/** 언어마다 본문을 만들어 이어 붙인다 (보통 한 언어) */
+export const composeBody = (locales: MailLocale[], render: (text: CustomerMailText, locale: MailLocale) => string) =>
+  locales
+    .map((locale) => render(CUSTOMER_MAIL_TEXT[locale], locale))
+    .join('<hr style="border:0;border-top:1px solid #e5e7eb;margin:28px 0;"/>');
+
+export const mailText = (locale: MailLocale): CustomerMailText => CUSTOMER_MAIL_TEXT[locale];
+
+export const fill = (template: string, values: Record<string, string | number>) =>
+  template.replace(/\{(\w+)\}/g, (match, key) => (key in values ? String(values[key]) : match));
+
+export const purchasesUrl = (locale: MailLocale) => `${SITE}/${locale.toLowerCase()}/purchases`;
 
 export const layout = (heading: string, body: string) =>
   `<div style="font-family:Arial,'Malgun Gothic',sans-serif;max-width:560px;margin:0 auto;color:#1f2937;line-height:1.7;font-size:14px;"><h2 style="color:#111827;font-size:18px;">${heading}</h2>${body}</div>`;
 
 export const button = (href: string, label: string) =>
   `<p style="margin:24px 0;"><a href="${href}" style="background:#2563eb;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:bold;display:inline-block;">${label}</a></p>`;
-
-export const pickLanguage = (language: MailLanguage, ko: string, en: string) =>
-  language === 'ko' ? ko : language === 'en' ? en : `${ko}<hr style="border:0;border-top:1px solid #e5e7eb;margin:28px 0;"/>${en}`;
 
 export interface MailSheet {
   title: string;

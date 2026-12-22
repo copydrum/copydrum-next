@@ -1,12 +1,14 @@
 import { createServiceRoleClient } from '@/lib/supabase/admin';
 import { sendSystemEmail } from './sendSystemEmail';
 import {
-  SITE,
   buildAttachments,
   button,
+  composeBody,
+  fill,
   layout,
-  mailLanguage,
-  pickLanguage,
+  mailLocales,
+  mailText,
+  purchasesUrl,
   songHtml,
   songName,
   type MailSheet,
@@ -25,6 +27,7 @@ interface ReceiptOrder {
   order_number: string | null;
   payment_method: string | null;
   expected_completion_date: string | null;
+  metadata?: unknown;
   sheets: (MailSheet & { sales_type: string | null })[];
 }
 
@@ -33,41 +36,31 @@ export async function composeOrderReceipt(order: ReceiptOrder) {
   const ready = order.sheets.filter((sheet) => sheet.pdf_url);
   const making = order.sheets.filter((sheet) => !sheet.pdf_url && sheet.sales_type === 'PREORDER');
   const { attachments, skipped } = await buildAttachments(ready);
-  const language = mailLanguage(order.payment_method);
+  const locales = mailLocales(order);
   const list = (sheets: MailSheet[]) => `<ul>${sheets.map((sheet) => `<li><b>${songHtml(sheet)}</b></li>`).join('')}</ul>`;
+  const attached = attachments.length > 0;
+  const dueDate = order.expected_completion_date ? new Date(`${order.expected_completion_date}T00:00:00Z`) : null;
 
-  const [year, month, day] = (order.expected_completion_date ?? '').split('-').map(Number);
-  const dateKo = day ? `${month}월 ${day}일까지` : '영업일 기준 2~3일 안에';
-  const dateEn = day
-    ? `by ${new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })} (Korea time)`
-    : 'within 2–3 business days (Korea time)';
-
-  let ko = '<p>카피드럼에서 구매해 주셔서 감사합니다. 결제가 완료되었습니다.</p>';
-  let en = '<p>Thank you for your purchase at CopyDrum. Your payment is complete.</p>';
-  if (ready.length > 0) {
-    ko += `<p>${attachments.length > 0 ? '악보 PDF를 이 메일에 첨부했습니다.' : '아래 버튼을 눌러 악보를 다운로드해 주세요.'}</p>${list(ready)}`;
-    en += `<p>${attachments.length > 0 ? 'Your sheet music is attached to this email as a PDF.' : 'Use the button below to download your sheet music.'}</p>${list(ready)}`;
-    if (attachments.length > 0 && skipped > 0) {
-      ko += '<p>용량이 커서 첨부하지 못한 악보는 구매내역에서 받으실 수 있습니다.</p>';
-      en += '<p>Some files were too large to attach. You can download them from your purchase history.</p>';
+  const body = composeBody(locales, (text, locale) => {
+    const { receipt } = text;
+    let html = `<p>${receipt.thanks}</p>`;
+    if (ready.length > 0) {
+      html += `<p>${attached ? receipt.attached : receipt.useButton}</p>${list(ready)}`;
+      if (attached && skipped > 0) html += `<p>${receipt.tooLarge}</p>`;
     }
-  }
-  if (making.length > 0) {
-    ko += `<p>아래 선주문 악보는 제작 중이며, <b>${dateKo}</b> 완성해 이메일로 보내드리겠습니다.</p>${list(making)}`;
-    en += `<p>The pre-ordered sheet music below is being transcribed. We will email it to you <b>${dateEn}</b>.</p>${list(making)}`;
-  }
-  ko += `<p>구매하신 악보는 구매내역에서 언제든지 다시 다운로드하실 수 있습니다.</p>${button(`${SITE}/ko/purchases`, '구매내역 보기')}<p style="color:#6b7280;">주문번호: ${order.order_number ?? order.id}</p>`;
-  en += `<p>You can download your purchases again anytime from your purchase history.</p>${button(`${SITE}/en/purchases`, 'View my purchases')}<p style="color:#6b7280;">Order number: ${order.order_number ?? order.id}</p>`;
+    if (making.length > 0) {
+      const date = dueDate?.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+      html += `<p>${date ? fill(receipt.making, { date: `<b>${date}</b>` }) : receipt.makingNoDate}</p>${list(making)}`;
+    }
+    return `${html}<p>${receipt.again}</p>${button(purchasesUrl(locale), text.viewPurchases)}<p style="color:#6b7280;">${text.orderNumber}: ${order.order_number ?? order.id}</p>`;
+  });
 
-  const first = order.sheets[0];
+  const { brand, receipt } = mailText(locales[0]);
   const more = order.sheets.length - 1;
-  const onlyMaking = ready.length === 0 && making.length > 0;
+  const name = songName(order.sheets[0]) + (more > 0 ? fill(receipt.more, { count: more }) : '');
   return {
-    subject:
-      language === 'en'
-        ? `[CopyDrum] ${onlyMaking ? 'Pre-order confirmed' : 'Your drum sheet music'}: ${songName(first)}${more > 0 ? ` and ${more} more` : ''}`
-        : `[카피드럼] ${onlyMaking ? '선주문이 접수되었습니다' : '구매하신 악보입니다'} - ${songName(first)}${more > 0 ? ` 외 ${more}곡` : ''}`,
-    html: layout(language === 'en' ? 'Payment complete' : '결제가 완료되었습니다', pickLanguage(language, ko, en)),
+    subject: `[${brand}] ${fill(ready.length === 0 && making.length > 0 ? receipt.subjectPreorder : receipt.subject, { name })}`,
+    html: layout(receipt.heading, body),
     attachments,
   };
 }

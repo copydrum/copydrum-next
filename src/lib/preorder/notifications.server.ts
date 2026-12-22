@@ -1,6 +1,17 @@
 import { createServiceRoleClient } from '@/lib/supabase/admin';
 import { escapeHtml, sendSystemEmail } from '@/lib/email/sendSystemEmail';
-import { SITE, buildAttachments, button, layout, mailLanguage, pickLanguage, songHtml } from '@/lib/email/customerMail';
+import {
+  SITE,
+  buildAttachments,
+  button,
+  composeBody,
+  fill,
+  layout,
+  mailLocales,
+  mailText,
+  purchasesUrl,
+  songHtml,
+} from '@/lib/email/customerMail';
 
 const ADMIN_EMAIL = process.env.ADMIN_NOTIFICATION_EMAIL || 'copydrum@hanmail.net';
 
@@ -85,9 +96,7 @@ export async function notifyPreorderCompleted(sheet: { id: string; title: string
 
   const { attachments } = await buildAttachments([sheet]);
   const attached = attachments.length > 0;
-  const song = songHtml(sheet);
-  const ko = `<p>주문하신 <b>${song}</b> 드럼 악보가 완성되었습니다.<br/>${attached ? '악보 PDF를 이 메일에 첨부했으며, 구매내역에서도 언제든지 다운로드하실 수 있습니다.' : '구매내역에서 바로 다운로드하실 수 있습니다.'}</p>${button(`${SITE}/ko/purchases`, '구매내역 보기')}`;
-  const en = `<p>Your pre-ordered drum sheet music for <b>${song}</b> is ready.<br/>${attached ? 'The PDF is attached to this email, and you can download it anytime from your purchase history.' : 'You can download it now from your purchase history.'}</p>${button(`${SITE}/en/purchases`, 'View my purchases')}`;
+  const song = `<b>${songHtml(sheet)}</b>`;
 
   const failed: string[] = [];
   let sent = 0;
@@ -96,14 +105,19 @@ export async function notifyPreorderCompleted(sheet: { id: string; title: string
     const email = emails.get(order.user_id);
     let ok = Boolean(email && mailed.has(email));
     if (email && !ok) {
-      const language = mailLanguage(order.payment_method);
+      const locales = mailLocales(order);
+      const { brand, ready } = mailText(locales[0]);
       ok = await sendSystemEmail({
         to: email,
-        subject:
-          language === 'en'
-            ? `[CopyDrum] Your drum sheet is ready: ${sheet.title}`
-            : `[카피드럼] 주문하신 '${sheet.title}' 악보가 완성되었습니다`,
-        html: layout(language === 'en' ? 'Your sheet music is ready' : '악보가 완성되었습니다', pickLanguage(language, ko, en)),
+        subject: `[${brand}] ${fill(ready.subject, { name: sheet.title })}`,
+        html: layout(
+          ready.heading,
+          composeBody(
+            locales,
+            (text, locale) =>
+              `<p>${fill(text.ready.body, { song })}<br/>${attached ? text.ready.attached : text.ready.useButton}</p>${button(purchasesUrl(locale), text.viewPurchases)}`,
+          ),
+        ),
         attachments,
         idempotencyKey: `preorder-done-${sheet.id}-${order.id}`,
       });
