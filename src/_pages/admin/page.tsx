@@ -2352,19 +2352,37 @@ const AdminPage: React.FC = () => {
       const pageSize = 1000;
       const totalPages = Math.ceil((totalCount || 0) / pageSize);
 
-      // 악보 페이지와 장르 연결 정보를 한꺼번에 요청한다 (순서대로 받으면 수십 번 왕복한다)
-      const fetchSheetPage = async (page: number) => {
+      // 상세설명은 한 곡에 수 KB(17개 언어)라 목록에서 빼고 수정 창을 열 때 받는다 (넣으면 시간 초과로 목록이 빈다)
+      // 악보 페이지와 장르 연결 정보를 나란히 요청한다 (순서대로 받으면 수십 번 왕복한다)
+      const fetchSheetPage = async (page: number, attempt = 1): Promise<any[]> => {
         const { data, error } = await supabase
           .from('drum_sheets')
-          .select('id, title, artist, difficulty, price, category_id, created_at, is_active, thumbnail_url, album_name, page_count, tempo, youtube_url, sales_type, preorder_deadline, description, categories (id, name)')
+          .select('id, title, artist, difficulty, price, category_id, created_at, is_active, thumbnail_url, album_name, page_count, tempo, youtube_url, sales_type, preorder_deadline, categories (id, name)')
           .order('created_at', { ascending: false })
           .order('id', { ascending: true })
           .range(page * pageSize, (page + 1) * pageSize - 1);
         if (error) {
-          console.error(`[${page + 1}/${totalPages}] 악보 데이터 로드 오류:`, error);
-          throw error;
+          console.error(`[${page + 1}/${totalPages}] 악보 데이터 로드 오류 (${attempt}번째):`, error);
+          if (attempt >= 3) throw error;
+          await new Promise((resolve) => setTimeout(resolve, 1000 * attempt));
+          return fetchSheetPage(page, attempt + 1);
         }
         return data ?? [];
+      };
+
+      // 한꺼번에 다 보내면 DB 가 시간 초과로 일부를 거절할 수 있어 4개씩만 보낸다
+      const fetchAllSheetPages = async () => {
+        const pages: any[][] = new Array(totalPages);
+        let next = 0;
+        await Promise.all(
+          Array.from({ length: 4 }, async () => {
+            while (next < totalPages) {
+              const page = next++;
+              pages[page] = await fetchSheetPage(page);
+            }
+          }),
+        );
+        return pages;
       };
 
       const fetchAllCategoryRelations = async () => {
@@ -2386,36 +2404,14 @@ const AdminPage: React.FC = () => {
       };
 
       const [sheetPages, categoryRelations] = await Promise.all([
-        Promise.all(Array.from({ length: totalPages }, (_, page) => fetchSheetPage(page))),
+        fetchAllSheetPages(),
         fetchAllCategoryRelations(),
       ]);
 
       let allSheets: DrumSheet[] = [];
       for (const data of sheetPages) {
         if (data.length > 0) {
-          // description 파싱 처리 (JSON 문자열인 경우 객체로 변환)
-          const parsedData = data.map((sheet: any) => {
-            if (sheet.description) {
-              try {
-                // JSON 문자열인 경우 파싱
-                if (typeof sheet.description === 'string' && sheet.description.trim().startsWith('{')) {
-                  sheet.description = JSON.parse(sheet.description);
-                }
-                // 파싱된 객체에서 한국어 추출 (화면 표시용)
-                if (typeof sheet.description === 'object' && sheet.description !== null) {
-                  sheet.description_display = sheet.description.ko || sheet.description.en || Object.values(sheet.description)[0] || '';
-                } else {
-                  sheet.description_display = sheet.description;
-                }
-              } catch (e) {
-                // 파싱 실패 시 원본 문자열 사용
-                sheet.description_display = sheet.description;
-              }
-            }
-            return sheet;
-          });
-
-          allSheets.push(...parsedData);
+          allSheets.push(...(data as any[]));
         }
       }
 
@@ -8367,6 +8363,16 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
                         <div className="flex space-x-2">
                           <button
                             onClick={async () => {
+                              // 상세설명은 목록에 없으므로 여기서 받는다. 못 받은 채 저장하면 설명이 지워지므로 창을 열지 않는다
+                              const { data: descriptionRow, error: descriptionError } = await supabase
+                                .from('drum_sheets')
+                                .select('description')
+                                .eq('id', sheet.id)
+                                .single();
+                              if (descriptionError) {
+                                alert('악보 정보를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.');
+                                return;
+                              }
                               setEditingSheet(sheet);
                               
                               // 기존 카테고리들을 drum_sheet_categories에서 불러오기
@@ -8406,7 +8412,7 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
                               // 기존 상세설명(JSON 또는 텍스트) → ko/en 리치 에디터 상태로 복원
                               let descKo = '';
                               let descEn = '';
-                              const rawDesc = (sheet as any).description;
+                              const rawDesc = descriptionRow.description as any;
                               if (rawDesc) {
                                 try {
                                   const obj =

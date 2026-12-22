@@ -192,7 +192,7 @@ export default async function SheetDetailPage({ params }: PageProps) {
 
   // UUID 기반 URL → slug 기반 URL 로 리다이렉트 (locale prefix 보존)
   if (isUUIDParam && sheet.slug) {
-    redirect(`/${localePathSegment}/drum-sheet/${sheet.slug}`);
+    redirect(`/${localePathSegment}/drum-sheet/${encodeURIComponent(sheet.slug)}`);
   }
 
   // ─── JSON-LD 구조화 데이터 (Product + BreadcrumbList) ───
