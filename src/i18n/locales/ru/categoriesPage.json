@@ -94,5 +94,7 @@
   "addedToCart": "Успешно добавлено в корзину!",
   "viewDetails": "Просмотреть Детали",
   "customOrderCta": "Не нашли нужную песню?",
-  "customOrderCtaButton": "Заказать индивидуальную транскрипцию"
+  "customOrderCtaButton": "Заказать индивидуальную транскрипцию",
+  "saleTypeAll": "Все",
+  "saleTypeInstant": "Скачать сразу"
 }

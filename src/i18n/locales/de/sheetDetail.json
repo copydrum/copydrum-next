@@ -69,17 +69,18 @@
   "preorderPlaceholder": {
     "title": "Notenblatt befindet sich derzeit in der Produktionswarteschlange",
     "description": "Wird bei Bestellung vorrangig produziert.",
-    "subtitle": "Vorbestellungsprodukt"
+    "subtitle": "Nach Kauf erstellt"
   },
   "preorderFastTitle": "⚡ Über 90 % der Noten sind innerhalb von 24 Stunden fertig",
   "preorderFastNote": "Ausgenommen Wochenenden und koreanische Feiertage. Der angegebene Termin ist der späteste Liefertermin.",
   "preorderNotice": {
-    "title": "📦 Hinweis zu Vorbestellungsprodukt",
+    "title": "📦 Diese Noten werden nach dem Kauf erstellt",
     "description": "Diese Noten werden nach der Bestellung erstellt. Wir stellen sie innerhalb von 2–3 Werktagen (koreanische Zeit) fertig und benachrichtigen Sie per E-Mail. Danach können Sie sie in Ihrer Kaufhistorie herunterladen. Sind sie zum angegebenen Termin nicht fertig, erhalten Sie den vollen Betrag zurück. Da wir sofort beginnen, ist eine Stornierung oder Erstattung wegen Meinungsänderung nicht möglich."
   },
   "customOrderCta": "Sie suchen ein anderes Lied oder eine andere Version?",
   "customOrderCtaDesc": "Unser Team erstellt eine individuelle Schlagzeug-Transkription für jedes gewünschte Lied.",
   "customOrderCtaButton": "Individuelle Transkription anfragen",
   "saleEndedTitle": "Diese Noten sind nicht mehr erhältlich",
-  "saleEndedDesc": "Wenn du sie bereits gekauft hast, kannst du sie im Kaufverlauf erneut herunterladen."
+  "saleEndedDesc": "Wenn du sie bereits gekauft hast, kannst du sie im Kaufverlauf erneut herunterladen.",
+  "preorderBadge": "Nach Kauf erstellt"
 }

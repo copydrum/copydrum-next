@@ -69,17 +69,18 @@
   "preorderPlaceholder": {
     "title": "現在制作待ちの楽譜です",
     "description": "ご注文時に優先的に制作されます。",
-    "subtitle": "予約注文商品"
+    "subtitle": "購入後に制作"
   },
   "preorderFastTitle": "⚡ 90%以上の楽譜が24時間以内に完成します",
   "preorderFastNote": "土日と韓国の祝日を除きます。ご案内する予定日は、最も遅い場合の日付です。",
   "preorderNotice": {
-    "title": "📦 予約注文商品のご案内",
+    "title": "📦 ご購入後に制作する楽譜です",
     "description": "ご注文後に制作する楽譜です。2〜3営業日以内（韓国時間）に完成し、メールでお知らせします。購入履歴からダウンロードできます。予定日までに完成しない場合は全額返金いたします。すぐに制作を始めるため、お客様都合によるキャンセル・返金はできません。"
   },
   "customOrderCta": "別の曲やバージョンをお探しですか？",
   "customOrderCtaDesc": "ご希望のどんな曲でも、専門家がドラム譜をオーダーメイドで制作します。",
   "customOrderCtaButton": "オーダーメイド制作を申請",
   "saleEndedTitle": "販売が終了した楽譜です",
-  "saleEndedDesc": "ご購入済みの方は購入履歴から再ダウンロードできます。"
+  "saleEndedDesc": "ご購入済みの方は購入履歴から再ダウンロードできます。",
+  "preorderBadge": "購入後に制作"
 }

@@ -69,17 +69,18 @@
   "preorderPlaceholder": {
     "title": "目前正在製作佇列中的樂譜",
     "description": "下單時將優先製作。",
-    "subtitle": "預購商品"
+    "subtitle": "購買後製作"
   },
   "preorderFastTitle": "⚡ 90% 以上的樂譜會在 24 小時內完成",
   "preorderFastNote": "不含週末及韓國假日。預計日期是最晚的交付日期。",
   "preorderNotice": {
-    "title": "📦 預購商品通知",
+    "title": "📦 此樂譜於購買後製作",
     "description": "此樂譜於下單後製作。我們會在 2–3 個工作天內（韓國時間）完成並以電子郵件通知您，您可以在購買紀錄中下載。若未能在預計日期前完成，將全額退款。由於付款後立即開始製作，因個人因素無法取消或退款。"
   },
   "customOrderCta": "想要不同的歌曲或版本？",
   "customOrderCtaDesc": "無論您想要什麼歌曲，我們的團隊都能為您客製鼓譜。",
   "customOrderCtaButton": "申請客製編譜",
   "saleEndedTitle": "此樂譜已停止販售",
-  "saleEndedDesc": "如您已購買，可在購買紀錄中再次下載。"
+  "saleEndedDesc": "如您已購買，可在購買紀錄中再次下載。",
+  "preorderBadge": "購買後製作"
 }

@@ -94,5 +94,7 @@
   "addedToCart": "Успішно додано до кошика!",
   "viewDetails": "Переглянути Деталі",
   "customOrderCta": "Не знайшли потрібну пісню?",
-  "customOrderCtaButton": "Замовити індивідуальну транскрипцію"
+  "customOrderCtaButton": "Замовити індивідуальну транскрипцію",
+  "saleTypeAll": "Усі",
+  "saleTypeInstant": "Завантажити одразу"
 }

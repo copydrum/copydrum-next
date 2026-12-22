@@ -46,11 +46,11 @@
   "poweredBy": "Được cung cấp bởi {{provider}}",
   "creditDebitWallets": "Thẻ Tín dụng/Ghi nợ & Ví điện tử",
   "localCardsSupported": "+ Hỗ trợ thẻ nội địa",
-  "preorderConsentTitle": "Giỏ hàng của bạn chứa các sản phẩm đặt trước.",
+  "preorderConsentTitle": "Giỏ hàng của bạn có bản nhạc được soạn sau khi mua.",
   "preorderConsentAgree": "Đồng ý và tiếp tục",
   "preorderFastTitle": "⚡ Hơn 90% bản nhạc hoàn thành trong 24 giờ",
   "preorderFastNote": "Không tính cuối tuần và ngày lễ Hàn Quốc. Ngày dự kiến là thời hạn muộn nhất.",
-  "preorderConsentDescription": "Sản phẩm đặt trước được soạn sau khi thanh toán và gửi trong 2–3 ngày làm việc (giờ Hàn Quốc). Vì chúng tôi bắt đầu ngay nên không thể hủy hoặc hoàn tiền do đổi ý. Nếu bản nhạc chưa xong vào ngày dự kiến, bạn có thể yêu cầu hoàn tiền toàn bộ.",
+  "preorderConsentDescription": "Những bản nhạc này được soạn sau khi thanh toán và gửi trong 2–3 ngày làm việc (giờ Hàn Quốc). Vì chúng tôi bắt đầu ngay nên không thể hủy hoặc hoàn tiền do đổi ý. Nếu bản nhạc chưa xong vào ngày dự kiến, bạn có thể yêu cầu hoàn tiền toàn bộ.",
   "cashShortBy": "Bạn còn thiếu {{amount}}",
   "cashRemaining": "Số dư sau thanh toán",
   "cashPay": {

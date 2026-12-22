@@ -15,6 +15,14 @@ import LocaleLink from '../../components/common/LocaleLink';
 import { processCashPurchase } from '../../lib/cashPurchases';
 import { hasPurchasedSheet } from '../../lib/purchaseCheck';
 import StarRating from '../../components/reviews/StarRating';
+import {
+  GENRE_LIST_LIMIT,
+  SHEET_SELECT,
+  fetchGenreSheets,
+  parseSaleType,
+  sortMadeAfterPurchase,
+  type SaleTypeFilter,
+} from '../../lib/categories/genreSheets';
 import { fetchReviewStatsMap, type ReviewStatsMap } from '../../lib/reviews/reviewStats';
 import { BankTransferInfoModal, PaymentMethodSelector, InsufficientCashModal, PayPalPaymentModal } from '../../components/payments';
 import { VirtualAccountInfoModal } from '../../components/payments/VirtualAccountInfoModal';
@@ -131,6 +139,8 @@ export interface CategoriesInitialData {
   sheets: any[];
   /** 첫 화면에 보여 준 장르 (slug 또는 id) */
   categoryParam: string;
+  /** 이 장르에 구매 후 제작 곡이 있는지 */
+  hasMade: boolean;
 }
 
 const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> = ({ initialData = null }) => {
@@ -158,7 +168,9 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
   }));
   const [selectedArtist, setSelectedArtist] = useState<string>(() => searchParams.get('artist') || '');
   const [selectedAlbum, setSelectedAlbum] = useState<string>(() => searchParams.get('album') || '');
-  const [showInstantOnly, setShowInstantOnly] = useState<boolean>(false); // 즉시 다운로드 필터
+  // 전체 | 바로 받기 | 구매 후 제작
+  const [saleType, setSaleType] = useState<SaleTypeFilter>(() => parseSaleType(searchParams.get('type')));
+  const [genreHasMade, setGenreHasMade] = useState<boolean>(initialData?.hasMade ?? false);
   const [currentPage, setCurrentPage] = useState<number>(() => {
     const pageParam = parseInt(searchParams.get('page') || '1', 10);
     return Number.isNaN(pageParam) || pageParam < 1 ? 1 : pageParam;
@@ -166,7 +178,6 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
   const ITEMS_PER_PAGE = 20;
   const ITEMS_PER_PAGE_YOUTUBE = 21;
   const MAX_CATEGORY_PAGES = 10;
-  const CATEGORY_FETCH_LIMIT = ITEMS_PER_PAGE_YOUTUBE * MAX_CATEGORY_PAGES * 2;
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set());
   const [favoriteLoadingIds, setFavoriteLoadingIds] = useState<Set<string>>(new Set());
   const [buyingSheetId, setBuyingSheetId] = useState<string | null>(null);
@@ -178,9 +189,12 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
   const fetchIdRef = useRef(0);
   const genreNavRef = useRef<HTMLElement>(null);
   const [mounted, setMounted] = useState(false);
-  const listKey = [selectedCategory, searchTerm.trim(), selectedArtist, selectedAlbum].join('|');
+  // 장르의 '구매 후 제작' 목록만 따로 읽는다. 나머지(전체·바로 받기, 검색 결과)는 읽어 온 목록에서 거른다
+  const isGenreList = !searchTerm.trim() && !selectedArtist && !selectedAlbum;
+  const madeListOnly = isGenreList && saleType === 'made';
+  const listKey = [selectedCategory, searchTerm.trim(), selectedArtist, selectedAlbum, madeListOnly ? 'made' : ''].join('|');
   const [loadedListKey, setLoadedListKey] = useState<string | null>(() =>
-    initialData ? [initialData.categoryParam, '', '', ''].join('|') : null,
+    initialData ? [initialData.categoryParam, '', '', '', ''].join('|') : null,
   );
   // 서버가 첫 목록을 이미 보냈으면 같은 목록을 처음 한 번은 다시 읽지 않는다
   const skipFirstFetchRef = useRef(Boolean(initialData));
@@ -188,21 +202,6 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  // 목록의 악보들에 대한 리뷰 통계(별점) 배치 조회
-  useEffect(() => {
-    if (drumSheets.length === 0) {
-      setReviewStats({});
-      return;
-    }
-    let active = true;
-    fetchReviewStatsMap(drumSheets.map((s) => s.id)).then((stats) => {
-      if (active) setReviewStats(stats);
-    });
-    return () => {
-      active = false;
-    };
-  }, [drumSheets]);
 
   // 통합 통화 로직 적용 (locale 기반)
   const hostname = typeof window !== 'undefined' ? window.location.hostname : 'copydrum.com';
@@ -308,13 +307,13 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
     }
     if (skipFirstFetchRef.current) {
       skipFirstFetchRef.current = false;
-      if (initialData && listKey === [initialData.categoryParam, '', '', ''].join('|')) return;
+      if (initialData && listKey === [initialData.categoryParam, '', '', '', ''].join('|')) return;
     }
     // categories가 로드된 후에만 실행 (slug 변환을 위해 필요)
     if (categories.length > 0 || !selectedCategory) {
       loadDrumSheets();
     }
-  }, [selectedCategory, searchTerm, selectedArtist, selectedAlbum, categories]);
+  }, [selectedCategory, searchTerm, selectedArtist, selectedAlbum, madeListOnly, categories]);
 
   useEffect(() => {
     const categoryParam = searchParams.get('category');
@@ -326,6 +325,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
     const priceMaxParam = searchParams.get('priceMax') || '';
     const artistParam = searchParams.get('artist') || '';
     const albumParam = searchParams.get('album') || '';
+    const saleTypeParam = parseSaleType(searchParams.get('type'));
     const pageParam = parseInt(searchParams.get('page') || '1', 10);
     const normalizedPage = Number.isNaN(pageParam) || pageParam < 1 ? 1 : pageParam;
 
@@ -368,6 +368,9 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
     if (selectedAlbum !== albumParam) {
       setSelectedAlbum(albumParam);
     }
+    if (saleType !== saleTypeParam) {
+      setSaleType(saleTypeParam);
+    }
     if (currentPage !== normalizedPage) {
       setCurrentPage(normalizedPage);
     }
@@ -381,6 +384,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
     priceRange,
     selectedArtist,
     selectedAlbum,
+    saleType,
     currentPage,
   ]);
 
@@ -484,8 +488,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
     const fetchId = ++fetchIdRef.current;
     setLoading(true);
 
-    const baseSelect =
-      'id, title, artist, difficulty, price, category_id, tempo, preview_image_url, youtube_url, is_featured, created_at, thumbnail_url, album_name, page_count, slug, sales_type, sales_count, view_count_7d, view_count_total, categories (name), drum_sheet_categories (category_id)';
+    const baseSelect = SHEET_SELECT;
 
     try {
       if (trimmedSearch) {
@@ -868,68 +871,10 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
           return;
         }
 
-        // 두 개의 쿼리를 병렬 실행하여 URL 길이 초과 문제 방지
-        // (기존: id.in.(수백 개 UUID) → URL Too Long 400 에러 발생)
-        const [primaryResult, junctionResult] = await Promise.all([
-          // 1) drum_sheets.category_id가 직접 일치하는 악보
-          supabase
-            .from('drum_sheets')
-            .select(baseSelect)
-            .eq('is_active', true)
-            .eq('category_id', categoryId)
-            // 목록은 장르마다 210곡까지라, 선주문 곡이 바로 받을 수 있는 곡을 밀어내지 않게 뒤로 보낸다 ('INSTANT' < 'PREORDER')
-            .order('sales_type')
-            .order('created_at', { ascending: false })
-            .limit(CATEGORY_FETCH_LIMIT),
-          // 2) drum_sheet_categories 조인을 통해 연결된 악보 (다중 카테고리 지원)
-          supabase
-            .from('drum_sheet_categories')
-            .select(`
-              drum_sheets!inner (
-                id, title, artist, difficulty, price, category_id, tempo,
-                preview_image_url, youtube_url, is_featured, created_at, thumbnail_url,
-                album_name, page_count, slug, sales_type, sales_count, view_count_7d, view_count_total,
-                categories (name)
-              )
-            `)
-            .eq('category_id', categoryId)
-            .eq('drum_sheets.is_active', true)
-        ]);
-
-        if (primaryResult.error) {
-          console.error('❌ Primary query error:', primaryResult.error);
-        }
-        if (junctionResult.error) {
-          console.error('❌ Junction query error:', junctionResult.error);
-        }
-        if (primaryResult.error && junctionResult.error) {
-          throw primaryResult.error;
-        }
-
-        // junction 결과에서 drum_sheets 데이터 추출
-        const junctionSheets = (junctionResult.data || [])
-          .map((row: any) => row.drum_sheets)
-          .filter(Boolean);
-
-        // ID 기준 중복 제거 후 병합 (primary 결과 우선)
-        const sheetMap = new Map<string, any>();
-        for (const sheet of [...(primaryResult.data || []), ...junctionSheets]) {
-          if (sheet?.id && !sheetMap.has(sheet.id)) {
-            sheetMap.set(sheet.id, sheet);
-          }
-        }
-
-        const mergedData = Array.from(sheetMap.values())
-          .sort(
-            (a: any, b: any) =>
-              Number(a.sales_type === 'PREORDER') - Number(b.sales_type === 'PREORDER') ||
-              new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
-          )
-          .slice(0, CATEGORY_FETCH_LIMIT);
-
+        const { sheets, hasMade } = await fetchGenreSheets(supabase, categoryId, madeListOnly);
         if (fetchId !== fetchIdRef.current) return;
-        const normalized = normalizeSheets(mergedData);
-        setDrumSheets(normalized.slice(0, ITEMS_PER_PAGE_YOUTUBE * MAX_CATEGORY_PAGES));
+        setGenreHasMade(hasMade);
+        setDrumSheets(normalizeSheets(sheets));
       }
     } catch (err) {
       console.error('Drum sheets loading error:', err);
@@ -1142,6 +1087,9 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
     ) : null;
 
   const isSearchMode = Boolean(searchTerm.trim());
+  // 구매 후 제작 곡이 있는 목록에서만 버튼을 보여 준다
+  const showSaleTypeButtons = isGenreList ? genreHasMade : drumSheets.some((sheet) => sheet.sales_type === 'PREORDER');
+  const activeSaleType: SaleTypeFilter = showSaleTypeButtons ? saleType : '';
   // 정렬 기본값: 검색 결과는 관련도순, 장르·카테고리 목록은 최신순
   const defaultSort = isSearchMode ? 'relevance' : 'newest';
   const effectiveSort = sortBy || defaultSort;
@@ -1187,9 +1135,9 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
       }
     }
 
-    // 즉시 다운로드 필터 (Pre-order 제외)
-    if (showInstantOnly) {
-      filtered = filtered.filter(sheet => sheet.sales_type !== 'PREORDER');
+    // 바로 받기 / 구매 후 제작
+    if (activeSaleType) {
+      filtered = filtered.filter((sheet) => (sheet.sales_type === 'PREORDER') === (activeSaleType === 'made'));
     }
 
     // Sort
@@ -1205,7 +1153,11 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
         );
         break;
       case 'newest':
-        // 최신순은 바로 받을 수 있는 곡이 먼저, 선주문 곡은 그 뒤
+        if (activeSaleType === 'made') {
+          sorted = sortMadeAfterPurchase(sorted);
+          break;
+        }
+        // 최신순은 바로 받을 수 있는 곡이 먼저, 구매 후 제작 곡은 그 뒤
         sorted.sort(
           (a, b) =>
             Number(a.sales_type === 'PREORDER') - Number(b.sales_type === 'PREORDER') ||
@@ -1226,7 +1178,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
     }
 
     return sorted;
-  }, [drumSheets, searchTerm, selectedCategory, selectedDifficulty, priceRange, effectiveSort, selectedArtist, selectedAlbum, showInstantOnly, currency, i18n.language]);
+  }, [drumSheets, searchTerm, selectedCategory, selectedDifficulty, priceRange, effectiveSort, selectedArtist, selectedAlbum, activeSaleType, currency, i18n.language]);
 
   const isYouTubeCategoryForLayout = (() => {
     if (!selectedCategory) return false;
@@ -1236,11 +1188,24 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
   const itemsPerPage = isYouTubeCategoryForLayout ? ITEMS_PER_PAGE_YOUTUBE : ITEMS_PER_PAGE;
 
   const rawTotalPages = Math.ceil(filteredSheets.length / itemsPerPage);
-  const totalPages = isSearchMode ? rawTotalPages : Math.min(MAX_CATEGORY_PAGES, rawTotalPages);
+  const totalPages = isSearchMode || activeSaleType === 'made' ? rawTotalPages : Math.min(MAX_CATEGORY_PAGES, rawTotalPages);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const paginatedSheets = filteredSheets.slice(startIndex, endIndex);
-  const showCategoryLimitNotice = !isSearchMode && totalPages >= MAX_CATEGORY_PAGES && currentPage === MAX_CATEGORY_PAGES;
+  const showCategoryLimitNotice = !isSearchMode && activeSaleType !== 'made' && totalPages >= MAX_CATEGORY_PAGES && currentPage === MAX_CATEGORY_PAGES;
+
+  // 지금 보이는 쪽의 별점만 읽는다 (구매 후 제작 목록은 천 곡이 넘어 한꺼번에 물을 수 없다)
+  const visibleSheetIds = paginatedSheets.map((sheet) => sheet.id).join(',');
+  useEffect(() => {
+    if (!visibleSheetIds) return;
+    let active = true;
+    fetchReviewStatsMap(visibleSheetIds.split(',')).then((stats) => {
+      if (active) setReviewStats((prev) => ({ ...prev, ...stats }));
+    });
+    return () => {
+      active = false;
+    };
+  }, [visibleSheetIds]);
 
   // 장르·검색 조건이 바뀐 직후에는 이전 목록이 남아 있으므로 새 목록이 올 때까지 로딩으로 취급
   const hasListCriteria = Boolean(selectedCategory || searchTerm.trim() || selectedArtist || selectedAlbum);
@@ -1281,9 +1246,9 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
   const canonicalUrl = baseUrl ? `${baseUrl}/categories${selectedCategory ? `?category=${selectedCategory}` : ''}` : '/categories';
 
   // 장르 화면은 최신 악보를 최대 10페이지 분량까지만 불러오므로, 꽉 찼으면 "이상"으로 표시한다
-  const hasListFilters = Boolean(selectedDifficulty || priceRange.min || priceRange.max || showInstantOnly);
+  const hasListFilters = Boolean(selectedDifficulty || priceRange.min || priceRange.max);
   const isResultCapped =
-    !isSearchMode && !hasListFilters && drumSheets.length >= ITEMS_PER_PAGE_YOUTUBE * MAX_CATEGORY_PAGES;
+    isGenreList && activeSaleType !== 'made' && !hasListFilters && filteredSheets.length >= GENRE_LIST_LIMIT;
 
   const genreCategories = genreList
     .map((name) => categories.find((cat) => cat.name === name))
@@ -1319,9 +1284,14 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
   const resetFilters = () => {
     setSelectedDifficulty('');
     setPriceRange({ min: '', max: '' });
-    setShowInstantOnly(false);
     setCurrentPage(1);
     updateQueryParams({ difficulty: null, priceMin: null, priceMax: null, page: null });
+  };
+
+  const changeSaleType = (value: SaleTypeFilter) => {
+    setSaleType(value);
+    setCurrentPage(1);
+    updateQueryParams({ type: value || null, page: null });
   };
 
   const changeSort = (value: string) => {
@@ -1339,9 +1309,6 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
       : []),
     ...(priceRange.max
       ? [{ key: 'max', label: t('categoriesPage.priceTo', { value: priceRange.max }), onRemove: () => setPrice('max', '') }]
-      : []),
-    ...(showInstantOnly
-      ? [{ key: 'instant', label: t('categoriesPage.instantOnly'), onRemove: () => setShowInstantOnly(false) }]
       : []),
   ];
 
@@ -1459,22 +1426,6 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
           />
         </div>
       </div>
-
-      <label className="flex cursor-pointer items-start gap-2.5 md:pb-2">
-        <input
-          type="checkbox"
-          checked={showInstantOnly}
-          onChange={(e) => {
-            setShowInstantOnly(e.target.checked);
-            setCurrentPage(1);
-          }}
-          className="mt-0.5 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-        />
-        <span>
-          <span className="block text-sm font-semibold text-gray-800">{t('categoriesPage.instantOnly')}</span>
-          <span className="block text-xs text-gray-500">{t('categoriesPage.instantOnlyHint')}</span>
-        </span>
-      </label>
 
       {activeFilters.length > 0 && (
         <button type="button" onClick={resetFilters} className="text-sm font-medium text-gray-500 underline-offset-2 hover:text-gray-800 hover:underline md:pb-2">
@@ -1623,6 +1574,32 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
             </div>
           </div>
         </div>
+
+        {/* 전체 | 바로 받기 | 구매 후 제작 */}
+        {showSaleTypeButtons && (
+          <div className="mt-3 flex max-w-full gap-1 overflow-x-auto rounded-xl bg-gray-200/70 p-1 sm:w-fit [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {(
+              [
+                { value: '', label: t('categoriesPage.saleTypeAll') },
+                { value: 'instant', label: t('categoriesPage.saleTypeInstant') },
+                { value: 'made', label: t('sheetDetail.preorderBadge') },
+              ] as { value: SaleTypeFilter; label: string }[]
+            ).map((option) => (
+              <button
+                key={option.value || 'all'}
+                type="button"
+                aria-pressed={saleType === option.value}
+                onClick={() => changeSaleType(option.value)}
+                className={`flex-1 whitespace-nowrap rounded-lg px-3.5 py-2 text-[13px] font-semibold transition-colors sm:flex-none md:px-5 md:text-sm ${
+                  saleType === option.value ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        )}
+        {activeSaleType === 'made' && <p className="mt-2 break-keep text-sm text-gray-500">{t('home.madeAfterPurchaseSubtitle')}</p>}
 
         {/* 적용된 필터 */}
         {activeFilters.length > 0 && (

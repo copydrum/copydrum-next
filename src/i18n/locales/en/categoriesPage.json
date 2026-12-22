@@ -3,8 +3,6 @@
   "resultsCount": "{{count}} sheets",
   "resultsCountMore": "{{count}}+ sheets",
   "inCart": "In cart",
-  "instantOnly": "Instant download only",
-  "instantOnlyHint": "Hides pre-order sheets",
   "applyFilters": "Show results",
   "removeFilter": "Remove filter",
   "colSheet": "Sheet",
@@ -110,6 +108,7 @@
   "addedToCart": "Added to cart successfully!",
   "paginationLimitTitle": "Latest sheets per genre are shown up to page 10.",
   "paginationLimitDescription": "Use search to see more sheet music.",
-  "viewDetails": "View Details"
+  "viewDetails": "View Details",
+  "saleTypeAll": "All",
+  "saleTypeInstant": "Instant download"
 }
-

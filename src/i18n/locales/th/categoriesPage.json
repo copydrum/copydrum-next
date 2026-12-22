@@ -94,5 +94,7 @@
   "addedToCart": "เพิ่มลงตะกร้าเรียบร้อยแล้ว!",
   "viewDetails": "ดูรายละเอียด",
   "customOrderCta": "หาเพลงที่ต้องการไม่เจอใช่ไหม?",
-  "customOrderCtaButton": "ขอจดโน้ตกลองตามสั่ง"
+  "customOrderCtaButton": "ขอจดโน้ตกลองตามสั่ง",
+  "saleTypeAll": "ทั้งหมด",
+  "saleTypeInstant": "ดาวน์โหลดได้ทันที"
 }

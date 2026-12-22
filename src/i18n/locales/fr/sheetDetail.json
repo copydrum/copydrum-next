@@ -69,17 +69,18 @@
   "preorderPlaceholder": {
     "title": "Partition actuellement en file d'attente de production",
     "description": "Sera produite en priorité lors de la commande.",
-    "subtitle": "Produit en Précommande"
+    "subtitle": "Réalisée après l'achat"
   },
   "preorderFastTitle": "⚡ Plus de 90 % des partitions sont prêtes en 24 heures",
   "preorderFastNote": "Hors week-ends et jours fériés coréens. La date prévue est la date de livraison la plus tardive.",
   "preorderNotice": {
-    "title": "📦 Avis sur le Produit en Précommande",
+    "title": "📦 Cette partition est réalisée après l'achat",
     "description": "Cette partition est réalisée après votre commande. Nous la terminons sous 2 à 3 jours ouvrés (heure de Corée), vous prévenons par e-mail, et vous pourrez la télécharger depuis votre historique d'achats. Si elle n'est pas prête à la date prévue, vous êtes intégralement remboursé. Le travail commençant aussitôt, aucune annulation ni aucun remboursement n'est possible en cas de changement d'avis."
   },
   "customOrderCta": "Vous cherchez une autre chanson ou version ?",
   "customOrderCtaDesc": "Notre équipe peut créer une transcription de batterie sur mesure pour n'importe quelle chanson.",
   "customOrderCtaButton": "Demander une transcription personnalisée",
   "saleEndedTitle": "Cette partition n'est plus en vente",
-  "saleEndedDesc": "Si vous l'avez déjà achetée, vous pouvez la retélécharger depuis l'historique d'achats."
+  "saleEndedDesc": "Si vous l'avez déjà achetée, vous pouvez la retélécharger depuis l'historique d'achats.",
+  "preorderBadge": "Réalisée après l'achat"
 }

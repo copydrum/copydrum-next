@@ -69,17 +69,18 @@
   "preorderPlaceholder": {
     "title": "Partitura actualmente en cola de producción",
     "description": "Se producirá con prioridad al realizar el pedido.",
-    "subtitle": "Producto de Pre-pedido"
+    "subtitle": "Se hace tras la compra"
   },
   "preorderFastTitle": "⚡ Más del 90 % de las partituras están listas en 24 horas",
   "preorderFastNote": "Sin contar fines de semana ni festivos en Corea. La fecha prevista es la fecha límite de entrega.",
   "preorderNotice": {
-    "title": "📦 Aviso de Producto de Pre-pedido",
+    "title": "📦 Esta partitura se hace después de la compra",
     "description": "Esta partitura se elabora después del pedido. La terminamos en 2–3 días hábiles (hora de Corea), te avisamos por correo y podrás descargarla desde tu historial de compras. Si no está lista en la fecha prevista, te devolvemos el importe completo. Como empezamos de inmediato, no es posible cancelar ni reembolsar por cambio de opinión."
   },
   "customOrderCta": "¿Buscas otra canción o versión?",
   "customOrderCtaDesc": "Nuestro equipo puede crear una transcripción de batería personalizada para cualquier canción que desees.",
   "customOrderCtaButton": "Solicitar transcripción personalizada",
   "saleEndedTitle": "Esta partitura ya no está a la venta",
-  "saleEndedDesc": "Si ya la compraste, puedes volver a descargarla desde el historial de compras."
+  "saleEndedDesc": "Si ya la compraste, puedes volver a descargarla desde el historial de compras.",
+  "preorderBadge": "Se hace tras la compra"
 }

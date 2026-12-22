@@ -68,12 +68,12 @@
   "preorderPlaceholder": {
     "title": "Partitura attualmente in coda di produzione",
     "description": "Sarà prodotta con priorità all'ordine.",
-    "subtitle": "Prodotto in Pre-ordine"
+    "subtitle": "Creato dopo l'acquisto"
   },
   "preorderFastTitle": "⚡ Oltre il 90% degli spartiti è pronto entro 24 ore",
   "preorderFastNote": "Esclusi i fine settimana e i giorni festivi coreani. La data prevista è il termine massimo di consegna.",
   "preorderNotice": {
-    "title": "📦 Avviso Prodotto in Pre-ordine",
+    "title": "📦 Questo spartito viene creato dopo l'acquisto",
     "description": "Questo spartito viene realizzato dopo l'ordine. Lo completiamo entro 2–3 giorni lavorativi (ora coreana), ti avvisiamo via e-mail e potrai scaricarlo dalla cronologia acquisti. Se non è pronto entro la data prevista, ricevi il rimborso completo. Poiché iniziamo subito, non sono possibili annullamenti o rimborsi per ripensamento."
   },
   "tableOfContents": "Indice",
@@ -81,5 +81,6 @@
   "customOrderCtaDesc": "Il nostro team può creare una trascrizione di batteria personalizzata per qualsiasi canzone desideri.",
   "customOrderCtaButton": "Richiedi una trascrizione personalizzata",
   "saleEndedTitle": "Questo spartito non è più in vendita",
-  "saleEndedDesc": "Se l'hai già acquistato, puoi scaricarlo di nuovo dalla cronologia acquisti."
+  "saleEndedDesc": "Se l'hai già acquistato, puoi scaricarlo di nuovo dalla cronologia acquisti.",
+  "preorderBadge": "Creato dopo l'acquisto"
 }

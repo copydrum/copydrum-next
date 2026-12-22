@@ -69,17 +69,18 @@
   "preorderPlaceholder": {
     "title": "当前正在制作队列中的乐谱",
     "description": "下单时将优先制作。",
-    "subtitle": "预购商品"
+    "subtitle": "购买后制作"
   },
   "preorderFastTitle": "⚡ 90% 以上的乐谱会在 24 小时内完成",
   "preorderFastNote": "不含周末及韩国节假日。预计日期是最晚的交付日期。",
   "preorderNotice": {
-    "title": "📦 预购商品通知",
+    "title": "📦 此乐谱在购买后制作",
     "description": "此乐谱在下单后制作。我们会在 2–3 个工作日内（韩国时间）完成并通过邮件通知您，您可以在购买记录中下载。如未能在预计日期前完成，将全额退款。由于付款后立即开始制作，因个人原因无法取消或退款。"
   },
   "customOrderCta": "想要不同的歌曲或版本？",
   "customOrderCtaDesc": "无论您想要什么歌曲，我们的团队都能为您定制鼓谱。",
   "customOrderCtaButton": "申请定制打谱",
   "saleEndedTitle": "该乐谱已停止销售",
-  "saleEndedDesc": "如您已购买，可在购买记录中再次下载。"
+  "saleEndedDesc": "如您已购买，可在购买记录中再次下载。",
+  "preorderBadge": "购买后制作"
 }

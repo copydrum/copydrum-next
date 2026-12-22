@@ -68,12 +68,12 @@
   "preorderPlaceholder": {
     "title": "Şu anda üretim kuyruğunda olan nota",
     "description": "Sipariş verildiğinde öncelikli olarak üretilecektir.",
-    "subtitle": "Ön Sipariş Ürünü"
+    "subtitle": "Satın alınca hazırlanır"
   },
   "preorderFastTitle": "⚡ Notaların %90'ından fazlası 24 saat içinde hazır olur",
   "preorderFastNote": "Hafta sonları ve Kore resmî tatilleri hariçtir. Belirtilen tarih en geç teslim tarihidir.",
   "preorderNotice": {
-    "title": "📦 Ön Sipariş Ürünü Bildirimi",
+    "title": "📦 Bu nota satın alındıktan sonra hazırlanır",
     "description": "Bu nota siparişinizden sonra hazırlanır. 2–3 iş günü içinde (Kore saati) tamamlar, e-posta ile haber veririz ve satın alma geçmişinizden indirebilirsiniz. Belirtilen tarihe kadar hazır olmazsa ücretin tamamı iade edilir. Çalışma hemen başladığı için fikir değişikliği nedeniyle iptal veya iade yapılamaz."
   },
   "tableOfContents": "İçindekiler",
@@ -81,5 +81,6 @@
   "customOrderCtaDesc": "Ekibimiz istediğiniz herhangi bir şarkı için özel bir davul transkripsiyonu oluşturabilir.",
   "customOrderCtaButton": "Özel transkripsiyon talep et",
   "saleEndedTitle": "Bu nota artık satışta değil",
-  "saleEndedDesc": "Daha önce satın aldıysanız Satın Alma Geçmişi'nden tekrar indirebilirsiniz."
+  "saleEndedDesc": "Daha önce satın aldıysanız Satın Alma Geçmişi'nden tekrar indirebilirsiniz.",
+  "preorderBadge": "Satın alınca hazırlanır"
 }

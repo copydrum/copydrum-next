@@ -46,11 +46,11 @@
   "poweredBy": "Bereitgestellt von {{provider}}",
   "creditDebitWallets": "Kredit-/Debitkarte & Wallets",
   "localCardsSupported": "+ Lokale Karten unterstützt",
-  "preorderConsentTitle": "Ihr Warenkorb enthält Vorbestellungsartikel.",
+  "preorderConsentTitle": "Ihr Warenkorb enthält Noten, die nach dem Kauf erstellt werden.",
   "preorderConsentAgree": "Zustimmen und fortfahren",
   "preorderFastTitle": "⚡ Über 90 % der Noten sind innerhalb von 24 Stunden fertig",
   "preorderFastNote": "Ausgenommen Wochenenden und koreanische Feiertage. Der angegebene Termin ist der späteste Liefertermin.",
-  "preorderConsentDescription": "Vorbestellte Noten werden nach der Zahlung transkribiert und innerhalb von 2–3 Werktagen (koreanische Zeit) geliefert. Da wir sofort beginnen, ist eine Stornierung oder Erstattung wegen Meinungsänderung nicht möglich. Ist die Transkription zum angegebenen Termin nicht fertig, erhalten Sie auf Anfrage den vollen Betrag zurück.",
+  "preorderConsentDescription": "Diese Noten werden nach der Zahlung transkribiert und innerhalb von 2–3 Werktagen (koreanische Zeit) geliefert. Da wir sofort beginnen, ist eine Stornierung oder Erstattung wegen Meinungsänderung nicht möglich. Ist die Transkription zum angegebenen Termin nicht fertig, erhalten Sie auf Anfrage den vollen Betrag zurück.",
   "cashShortBy": "Es fehlen noch {{amount}}",
   "cashRemaining": "Guthaben nach der Zahlung",
   "cashPay": {

@@ -48,6 +48,7 @@ export default async function Categories({
     search: pick('search'),
     artist: pick('artist'),
     album: pick('album'),
+    type: pick('type'),
   });
   return <CategoriesPage initialData={initialData} />;
 }

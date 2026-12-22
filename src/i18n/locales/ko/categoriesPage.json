@@ -3,8 +3,6 @@
   "resultsCount": "{{count}}곡",
   "resultsCountMore": "{{count}}곡 이상",
   "inCart": "담김",
-  "instantOnly": "바로 받을 수 있는 악보만",
-  "instantOnlyHint": "선주문 상품은 빼고 보여 드려요",
   "applyFilters": "결과 보기",
   "removeFilter": "필터 해제",
   "colSheet": "곡",
@@ -110,6 +108,7 @@
   "loginRequired": "계속하려면 로그인이 필요합니다.",
   "favoriteError": "찜하기 처리 중 오류가 발생했습니다. 다시 시도해주세요.",
   "addedToCart": "장바구니에 추가되었습니다!",
-  "viewDetails": "상세보기"
+  "viewDetails": "상세보기",
+  "saleTypeAll": "전체",
+  "saleTypeInstant": "바로 받기"
 }
-

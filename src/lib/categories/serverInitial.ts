@@ -1,18 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import type { CategoriesInitialData } from '@/_pages/categories/page';
+import { fetchGenreSheets, parseSaleType } from './genreSheets';
 
-// 브라우저 목록과 같은 칸·같은 개수 (src/_pages/categories/page.tsx 의 loadDrumSheets 와 맞춘다)
-const SHEET_SELECT =
-  'id, title, artist, difficulty, price, category_id, tempo, preview_image_url, youtube_url, is_featured, created_at, thumbnail_url, album_name, page_count, slug, sales_type, sales_count, view_count_7d, view_count_total, categories (name), drum_sheet_categories (category_id)';
-const JUNCTION_SHEET_SELECT = `
-  drum_sheets!inner (
-    id, title, artist, difficulty, price, category_id, tempo,
-    preview_image_url, youtube_url, is_featured, created_at, thumbnail_url,
-    album_name, page_count, slug, sales_type, sales_count, view_count_7d, view_count_total,
-    categories (name)
-  )
-`;
-const CATEGORY_FETCH_LIMIT = 21 * 10 * 2;
 const FIRST_GENRE_KO = '가요';
 const FIRST_GENRE_OTHER = '팝';
 
@@ -23,9 +12,11 @@ const FIRST_GENRE_OTHER = '팝';
  */
 export async function loadCategoriesInitialData(
   locale: string,
-  params: { category?: string; search?: string; artist?: string; album?: string },
+  params: { category?: string; search?: string; artist?: string; album?: string; type?: string },
 ): Promise<CategoriesInitialData | null> {
   if (params.search?.trim() || params.artist || params.album) return null;
+  // 구매 후 제작 목록은 천 곡이 넘기도 해서 첫 HTML 에 싣지 않고 브라우저에서 읽는다
+  if (parseSaleType(params.type) === 'made') return null;
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!supabaseUrl || !supabaseKey) return null;
@@ -44,38 +35,9 @@ export async function loadCategoriesInitialData(
     if (!category) return null;
     const categoryParam = params.category || category.slug || category.id;
 
-    const [primary, junction] = await Promise.all([
-      supabase
-        .from('drum_sheets')
-        .select(SHEET_SELECT)
-        .eq('is_active', true)
-        .eq('category_id', category.id)
-        // 목록은 장르마다 210곡까지라, 선주문 곡이 바로 받을 수 있는 곡을 밀어내지 않게 뒤로 보낸다 ('INSTANT' < 'PREORDER')
-        .order('sales_type')
-        .order('created_at', { ascending: false })
-        .limit(CATEGORY_FETCH_LIMIT),
-      supabase
-        .from('drum_sheet_categories')
-        .select(JUNCTION_SHEET_SELECT)
-        .eq('category_id', category.id)
-        .eq('drum_sheets.is_active', true),
-    ]);
-    if (primary.error && junction.error) return null;
+    const { sheets, hasMade } = await fetchGenreSheets(supabase, category.id);
 
-    const sheetMap = new Map<string, any>();
-    const junctionSheets = (junction.data || []).map((row: any) => row.drum_sheets).filter(Boolean);
-    for (const sheet of [...(primary.data || []), ...junctionSheets]) {
-      if (sheet?.id && !sheetMap.has(sheet.id)) sheetMap.set(sheet.id, sheet);
-    }
-    const sheets = Array.from(sheetMap.values())
-      .sort(
-        (a: any, b: any) =>
-          Number(a.sales_type === 'PREORDER') - Number(b.sales_type === 'PREORDER') ||
-          new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
-      )
-      .slice(0, 21 * 10);
-
-    return { categories, sheets, categoryParam };
+    return { categories, sheets, categoryParam, hasMade };
   } catch {
     return null;
   }

@@ -46,11 +46,11 @@
   "poweredBy": "Fornito da {{provider}}",
   "creditDebitWallets": "Carta di Credito/Debito & Portafogli",
   "localCardsSupported": "+ Carte locali supportate",
-  "preorderConsentTitle": "Il tuo carrello contiene articoli in pre-ordine.",
+  "preorderConsentTitle": "Il tuo carrello contiene spartiti creati dopo l'acquisto.",
   "preorderConsentAgree": "Accetta e continua",
   "preorderFastTitle": "⚡ Oltre il 90% degli spartiti è pronto entro 24 ore",
   "preorderFastNote": "Esclusi i fine settimana e i giorni festivi coreani. La data prevista è il termine massimo di consegna.",
-  "preorderConsentDescription": "Gli articoli in preordine vengono trascritti dopo il pagamento e consegnati entro 2–3 giorni lavorativi (ora coreana). Poiché iniziamo subito, non sono possibili annullamenti o rimborsi per ripensamento. Se lo spartito non è pronto entro la data prevista, puoi chiedere il rimborso completo.",
+  "preorderConsentDescription": "Questi spartiti vengono trascritti dopo il pagamento e consegnati entro 2–3 giorni lavorativi (ora coreana). Poiché iniziamo subito, non sono possibili annullamenti o rimborsi per ripensamento. Se lo spartito non è pronto entro la data prevista, puoi chiedere il rimborso completo.",
   "cashShortBy": "Mancano {{amount}}",
   "cashRemaining": "Crediti dopo il pagamento",
   "cashPay": {

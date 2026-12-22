@@ -94,5 +94,7 @@
   "addedToCart": "Erfolgreich in den Warenkorb hinzugefügt!",
   "viewDetails": "Details anzeigen",
   "customOrderCta": "Das gewünschte Lied nicht gefunden?",
-  "customOrderCtaButton": "Individuelle Transkription anfragen"
+  "customOrderCtaButton": "Individuelle Transkription anfragen",
+  "saleTypeAll": "Alle",
+  "saleTypeInstant": "Sofort-Download"
 }

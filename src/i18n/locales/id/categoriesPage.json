@@ -94,5 +94,7 @@
   "addedToCart": "Berhasil ditambahkan ke keranjang!",
   "viewDetails": "Lihat Detail",
   "customOrderCta": "Tidak menemukan lagu yang Anda inginkan?",
-  "customOrderCtaButton": "Minta transkripsi khusus"
+  "customOrderCtaButton": "Minta transkripsi khusus",
+  "saleTypeAll": "Semua",
+  "saleTypeInstant": "Langsung unduh"
 }

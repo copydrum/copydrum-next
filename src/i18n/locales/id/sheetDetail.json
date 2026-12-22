@@ -68,12 +68,12 @@
   "preorderPlaceholder": {
     "title": "Partitur saat ini dalam antrian produksi",
     "description": "Akan diproduksi dengan prioritas saat memesan.",
-    "subtitle": "Produk Pre-order"
+    "subtitle": "Dibuat setelah dibeli"
   },
   "preorderFastTitle": "⚡ Lebih dari 90% partitur selesai dalam 24 jam",
   "preorderFastNote": "Tidak termasuk akhir pekan dan hari libur Korea. Tanggal perkiraan adalah batas paling lambat.",
   "preorderNotice": {
-    "title": "📦 Pemberitahuan Produk Pre-order",
+    "title": "📦 Partitur ini dibuat setelah dibeli",
     "description": "Partitur ini dibuat setelah Anda memesan. Kami menyelesaikannya dalam 2–3 hari kerja (waktu Korea), memberi tahu lewat email, dan Anda dapat mengunduhnya dari riwayat pembelian. Jika belum selesai pada tanggal yang dijanjikan, dana dikembalikan penuh. Karena pengerjaan langsung dimulai, pembatalan atau pengembalian dana karena berubah pikiran tidak dapat dilakukan."
   },
   "tableOfContents": "Daftar isi",
@@ -81,5 +81,6 @@
   "customOrderCtaDesc": "Tim kami dapat membuat transkripsi drum khusus untuk lagu apa pun yang Anda inginkan.",
   "customOrderCtaButton": "Minta transkripsi khusus",
   "saleEndedTitle": "Partitur ini sudah tidak dijual",
-  "saleEndedDesc": "Jika sudah membelinya, Anda dapat mengunduhnya lagi dari Riwayat Pembelian."
+  "saleEndedDesc": "Jika sudah membelinya, Anda dapat mengunduhnya lagi dari Riwayat Pembelian.",
+  "preorderBadge": "Dibuat setelah dibeli"
 }

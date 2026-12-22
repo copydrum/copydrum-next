@@ -46,11 +46,11 @@
   "poweredBy": "Didukung oleh {{provider}}",
   "creditDebitWallets": "Kartu Kredit/Debit & Dompet Digital",
   "localCardsSupported": "+ Kartu lokal didukung",
-  "preorderConsentTitle": "Keranjang Anda berisi item pra-pesanan.",
+  "preorderConsentTitle": "Keranjang Anda berisi partitur yang dibuat setelah dibeli.",
   "preorderConsentAgree": "Setuju dan lanjutkan",
   "preorderFastTitle": "⚡ Lebih dari 90% partitur selesai dalam 24 jam",
   "preorderFastNote": "Tidak termasuk akhir pekan dan hari libur Korea. Tanggal perkiraan adalah batas paling lambat.",
-  "preorderConsentDescription": "Produk pre-order mulai ditranskripsi setelah pembayaran dan dikirim dalam 2–3 hari kerja (waktu Korea). Karena pengerjaan langsung dimulai, pembatalan atau pengembalian dana karena berubah pikiran tidak dapat dilakukan. Jika belum selesai pada tanggal yang dijanjikan, Anda dapat meminta pengembalian dana penuh.",
+  "preorderConsentDescription": "Partitur ini mulai ditranskripsi setelah pembayaran dan dikirim dalam 2–3 hari kerja (waktu Korea). Karena pengerjaan langsung dimulai, pembatalan atau pengembalian dana karena berubah pikiran tidak dapat dilakukan. Jika belum selesai pada tanggal yang dijanjikan, Anda dapat meminta pengembalian dana penuh.",
   "cashShortBy": "Kurang {{amount}}",
   "cashRemaining": "Saldo setelah pembayaran",
   "cashPay": {

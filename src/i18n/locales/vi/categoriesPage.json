@@ -94,5 +94,7 @@
   "addedToCart": "Đã thêm vào giỏ hàng thành công!",
   "viewDetails": "Xem Chi Tiết",
   "customOrderCta": "Không tìm thấy bài hát bạn muốn?",
-  "customOrderCtaButton": "Yêu cầu ký âm tùy chỉnh"
+  "customOrderCtaButton": "Yêu cầu ký âm tùy chỉnh",
+  "saleTypeAll": "Tất cả",
+  "saleTypeInstant": "Tải ngay"
 }

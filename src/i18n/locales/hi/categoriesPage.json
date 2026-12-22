@@ -94,5 +94,7 @@
   "addedToCart": "कार्ट में सफलतापूर्वक जोड़ा गया!",
   "viewDetails": "विवरण देखें",
   "customOrderCta": "जो गाना चाहिए वह नहीं मिला?",
-  "customOrderCtaButton": "कस्टम ट्रांसक्रिप्शन अनुरोध करें"
+  "customOrderCtaButton": "कस्टम ट्रांसक्रिप्शन अनुरोध करें",
+  "saleTypeAll": "सभी",
+  "saleTypeInstant": "तुरंत डाउनलोड"
 }

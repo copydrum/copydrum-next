@@ -5,7 +5,7 @@
   "purchasedDesc": "You can download it again anytime from Purchase History.",
   "purchasedCta": "Download in Purchase History",
   "paymentInfo": "Pay by card, PayPal, Credits, or Rewards and get the PDF right after payment.",
-  "preorderBadge": "Pre-order",
+  "preorderBadge": "Made after purchase",
   "sheetNotFound": "Sheet music not found",
   "backToCategories": "Back to Categories",
   "bankTransferInfo": "Bank Transfer Information",
@@ -78,12 +78,12 @@
   "preorderPlaceholder": {
     "title": "Sheet music currently in production queue",
     "description": "Will be produced with priority upon order.",
-    "subtitle": "Pre-order Product"
+    "subtitle": "Made after purchase"
   },
   "preorderFastTitle": "⚡ Over 90% of sheets are ready within 24 hours",
   "preorderFastNote": "Weekends and Korean holidays excluded. The expected date is the latest you would receive it.",
   "preorderNotice": {
-    "title": "📦 Pre-order Product Notice",
+    "title": "📦 This sheet is made after purchase",
     "description": "This sheet is made after you order. We finish it within 2–3 business days (Korea time), email you when it's ready, and you can download it from your purchase history. If it isn't ready by the expected date, you can get a full refund. Because work starts right after payment, we can't cancel or refund for a change of mind."
   },
   "saleEndedTitle": "This sheet is no longer for sale",
