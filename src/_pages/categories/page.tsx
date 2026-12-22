@@ -865,6 +865,8 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
             .select(baseSelect)
             .eq('is_active', true)
             .eq('category_id', categoryId)
+            // 목록은 장르마다 210곡까지라, 선주문 곡이 바로 받을 수 있는 곡을 밀어내지 않게 뒤로 보낸다 ('INSTANT' < 'PREORDER')
+            .order('sales_type')
             .order('created_at', { ascending: false })
             .limit(CATEGORY_FETCH_LIMIT),
           // 2) drum_sheet_categories 조인을 통해 연결된 악보 (다중 카테고리 지원)
@@ -906,7 +908,11 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
         }
 
         const mergedData = Array.from(sheetMap.values())
-          .sort((a: any, b: any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+          .sort(
+            (a: any, b: any) =>
+              Number(a.sales_type === 'PREORDER') - Number(b.sales_type === 'PREORDER') ||
+              new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+          )
           .slice(0, CATEGORY_FETCH_LIMIT);
 
         if (fetchId !== fetchIdRef.current) return;

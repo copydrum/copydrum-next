@@ -50,6 +50,8 @@ export async function loadCategoriesInitialData(
         .select(SHEET_SELECT)
         .eq('is_active', true)
         .eq('category_id', category.id)
+        // 목록은 장르마다 210곡까지라, 선주문 곡이 바로 받을 수 있는 곡을 밀어내지 않게 뒤로 보낸다 ('INSTANT' < 'PREORDER')
+        .order('sales_type')
         .order('created_at', { ascending: false })
         .limit(CATEGORY_FETCH_LIMIT),
       supabase
@@ -66,7 +68,11 @@ export async function loadCategoriesInitialData(
       if (sheet?.id && !sheetMap.has(sheet.id)) sheetMap.set(sheet.id, sheet);
     }
     const sheets = Array.from(sheetMap.values())
-      .sort((a: any, b: any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+      .sort(
+        (a: any, b: any) =>
+          Number(a.sales_type === 'PREORDER') - Number(b.sales_type === 'PREORDER') ||
+          new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+      )
       .slice(0, 21 * 10);
 
     return { categories, sheets, categoryParam };
