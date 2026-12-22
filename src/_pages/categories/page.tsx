@@ -587,14 +587,18 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
             phraseConditions.push(`normalized_key.ilike.%${escapePattern(normalizedSearchQuery)}%`);
           }
         }
-        const [broadResult, phraseResult] = await Promise.all([
+        const broadQuery = () =>
           supabase
             .from('drum_sheets')
             .select(baseSelect)
             .eq('is_active', true)
             .or(orConditions.join(','))
             .order('created_at', { ascending: false })
-            .limit(500), // 안전 상한선
+            .limit(500); // 안전 상한선
+        // 한꺼번에 올린 선주문 곡이 500곡 자리를 채워 바로 받을 수 있는 곡이 빠지지 않게 따로 가져온다
+        const [broadResult, preorderResult, phraseResult] = await Promise.all([
+          broadQuery().or('sales_type.is.null,sales_type.neq.PREORDER'),
+          broadQuery().eq('sales_type', 'PREORDER'),
           phraseConditions.length > 0
             ? supabase
                 .from('drum_sheets')
@@ -608,8 +612,15 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
         if (broadResult.error) {
           throw broadResult.error;
         }
+        if (preorderResult.error) {
+          throw preorderResult.error;
+        }
         const mergedById = new Map<string, any>();
-        for (const row of [...((phraseResult.data as any[]) || []), ...((broadResult.data as any[]) || [])]) {
+        for (const row of [
+          ...((phraseResult.data as any[]) || []),
+          ...((broadResult.data as any[]) || []),
+          ...((preorderResult.data as any[]) || []),
+        ]) {
           if (row?.id && !mergedById.has(row.id)) mergedById.set(row.id, row);
         }
         const data = Array.from(mergedById.values());
@@ -708,6 +719,8 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
           .sort(
             (a, b) =>
               b.score - a.score ||
+              // 똑같이 맞는 곡끼리는 바로 받을 수 있는 곡이 먼저
+              Number(a.sheet.sales_type === 'PREORDER') - Number(b.sheet.sales_type === 'PREORDER') ||
               new Date(b.sheet.created_at).getTime() -
                 new Date(a.sheet.created_at).getTime(),
           )
