@@ -1,3 +1,4 @@
+import { preorderSeoDescription } from '@/lib/preorder/description';
 import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import { cache } from 'react';
 import SheetDetailClient from './SheetDetailClient';
@@ -123,12 +124,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   languageAlternates['x-default'] = `${BASE_URL}/en/drum-sheet/${canonicalSlug}`;
 
   const ogImage = sheet.preview_image_url || sheet.thumbnail_url;
+  const seoDescription = isPreorder
+    ? preorderSeoDescription(locale, metaTitle, sheetRow.artist)
+    : seoStrings.description;
 
   return {
     title: { absolute: seoStrings.title },
     // 판매 중지(is_active=false) 악보는 페이지는 열어 두되 검색에서 뺀다. 다시 판매하면 자동으로 빠진다.
     ...(sheet.is_active === false || preorderHidden ? { robots: { index: false, follow: true } } : {}),
-    description: seoStrings.description,
+    description: seoDescription,
     keywords: seoStrings.keywords,
     alternates: {
       canonical,
@@ -136,7 +140,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     openGraph: {
       title: seoStrings.title,
-      description: seoStrings.description,
+      description: seoDescription,
       url: canonical,
       siteName: 'COPYDRUM',
       type: 'website',
@@ -154,7 +158,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: 'summary_large_image',
       title: seoStrings.title,
-      description: seoStrings.description,
+      description: seoDescription,
       images: ogImage ? [ogImage] : undefined,
     },
   };

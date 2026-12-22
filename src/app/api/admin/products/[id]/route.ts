@@ -1,3 +1,4 @@
+import { isAutoPreorderDescription } from '@/lib/preorder/description';
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { denyUnlessAdmin } from '@/lib/auth/requireAdmin';
@@ -50,7 +51,7 @@ export async function PATCH(
     // ============================================================
     const { data: existingProduct, error: fetchError } = await supabase
       .from('drum_sheets')
-      .select('id, sales_type, pdf_url, title, artist')
+      .select('id, sales_type, pdf_url, title, artist, description')
       .eq('id', productId)
       .single();
 
@@ -78,6 +79,9 @@ export async function PATCH(
     // PDF가 새로 추가되었고, 기존에 PREORDER였던 경우 → INSTANT로 전환
     if (wasPreorder && !hadPdfUrl && newPdfUrl && newPdfUrl.trim()) {
       finalUpdateData.sales_type = 'INSTANT';
+      if (isAutoPreorderDescription(finalUpdateData.description ?? existingProduct.description)) {
+        finalUpdateData.description = null;
+      }
       console.log(`[product-update] 🔄 PREORDER → INSTANT 전환: ${productId} (${existingProduct.title})`);
     }
 

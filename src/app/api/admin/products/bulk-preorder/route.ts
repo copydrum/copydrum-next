@@ -1,3 +1,4 @@
+import { parsePreorderSongInfo } from '@/lib/preorder/songInfo';
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { denyUnlessAdmin } from '@/lib/auth/requireAdmin';
@@ -182,6 +183,8 @@ interface BulkPreorderItem {
   album_name?: string | null; // 엑셀에서 직접 받아온 앨범명
   youtube_url?: string | null; // 엑셀에서 직접 받아온 유튜브 링크
   description?: string | null; // 엑셀에서 직접 받아온 상세 설명 (선택사항)
+  difficulty?: string | null; // 난이도 (초급·중급·고급, 선택사항)
+  tempo?: number | string | null; // BPM (선택사항)
 }
 
 interface ProcessedItem extends BulkPreorderItem {
@@ -190,6 +193,8 @@ interface ProcessedItem extends BulkPreorderItem {
   album_name: string | null;
   category_id: string | null;
   youtube_url: string | null;
+  difficulty: string | null;
+  tempo: number | null;
 }
 
 /**
@@ -333,6 +338,8 @@ export async function POST(request: NextRequest) {
         const albumName = item.album_name?.trim() || null;
         const youtubeUrl = item.youtube_url?.trim() || null;
         const description = item.description?.trim() || null;
+        const songInfo = parsePreorderSongInfo(item.difficulty, item.tempo);
+        songInfo.problems.forEach((error) => errors.push({ item, error }));
 
         processedItems.push({
           ...item,
@@ -344,6 +351,8 @@ export async function POST(request: NextRequest) {
           category_id: categoryId,
           youtube_url: youtubeUrl,
           description: description,
+          difficulty: songInfo.difficulty,
+          tempo: songInfo.tempo,
         });
 
         // 진행 상황 로그 (100개마다)
@@ -566,6 +575,9 @@ export async function POST(request: NextRequest) {
             album_name: item.album_name,
             youtube_url: item.youtube_url,
             updated_at: new Date().toISOString(),
+            // 엑셀 칸이 비어 있으면 이미 넣어 둔 값을 지우지 않는다
+            ...(item.difficulty ? { difficulty: item.difficulty } : {}),
+            ...(item.tempo ? { tempo: item.tempo } : {}),
           };
 
           // description이 있으면 업데이트 (SEO용 다국어 설명)
@@ -766,8 +778,8 @@ export async function POST(request: NextRequest) {
         description: JSON.stringify(finalDescription), // SEO용 상세 설명 (17개 언어 다국어 객체를 JSON 문자열로 변환)
         slug: slug, // 필수 컬럼: slug 자동 생성
         // 엑셀에 없는 필드는 null 또는 기본값
-        difficulty: null,
-        tempo: null,
+        difficulty: item.difficulty,
+        tempo: item.tempo,
         page_count: null,
         pdf_url: null,
         preview_image_url: null,
