@@ -138,6 +138,7 @@ export async function PATCH(
           id: productId,
           title: updatedProduct.title,
           artist: updatedProduct.artist,
+          pdf_url: newPdfUrl.trim(),
         });
         message = `선주문이 완료 처리되었습니다. 고객 ${sent}명에게 완성 메일을 보냈습니다.`;
         if (failed.length > 0) {

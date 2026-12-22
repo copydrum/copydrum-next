@@ -1,16 +1,8 @@
 import { createServiceRoleClient } from '@/lib/supabase/admin';
 import { escapeHtml, sendSystemEmail } from '@/lib/email/sendSystemEmail';
+import { SITE, buildAttachments, button, layout, mailLanguage, pickLanguage, songHtml } from '@/lib/email/customerMail';
 
 const ADMIN_EMAIL = process.env.ADMIN_NOTIFICATION_EMAIL || 'copydrum@hanmail.net';
-const SITE = 'https://www.copydrum.com';
-const KOREAN_METHODS = ['card', 'kakaopay', 'inicis', 'bank_transfer', 'virtual_account'];
-const OVERSEAS_METHODS = ['paypal', 'lemonsqueezy', 'lemon_squeezy', 'dodo'];
-
-const layout = (heading: string, body: string) =>
-  `<div style="font-family:Arial,'Malgun Gothic',sans-serif;max-width:560px;margin:0 auto;color:#1f2937;line-height:1.7;font-size:14px;"><h2 style="color:#111827;font-size:18px;">${heading}</h2>${body}</div>`;
-
-const button = (href: string, label: string) =>
-  `<p style="margin:24px 0;"><a href="${href}" style="background:#2563eb;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:bold;display:inline-block;">${label}</a></p>`;
 
 /**
  * 결제된 선주문을 관리자에게 메일로 알린다.
@@ -70,7 +62,7 @@ export async function notifyAdminOfPreorder(orderId: string): Promise<'sent' | '
 }
 
 /** 선주문 곡의 PDF 가 올라왔을 때: 산 고객에게 완성 메일을 보내고 주문에 완성 시각을 남긴다. */
-export async function notifyPreorderCompleted(sheet: { id: string; title: string; artist: string | null }) {
+export async function notifyPreorderCompleted(sheet: { id: string; title: string; artist: string | null; pdf_url: string }) {
   const supabase = createServiceRoleClient();
   const { data, error } = await supabase
     .from('order_items')
@@ -91,9 +83,11 @@ export async function notifyPreorderCompleted(sheet: { id: string; title: string
     .in('id', [...new Set(orders.map((order) => order.user_id))]);
   const emails = new Map((profiles ?? []).map((profile) => [profile.id, profile.email?.trim() as string | undefined]));
 
-  const song = escapeHtml([sheet.artist, sheet.title].filter(Boolean).join(' - '));
-  const ko = `<p>주문하신 <b>${song}</b> 드럼 악보가 완성되었습니다.<br/>구매내역에서 바로 다운로드하실 수 있습니다.</p>${button(`${SITE}/ko/purchases`, '악보 다운로드하기')}`;
-  const en = `<p>Your pre-ordered drum sheet music for <b>${song}</b> is ready.<br/>You can download it now from your purchase history.</p>${button(`${SITE}/en/purchases`, 'Download your sheet')}`;
+  const { attachments } = await buildAttachments([sheet]);
+  const attached = attachments.length > 0;
+  const song = songHtml(sheet);
+  const ko = `<p>주문하신 <b>${song}</b> 드럼 악보가 완성되었습니다.<br/>${attached ? '악보 PDF를 이 메일에 첨부했으며, 구매내역에서도 언제든지 다운로드하실 수 있습니다.' : '구매내역에서 바로 다운로드하실 수 있습니다.'}</p>${button(`${SITE}/ko/purchases`, '구매내역 보기')}`;
+  const en = `<p>Your pre-ordered drum sheet music for <b>${song}</b> is ready.<br/>${attached ? 'The PDF is attached to this email, and you can download it anytime from your purchase history.' : 'You can download it now from your purchase history.'}</p>${button(`${SITE}/en/purchases`, 'View my purchases')}`;
 
   const failed: string[] = [];
   let sent = 0;
@@ -102,16 +96,15 @@ export async function notifyPreorderCompleted(sheet: { id: string; title: string
     const email = emails.get(order.user_id);
     let ok = Boolean(email && mailed.has(email));
     if (email && !ok) {
-      const method = String(order.payment_method ?? '').toLowerCase();
-      const korean = KOREAN_METHODS.includes(method);
-      const overseas = OVERSEAS_METHODS.includes(method);
-      // 캐쉬·포인트 결제는 어느 나라 고객인지 알 수 없어 두 언어를 함께 보낸다
+      const language = mailLanguage(order.payment_method);
       ok = await sendSystemEmail({
         to: email,
-        subject: overseas
-          ? `[CopyDrum] Your drum sheet is ready: ${sheet.title}`
-          : `[카피드럼] 주문하신 '${sheet.title}' 악보가 완성되었습니다`,
-        html: layout(overseas ? 'Your sheet music is ready' : '악보가 완성되었습니다', overseas ? en : korean ? ko : `${ko}<hr/>${en}`),
+        subject:
+          language === 'en'
+            ? `[CopyDrum] Your drum sheet is ready: ${sheet.title}`
+            : `[카피드럼] 주문하신 '${sheet.title}' 악보가 완성되었습니다`,
+        html: layout(language === 'en' ? 'Your sheet music is ready' : '악보가 완성되었습니다', pickLanguage(language, ko, en)),
+        attachments,
         idempotencyKey: `preorder-done-${sheet.id}-${order.id}`,
       });
       if (ok) {

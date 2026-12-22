@@ -16,13 +16,19 @@ serve(async (req) => {
   const resendApiKey = Deno.env.get("RESEND_API_KEY")?.trim();
   if (!resendApiKey) return json(500, { ok: false, error: "RESEND_API_KEY is not configured" });
 
-  let payload: { to?: string; subject?: string; html?: string; idempotencyKey?: string };
+  let payload: {
+    to?: string;
+    subject?: string;
+    html?: string;
+    idempotencyKey?: string;
+    attachments?: { filename: string; path: string }[];
+  };
   try {
     payload = await req.json();
   } catch {
     return json(400, { ok: false, error: "Invalid JSON payload" });
   }
-  const { to, subject, html, idempotencyKey } = payload;
+  const { to, subject, html, idempotencyKey, attachments } = payload;
   if (!to || !subject || !html) return json(400, { ok: false, error: "to, subject, html are required" });
 
   const res = await fetch("https://api.resend.com/emails", {
@@ -37,6 +43,7 @@ serve(async (req) => {
       to: [to],
       subject,
       html,
+      ...(attachments?.length ? { attachments } : {}),
     }),
   });
   const text = await res.text();

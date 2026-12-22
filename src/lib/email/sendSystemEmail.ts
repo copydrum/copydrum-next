@@ -4,6 +4,8 @@ interface SystemEmail {
   html: string;
   /** 같은 값으로 다시 부르면 24시간 안에는 한 번만 나간다 */
   idempotencyKey?: string;
+  /** path 는 PDF 의 인터넷 주소. 메일 서비스가 직접 내려받아 첨부한다 */
+  attachments?: { filename: string; path: string }[];
 }
 
 export const escapeHtml = (value: string) =>
@@ -20,7 +22,7 @@ export async function sendSystemEmail(email: SystemEmail): Promise<boolean> {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}`, apikey: key },
       body: JSON.stringify(email),
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.timeout(20_000),
     });
     if (!response.ok) {
       console.error('[sendSystemEmail] 발송 실패:', response.status, (await response.text()).slice(0, 200));
