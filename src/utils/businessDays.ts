@@ -32,6 +32,24 @@ const KR_HOLIDAYS = new Set([
   '2027-08-16', '2027-09-14', '2027-09-15', '2027-09-16', '2027-10-04', '2027-10-11', '2027-12-27',
 ]);
 
+const isBusinessDay = (kstDate: dayjs.Dayjs) =>
+  kstDate.day() !== 0 && kstDate.day() !== 6 && !KR_HOLIDAYS.has(kstDate.format('YYYY-MM-DD'));
+
+/** 주말·공휴일에는 시계를 멈추고 센 시각 (예: 금요일 17시 + 24시간 = 월요일 17시) */
+export function addBusinessHours(from: Date | string, hours: number): Date {
+  let current = dayjs(from).tz(KST_TIMEZONE);
+  let remainingMs = hours * 3_600_000;
+  for (;;) {
+    const nextDay = current.add(1, 'day').startOf('day');
+    if (isBusinessDay(current)) {
+      const untilNextDay = nextDay.valueOf() - current.valueOf();
+      if (remainingMs <= untilNextDay) return new Date(current.valueOf() + remainingMs);
+      remainingMs -= untilNextDay;
+    }
+    current = nextDay;
+  }
+}
+
 /** 선주문 안내 문구의 "영업일 2~3일" 중 늦은 쪽 */
 export const PREORDER_BUSINESS_DAYS = 3;
 
@@ -65,11 +83,7 @@ export function calculateNextBusinessDay(
     currentDate = currentDate.add(1, 'day');
     
     // 주말·공휴일이 아니면 영업일로 카운트
-    if (
-      currentDate.day() !== 0 &&
-      currentDate.day() !== 6 &&
-      !KR_HOLIDAYS.has(currentDate.format('YYYY-MM-DD'))
-    ) {
+    if (isBusinessDay(currentDate)) {
       daysAdded++;
     }
   }

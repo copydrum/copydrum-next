@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { SHEET_PDF_BUCKET, adminSheetPdfHref } from '@/lib/sheetPdf';
+import { applyMosaicToImageData } from '../../lib/admin/uploadSheetPdf';
 import { supabase } from '../../lib/supabase';
 import type { AuthChangeEvent, Session, User } from '@supabase/supabase-js';
 import { useAuthStore } from '../../stores/authStore';
@@ -25,6 +26,7 @@ import ChatMetrics from '../../components/admin/ChatMetrics';
 import ChatSettingsPanel from '../../components/admin/ChatSettingsPanel';
 import LegacyLookupModal from '../../components/admin/LegacyLookupModal';
 import PointHistoryModal from '../../components/admin/PointHistoryModal';
+import PreorderWorkQueue, { fetchPreorderWork } from '../../components/admin/PreorderWorkQueue';
 import {
   type DashboardAnalyticsPeriod,
   type DashboardAnalyticsResult,
@@ -1522,6 +1524,7 @@ const AdminPage: React.FC = () => {
   const [inquiryReplySubmitting, setInquiryReplySubmitting] = useState<string | null>(null);
   /** 관리자 미읽음 채팅 대화 수 (사이드바 배지용) */
   const [pendingChatCount, setPendingChatCount] = useState(0);
+  const [preorderWorkCount, setPreorderWorkCount] = useState(0);
 
   const [collections, setCollections] = useState<Collection[]>([]);
   const [collectionSearchTerm, setCollectionSearchTerm] = useState('');
@@ -3705,6 +3708,18 @@ const AdminPage: React.FC = () => {
     }
   }, []);
 
+  // 선주문 작업 배지: 들어왔을 때와 5분마다 남은 곡 수를 센다
+  useEffect(() => {
+    if (!isAdmin) return;
+    const refresh = () =>
+      fetchPreorderWork()
+        .then((items) => setPreorderWorkCount(items.length))
+        .catch((error) => console.error('선주문 작업 건수 로드 오류:', error));
+    void refresh();
+    const timer = window.setInterval(refresh, 5 * 60_000);
+    return () => window.clearInterval(timer);
+  }, [isAdmin]);
+
   // 관리자 로그인 중이면 실시간 채팅 미읽음 배지를 탭과 무관하게 유지
   useEffect(() => {
     if (!isAdmin) {
@@ -5186,51 +5201,6 @@ const AdminPage: React.FC = () => {
     }
   };
 
-  // 이미지 데이터에 모자이크 효과 적용
-  const applyMosaicToImageData = (imageData: ImageData, blockSize: number = 15): ImageData => {
-    const data = imageData.data;
-    const width = imageData.width;
-    const height = imageData.height;
-
-    // 하단 절반에만 모자이크 적용
-    const startY = Math.floor(height * 0.4);
-
-    for (let y = startY; y < height; y += blockSize) {
-      for (let x = 0; x < width; x += blockSize) {
-        // 블록의 평균 색상 계산
-        let r = 0, g = 0, b = 0, count = 0;
-
-        for (let dy = 0; dy < blockSize && y + dy < height; dy++) {
-          for (let dx = 0; dx < blockSize && x + dx < width; dx++) {
-            const idx = ((y + dy) * width + (x + dx)) * 4;
-            r += data[idx];
-            g += data[idx + 1];
-            b += data[idx + 2];
-            count++;
-          }
-        }
-
-        if (count > 0) {
-          r = Math.floor(r / count);
-          g = Math.floor(g / count);
-          b = Math.floor(b / count);
-
-          // 블록 전체를 평균 색상으로 채우기
-          for (let dy = 0; dy < blockSize && y + dy < height; dy++) {
-            for (let dx = 0; dx < blockSize && x + dx < width; dx++) {
-              const idx = ((y + dy) * width + (x + dx)) * 4;
-              data[idx] = r;
-              data[idx + 1] = g;
-              data[idx + 2] = b;
-              // alpha는 유지
-            }
-          }
-        }
-      }
-    }
-
-    return imageData;
-  };
   // PDF 파일 업로드 및 미리보기 생성
   const handlePdfUpload = async (file: File) => {
     setIsUploadingPdf(true);
@@ -14863,6 +14833,8 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
         return renderMemberManagement();
       case 'orders':
         return renderOrderManagement();
+      case 'preorder-work':
+        return <PreorderWorkQueue onCountChange={setPreorderWorkCount} />;
       case 'inquiries':
         return renderInquiryManagement();
       case 'chat':
@@ -15039,6 +15011,22 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
           >
             <i className="ri-shopping-cart-line w-5 h-5"></i>
             <span className="text-sm md:text-base">주문 관리</span>
+          </button>
+
+          <button
+            onClick={() => handleMenuClick('preorder-work')}
+            className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left transition-colors ${activeMenu === 'preorder-work' ? 'bg-blue-100 text-blue-700' : 'text-gray-700 hover:bg-gray-100'
+              }`}
+          >
+            <span className="flex items-center gap-3">
+              <i className="ri-timer-line w-5 h-5"></i>
+              <span className="text-sm md:text-base">선주문 작업</span>
+            </span>
+            {preorderWorkCount > 0 && (
+              <span className="inline-flex min-w-[20px] justify-center rounded-full bg-red-500 px-1.5 py-0.5 text-xs font-semibold text-white">
+                {preorderWorkCount > 99 ? '99+' : preorderWorkCount}
+              </span>
+            )}
           </button>
 
           <button

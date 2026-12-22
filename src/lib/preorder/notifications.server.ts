@@ -55,7 +55,7 @@ export async function notifyAdminOfPreorder(orderId: string): Promise<'sent' | '
        고객: ${escapeHtml(profile?.email ?? '-')}<br/>
        결제: ${escapeHtml(order.payment_method ?? '-')} · ${Number(order.total_amount ?? 0).toLocaleString('ko-KR')}원 · ${escapeHtml(paidAt)}</p>
        ${button(`${SITE}/admin`, '관리자 페이지 열기')}
-       <p style="color:#6b7280;">악보 관리에서 이 곡에 PDF를 올리면 고객에게 완성 메일이 나갑니다.</p>`,
+       <p style="color:#6b7280;">관리자 페이지의 '선주문 작업'에서 이 곡에 PDF를 올리면 고객에게 완성 메일이 나갑니다.</p>`,
     ),
     idempotencyKey: `preorder-alert-${order.id}`,
   });
