@@ -48,7 +48,7 @@
   "localCardsSupported": "+ ローカルカード対応",
   "preorderConsentTitle": "カートに予約注文商品が含まれています。",
   "preorderConsentAgree": "同意して続ける",
-  "preorderFastTitle": "⚡ ほとんどの楽譜は24時間以内に完成します",
+  "preorderFastTitle": "⚡ 90%以上の楽譜が24時間以内に完成します",
   "preorderFastNote": "土日と韓国の祝日を除きます。ご案内する予定日は、最も遅い場合の日付です。",
   "preorderConsentDescription": "予約商品はお支払い後に制作を開始し、2〜3営業日以内（韓国時間）にお届けします。すぐに制作を始めるため、お客様都合によるキャンセル・返金はできません。予定日までに完成しない場合は、ご請求により全額返金いたします。",
   "cashShortBy": "あと{{amount}}不足しています",

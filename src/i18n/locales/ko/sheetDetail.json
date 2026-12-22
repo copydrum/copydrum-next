@@ -80,7 +80,7 @@
     "description": "주문 시 우선적으로 제작됩니다.",
     "subtitle": "선주문 상품"
   },
-  "preorderFastTitle": "⚡ 대부분 24시간 안에 완성됩니다",
+  "preorderFastTitle": "⚡ 90% 이상 24시간 안에 완성됩니다",
   "preorderFastNote": "주말·공휴일은 제외됩니다. 안내해 드리는 예정일은 가장 늦는 경우의 날짜예요.",
   "preorderNotice": {
     "title": "📦 선주문 상품 안내",

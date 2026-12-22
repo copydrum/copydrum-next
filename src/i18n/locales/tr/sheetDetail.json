@@ -70,7 +70,7 @@
     "description": "Sipariş verildiğinde öncelikli olarak üretilecektir.",
     "subtitle": "Ön Sipariş Ürünü"
   },
-  "preorderFastTitle": "⚡ Notaların çoğu 24 saat içinde hazır olur",
+  "preorderFastTitle": "⚡ Notaların %90'ından fazlası 24 saat içinde hazır olur",
   "preorderFastNote": "Hafta sonları ve Kore resmî tatilleri hariçtir. Belirtilen tarih en geç teslim tarihidir.",
   "preorderNotice": {
     "title": "📦 Ön Sipariş Ürünü Bildirimi",
