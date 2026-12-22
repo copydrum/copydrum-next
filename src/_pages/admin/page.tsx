@@ -68,6 +68,9 @@ import { formatDateToKorean } from '@/utils/businessDays';
 const PURCHASE_LOG_ENABLED = process.env.NEXT_PUBLIC_ENABLE_PURCHASE_LOGS === 'true';
 
 // 공통 로그인 경로 상수
+const THUMBNAIL_COPY_FAILED =
+  '썸네일을 우리 저장소에 복사하지 못해 바깥 주소로 저장했습니다. 원본이 사라지면 그림도 없어지니, 그림 파일을 직접 올리거나 다른 주소를 넣어 주세요.';
+
 const LOGIN_PATH = '/login';
 
 interface Profile {
@@ -5479,6 +5482,7 @@ const AdminPage: React.FC = () => {
       if (newSheet.album_name) {
         insertData.album_name = newSheet.album_name.trim();
       }
+            alert(THUMBNAIL_COPY_FAILED);
       if (newSheet.page_count && newSheet.page_count > 0) {
         insertData.page_count = Number(newSheet.page_count);
       }
@@ -5995,6 +5999,7 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
         const rowNum = i + 2; // 헤더 제외하고 1부터 시작, 실제로는 2행부터
 
         try {
+      const thumbnailCopyFailures: string[] = [];
           // [수정] CSV/엑셀 필드 파싱 (열 순서: A곡명, B아티스트, C파일명, D유튜브링크, E장르, F가격, G템포, H앨범명, I페이지수, J난이도, K썸네일URL)
           const title = norm(row.곡명 || row.title || row.Title || row['곡 제목'] || '');
           const artist = norm(row.아티스트 || row.artist || row.Artist || '');
@@ -6223,6 +6228,7 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
           if (albumName) {
             insertData.album_name = albumName;
           }
+                thumbnailCopyFailures.push(`${artist} - ${title}`);
           if (youtubeUrl) {
             insertData.youtube_url = youtubeUrl;
           }
@@ -6295,6 +6301,9 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
       setSheetCsvData([]);
       setBulkPdfFiles([]);
 
+      if (thumbnailCopyFailures.length > 0) {
+        message += `\n\n썸네일을 우리 저장소에 복사하지 못한 곡 ${thumbnailCopyFailures.length}개 (등록은 됨):\n${thumbnailCopyFailures.slice(0, 10).join('\n')}`;
+      }
       await loadSheets();
     } catch (error) {
       console.error('CSV 처리 오류:', error);
@@ -9646,6 +9655,7 @@ ONE MORE TIME,ALLDAY PROJECT,ALLDAY PROJECT - ONE MORE TIME.pdf,https://www.yout
                       updateData.thumbnail_url = null;
                     }
 
+                          alert(THUMBNAIL_COPY_FAILED);
                     if (editingSheetData.album_name) {
                       updateData.album_name = editingSheetData.album_name;
                     }

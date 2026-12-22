@@ -590,6 +590,15 @@ export async function POST(request: NextRequest) {
             }
           }
 
+          if (!updateData.thumbnail_url) {
+            // 엑셀에 그림이 없다고 이미 있던 썸네일을 지우지 않는다
+            delete updateData.thumbnail_url;
+          } else if (isExternalUrl(updateData.thumbnail_url)) {
+            const storageUrl = await downloadAndUploadThumbnail(supabase, updateData.thumbnail_url, sheetId);
+            if (storageUrl) updateData.thumbnail_url = storageUrl;
+            else errors.push({ item, error: '썸네일을 우리 저장소에 복사하지 못해 바깥 주소로 저장함' });
+          }
+
           const { error: updateError } = await supabase
             .from('drum_sheets')
             .update(updateData)
@@ -740,6 +749,7 @@ export async function POST(request: NextRequest) {
           thumbnailUrl = storageUrl;
         } else {
           console.warn(`[bulk-preorder] ⚠️ [${i + 1}/${newItems.length}] 썸네일 Storage 업로드 실패, 원본 URL 유지: ${item.artist} - ${item.title}`);
+          errors.push({ item, error: '썸네일을 우리 저장소에 복사하지 못해 바깥 주소로 저장함' });
         }
       }
 
