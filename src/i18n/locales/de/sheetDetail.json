@@ -71,6 +71,8 @@
     "description": "Wird bei Bestellung vorrangig produziert.",
     "subtitle": "Vorbestellungsprodukt"
   },
+  "preorderFastTitle": "⚡ Die meisten Noten sind innerhalb von 24 Stunden fertig",
+  "preorderFastNote": "Ausgenommen Wochenenden und koreanische Feiertage. Der angegebene Termin ist der späteste Liefertermin.",
   "preorderNotice": {
     "title": "📦 Hinweis zu Vorbestellungsprodukt",
     "description": "Diese Noten werden nach der Bestellung erstellt. Wir stellen sie innerhalb von 2–3 Werktagen (koreanische Zeit) fertig und benachrichtigen Sie per E-Mail. Danach können Sie sie in Ihrer Kaufhistorie herunterladen. Sind sie zum angegebenen Termin nicht fertig, erhalten Sie den vollen Betrag zurück. Da wir sofort beginnen, ist eine Stornierung oder Erstattung wegen Meinungsänderung nicht möglich."

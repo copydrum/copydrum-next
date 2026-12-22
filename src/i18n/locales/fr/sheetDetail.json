@@ -71,6 +71,8 @@
     "description": "Sera produite en priorité lors de la commande.",
     "subtitle": "Produit en Précommande"
   },
+  "preorderFastTitle": "⚡ La plupart des partitions sont prêtes en 24 heures",
+  "preorderFastNote": "Hors week-ends et jours fériés coréens. La date prévue est la date de livraison la plus tardive.",
   "preorderNotice": {
     "title": "📦 Avis sur le Produit en Précommande",
     "description": "Cette partition est réalisée après votre commande. Nous la terminons sous 2 à 3 jours ouvrés (heure de Corée), vous prévenons par e-mail, et vous pourrez la télécharger depuis votre historique d'achats. Si elle n'est pas prête à la date prévue, vous êtes intégralement remboursé. Le travail commençant aussitôt, aucune annulation ni aucun remboursement n'est possible en cas de changement d'avis."

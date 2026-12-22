@@ -34,6 +34,10 @@ export default function PreorderConsentDialog({ onAgree, onCancel }: PreorderCon
         <h2 id="preorder-consent-title" className="break-keep text-lg font-bold text-gray-900">
           {t('checkout.preorderConsentTitle')}
         </h2>
+        <div className="mt-3 rounded-xl bg-blue-50 p-3">
+          <p className="break-keep text-sm font-bold text-blue-700">{t('checkout.preorderFastTitle')}</p>
+          <p className="mt-1 break-keep text-xs leading-relaxed text-gray-600">{t('checkout.preorderFastNote')}</p>
+        </div>
         <p className="mt-3 break-keep text-sm leading-relaxed text-gray-700">
           {t('checkout.preorderConsentDescription')}
         </p>

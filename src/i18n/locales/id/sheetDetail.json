@@ -70,6 +70,8 @@
     "description": "Akan diproduksi dengan prioritas saat memesan.",
     "subtitle": "Produk Pre-order"
   },
+  "preorderFastTitle": "⚡ Sebagian besar partitur selesai dalam 24 jam",
+  "preorderFastNote": "Tidak termasuk akhir pekan dan hari libur Korea. Tanggal perkiraan adalah batas paling lambat.",
   "preorderNotice": {
     "title": "📦 Pemberitahuan Produk Pre-order",
     "description": "Partitur ini dibuat setelah Anda memesan. Kami menyelesaikannya dalam 2–3 hari kerja (waktu Korea), memberi tahu lewat email, dan Anda dapat mengunduhnya dari riwayat pembelian. Jika belum selesai pada tanggal yang dijanjikan, dana dikembalikan penuh. Karena pengerjaan langsung dimulai, pembatalan atau pengembalian dana karena berubah pikiran tidak dapat dilakukan."

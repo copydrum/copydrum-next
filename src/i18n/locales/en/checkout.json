@@ -138,6 +138,8 @@
   "localCardsSupported": "+ Local Cards Supported",
   "preorderConsentTitle": "Your cart contains pre-order items.",
   "preorderConsentAgree": "Agree and continue",
+  "preorderFastTitle": "⚡ Most sheets are ready within 24 hours",
+  "preorderFastNote": "Weekends and Korean holidays excluded. The expected date is the latest you would receive it.",
   "preorderConsentDescription": "Pre-order items are transcribed after payment and delivered within 2–3 business days (Korea time). Because work starts right after payment, we can't cancel or refund for a change of mind. If your sheet isn't ready by the expected date, you can request a full refund.",
   "clearAll": "Remove all",
   "confirmRemoveItem": "Remove '{{title}}' from your cart?",

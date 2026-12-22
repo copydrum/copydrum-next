@@ -48,6 +48,8 @@
   "localCardsSupported": "+ Yerel kartlar desteklenir",
   "preorderConsentTitle": "Sepetinizde ön sipariş ürünleri bulunmaktadır.",
   "preorderConsentAgree": "Kabul et ve devam et",
+  "preorderFastTitle": "⚡ Notaların çoğu 24 saat içinde hazır olur",
+  "preorderFastNote": "Hafta sonları ve Kore resmî tatilleri hariçtir. Belirtilen tarih en geç teslim tarihidir.",
   "preorderConsentDescription": "Ön sipariş ürünleri ödemeden sonra hazırlanır ve 2–3 iş günü içinde (Kore saati) teslim edilir. Çalışma hemen başladığı için fikir değişikliği nedeniyle iptal veya iade yapılamaz. Nota belirtilen tarihe kadar hazır olmazsa tam iade isteyebilirsiniz.",
   "cashShortBy": "{{amount}} eksik",
   "cashRemaining": "Ödeme sonrası bakiye",

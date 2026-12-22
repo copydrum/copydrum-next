@@ -71,6 +71,8 @@
     "description": "Será produzida com prioridade ao fazer o pedido.",
     "subtitle": "Produto de Pré-encomenda"
   },
+  "preorderFastTitle": "⚡ A maioria das partituras fica pronta em 24 horas",
+  "preorderFastNote": "Exceto fins de semana e feriados coreanos. A data prevista é o prazo máximo de entrega.",
   "preorderNotice": {
     "title": "📦 Aviso de Produto de Pré-encomenda",
     "description": "Esta partitura é feita após o pedido. Concluímos em 2–3 dias úteis (horário da Coreia), avisamos por e-mail e você poderá baixá-la no histórico de compras. Se não estiver pronta na data prevista, devolvemos o valor total. Como o trabalho começa imediatamente, não é possível cancelar nem reembolsar por desistência."

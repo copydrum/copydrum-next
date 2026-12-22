@@ -48,6 +48,8 @@
   "localCardsSupported": "+ Cartes locales acceptées",
   "preorderConsentTitle": "Votre panier contient des articles en précommande.",
   "preorderConsentAgree": "Accepter et continuer",
+  "preorderFastTitle": "⚡ La plupart des partitions sont prêtes en 24 heures",
+  "preorderFastNote": "Hors week-ends et jours fériés coréens. La date prévue est la date de livraison la plus tardive.",
   "preorderConsentDescription": "Les articles en précommande sont transcrits après le paiement et livrés sous 2 à 3 jours ouvrés (heure de Corée). Le travail commençant aussitôt, aucune annulation ni aucun remboursement n'est possible en cas de changement d'avis. Si la partition n'est pas prête à la date prévue, vous pouvez demander un remboursement intégral.",
   "cashShortBy": "Il vous manque {{amount}}",
   "cashRemaining": "Crédits après paiement",

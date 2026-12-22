@@ -70,6 +70,8 @@
     "description": "Sipariş verildiğinde öncelikli olarak üretilecektir.",
     "subtitle": "Ön Sipariş Ürünü"
   },
+  "preorderFastTitle": "⚡ Notaların çoğu 24 saat içinde hazır olur",
+  "preorderFastNote": "Hafta sonları ve Kore resmî tatilleri hariçtir. Belirtilen tarih en geç teslim tarihidir.",
   "preorderNotice": {
     "title": "📦 Ön Sipariş Ürünü Bildirimi",
     "description": "Bu nota siparişinizden sonra hazırlanır. 2–3 iş günü içinde (Kore saati) tamamlar, e-posta ile haber veririz ve satın alma geçmişinizden indirebilirsiniz. Belirtilen tarihe kadar hazır olmazsa ücretin tamamı iade edilir. Çalışma hemen başladığı için fikir değişikliği nedeniyle iptal veya iade yapılamaz."
