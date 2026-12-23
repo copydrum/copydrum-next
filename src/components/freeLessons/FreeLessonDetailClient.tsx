@@ -106,7 +106,7 @@ export default function FreeLessonDetailClient({ lesson, relatedLessons, related
   const description = localizedLessonText(lesson.description, lesson.description_en, locale);
   const isDownloading = downloadingId === lesson.id;
   const isDownloaded = downloadedIds.has(lesson.id);
-  const supportUrl = getLessonSupportUrl(locale);
+  const supportUrl = getLessonSupportUrl();
   const returnPath = `/free-lessons/${encodeURIComponent(lesson.slug)}?${FREE_LESSON_AUTO_DOWNLOAD_PARAM}=1`;
 
   const showToast = useCallback((message: string) => {
@@ -220,7 +220,7 @@ export default function FreeLessonDetailClient({ lesson, relatedLessons, related
 
       {supportUrl && (
         <div className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-center">
-          <p className="text-xs leading-5 text-gray-600">{t('freeLessons.detail.supportText')}</p>
+          <p className="break-keep text-balance text-xs leading-5 text-gray-600">{t('freeLessons.detail.supportText')}</p>
           <a
             href={supportUrl}
             target="_blank"

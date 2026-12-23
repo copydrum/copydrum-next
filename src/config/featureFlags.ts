@@ -34,11 +34,9 @@ export const isMyBookVisible = (locale: string | null | undefined): boolean =>
 
 /**
  * 무료 레슨 상세 화면에 항상 보이는 후원("Buy me a coffee") 버튼의 주소.
- * 빈 값이면 버튼이 나오지 않는다. 해외 방문자용이라 한국어(ko) 사이트에는 보이지 않는다. getLessonSupportUrl 로 판단.
+ * 한국어를 포함한 모든 언어에 보인다. 빈 값이면 버튼이 나오지 않는다. getLessonSupportUrl 로 판단.
  */
 export const LESSON_SUPPORT_URL: string = 'https://buymeacoffee.com/copydrum';
 
-export const getLessonSupportUrl = (locale: string | null | undefined): string | null =>
-  LESSON_SUPPORT_URL.startsWith('https://') && !(locale ?? '').toLowerCase().startsWith('ko')
-    ? LESSON_SUPPORT_URL
-    : null;
+export const getLessonSupportUrl = (): string | null =>
+  LESSON_SUPPORT_URL.startsWith('https://') ? LESSON_SUPPORT_URL : null;
