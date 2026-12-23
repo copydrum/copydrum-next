@@ -219,15 +219,15 @@ export default function FreeLessonDetailClient({ lesson, relatedLessons, related
       )}
 
       {supportUrl && (
-        <div className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-center">
-          <p className="break-keep text-balance text-xs leading-5 text-gray-600">{t('freeLessons.detail.supportText')}</p>
+        <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-center">
+          <p className="break-keep text-balance text-sm font-medium leading-6 text-gray-800">{t('freeLessons.detail.supportText')}</p>
           <a
             href={supportUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-white px-4 py-2 text-xs font-bold text-amber-800 hover:bg-amber-100"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#FFDD00] px-4 py-3 text-base font-bold text-gray-900 shadow-sm transition-colors hover:bg-[#F5CF00]"
           >
-            <i className="ri-cup-line text-base" />
+            <i className="ri-cup-fill text-xl" />
             {t('freeLessons.detail.supportButton')}
           </a>
         </div>
