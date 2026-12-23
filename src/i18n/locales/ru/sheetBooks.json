@@ -1,44 +1,44 @@
 {
-  "badge": "PDF Sheet Books",
-  "title": "Sheet Books",
-  "description": "Browse curated drum sheet music books in a single PDF. Purchase once and download one complete PDF file.",
+  "badge": "Сборники нот в PDF",
+  "title": "Сборники нот",
+  "description": "Сборники нот для барабанов: много песен в одном PDF. Оплатите один раз и скачайте весь сборник одним файлом.",
   "features": {
-    "singlePdf": "One PDF download",
-    "genreCurated": "Curated by genre",
-    "lifetimeAccess": "Lifetime access & re-download"
+    "singlePdf": "Всё в одном PDF",
+    "genreCurated": "Подборки по жанрам",
+    "lifetimeAccess": "Пожизненный доступ и повторная загрузка"
   },
   "genres": {
-    "all": "All"
+    "all": "Все"
   },
   "search": {
-    "placeholder": "Search by title or editor"
+    "placeholder": "Поиск по названию или составителю"
   },
   "sort": {
-    "label": "Sort",
-    "latest": "Newest",
-    "title": "Title",
-    "priceLow": "Price: Low to High",
-    "priceHigh": "Price: High to Low"
+    "label": "Сортировка",
+    "latest": "Сначала новые",
+    "title": "По названию",
+    "priceLow": "Цена: по возрастанию",
+    "priceHigh": "Цена: по убыванию"
   },
-  "loading": "Loading sheet books...",
+  "loading": "Загрузка сборников...",
   "empty": {
-    "title": "No sheet books match your filters.",
-    "description": "Try a different search or check back later."
+    "title": "Нет сборников, соответствующих фильтрам.",
+    "description": "Попробуйте другой запрос или загляните позже."
   },
   "actions": {
-    "viewDetail": "View details",
-    "addToCart": "Add to cart",
-    "buyNow": "Buy now",
+    "viewDetail": "Подробнее",
+    "addToCart": "В корзину",
+    "buyNow": "Купить сейчас",
     "viewAll": "Все сборники нот"
   },
   "price": {
-    "free": "Free"
+    "free": "Бесплатно"
   },
   "errors": {
-    "categoryLoadError": "Failed to load sheet book category.",
-    "categoryNotFound": "Sheet book category is not set up yet.",
-    "sheetsLoadError": "Failed to load sheet books.",
-    "generalError": "An error occurred while loading sheet books."
+    "categoryLoadError": "Не удалось загрузить категорию сборников.",
+    "categoryNotFound": "Категория сборников пока не готова.",
+    "sheetsLoadError": "Не удалось загрузить список сборников.",
+    "generalError": "Произошла ошибка при загрузке сборников."
   },
-  "results": "{{count}} books"
+  "results": "Сборников: {{count}}"
 }

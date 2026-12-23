@@ -89,5 +89,6 @@
   "tabs": {
     "materials": "드럼레슨 자료",
     "books": "드럼레슨 교재"
-  }
+  },
+  "resultCount": "{{count}}권"
 }

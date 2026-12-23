@@ -1,44 +1,44 @@
 {
-  "badge": "PDF Sheet Books",
-  "title": "Sheet Books",
-  "description": "Browse curated drum sheet music books in a single PDF. Purchase once and download one complete PDF file.",
+  "badge": "Libri di spartiti in PDF",
+  "title": "Libri di spartiti",
+  "description": "Spartiti per batteria di tanti brani, raccolti in un unico PDF. Acquisti una volta e scarichi il libro completo in un solo file.",
   "features": {
-    "singlePdf": "One PDF download",
-    "genreCurated": "Curated by genre",
-    "lifetimeAccess": "Lifetime access & re-download"
+    "singlePdf": "Un unico PDF da scaricare",
+    "genreCurated": "Selezione per genere",
+    "lifetimeAccess": "Accesso a vita e ridownload"
   },
   "genres": {
-    "all": "All"
+    "all": "Tutti"
   },
   "search": {
-    "placeholder": "Search by title or editor"
+    "placeholder": "Cerca per titolo o curatore"
   },
   "sort": {
-    "label": "Sort",
-    "latest": "Newest",
-    "title": "Title",
-    "priceLow": "Price: Low to High",
-    "priceHigh": "Price: High to Low"
+    "label": "Ordina per",
+    "latest": "Più recenti",
+    "title": "Titolo",
+    "priceLow": "Prezzo crescente",
+    "priceHigh": "Prezzo decrescente"
   },
-  "loading": "Loading sheet books...",
+  "loading": "Caricamento dei libri di spartiti...",
   "empty": {
-    "title": "No sheet books match your filters.",
-    "description": "Try a different search or check back later."
+    "title": "Nessun libro di spartiti corrisponde ai filtri.",
+    "description": "Prova un'altra ricerca o torna più tardi."
   },
   "actions": {
-    "viewDetail": "View details",
-    "addToCart": "Add to cart",
-    "buyNow": "Buy now",
-    "viewAll": "Vedi tutti i libri"
+    "viewDetail": "Vedi dettagli",
+    "addToCart": "Aggiungi al carrello",
+    "buyNow": "Acquista ora",
+    "viewAll": "Vedi tutti i libri di spartiti"
   },
   "price": {
-    "free": "Free"
+    "free": "Gratis"
   },
   "errors": {
-    "categoryLoadError": "Failed to load sheet book category.",
-    "categoryNotFound": "Sheet book category is not set up yet.",
-    "sheetsLoadError": "Failed to load sheet books.",
-    "generalError": "An error occurred while loading sheet books."
+    "categoryLoadError": "Impossibile caricare la categoria dei libri di spartiti.",
+    "categoryNotFound": "La categoria dei libri di spartiti non è ancora disponibile.",
+    "sheetsLoadError": "Impossibile caricare i libri di spartiti.",
+    "generalError": "Si è verificato un errore durante il caricamento dei libri di spartiti."
   },
-  "results": "{{count}} books"
+  "results": "Libri: {{count}}"
 }

@@ -74,5 +74,9 @@
   "lessonMaterialTitle": "Materiais de aulas de bateria",
   "lessonMaterialDescription": "Baixe materiais de prática de uma página sobre rudimentos, viradas, grooves e mais.",
   "lessonMaterialBadge": "GRÁTIS",
-  "lessonMaterialViewAll": "Ver todos os materiais"
+  "lessonMaterialViewAll": "Ver todos os materiais",
+  "trust": {
+    "securePayment": "Pagamento seguro",
+    "instantDownload": "Download imediato do PDF"
+  }
 }

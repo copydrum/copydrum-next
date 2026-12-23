@@ -1,44 +1,44 @@
 {
-  "badge": "PDF Sheet Books",
-  "title": "Sheet Books",
-  "description": "Browse curated drum sheet music books in a single PDF. Purchase once and download one complete PDF file.",
+  "badge": "หนังสือโน้ต PDF",
+  "title": "หนังสือโน้ต",
+  "description": "หนังสือโน้ตกลองที่รวมหลายเพลงไว้ในไฟล์ PDF เดียว ซื้อครั้งเดียว ดาวน์โหลดได้ครบทั้งเล่ม",
   "features": {
-    "singlePdf": "One PDF download",
-    "genreCurated": "Curated by genre",
-    "lifetimeAccess": "Lifetime access & re-download"
+    "singlePdf": "ดาวน์โหลด PDF ไฟล์เดียว",
+    "genreCurated": "คัดตามแนวเพลง",
+    "lifetimeAccess": "ใช้งานได้ตลอดชีพ และดาวน์โหลดซ้ำ"
   },
   "genres": {
-    "all": "All"
+    "all": "ทั้งหมด"
   },
   "search": {
-    "placeholder": "Search by title or editor"
+    "placeholder": "ค้นหาด้วยชื่อหนังสือหรือผู้เรียบเรียง"
   },
   "sort": {
-    "label": "Sort",
-    "latest": "Newest",
-    "title": "Title",
-    "priceLow": "Price: Low to High",
-    "priceHigh": "Price: High to Low"
+    "label": "เรียงตาม",
+    "latest": "ใหม่ล่าสุด",
+    "title": "ชื่อ",
+    "priceLow": "ราคา: น้อยไปมาก",
+    "priceHigh": "ราคา: มากไปน้อย"
   },
-  "loading": "Loading sheet books...",
+  "loading": "กำลังโหลดหนังสือโน้ต...",
   "empty": {
-    "title": "No sheet books match your filters.",
-    "description": "Try a different search or check back later."
+    "title": "ไม่พบหนังสือโน้ตที่ตรงกับเงื่อนไข",
+    "description": "ลองเปลี่ยนคำค้นหาหรือกลับมาดูอีกครั้งภายหลัง"
   },
   "actions": {
-    "viewDetail": "View details",
-    "addToCart": "Add to cart",
-    "buyNow": "Buy now",
+    "viewDetail": "ดูรายละเอียด",
+    "addToCart": "เพิ่มในตะกร้า",
+    "buyNow": "ซื้อทันที",
     "viewAll": "ดูหนังสือโน้ตทั้งหมด"
   },
   "price": {
-    "free": "Free"
+    "free": "ฟรี"
   },
   "errors": {
-    "categoryLoadError": "Failed to load sheet book category.",
-    "categoryNotFound": "Sheet book category is not set up yet.",
-    "sheetsLoadError": "Failed to load sheet books.",
-    "generalError": "An error occurred while loading sheet books."
+    "categoryLoadError": "ไม่สามารถโหลดหมวดหมู่หนังสือโน้ตได้",
+    "categoryNotFound": "หมวดหมู่หนังสือโน้ตยังไม่พร้อมใช้งาน",
+    "sheetsLoadError": "ไม่สามารถโหลดหนังสือโน้ตได้",
+    "generalError": "เกิดข้อผิดพลาดขณะโหลดหนังสือโน้ต"
   },
-  "results": "{{count}} books"
+  "results": "{{count}} เล่ม"
 }

@@ -74,5 +74,9 @@
   "lessonMaterialTitle": "Материалы для уроков барабанов",
   "lessonMaterialDescription": "Получите одностраничные материалы для практики: рудименты, филлы, грувы и многое другое.",
   "lessonMaterialBadge": "БЕСПЛАТНО",
-  "lessonMaterialViewAll": "Все материалы"
+  "lessonMaterialViewAll": "Все материалы",
+  "trust": {
+    "securePayment": "Безопасная оплата",
+    "instantDownload": "PDF сразу после оплаты"
+  }
 }

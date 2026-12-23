@@ -83,5 +83,11 @@
   "customOrderCtaButton": "Özel transkripsiyon talep et",
   "saleEndedTitle": "Bu nota artık satışta değil",
   "saleEndedDesc": "Daha önce satın aldıysanız Satın Alma Geçmişi'nden tekrar indirebilirsiniz.",
-  "preorderBadge": "Satın alınca hazırlanır"
+  "preorderBadge": "Satın alınca hazırlanır",
+  "inCart": "Sepette",
+  "purchasedTitle": "Bu notayı satın aldınız",
+  "purchasedDesc": "Satın Alma Geçmişi'nden istediğiniz zaman tekrar indirebilirsiniz.",
+  "purchasedCta": "Satın Alma Geçmişi'nden indir",
+  "paymentInfo": "Kart, PayPal, bakiye veya ödüllerinizle ödeyin, PDF'i ödemeden hemen sonra alın.",
+  "relatedTitle": "Bunlar da ilginizi çekebilir"
 }

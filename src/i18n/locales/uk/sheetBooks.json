@@ -1,44 +1,44 @@
 {
-  "badge": "PDF Sheet Books",
-  "title": "Sheet Books",
-  "description": "Browse curated drum sheet music books in a single PDF. Purchase once and download one complete PDF file.",
+  "badge": "Збірники нот у PDF",
+  "title": "Збірники нот",
+  "description": "Збірники нот для барабанів: багато пісень в одному PDF. Оплатіть один раз і завантажте весь збірник одним файлом.",
   "features": {
-    "singlePdf": "One PDF download",
-    "genreCurated": "Curated by genre",
-    "lifetimeAccess": "Lifetime access & re-download"
+    "singlePdf": "Усе в одному PDF",
+    "genreCurated": "Добірки за жанрами",
+    "lifetimeAccess": "Довічний доступ та повторне завантаження"
   },
   "genres": {
-    "all": "All"
+    "all": "Усі"
   },
   "search": {
-    "placeholder": "Search by title or editor"
+    "placeholder": "Пошук за назвою або укладачем"
   },
   "sort": {
-    "label": "Sort",
-    "latest": "Newest",
-    "title": "Title",
-    "priceLow": "Price: Low to High",
-    "priceHigh": "Price: High to Low"
+    "label": "Сортування",
+    "latest": "Найновіші",
+    "title": "За назвою",
+    "priceLow": "Ціна: за зростанням",
+    "priceHigh": "Ціна: за спаданням"
   },
-  "loading": "Loading sheet books...",
+  "loading": "Завантаження збірників...",
   "empty": {
-    "title": "No sheet books match your filters.",
-    "description": "Try a different search or check back later."
+    "title": "Немає збірників за вашими фільтрами.",
+    "description": "Спробуйте інший запит або зайдіть пізніше."
   },
   "actions": {
-    "viewDetail": "View details",
-    "addToCart": "Add to cart",
-    "buyNow": "Buy now",
+    "viewDetail": "Докладніше",
+    "addToCart": "До кошика",
+    "buyNow": "Купити зараз",
     "viewAll": "Усі збірники нот"
   },
   "price": {
-    "free": "Free"
+    "free": "Безкоштовно"
   },
   "errors": {
-    "categoryLoadError": "Failed to load sheet book category.",
-    "categoryNotFound": "Sheet book category is not set up yet.",
-    "sheetsLoadError": "Failed to load sheet books.",
-    "generalError": "An error occurred while loading sheet books."
+    "categoryLoadError": "Не вдалося завантажити категорію збірників.",
+    "categoryNotFound": "Категорія збірників ще не готова.",
+    "sheetsLoadError": "Не вдалося завантажити список збірників.",
+    "generalError": "Сталася помилка під час завантаження збірників."
   },
-  "results": "{{count}} books"
+  "results": "Збірників: {{count}}"
 }

@@ -1,44 +1,44 @@
 {
-  "badge": "PDF Sheet Books",
-  "title": "Sheet Books",
-  "description": "Browse curated drum sheet music books in a single PDF. Purchase once and download one complete PDF file.",
+  "badge": "PDF-Notenhefte",
+  "title": "Notenhefte",
+  "description": "Drumnoten zu vielen Songs, gesammelt in einem PDF. Einmal kaufen und das komplette Heft als eine Datei herunterladen.",
   "features": {
-    "singlePdf": "One PDF download",
-    "genreCurated": "Curated by genre",
-    "lifetimeAccess": "Lifetime access & re-download"
+    "singlePdf": "Alles in einem PDF",
+    "genreCurated": "Nach Genre zusammengestellt",
+    "lifetimeAccess": "Lebenslanger Zugriff & erneuter Download"
   },
   "genres": {
-    "all": "All"
+    "all": "Alle"
   },
   "search": {
-    "placeholder": "Search by title or editor"
+    "placeholder": "Nach Titel oder Herausgeber suchen"
   },
   "sort": {
-    "label": "Sort",
-    "latest": "Newest",
-    "title": "Title",
-    "priceLow": "Price: Low to High",
-    "priceHigh": "Price: High to Low"
+    "label": "Sortieren nach",
+    "latest": "Neueste",
+    "title": "Titel",
+    "priceLow": "Preis aufsteigend",
+    "priceHigh": "Preis absteigend"
   },
-  "loading": "Loading sheet books...",
+  "loading": "Notenhefte werden geladen...",
   "empty": {
-    "title": "No sheet books match your filters.",
-    "description": "Try a different search or check back later."
+    "title": "Keine Notenhefte entsprechen Ihren Filtern.",
+    "description": "Versuchen Sie einen anderen Suchbegriff oder schauen Sie später wieder vorbei."
   },
   "actions": {
-    "viewDetail": "View details",
-    "addToCart": "Add to cart",
-    "buyNow": "Buy now",
+    "viewDetail": "Details ansehen",
+    "addToCart": "In den Warenkorb",
+    "buyNow": "Jetzt kaufen",
     "viewAll": "Alle Notenhefte ansehen"
   },
   "price": {
-    "free": "Free"
+    "free": "Kostenlos"
   },
   "errors": {
-    "categoryLoadError": "Failed to load sheet book category.",
-    "categoryNotFound": "Sheet book category is not set up yet.",
-    "sheetsLoadError": "Failed to load sheet books.",
-    "generalError": "An error occurred while loading sheet books."
+    "categoryLoadError": "Die Kategorie der Notenhefte konnte nicht geladen werden.",
+    "categoryNotFound": "Die Kategorie der Notenhefte ist noch nicht eingerichtet.",
+    "sheetsLoadError": "Die Notenhefte konnten nicht geladen werden.",
+    "generalError": "Beim Laden der Notenhefte ist ein Fehler aufgetreten."
   },
-  "results": "{{count}} books"
+  "results": "Notenhefte: {{count}}"
 }

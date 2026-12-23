@@ -74,5 +74,9 @@
   "lessonMaterialTitle": "Матеріали для уроків барабанів",
   "lessonMaterialDescription": "Отримайте односторінкові матеріали для практики: рудименти, філи, груви тощо.",
   "lessonMaterialBadge": "БЕЗКОШТОВНО",
-  "lessonMaterialViewAll": "Усі матеріали"
+  "lessonMaterialViewAll": "Усі матеріали",
+  "trust": {
+    "securePayment": "Безпечна оплата",
+    "instantDownload": "PDF одразу після оплати"
+  }
 }

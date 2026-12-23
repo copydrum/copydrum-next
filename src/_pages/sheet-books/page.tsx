@@ -1,5 +1,6 @@
 'use client';
 
+import { pickTranslation } from '@/lib/bookTranslations';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { Loader2, Search, ChevronLeft, ChevronRight, ShoppingCart, Zap } from 'lucide-react';
@@ -83,8 +84,7 @@ export default function SheetBooksPage() {
 
   const getDisplayTitle = useCallback(
     (book: SheetBookItem) => {
-      if (i18n.language === 'ko') return book.title;
-      return book.titleTranslations?.en?.trim() || book.title;
+      return pickTranslation(book.titleTranslations, i18n.language, book.title);
     },
     [i18n.language],
   );
@@ -212,7 +212,7 @@ export default function SheetBooksPage() {
     const keyword = searchTerm.trim().toLowerCase();
     if (keyword) {
       result = result.filter((b) => {
-        const en = b.titleTranslations?.en?.toLowerCase() ?? '';
+        const en = Object.values(b.titleTranslations ?? {}).join(' ').toLowerCase();
         return (
           b.title.toLowerCase().includes(keyword) ||
           en.includes(keyword) ||

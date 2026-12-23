@@ -1,44 +1,44 @@
 {
-  "badge": "PDF Sheet Books",
-  "title": "Sheet Books",
-  "description": "Browse curated drum sheet music books in a single PDF. Purchase once and download one complete PDF file.",
+  "badge": "PDF शीट बुक्स",
+  "title": "शीट बुक्स",
+  "description": "कई गानों की ड्रम शीट म्यूज़िक एक ही PDF बुक में। एक बार खरीदें और पूरी बुक एक PDF फ़ाइल में डाउनलोड करें।",
   "features": {
-    "singlePdf": "One PDF download",
-    "genreCurated": "Curated by genre",
-    "lifetimeAccess": "Lifetime access & re-download"
+    "singlePdf": "सब कुछ एक PDF में",
+    "genreCurated": "शैली के हिसाब से चुने गाने",
+    "lifetimeAccess": "आजीवन एक्सेस और पुनः डाउनलोड"
   },
   "genres": {
-    "all": "All"
+    "all": "सभी"
   },
   "search": {
-    "placeholder": "Search by title or editor"
+    "placeholder": "शीर्षक या संपादक से खोजें"
   },
   "sort": {
-    "label": "Sort",
-    "latest": "Newest",
-    "title": "Title",
-    "priceLow": "Price: Low to High",
-    "priceHigh": "Price: High to Low"
+    "label": "क्रमबद्ध करें",
+    "latest": "नवीनतम",
+    "title": "शीर्षक",
+    "priceLow": "मूल्य: कम से अधिक",
+    "priceHigh": "मूल्य: अधिक से कम"
   },
-  "loading": "Loading sheet books...",
+  "loading": "शीट बुक्स लोड हो रही हैं...",
   "empty": {
-    "title": "No sheet books match your filters.",
-    "description": "Try a different search or check back later."
+    "title": "आपके फ़िल्टर से मेल खाती कोई शीट बुक नहीं है।",
+    "description": "कुछ और खोजें या थोड़ी देर बाद फिर देखें।"
   },
   "actions": {
-    "viewDetail": "View details",
-    "addToCart": "Add to cart",
-    "buyNow": "Buy now",
+    "viewDetail": "विवरण देखें",
+    "addToCart": "कार्ट में जोड़ें",
+    "buyNow": "अभी खरीदें",
     "viewAll": "सभी शीट बुक्स देखें"
   },
   "price": {
-    "free": "Free"
+    "free": "मुफ़्त"
   },
   "errors": {
-    "categoryLoadError": "Failed to load sheet book category.",
-    "categoryNotFound": "Sheet book category is not set up yet.",
-    "sheetsLoadError": "Failed to load sheet books.",
-    "generalError": "An error occurred while loading sheet books."
+    "categoryLoadError": "शीट बुक श्रेणी लोड नहीं हो सकी।",
+    "categoryNotFound": "शीट बुक श्रेणी अभी तैयार नहीं है।",
+    "sheetsLoadError": "शीट बुक्स लोड नहीं हो सकीं।",
+    "generalError": "शीट बुक्स लोड करते समय त्रुटि हुई।"
   },
-  "results": "{{count}} books"
+  "results": "कुल बुक्स: {{count}}"
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { pickTranslation } from '@/lib/bookTranslations';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -372,7 +373,7 @@ export default function FreeLessonDetailClient({ lesson, relatedLessons, related
                 </div>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                   {lessonBooks.map((book) => {
-                    const bookTitle = locale === 'ko' ? book.title : book.title_translations?.en?.trim() || book.title;
+                    const bookTitle = pickTranslation(book.title_translations, locale, book.title);
                     return (
                       <Link
                         key={book.id}

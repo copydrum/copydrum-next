@@ -25,6 +25,7 @@ import { generateDefaultThumbnail } from '@/lib/defaultThumbnail';
 import { useEventSales } from '@/hooks/useEventSales';
 import EventSaleDetailBanner from '@/components/event-sale/EventSaleDetailBanner';
 import SalePrice from '@/components/event-sale/SalePrice';
+import { pickTranslation } from '@/lib/bookTranslations';
 import { getLessonBookHighlight } from '@/config/lessonBookHighlights';
 import AddToMyBookButton from '@/components/myBook/AddToMyBookButton';
 
@@ -148,14 +149,16 @@ export default function SheetDetailClient({
   const highlight = getLessonBookHighlight(sheet.id, i18n.language);
 
   const displaySheetTitle =
-    isBookProduct && i18n.language !== 'ko'
-      ? (sheet.title_translations?.en?.trim() || sheet.title)
+    isBookProduct
+      ? pickTranslation(sheet.title_translations, i18n.language, sheet.title)
       : sheet.title;
 
   const lessonDetailKo = sheet.table_of_contents?.trim() ?? '';
-  const lessonDetailEn = sheet.table_of_contents_translations?.en?.trim() ?? '';
-  const lessonDetailToShow =
-    i18n.language === 'ko' ? lessonDetailKo : lessonDetailEn || lessonDetailKo;
+  const lessonDetailToShow = pickTranslation(
+    sheet.table_of_contents_translations,
+    i18n.language,
+    lessonDetailKo,
+  );
 
   // 통화 로직
   const hostname = typeof window !== 'undefined' ? window.location.hostname : 'copydrum.com';

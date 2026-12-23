@@ -1,44 +1,44 @@
 {
-  "badge": "PDF Sheet Books",
-  "title": "Sheet Books",
-  "description": "Browse curated drum sheet music books in a single PDF. Purchase once and download one complete PDF file.",
+  "badge": "PDF楽譜集",
+  "title": "楽譜集",
+  "description": "複数の曲を一冊にまとめたPDFドラム楽譜集です。一度のご購入で、全曲入りのPDFファイルをダウンロードできます。",
   "features": {
-    "singlePdf": "One PDF download",
-    "genreCurated": "Curated by genre",
-    "lifetimeAccess": "Lifetime access & re-download"
+    "singlePdf": "PDFひとつにまとめて収録",
+    "genreCurated": "ジャンル別に選曲",
+    "lifetimeAccess": "無期限アクセス・再ダウンロード可能"
   },
   "genres": {
-    "all": "All"
+    "all": "すべて"
   },
   "search": {
-    "placeholder": "Search by title or editor"
+    "placeholder": "楽譜集名・編者で検索"
   },
   "sort": {
-    "label": "Sort",
-    "latest": "Newest",
-    "title": "Title",
-    "priceLow": "Price: Low to High",
-    "priceHigh": "Price: High to Low"
+    "label": "並び替え",
+    "latest": "新着順",
+    "title": "タイトル順",
+    "priceLow": "価格が安い順",
+    "priceHigh": "価格が高い順"
   },
-  "loading": "Loading sheet books...",
+  "loading": "楽譜集を読み込んでいます...",
   "empty": {
-    "title": "No sheet books match your filters.",
-    "description": "Try a different search or check back later."
+    "title": "条件に合う楽譜集がありません。",
+    "description": "検索キーワードを変更するか、しばらくしてからもう一度お試しください。"
   },
   "actions": {
-    "viewDetail": "View details",
-    "addToCart": "Add to cart",
-    "buyNow": "Buy now",
+    "viewDetail": "詳細を見る",
+    "addToCart": "カートに追加",
+    "buyNow": "今すぐ購入",
     "viewAll": "楽譜集をすべて見る"
   },
   "price": {
-    "free": "Free"
+    "free": "無料"
   },
   "errors": {
-    "categoryLoadError": "Failed to load sheet book category.",
-    "categoryNotFound": "Sheet book category is not set up yet.",
-    "sheetsLoadError": "Failed to load sheet books.",
-    "generalError": "An error occurred while loading sheet books."
+    "categoryLoadError": "楽譜集の情報を読み込めませんでした。",
+    "categoryNotFound": "楽譜集カテゴリは準備中です。",
+    "sheetsLoadError": "楽譜集の一覧を読み込めませんでした。",
+    "generalError": "楽譜集の読み込み中にエラーが発生しました。"
   },
-  "results": "{{count}} books"
+  "results": "{{count}}冊"
 }

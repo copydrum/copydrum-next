@@ -1,4 +1,5 @@
 'use client';
+import { pickTranslation } from '@/lib/bookTranslations';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
@@ -623,17 +624,13 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
     return collection.title;
   };
 
-  /** 드럼레슨 교재: 한국어 사이트는 한글 제목, 그 외는 영문 제목(없으면 한글) */
+  /** 드럼레슨 교재: 한국어 사이트는 한글 제목, 그 외는 그 언어 제목(없으면 영어, 한글 순) */
   const getFreeLessonSheetTitle = (sheet: FreeLessonSheet) => {
-    if (i18n.language === 'ko') return sheet.title;
-    const en = sheet.title_translations?.en?.trim();
-    return en || sheet.title;
+    return pickTranslation(sheet.title_translations, i18n.language, sheet.title);
   };
 
   const getSheetBookTitle = (book: HomeSheetBook) => {
-    if (i18n.language === 'ko') return book.title;
-    const en = book.title_translations?.en?.trim();
-    return en || book.title;
+    return pickTranslation(book.title_translations, i18n.language, book.title);
   };
 
   const getSheetBookGenreLabel = (genreName: string) => {

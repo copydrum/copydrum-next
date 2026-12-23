@@ -89,5 +89,6 @@
   "tabs": {
     "materials": "सामग्री",
     "books": "पाठ पुस्तकें"
-  }
+  },
+  "resultCount": "कुल परिणाम: {{count}}"
 }

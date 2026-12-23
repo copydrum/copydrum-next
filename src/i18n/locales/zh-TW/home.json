@@ -74,5 +74,9 @@
   "lessonMaterialTitle": "爵士鼓教學素材",
   "lessonMaterialDescription": "免費取得基本功、過門、節奏型等單頁練習素材。",
   "lessonMaterialBadge": "FREE",
-  "lessonMaterialViewAll": "查看全部素材"
+  "lessonMaterialViewAll": "查看全部素材",
+  "trust": {
+    "securePayment": "安全付款",
+    "instantDownload": "PDF 即時下載"
+  }
 }

@@ -1,44 +1,44 @@
 {
-  "badge": "PDF Sheet Books",
-  "title": "Sheet Books",
-  "description": "Browse curated drum sheet music books in a single PDF. Purchase once and download one complete PDF file.",
+  "badge": "Sách nhạc PDF",
+  "title": "Sách Nhạc",
+  "description": "Các tuyển tập bản nhạc trống, nhiều bài gộp trong một file PDF. Mua một lần, tải về trọn cuốn.",
   "features": {
-    "singlePdf": "One PDF download",
-    "genreCurated": "Curated by genre",
-    "lifetimeAccess": "Lifetime access & re-download"
+    "singlePdf": "Tải một file PDF duy nhất",
+    "genreCurated": "Tuyển chọn theo thể loại",
+    "lifetimeAccess": "Truy cập trọn đời & tải lại"
   },
   "genres": {
-    "all": "All"
+    "all": "Tất cả"
   },
   "search": {
-    "placeholder": "Search by title or editor"
+    "placeholder": "Tìm theo tên sách hoặc người biên soạn"
   },
   "sort": {
-    "label": "Sort",
-    "latest": "Newest",
-    "title": "Title",
-    "priceLow": "Price: Low to High",
-    "priceHigh": "Price: High to Low"
+    "label": "Sắp xếp",
+    "latest": "Mới nhất",
+    "title": "Tên sách",
+    "priceLow": "Giá thấp đến cao",
+    "priceHigh": "Giá cao đến thấp"
   },
-  "loading": "Loading sheet books...",
+  "loading": "Đang tải sách nhạc...",
   "empty": {
-    "title": "No sheet books match your filters.",
-    "description": "Try a different search or check back later."
+    "title": "Không có sách nhạc phù hợp với bộ lọc.",
+    "description": "Hãy thử từ khóa khác hoặc quay lại sau."
   },
   "actions": {
-    "viewDetail": "View details",
-    "addToCart": "Add to cart",
-    "buyNow": "Buy now",
+    "viewDetail": "Xem chi tiết",
+    "addToCart": "Thêm vào giỏ",
+    "buyNow": "Mua ngay",
     "viewAll": "Xem tất cả sách nhạc"
   },
   "price": {
-    "free": "Free"
+    "free": "Miễn phí"
   },
   "errors": {
-    "categoryLoadError": "Failed to load sheet book category.",
-    "categoryNotFound": "Sheet book category is not set up yet.",
-    "sheetsLoadError": "Failed to load sheet books.",
-    "generalError": "An error occurred while loading sheet books."
+    "categoryLoadError": "Không thể tải danh mục sách nhạc.",
+    "categoryNotFound": "Danh mục sách nhạc chưa sẵn sàng.",
+    "sheetsLoadError": "Không thể tải sách nhạc.",
+    "generalError": "Đã xảy ra lỗi khi tải sách nhạc."
   },
-  "results": "{{count}} books"
+  "results": "{{count}} cuốn"
 }

@@ -74,5 +74,9 @@
   "lessonMaterialTitle": "Schlagzeug-Lernmaterialien",
   "lessonMaterialDescription": "Hol dir einseitige Übungsmaterialien zu Rudiments, Fills, Grooves und mehr.",
   "lessonMaterialBadge": "GRATIS",
-  "lessonMaterialViewAll": "Alle Materialien ansehen"
+  "lessonMaterialViewAll": "Alle Materialien ansehen",
+  "trust": {
+    "securePayment": "Sichere Zahlung",
+    "instantDownload": "PDF sofort herunterladen"
+  }
 }

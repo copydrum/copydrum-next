@@ -1,44 +1,44 @@
 {
-  "badge": "PDF Sheet Books",
-  "title": "Sheet Books",
-  "description": "Browse curated drum sheet music books in a single PDF. Purchase once and download one complete PDF file.",
+  "badge": "PDF 樂譜集",
+  "title": "樂譜集",
+  "description": "將多首歌曲的鼓譜收錄成冊的 PDF 樂譜集。一次購買，即可下載包含全部曲目的完整 PDF 檔案。",
   "features": {
-    "singlePdf": "One PDF download",
-    "genreCurated": "Curated by genre",
-    "lifetimeAccess": "Lifetime access & re-download"
+    "singlePdf": "全部曲目收錄於一份 PDF",
+    "genreCurated": "依曲風精選",
+    "lifetimeAccess": "終身使用與重新下載"
   },
   "genres": {
-    "all": "All"
+    "all": "全部"
   },
   "search": {
-    "placeholder": "Search by title or editor"
+    "placeholder": "依樂譜集名稱或編者搜尋"
   },
   "sort": {
-    "label": "Sort",
-    "latest": "Newest",
-    "title": "Title",
-    "priceLow": "Price: Low to High",
-    "priceHigh": "Price: High to Low"
+    "label": "排序",
+    "latest": "最新",
+    "title": "標題",
+    "priceLow": "價格由低到高",
+    "priceHigh": "價格由高到低"
   },
-  "loading": "Loading sheet books...",
+  "loading": "正在載入樂譜集...",
   "empty": {
-    "title": "No sheet books match your filters.",
-    "description": "Try a different search or check back later."
+    "title": "沒有符合條件的樂譜集。",
+    "description": "請嘗試其他關鍵字或稍後再來。"
   },
   "actions": {
-    "viewDetail": "View details",
-    "addToCart": "Add to cart",
-    "buyNow": "Buy now",
+    "viewDetail": "查看詳情",
+    "addToCart": "加入購物車",
+    "buyNow": "立即購買",
     "viewAll": "查看全部樂譜集"
   },
   "price": {
-    "free": "Free"
+    "free": "免費"
   },
   "errors": {
-    "categoryLoadError": "Failed to load sheet book category.",
-    "categoryNotFound": "Sheet book category is not set up yet.",
-    "sheetsLoadError": "Failed to load sheet books.",
-    "generalError": "An error occurred while loading sheet books."
+    "categoryLoadError": "無法載入樂譜集資訊。",
+    "categoryNotFound": "樂譜集分類尚未準備好。",
+    "sheetsLoadError": "無法載入樂譜集列表。",
+    "generalError": "載入樂譜集時發生錯誤。"
   },
-  "results": "{{count}} books"
+  "results": "{{count}} 本"
 }

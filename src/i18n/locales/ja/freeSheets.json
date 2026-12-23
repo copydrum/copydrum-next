@@ -89,5 +89,6 @@
   "tabs": {
     "materials": "レッスン資料",
     "books": "レッスン教材"
-  }
+  },
+  "resultCount": "{{count}}件"
 }

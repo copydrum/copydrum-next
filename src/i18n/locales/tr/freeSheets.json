@@ -89,5 +89,6 @@
   "tabs": {
     "materials": "Materyaller",
     "books": "Ders Kitapları"
-  }
+  },
+  "resultCount": "{{count}} sonuç"
 }

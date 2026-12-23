@@ -1,12 +1,16 @@
 /**
  * 드럼레슨 교재의 한 줄 설명과 핵심 내용 3줄.
  * 상품 소개 글(table_of_contents)에서 뽑은 내용이라, 소개 글을 바꾸면 여기도 함께 고친다.
- * 교재 제목·소개 글과 같이 한국어가 아닌 언어에서는 영어를 보여 준다.
+ * 다른 언어는 lessonBookHighlights.i18n.json 에 있고, 없으면 영어를 보여 준다.
  */
+import translatedHighlights from './lessonBookHighlights.i18n.json';
+
 interface HighlightText {
   tagline: string;
   points: string[];
 }
+
+const TRANSLATED_HIGHLIGHTS: Record<string, Record<string, HighlightText>> = translatedHighlights;
 
 const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightText }> = {
   // 바로 써먹는 필수 컴비네이션 50 VOL.1
@@ -147,5 +151,6 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
 export function getLessonBookHighlight(sheetId: string, language: string): HighlightText | null {
   const entry = LESSON_BOOK_HIGHLIGHTS[sheetId];
   if (!entry) return null;
-  return language === 'ko' ? entry.ko : entry.en;
+  if (language === 'ko') return entry.ko;
+  return TRANSLATED_HIGHLIGHTS[language]?.[sheetId] ?? entry.en;
 }

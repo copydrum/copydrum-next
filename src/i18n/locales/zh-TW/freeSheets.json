@@ -89,5 +89,6 @@
   "tabs": {
     "materials": "教學素材",
     "books": "教材書籍"
-  }
+  },
+  "resultCount": "{{count}} 筆結果"
 }

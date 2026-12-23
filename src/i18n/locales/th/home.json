@@ -74,5 +74,9 @@
   "lessonMaterialTitle": "สื่อการเรียนกลอง",
   "lessonMaterialDescription": "รับสื่อฝึกซ้อมหน้าเดียวเกี่ยวกับรูดิเมนต์ ฟิลล์ จังหวะ และอื่นๆ ฟรี",
   "lessonMaterialBadge": "ฟรี",
-  "lessonMaterialViewAll": "ดูสื่อทั้งหมด"
+  "lessonMaterialViewAll": "ดูสื่อทั้งหมด",
+  "trust": {
+    "securePayment": "ชำระเงินปลอดภัย",
+    "instantDownload": "ดาวน์โหลด PDF ได้ทันที"
+  }
 }

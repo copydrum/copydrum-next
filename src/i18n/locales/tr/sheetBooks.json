@@ -1,44 +1,44 @@
 {
-  "badge": "PDF Sheet Books",
-  "title": "Sheet Books",
-  "description": "Browse curated drum sheet music books in a single PDF. Purchase once and download one complete PDF file.",
+  "badge": "PDF Nota Kitapları",
+  "title": "Nota Kitapları",
+  "description": "Birçok şarkının davul notasını tek bir PDF'te toplayan kitaplara göz atın. Bir kez satın alın, kitabın tamamını tek dosya olarak indirin.",
   "features": {
-    "singlePdf": "One PDF download",
-    "genreCurated": "Curated by genre",
-    "lifetimeAccess": "Lifetime access & re-download"
+    "singlePdf": "Tek PDF olarak indirme",
+    "genreCurated": "Türe göre seçki",
+    "lifetimeAccess": "Ömür boyu erişim ve yeniden indirme"
   },
   "genres": {
-    "all": "All"
+    "all": "Tümü"
   },
   "search": {
-    "placeholder": "Search by title or editor"
+    "placeholder": "Başlık veya editöre göre ara"
   },
   "sort": {
-    "label": "Sort",
-    "latest": "Newest",
-    "title": "Title",
-    "priceLow": "Price: Low to High",
-    "priceHigh": "Price: High to Low"
+    "label": "Sıralama",
+    "latest": "En yeni",
+    "title": "Başlık",
+    "priceLow": "Fiyat: artan",
+    "priceHigh": "Fiyat: azalan"
   },
-  "loading": "Loading sheet books...",
+  "loading": "Nota kitapları yükleniyor...",
   "empty": {
-    "title": "No sheet books match your filters.",
-    "description": "Try a different search or check back later."
+    "title": "Filtrelerinize uyan nota kitabı yok.",
+    "description": "Farklı bir arama deneyin veya daha sonra tekrar bakın."
   },
   "actions": {
-    "viewDetail": "View details",
-    "addToCart": "Add to cart",
-    "buyNow": "Buy now",
-    "viewAll": "Tüm nota kitapları"
+    "viewDetail": "Detayları gör",
+    "addToCart": "Sepete ekle",
+    "buyNow": "Hemen satın al",
+    "viewAll": "Tüm nota kitaplarını gör"
   },
   "price": {
-    "free": "Free"
+    "free": "Ücretsiz"
   },
   "errors": {
-    "categoryLoadError": "Failed to load sheet book category.",
-    "categoryNotFound": "Sheet book category is not set up yet.",
-    "sheetsLoadError": "Failed to load sheet books.",
-    "generalError": "An error occurred while loading sheet books."
+    "categoryLoadError": "Nota kitapları kategorisi yüklenemedi.",
+    "categoryNotFound": "Nota kitapları kategorisi henüz hazır değil.",
+    "sheetsLoadError": "Nota kitapları yüklenemedi.",
+    "generalError": "Nota kitapları yüklenirken bir hata oluştu."
   },
-  "results": "{{count}} books"
+  "results": "{{count}} kitap"
 }

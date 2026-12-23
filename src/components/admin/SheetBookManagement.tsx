@@ -3,6 +3,8 @@ import { SHEET_PDF_BUCKET, adminSheetPdfHref } from '@/lib/sheetPdf';
 import { supabase } from '../../lib/supabase';
 import { pdfjsLib } from '../../lib/pdfClient';
 import RichTextEditor from './RichTextEditor';
+import BookTranslationStatus from './BookTranslationStatus';
+import { withEnglish } from '@/lib/bookTranslations';
 import {
   SHEET_BOOK_GENRE_NAMES,
   SHEET_BOOK_MAIN_CATEGORY_NAME,
@@ -576,10 +578,11 @@ export default function SheetBookManagement() {
         page_count: editForm.page_count > 0 ? editForm.page_count : null,
         tempo: editForm.tempo > 0 ? editForm.tempo : null,
         table_of_contents: editForm.detail_page_ko.trim() || null,
-        title_translations: editForm.title_en.trim() ? { en: editForm.title_en.trim() } : null,
-        table_of_contents_translations: editForm.detail_page_en.trim()
-          ? { en: editForm.detail_page_en.trim() }
-          : null,
+        title_translations: withEnglish(editingBook.title_translations, editForm.title_en),
+        table_of_contents_translations: withEnglish(
+          editingBook.table_of_contents_translations,
+          editForm.detail_page_en,
+        ),
         preview_pdf_page: Math.max(1, Math.floor(editForm.preview_pdf_page) || 1),
         preview_image_url: editForm.preview_image_url || null,
       };
@@ -1048,6 +1051,16 @@ export default function SheetBookManagement() {
       {editingBook && (
         <BookFormModal
           mode="edit"
+          translationStatus={
+            <BookTranslationStatus
+              savedTitle={editingBook.title}
+              savedDetail={editingBook.table_of_contents}
+              titleTranslations={editingBook.title_translations}
+              detailTranslations={editingBook.table_of_contents_translations}
+              currentTitle={editForm.title_ko}
+              currentDetail={editForm.detail_page_ko}
+            />
+          }
           form={editForm}
           setForm={setEditForm}
           isUploadingPdf={isUploadingPdf}
@@ -1087,6 +1100,8 @@ export default function SheetBookManagement() {
 // ─── Book Form Modal (Add / Edit 공통) ───────────────
 interface BookFormModalProps {
   mode: 'add' | 'edit';
+  /** 수정할 때만: 다른 언어 번역 현황 */
+  translationStatus?: React.ReactNode;
   form: BookFormData;
   setForm: React.Dispatch<React.SetStateAction<BookFormData>>;
   isUploadingPdf: boolean;
@@ -1103,6 +1118,7 @@ interface BookFormModalProps {
 
 function BookFormModal({
   mode,
+  translationStatus,
   form,
   setForm,
   isUploadingPdf,
@@ -1126,7 +1142,7 @@ function BookFormModal({
               {isAdd ? '📚 새 악보집 등록' : '악보집 수정'}
             </h3>
             <p className="text-xs text-gray-500 mt-0.5">
-              한글 제목·상세는 한국어 사이트에서만, 영문은 그 외 언어에서 표시됩니다. (드럼모음집과 동일한 방식)
+              한글 제목·상세는 한국어 사이트에서만, 영문은 번역이 없는 언어에서 표시됩니다.
             </p>
           </div>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
@@ -1136,6 +1152,7 @@ function BookFormModal({
 
         <div className="flex-1 overflow-y-auto p-6">
           <div className="space-y-5">
+            {translationStatus}
             {/* 제목(한/영) & 저자 */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -1151,7 +1168,7 @@ function BookFormModal({
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   교재 제목 (영문){' '}
-                  <span className="text-xs font-normal text-gray-500">한국어 제외 언어에 표시</span>
+                  <span className="text-xs font-normal text-gray-500">번역이 없는 언어에 표시</span>
                 </label>
                 <input
                   type="text"
@@ -1375,7 +1392,7 @@ function BookFormModal({
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   상세페이지 (영문){' '}
                   <span className="text-xs font-normal text-gray-500">
-                    한국어 제외 언어에 표시 · 비우면 한국어 상세를 대신 표시
+                    번역이 없는 언어에 표시 · 비우면 한국어 상세를 대신 표시
                   </span>
                 </label>
                 <RichTextEditor

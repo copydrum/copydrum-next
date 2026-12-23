@@ -83,5 +83,11 @@
   "customOrderCtaButton": "Minta transkripsi khusus",
   "saleEndedTitle": "Partitur ini sudah tidak dijual",
   "saleEndedDesc": "Jika sudah membelinya, Anda dapat mengunduhnya lagi dari Riwayat Pembelian.",
-  "preorderBadge": "Dibuat setelah dibeli"
+  "preorderBadge": "Dibuat setelah dibeli",
+  "inCart": "Di keranjang",
+  "purchasedTitle": "Anda sudah membeli partitur ini",
+  "purchasedDesc": "Anda dapat mengunduhnya lagi kapan saja dari Riwayat Pembelian.",
+  "purchasedCta": "Unduh di Riwayat Pembelian",
+  "paymentInfo": "Bayar dengan kartu, PayPal, saldo, atau reward, dan dapatkan PDF langsung setelah pembayaran.",
+  "relatedTitle": "Mungkin Anda juga suka"
 }

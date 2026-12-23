@@ -83,5 +83,11 @@
   "customOrderCtaButton": "Demander une transcription personnalisée",
   "saleEndedTitle": "Cette partition n'est plus en vente",
   "saleEndedDesc": "Si vous l'avez déjà achetée, vous pouvez la retélécharger depuis l'historique d'achats.",
-  "preorderBadge": "Réalisée après l'achat"
+  "preorderBadge": "Réalisée après l'achat",
+  "inCart": "Dans le panier",
+  "purchasedTitle": "Vous avez déjà cette partition",
+  "purchasedDesc": "Vous pouvez la télécharger à nouveau à tout moment depuis l'historique des achats.",
+  "purchasedCta": "Télécharger depuis l'historique",
+  "paymentInfo": "Payez par carte, PayPal, crédits ou récompenses et recevez le PDF juste après le paiement.",
+  "relatedTitle": "Vous aimerez peut-être aussi"
 }

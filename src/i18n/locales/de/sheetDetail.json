@@ -83,5 +83,11 @@
   "customOrderCtaButton": "Individuelle Transkription anfragen",
   "saleEndedTitle": "Diese Noten sind nicht mehr erhältlich",
   "saleEndedDesc": "Wenn du sie bereits gekauft hast, kannst du sie im Kaufverlauf erneut herunterladen.",
-  "preorderBadge": "Nach Kauf erstellt"
+  "preorderBadge": "Nach Kauf erstellt",
+  "inCart": "Im Warenkorb",
+  "purchasedTitle": "Sie haben diese Noten bereits gekauft",
+  "purchasedDesc": "Sie können sie jederzeit über Ihre Kaufhistorie erneut herunterladen.",
+  "purchasedCta": "Zum Download in der Kaufhistorie",
+  "paymentInfo": "Zahlen Sie per Karte, PayPal, Guthaben oder Prämien. Das PDF erhalten Sie direkt nach der Zahlung.",
+  "relatedTitle": "Das könnte Ihnen auch gefallen"
 }

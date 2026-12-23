@@ -89,5 +89,6 @@
   "tabs": {
     "materials": "教学素材",
     "books": "教材书籍"
-  }
+  },
+  "resultCount": "{{count}} 个结果"
 }

@@ -1,44 +1,44 @@
 {
-  "badge": "PDF Sheet Books",
-  "title": "Sheet Books",
-  "description": "Browse curated drum sheet music books in a single PDF. Purchase once and download one complete PDF file.",
+  "badge": "Livros de partituras em PDF",
+  "title": "Livros de Partituras",
+  "description": "Livros de partituras de bateria com várias músicas em um único PDF. Pague uma vez e baixe o livro completo em um só arquivo.",
   "features": {
-    "singlePdf": "One PDF download",
-    "genreCurated": "Curated by genre",
-    "lifetimeAccess": "Lifetime access & re-download"
+    "singlePdf": "Download em um só PDF",
+    "genreCurated": "Seleção por gênero",
+    "lifetimeAccess": "Acesso vitalício e novos downloads"
   },
   "genres": {
-    "all": "All"
+    "all": "Todos"
   },
   "search": {
-    "placeholder": "Search by title or editor"
+    "placeholder": "Buscar por título ou editor"
   },
   "sort": {
-    "label": "Sort",
-    "latest": "Newest",
-    "title": "Title",
-    "priceLow": "Price: Low to High",
-    "priceHigh": "Price: High to Low"
+    "label": "Ordenar por",
+    "latest": "Mais recentes",
+    "title": "Título",
+    "priceLow": "Preço: menor para maior",
+    "priceHigh": "Preço: maior para menor"
   },
-  "loading": "Loading sheet books...",
+  "loading": "Carregando livros de partituras...",
   "empty": {
-    "title": "No sheet books match your filters.",
-    "description": "Try a different search or check back later."
+    "title": "Nenhum livro de partituras corresponde aos filtros.",
+    "description": "Tente outra busca ou volte mais tarde."
   },
   "actions": {
-    "viewDetail": "View details",
-    "addToCart": "Add to cart",
-    "buyNow": "Buy now",
-    "viewAll": "Ver todos os livros"
+    "viewDetail": "Ver detalhes",
+    "addToCart": "Adicionar ao carrinho",
+    "buyNow": "Comprar agora",
+    "viewAll": "Ver todos os livros de partituras"
   },
   "price": {
-    "free": "Free"
+    "free": "Grátis"
   },
   "errors": {
-    "categoryLoadError": "Failed to load sheet book category.",
-    "categoryNotFound": "Sheet book category is not set up yet.",
-    "sheetsLoadError": "Failed to load sheet books.",
-    "generalError": "An error occurred while loading sheet books."
+    "categoryLoadError": "Não foi possível carregar a categoria de livros de partituras.",
+    "categoryNotFound": "A categoria de livros de partituras ainda não está disponível.",
+    "sheetsLoadError": "Não foi possível carregar os livros de partituras.",
+    "generalError": "Ocorreu um erro ao carregar os livros de partituras."
   },
-  "results": "{{count}} books"
+  "results": "{{count}} livros"
 }

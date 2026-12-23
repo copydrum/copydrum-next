@@ -83,5 +83,11 @@
   "customOrderCtaButton": "Yêu cầu ký âm tùy chỉnh",
   "saleEndedTitle": "Bản nhạc này đã ngừng bán",
   "saleEndedDesc": "Nếu bạn đã mua, bạn có thể tải lại trong lịch sử mua hàng.",
-  "preorderBadge": "Soạn sau khi mua"
+  "preorderBadge": "Soạn sau khi mua",
+  "inCart": "Đã trong giỏ",
+  "purchasedTitle": "Bạn đã mua bản nhạc này",
+  "purchasedDesc": "Bạn có thể tải lại bất cứ lúc nào trong Lịch sử mua hàng.",
+  "purchasedCta": "Tải trong Lịch sử mua hàng",
+  "paymentInfo": "Thanh toán bằng thẻ, PayPal, số dư hoặc điểm thưởng và nhận PDF ngay sau khi thanh toán.",
+  "relatedTitle": "Có thể bạn cũng thích"
 }

@@ -89,5 +89,6 @@
   "tabs": {
     "materials": "Материалы",
     "books": "Учебники"
-  }
+  },
+  "resultCount": "Найдено: {{count}}"
 }

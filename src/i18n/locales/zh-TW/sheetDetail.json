@@ -83,5 +83,11 @@
   "customOrderCtaButton": "申請客製編譜",
   "saleEndedTitle": "此樂譜已停止販售",
   "saleEndedDesc": "如您已購買，可在購買紀錄中再次下載。",
-  "preorderBadge": "購買後製作"
+  "preorderBadge": "購買後製作",
+  "inCart": "已在購物車",
+  "purchasedTitle": "您已購買此樂譜",
+  "purchasedDesc": "您可以隨時在購買紀錄中重新下載。",
+  "purchasedCta": "前往購買紀錄下載",
+  "paymentInfo": "可使用信用卡、PayPal、儲值金或回饋金付款，付款後即可下載 PDF。",
+  "relatedTitle": "您可能也喜歡"
 }

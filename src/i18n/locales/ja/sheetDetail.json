@@ -83,5 +83,11 @@
   "customOrderCtaButton": "オーダーメイド制作を申請",
   "saleEndedTitle": "販売が終了した楽譜です",
   "saleEndedDesc": "ご購入済みの方は購入履歴から再ダウンロードできます。",
-  "preorderBadge": "購入後に制作"
+  "preorderBadge": "購入後に制作",
+  "inCart": "カートに追加済み",
+  "purchasedTitle": "購入済みの楽譜です",
+  "purchasedDesc": "購入履歴からいつでも再ダウンロードできます。",
+  "purchasedCta": "購入履歴からダウンロード",
+  "paymentInfo": "カード、PayPal、ドラムキャッシュ、ポイントでお支払いいただけます。お支払い後すぐにPDFをダウンロードできます。",
+  "relatedTitle": "こちらの楽譜もおすすめ"
 }

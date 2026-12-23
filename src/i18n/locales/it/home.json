@@ -74,5 +74,9 @@
   "lessonMaterialTitle": "Materiali per lezioni di batteria",
   "lessonMaterialDescription": "Scarica materiali di pratica di una pagina su rudimenti, fill, groove e altro.",
   "lessonMaterialBadge": "GRATIS",
-  "lessonMaterialViewAll": "Vedi tutti i materiali"
+  "lessonMaterialViewAll": "Vedi tutti i materiali",
+  "trust": {
+    "securePayment": "Pagamento sicuro",
+    "instantDownload": "Download immediato del PDF"
+  }
 }

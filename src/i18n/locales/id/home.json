@@ -74,5 +74,9 @@
   "lessonMaterialTitle": "Materi Pelajaran Drum",
   "lessonMaterialDescription": "Dapatkan materi latihan satu halaman tentang rudiment, fill, groove, dan lainnya.",
   "lessonMaterialBadge": "GRATIS",
-  "lessonMaterialViewAll": "Lihat Semua Materi"
+  "lessonMaterialViewAll": "Lihat Semua Materi",
+  "trust": {
+    "securePayment": "Pembayaran aman",
+    "instantDownload": "Unduh PDF langsung"
+  }
 }

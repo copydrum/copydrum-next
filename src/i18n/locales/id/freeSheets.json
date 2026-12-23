@@ -89,5 +89,6 @@
   "tabs": {
     "materials": "Materi",
     "books": "Buku Pelajaran"
-  }
+  },
+  "resultCount": "{{count}} hasil"
 }

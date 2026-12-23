@@ -74,5 +74,9 @@
   "lessonMaterialTitle": "ड्रम लेसन सामग्री",
   "lessonMaterialDescription": "रूडिमेंट्स, फिल्स, ग्रूव्स और अधिक पर एक-पृष्ठ अभ्यास सामग्री मुफ़्त पाएं।",
   "lessonMaterialBadge": "मुफ़्त",
-  "lessonMaterialViewAll": "सभी सामग्री देखें"
+  "lessonMaterialViewAll": "सभी सामग्री देखें",
+  "trust": {
+    "securePayment": "सुरक्षित भुगतान",
+    "instantDownload": "PDF तुरंत डाउनलोड"
+  }
 }

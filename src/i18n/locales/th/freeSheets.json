@@ -89,5 +89,6 @@
   "tabs": {
     "materials": "สื่อการเรียน",
     "books": "ตำราเรียน"
-  }
+  },
+  "resultCount": "{{count}} รายการ"
 }

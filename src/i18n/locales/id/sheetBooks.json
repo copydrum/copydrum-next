@@ -1,44 +1,44 @@
 {
-  "badge": "PDF Sheet Books",
-  "title": "Sheet Books",
-  "description": "Browse curated drum sheet music books in a single PDF. Purchase once and download one complete PDF file.",
+  "badge": "Buku Not Balok PDF",
+  "title": "Buku Not Balok",
+  "description": "Buku berisi partitur drum dari banyak lagu dalam satu file PDF. Cukup beli sekali, lalu unduh satu buku lengkap.",
   "features": {
-    "singlePdf": "One PDF download",
-    "genreCurated": "Curated by genre",
-    "lifetimeAccess": "Lifetime access & re-download"
+    "singlePdf": "Unduh satu file PDF",
+    "genreCurated": "Dipilih per genre",
+    "lifetimeAccess": "Akses seumur hidup & unduh ulang"
   },
   "genres": {
-    "all": "All"
+    "all": "Semua"
   },
   "search": {
-    "placeholder": "Search by title or editor"
+    "placeholder": "Cari berdasarkan judul atau penyusun"
   },
   "sort": {
-    "label": "Sort",
-    "latest": "Newest",
-    "title": "Title",
-    "priceLow": "Price: Low to High",
-    "priceHigh": "Price: High to Low"
+    "label": "Urutkan",
+    "latest": "Terbaru",
+    "title": "Judul",
+    "priceLow": "Harga: rendah ke tinggi",
+    "priceHigh": "Harga: tinggi ke rendah"
   },
-  "loading": "Loading sheet books...",
+  "loading": "Memuat buku not balok...",
   "empty": {
-    "title": "No sheet books match your filters.",
-    "description": "Try a different search or check back later."
+    "title": "Tidak ada buku not balok yang cocok.",
+    "description": "Coba kata pencarian lain atau kembali lagi nanti."
   },
   "actions": {
-    "viewDetail": "View details",
-    "addToCart": "Add to cart",
-    "buyNow": "Buy now",
-    "viewAll": "Lihat semua buku not"
+    "viewDetail": "Lihat detail",
+    "addToCart": "Tambah ke keranjang",
+    "buyNow": "Beli sekarang",
+    "viewAll": "Lihat semua buku not balok"
   },
   "price": {
-    "free": "Free"
+    "free": "Gratis"
   },
   "errors": {
-    "categoryLoadError": "Failed to load sheet book category.",
-    "categoryNotFound": "Sheet book category is not set up yet.",
-    "sheetsLoadError": "Failed to load sheet books.",
-    "generalError": "An error occurred while loading sheet books."
+    "categoryLoadError": "Gagal memuat kategori buku not balok.",
+    "categoryNotFound": "Kategori buku not balok belum tersedia.",
+    "sheetsLoadError": "Gagal memuat buku not balok.",
+    "generalError": "Terjadi kesalahan saat memuat buku not balok."
   },
-  "results": "{{count}} books"
+  "results": "{{count}} buku"
 }

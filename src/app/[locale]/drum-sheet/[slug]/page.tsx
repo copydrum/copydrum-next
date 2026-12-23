@@ -1,3 +1,4 @@
+import { pickTranslation } from '@/lib/bookTranslations';
 import { preorderSeoDescription } from '@/lib/preorder/description';
 import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import { cache } from 'react';
@@ -73,6 +74,21 @@ const getReviewStats = cache(async (sheetId: string) => {
   }
 });
 
+const BOOK_CATEGORY_NAMES = ['드럼레슨', '악보집'];
+
+function bookDisplayTitle(
+  sheet: {
+    title: string;
+    categories?: { name?: string } | null;
+    title_translations?: Record<string, string> | null;
+  },
+  locale: string,
+): string {
+  return BOOK_CATEGORY_NAMES.includes(sheet.categories?.name ?? '')
+    ? pickTranslation(sheet.title_translations, locale, sheet.title)
+    : sheet.title;
+}
+
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
 }
@@ -99,12 +115,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     tempo?: number;
     page_count?: number;
   };
-  const isDrumLessonBook = sheetRow.categories?.name === '드럼레슨';
-  // 드럼레슨 교재는 비한국어 locale 에서 영어 제목을 우선 사용 (곡명은 원제 유지)
-  const metaTitle =
-    isDrumLessonBook && locale !== 'ko'
-      ? (sheetRow.title_translations?.en?.trim() || sheetRow.title)
-      : sheetRow.title;
+  // 교재·악보집은 그 언어 제목(없으면 영어)을 사용 (곡명은 원제 유지)
+  const metaTitle = bookDisplayTitle(sheetRow, locale);
 
   // locale 별 번역된 SEO 문자열 생성 (seo.json 기반)
   const seoStrings = getServerDetailSeo(locale, {
@@ -210,6 +222,7 @@ export default async function SheetDetailPage({ params }: PageProps) {
   // ─── JSON-LD 구조화 데이터 (Product + BreadcrumbList) ───
   const canonicalSlug = sheet.slug || decodedSlug;
   const pageUrl = `${BASE_URL}/${localePathSegment}/drum-sheet/${canonicalSlug}`;
+  const displayTitle = bookDisplayTitle(sheet, locale);
   const productImage = sheet.preview_image_url || sheet.thumbnail_url || undefined;
   const isPreorder = sheet.sales_type === 'PREORDER';
   const price = Math.max(0, Math.round(Number(sheet.price) || 0));
@@ -244,9 +257,9 @@ export default async function SheetDetailPage({ params }: PageProps) {
     '@graph': [
       {
         '@type': 'Product',
-        name: `${sheet.title} - ${sheet.artist} Drum Sheet Music`,
+        name: `${displayTitle} - ${sheet.artist} Drum Sheet Music`,
         ...(productImage ? { image: [productImage] } : {}),
-        description: `Drum sheet music (PDF) for ${sheet.title} by ${sheet.artist}.`,
+        description: `Drum sheet music (PDF) for ${displayTitle} by ${sheet.artist}.`,
         category: sheet.categories?.name || 'Drum Sheet Music',
         brand: { '@type': 'Brand', name: 'COPYDRUM' },
         ...(reviewStats.reviewCount > 0
@@ -291,7 +304,7 @@ export default async function SheetDetailPage({ params }: PageProps) {
           {
             '@type': 'ListItem',
             position: 3,
-            name: `${sheet.title} - ${sheet.artist}`,
+            name: `${displayTitle} - ${sheet.artist}`,
             item: pageUrl,
           },
         ],

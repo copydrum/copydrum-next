@@ -74,5 +74,9 @@
   "lessonMaterialTitle": "Davul Ders Materyalleri",
   "lessonMaterialDescription": "Rudiment, fill, groove ve daha fazlası hakkında tek sayfalık pratik materyalleri edinin.",
   "lessonMaterialBadge": "ÜCRETSİZ",
-  "lessonMaterialViewAll": "Tüm Materyalleri Gör"
+  "lessonMaterialViewAll": "Tüm Materyalleri Gör",
+  "trust": {
+    "securePayment": "Güvenli ödeme",
+    "instantDownload": "PDF hemen indirilir"
+  }
 }

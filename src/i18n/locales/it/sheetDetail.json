@@ -83,5 +83,11 @@
   "customOrderCtaButton": "Richiedi una trascrizione personalizzata",
   "saleEndedTitle": "Questo spartito non è più in vendita",
   "saleEndedDesc": "Se l'hai già acquistato, puoi scaricarlo di nuovo dalla cronologia acquisti.",
-  "preorderBadge": "Creato dopo l'acquisto"
+  "preorderBadge": "Creato dopo l'acquisto",
+  "inCart": "Nel carrello",
+  "purchasedTitle": "Hai già acquistato questo spartito",
+  "purchasedDesc": "Puoi scaricarlo di nuovo quando vuoi dallo storico acquisti.",
+  "purchasedCta": "Scarica dallo storico acquisti",
+  "paymentInfo": "Paga con carta, PayPal, crediti o premi e ricevi il PDF subito dopo il pagamento.",
+  "relatedTitle": "Potrebbe piacerti anche"
 }

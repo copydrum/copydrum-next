@@ -89,5 +89,6 @@
   "tabs": {
     "materials": "Tài liệu",
     "books": "Giáo trình"
-  }
+  },
+  "resultCount": "{{count}} kết quả"
 }

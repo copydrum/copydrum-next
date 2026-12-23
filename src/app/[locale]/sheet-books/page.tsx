@@ -5,13 +5,14 @@ import { getLocaleFromHeaders, canonicalFor, buildLanguageAlternates } from '@/l
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocaleFromHeaders();
   const canonical = canonicalFor(locale, '/sheet-books');
+  // 화면 글과 같은 번역 파일을 쓴다 (모르는 언어면 영어)
+  const { title, description } = await import(`@/i18n/locales/${locale}/sheetBooks.json`)
+    .catch(() => import('@/i18n/locales/en/sheetBooks.json'))
+    .then((file) => file.default);
 
   return {
-    title: locale === 'ko' ? '악보집' : 'Sheet Books',
-    description:
-      locale === 'ko'
-        ? '여러 곡이 한 권으로 담긴 PDF 드럼 악보집을 만나보세요.'
-        : 'Curated drum sheet music books in a single PDF download.',
+    title,
+    description,
     alternates: {
       canonical,
       languages: buildLanguageAlternates('/sheet-books'),

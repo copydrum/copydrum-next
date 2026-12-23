@@ -89,5 +89,6 @@
   "tabs": {
     "materials": "Lernmaterialien",
     "books": "Lehrbücher"
-  }
+  },
+  "resultCount": "Ergebnisse: {{count}}"
 }

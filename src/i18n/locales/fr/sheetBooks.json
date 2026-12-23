@@ -1,44 +1,44 @@
 {
-  "badge": "PDF Sheet Books",
-  "title": "Sheet Books",
-  "description": "Browse curated drum sheet music books in a single PDF. Purchase once and download one complete PDF file.",
+  "badge": "Recueils de partitions PDF",
+  "title": "Recueils de partitions",
+  "description": "Des partitions de batterie de plusieurs morceaux, réunies dans un seul PDF. Un seul achat, un seul fichier complet à télécharger.",
   "features": {
-    "singlePdf": "One PDF download",
-    "genreCurated": "Curated by genre",
-    "lifetimeAccess": "Lifetime access & re-download"
+    "singlePdf": "Un seul PDF à télécharger",
+    "genreCurated": "Sélection par genre",
+    "lifetimeAccess": "Accès à vie & re-téléchargement"
   },
   "genres": {
-    "all": "All"
+    "all": "Tous"
   },
   "search": {
-    "placeholder": "Search by title or editor"
+    "placeholder": "Rechercher par titre ou éditeur"
   },
   "sort": {
-    "label": "Sort",
-    "latest": "Newest",
-    "title": "Title",
-    "priceLow": "Price: Low to High",
-    "priceHigh": "Price: High to Low"
+    "label": "Trier par",
+    "latest": "Plus récents",
+    "title": "Titre",
+    "priceLow": "Prix croissant",
+    "priceHigh": "Prix décroissant"
   },
-  "loading": "Loading sheet books...",
+  "loading": "Chargement des recueils...",
   "empty": {
-    "title": "No sheet books match your filters.",
-    "description": "Try a different search or check back later."
+    "title": "Aucun recueil ne correspond à vos filtres.",
+    "description": "Essayez une autre recherche ou revenez plus tard."
   },
   "actions": {
-    "viewDetail": "View details",
-    "addToCart": "Add to cart",
-    "buyNow": "Buy now",
+    "viewDetail": "Voir le détail",
+    "addToCart": "Ajouter au panier",
+    "buyNow": "Acheter",
     "viewAll": "Voir tous les recueils"
   },
   "price": {
-    "free": "Free"
+    "free": "Gratuit"
   },
   "errors": {
-    "categoryLoadError": "Failed to load sheet book category.",
-    "categoryNotFound": "Sheet book category is not set up yet.",
-    "sheetsLoadError": "Failed to load sheet books.",
-    "generalError": "An error occurred while loading sheet books."
+    "categoryLoadError": "Impossible de charger la catégorie des recueils.",
+    "categoryNotFound": "La catégorie des recueils n'est pas encore disponible.",
+    "sheetsLoadError": "Impossible de charger les recueils.",
+    "generalError": "Une erreur s'est produite lors du chargement des recueils."
   },
-  "results": "{{count}} books"
+  "results": "Recueils : {{count}}"
 }

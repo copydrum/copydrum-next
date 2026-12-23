@@ -74,5 +74,9 @@
   "lessonMaterialTitle": "Tài liệu học trống",
   "lessonMaterialDescription": "Nhận tài liệu luyện tập một trang về rudiment, fill, groove và hơn thế nữa.",
   "lessonMaterialBadge": "MIỄN PHÍ",
-  "lessonMaterialViewAll": "Xem tất cả tài liệu"
+  "lessonMaterialViewAll": "Xem tất cả tài liệu",
+  "trust": {
+    "securePayment": "Thanh toán an toàn",
+    "instantDownload": "Tải PDF ngay"
+  }
 }

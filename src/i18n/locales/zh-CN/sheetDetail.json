@@ -83,5 +83,11 @@
   "customOrderCtaButton": "申请定制打谱",
   "saleEndedTitle": "该乐谱已停止销售",
   "saleEndedDesc": "如您已购买，可在购买记录中再次下载。",
-  "preorderBadge": "购买后制作"
+  "preorderBadge": "购买后制作",
+  "inCart": "已在购物车",
+  "purchasedTitle": "您已购买此乐谱",
+  "purchasedDesc": "您可以随时在购买记录中重新下载。",
+  "purchasedCta": "前往购买记录下载",
+  "paymentInfo": "支持银行卡、PayPal、余额或奖励金支付，付款后即可下载 PDF。",
+  "relatedTitle": "您可能还喜欢"
 }

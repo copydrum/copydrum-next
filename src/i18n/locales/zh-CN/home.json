@@ -74,5 +74,9 @@
   "lessonMaterialTitle": "架子鼓教学素材",
   "lessonMaterialDescription": "免费获取基本功、过门、节奏型等单页练习素材。",
   "lessonMaterialBadge": "FREE",
-  "lessonMaterialViewAll": "查看全部素材"
+  "lessonMaterialViewAll": "查看全部素材",
+  "trust": {
+    "securePayment": "安全支付",
+    "instantDownload": "PDF 即时下载"
+  }
 }

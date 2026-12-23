@@ -1,5 +1,6 @@
 'use client';
 
+import { pickTranslation } from '@/lib/bookTranslations';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -26,7 +27,7 @@ export default function RelatedSheets({
   categoryId,
   initialSheets = null,
 }: RelatedSheetsProps) {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const pathname = usePathname();
   const [sheets, setSheets] = useState<RelatedSheet[]>(initialSheets ?? []);
   const [reviewStats, setReviewStats] = useState<ReviewStatsMap>({});
@@ -67,12 +68,10 @@ export default function RelatedSheets({
   }
 
   const sectionTitle =
-    i18n.language === 'ko' ? '이런 악보도 추천해요' : 'You may also like';
+    t('sheetDetail.relatedTitle');
 
   const displayTitle = (s: RelatedSheet) =>
-    i18n.language !== 'ko'
-      ? s.title_translations?.en?.trim() || s.title
-      : s.title;
+    pickTranslation(s.title_translations, i18n.language, s.title);
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-gray-100">

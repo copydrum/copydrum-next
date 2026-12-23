@@ -74,5 +74,9 @@
   "lessonMaterialTitle": "Materiales de lecciones de batería",
   "lessonMaterialDescription": "Consigue materiales de práctica de una página sobre rudimentos, fills, grooves y más.",
   "lessonMaterialBadge": "GRATIS",
-  "lessonMaterialViewAll": "Ver todos los materiales"
+  "lessonMaterialViewAll": "Ver todos los materiales",
+  "trust": {
+    "securePayment": "Pago seguro",
+    "instantDownload": "Descarga inmediata del PDF"
+  }
 }

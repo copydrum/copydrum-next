@@ -89,5 +89,6 @@
   "tabs": {
     "materials": "Materiales",
     "books": "Libros de lecciones"
-  }
+  },
+  "resultCount": "{{count}} resultados"
 }

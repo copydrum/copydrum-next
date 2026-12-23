@@ -1,4 +1,5 @@
 'use client';
+import { pickTranslation } from '@/lib/bookTranslations';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 import { downloadFreeSheet } from '@/lib/downloadFreeSheet';
 import { useSearchParams } from 'next/navigation';
@@ -153,9 +154,7 @@ const LessonBooksPage = () => {
 
   const getLessonBookListTitle = useCallback(
     (book: LessonBook) => {
-      if (i18n.language === 'ko') return book.title;
-      const en = book.titleTranslations?.en?.trim();
-      return en || book.title;
+      return pickTranslation(book.titleTranslations, i18n.language, book.title);
     },
     [i18n.language],
   );
@@ -482,7 +481,7 @@ const LessonBooksPage = () => {
 
     let result = activeList.filter((book) => {
       if (!term) return true;
-      const enTitle = (book.titleTranslations?.en || '').toLowerCase();
+      const enTitle = Object.values(book.titleTranslations ?? {}).join(' ').toLowerCase();
       const haystack = `${book.title} ${enTitle} ${book.artist}`.toLowerCase();
       if (haystack.includes(term)) return true;
       const titleNoSpace = (book.title || '').toLowerCase().replace(/\s+/g, '');
@@ -536,7 +535,10 @@ const LessonBooksPage = () => {
     setCurrentPage(1);
   }, [searchTerm, sortOption, freeOnly, selectedType]);
 
-  const resultCount = `${filteredBooks.length}${i18n.language === 'ko' ? (activeTab === 'books' ? '권' : '개') : ' results'}`;
+  const resultCount =
+    i18n.language === 'ko' && activeTab !== 'books'
+      ? `${filteredBooks.length}개`
+      : t('freeSheets.resultCount', { count: filteredBooks.length });
 
   const totalPages = Math.max(1, Math.ceil(filteredBooks.length / ITEMS_PER_PAGE));
   const paginatedBooks = useMemo(() => {

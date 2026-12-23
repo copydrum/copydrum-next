@@ -74,5 +74,9 @@
   "lessonMaterialTitle": "Supports de cours de batterie",
   "lessonMaterialDescription": "Obtenez des supports de pratique d'une page sur les rudiments, fills, grooves et plus.",
   "lessonMaterialBadge": "GRATUIT",
-  "lessonMaterialViewAll": "Voir tous les supports"
+  "lessonMaterialViewAll": "Voir tous les supports",
+  "trust": {
+    "securePayment": "Paiement sécurisé",
+    "instantDownload": "PDF à télécharger immédiatement"
+  }
 }

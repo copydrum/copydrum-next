@@ -74,5 +74,9 @@
   "lessonMaterialTitle": "ドラムレッスン資料",
   "lessonMaterialDescription": "ルーディメンツ・フィル・リズムパターンなど1枚物の練習資料を無料で。",
   "lessonMaterialBadge": "FREE",
-  "lessonMaterialViewAll": "資料をすべて見る"
+  "lessonMaterialViewAll": "資料をすべて見る",
+  "trust": {
+    "securePayment": "安全な決済",
+    "instantDownload": "PDFをすぐにダウンロード"
+  }
 }
