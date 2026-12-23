@@ -106,7 +106,7 @@ export default function FreeLessonDetailClient({ lesson, relatedLessons, related
   const description = localizedLessonText(lesson.description, lesson.description_en, locale);
   const isDownloading = downloadingId === lesson.id;
   const isDownloaded = downloadedIds.has(lesson.id);
-  const supportUrl = isDownloaded ? getLessonSupportUrl(locale) : null;
+  const supportUrl = getLessonSupportUrl(locale);
   const returnPath = `/free-lessons/${encodeURIComponent(lesson.slug)}?${FREE_LESSON_AUTO_DOWNLOAD_PARAM}=1`;
 
   const showToast = useCallback((message: string) => {
