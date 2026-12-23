@@ -146,6 +146,25 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       ],
     },
   },
+  // 입시 전공생을 위한 드럼명곡집 VOL.3
+  'de7ee9f2-6105-4694-b675-862b4f0baa7f': {
+    ko: {
+      tagline: 'QR로 영상을 보며 연습하는 입시곡 29곡',
+      points: [
+        '크리스 콜먼, 아니카 닐스, 개빈 해리슨 등 29곡',
+        '곡마다 영상·음원 QR과 연습할 곳 3군데 정리',
+        '영상을 보고 입시곡을 고르고 싶은 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '29 audition pieces with video QR codes',
+      points: [
+        '29 tracks: Chris Coleman, Anika Nilles, Gavin Harrison and more',
+        'A video or audio QR code and 3 practice spots for each piece (notes in Korean)',
+        'For drummers who want to watch before choosing an audition piece',
+      ],
+    },
+  },
 };
 
 export function getLessonBookHighlight(sheetId: string, language: string): HighlightText | null {
