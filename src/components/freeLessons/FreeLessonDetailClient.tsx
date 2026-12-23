@@ -104,9 +104,9 @@ export default function FreeLessonDetailClient({ lesson, relatedLessons, related
   const { download, downloadingId, downloadedIds } = useFreeLessonDownload(user, openGate);
   const autoDownloadDoneRef = useRef(false);
 
-  const title = localizedLessonText(lesson.title, lesson.title_en, locale);
-  const summary = localizedLessonText(lesson.summary, lesson.summary_en, locale);
-  const description = localizedLessonText(lesson.description, lesson.description_en, locale);
+  const title = localizedLessonText(lesson.title, lesson.title_en, locale, lesson.title_tr);
+  const summary = localizedLessonText(lesson.summary, lesson.summary_en, locale, lesson.summary_tr);
+  const description = localizedLessonText(lesson.description, lesson.description_en, locale, lesson.description_tr);
   const isDownloading = downloadingId === lesson.id;
   const isDownloaded = downloadedIds.has(lesson.id);
   const supportUrl = getLessonSupportUrl();

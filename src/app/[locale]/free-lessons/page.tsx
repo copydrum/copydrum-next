@@ -9,7 +9,7 @@ import {
   localeFromPathSegment,
   localeToPath,
 } from '@/lib/seo/hreflang';
-import { FREE_LESSON_CARD_COLUMNS, localizedLessonText, type FreeLessonCardData } from '@/lib/freeLessons';
+import { freeLessonCardColumns, localizedLessonText, type FreeLessonCardData } from '@/lib/freeLessons';
 import { freeLessonStrings } from '@/lib/freeLessonStrings';
 
 export const revalidate = 60;
@@ -18,12 +18,12 @@ interface PageProps {
   params: Promise<{ locale: string }>;
 }
 
-async function getPublishedLessons(): Promise<FreeLessonCardData[]> {
+async function getPublishedLessons(locale: string): Promise<FreeLessonCardData[]> {
   try {
     const supabase = createPublicServerClient();
     const { data, error } = await supabase
       .from('free_lessons')
-      .select(FREE_LESSON_CARD_COLUMNS)
+      .select(freeLessonCardColumns(locale))
       .eq('is_published', true)
       .lte('published_at', new Date().toISOString()) // 예약 공개: 공개 시각 전에는 숨김
       .limit(500);
@@ -31,7 +31,7 @@ async function getPublishedLessons(): Promise<FreeLessonCardData[]> {
       console.error('[free-lessons] 목록 조회 실패:', error.message);
       return [];
     }
-    return (data ?? []) as FreeLessonCardData[];
+    return (data ?? []) as unknown as FreeLessonCardData[];
   } catch (error) {
     console.error('[free-lessons] 목록 조회 예외:', error);
     return [];
@@ -57,7 +57,7 @@ export default async function FreeLessonsPage({ params }: PageProps) {
   const { locale: localePath } = await params;
   const locale = localeFromPathSegment(localePath);
   const pathSegment = localeToPath[locale] || 'en';
-  const lessons = await getPublishedLessons();
+  const lessons = await getPublishedLessons(locale);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -67,7 +67,7 @@ export default async function FreeLessonsPage({ params }: PageProps) {
       '@type': 'ListItem',
       position: index + 1,
       url: `${BASE_URL}/${pathSegment}/free-lessons/${encodeURIComponent(lesson.slug)}`,
-      name: localizedLessonText(lesson.title, lesson.title_en, locale),
+      name: localizedLessonText(lesson.title, lesson.title_en, locale, lesson.title_tr),
     })),
   };
 

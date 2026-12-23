@@ -23,8 +23,8 @@ interface FreeLessonCardProps {
 export default function FreeLessonCard({ lesson, downloaded = false, compact = false }: FreeLessonCardProps) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
-  const title = localizedLessonText(lesson.title, lesson.title_en, locale);
-  const summary = localizedLessonText(lesson.summary, lesson.summary_en, locale);
+  const title = localizedLessonText(lesson.title, lesson.title_en, locale, lesson.title_tr);
+  const summary = localizedLessonText(lesson.summary, lesson.summary_en, locale, lesson.summary_tr);
   const href = getLocalizedUrl(`/free-lessons/${encodeURIComponent(lesson.slug)}`, locale);
 
   return (

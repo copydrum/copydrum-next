@@ -66,7 +66,7 @@ export default function FreeLessonsListClient({ initialLessons }: FreeLessonsLis
       if (level && lesson.level !== level) return false;
       if (onlyMine && !downloadedIds.has(lesson.id)) return false;
       if (!term) return true;
-      const haystack = [lesson.title, lesson.title_en, lesson.summary, lesson.summary_en]
+      const haystack = [lesson.title, lesson.title_en, lesson.title_tr, lesson.summary, lesson.summary_en, lesson.summary_tr]
         .filter(Boolean)
         .join(' ')
         .toLowerCase()

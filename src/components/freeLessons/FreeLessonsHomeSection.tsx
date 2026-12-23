@@ -4,12 +4,13 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/lib/supabase';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
-import { FREE_LESSON_CARD_COLUMNS, sortLessonsDefault, type FreeLessonCardData } from '@/lib/freeLessons';
+import { freeLessonCardColumns, sortLessonsDefault, type FreeLessonCardData } from '@/lib/freeLessons';
 import FreeLessonCard from './FreeLessonCard';
 
 /** 메인 페이지 무료 레슨 섹션. 공개된 레슨이 없으면 아무것도 그리지 않는다. */
 export default function FreeLessonsHomeSection() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language;
   const router = useLocaleRouter();
   const [lessons, setLessons] = useState<FreeLessonCardData[]>([]);
 
@@ -17,19 +18,19 @@ export default function FreeLessonsHomeSection() {
     let cancelled = false;
     supabase
       .from('free_lessons')
-      .select(FREE_LESSON_CARD_COLUMNS)
+      .select(freeLessonCardColumns(locale))
       .eq('is_published', true)
       .lte('published_at', new Date().toISOString()) // 예약 공개: 공개 시각 전에는 숨김
       .order('published_at', { ascending: false })
       .limit(40)
       .then(({ data, error }) => {
         if (cancelled || error || !data) return;
-        setLessons(sortLessonsDefault(data as FreeLessonCardData[]).slice(0, 8));
+        setLessons(sortLessonsDefault(data as unknown as FreeLessonCardData[]).slice(0, 8));
       });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [locale]);
 
   if (lessons.length === 0) return null;
 

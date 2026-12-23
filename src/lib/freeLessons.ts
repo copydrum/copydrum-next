@@ -25,11 +25,23 @@ export const FREE_LESSON_LEVELS = [
 export type FreeLessonLevel = (typeof FREE_LESSON_LEVELS)[number]['value'];
 
 /** 공개 페이지에서 읽는 컬럼 (pdf_path 같은 내부 값은 제외) */
-export const FREE_LESSON_PUBLIC_COLUMNS =
+const FREE_LESSON_PUBLIC_COLUMNS =
   'id, slug, title, title_en, summary, summary_en, description, description_en, youtube_url, youtube_video_id, thumbnail_url, category, level, bpm, pdf_page_count, pdf_preview_url, related_sheet_ids, is_featured, sort_order, download_count, view_count, published_at, created_at, has_pdf:pdf_path';
 
+/** 한국어·영어는 기존 칸을 쓰고, 나머지 언어는 translations 에서 그 언어 글만 읽는다 */
+function withTranslated(columns: string, locale: string, fields: readonly string[]): string {
+  if (locale === 'ko' || locale === 'en' || !/^[A-Za-z-]+$/.test(locale)) return columns;
+  return [columns, ...fields.map((field) => `${field}_tr:translations->${locale}->>${field}`)].join(', ');
+}
+
+export const freeLessonPublicColumns = (locale: string) =>
+  withTranslated(FREE_LESSON_PUBLIC_COLUMNS, locale, ['title', 'summary', 'description']);
+
+export const freeLessonCardColumns = (locale: string) =>
+  withTranslated(FREE_LESSON_CARD_COLUMNS, locale, ['title', 'summary']);
+
 /** 목록 카드에 필요한 컬럼 */
-export const FREE_LESSON_CARD_COLUMNS =
+const FREE_LESSON_CARD_COLUMNS =
   'id, slug, title, title_en, summary, summary_en, youtube_video_id, thumbnail_url, category, level, bpm, pdf_page_count, is_featured, sort_order, download_count, view_count, published_at, created_at';
 
 export interface FreeLessonCardData {
@@ -37,8 +49,11 @@ export interface FreeLessonCardData {
   slug: string;
   title: string;
   title_en: string | null;
+  /** 보고 있는 언어의 번역 (한국어·영어 화면에는 없음) */
+  title_tr?: string | null;
   summary: string | null;
   summary_en: string | null;
+  summary_tr?: string | null;
   youtube_video_id: string;
   thumbnail_url: string | null;
   category: string;
@@ -56,6 +71,7 @@ export interface FreeLessonCardData {
 export interface FreeLessonDetailData extends FreeLessonCardData {
   description: string | null;
   description_en: string | null;
+  description_tr?: string | null;
   youtube_url: string;
   pdf_preview_url: string | null;
   related_sheet_ids: string[] | null;
@@ -96,8 +112,14 @@ export function lessonThumbnail(lesson: Pick<FreeLessonCardData, 'thumbnail_url'
   return lesson.thumbnail_url || youtubeThumbnailUrl(lesson.youtube_video_id);
 }
 
-/** 한국어 사이트는 한글, 그 외에는 영문 값이 있으면 영문 */
-export function localizedLessonText(ko: string | null | undefined, en: string | null | undefined, locale: string): string {
+/** 한국어 사이트는 한글, 그 외에는 그 언어 번역 → 영문 → 한글 순서 */
+export function localizedLessonText(
+  ko: string | null | undefined,
+  en: string | null | undefined,
+  locale: string,
+  translated?: string | null,
+): string {
+  if (locale !== 'ko' && translated?.trim()) return translated.trim();
   if (locale !== 'ko' && en?.trim()) return en.trim();
   return (ko ?? '').trim();
 }
