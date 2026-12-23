@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { SHEET_BOOK_MAIN_CATEGORY_NAME } from '../sheetBookCategories';
 
 // 장르 목록 조회. 서버 첫 화면(serverInitial.ts)과 브라우저(_pages/categories/page.tsx)가 같이 쓴다.
 const SHEET_COLUMNS =
@@ -7,6 +8,9 @@ export const SHEET_SELECT = `${SHEET_COLUMNS}, drum_sheet_categories (category_i
 
 /** 장르마다 최신 210곡까지 보여 준다 */
 export const GENRE_LIST_LIMIT = 21 * 10;
+
+/** 책을 그대로 보여 주는 장르. 나머지 장르는 낱장 악보만 보여 준다 */
+const BOOK_LIST_CATEGORY_NAMES = [SHEET_BOOK_MAIN_CATEGORY_NAME, '드럼레슨'];
 
 /** 장르 화면의 곡 목록. 바로 받는 곡과 구매 후 제작 곡을 나누지 않고 최근에 올린 순서대로 */
 export async function fetchGenreSheets(supabase: SupabaseClient, categoryId: string): Promise<any[]> {
@@ -21,14 +25,21 @@ export async function fetchGenreSheets(supabase: SupabaseClient, categoryId: str
     // 다른 장르에 등록됐지만 이 장르에도 연결된 곡
     supabase
       .from('drum_sheet_categories')
-      .select(`drum_sheets!inner (${SHEET_COLUMNS})`)
+      .select(`categories (name), drum_sheets!inner (${SHEET_COLUMNS})`)
       .eq('category_id', categoryId)
       .eq('drum_sheets.is_active', true),
   ]);
   if (primary.error && linked.error) throw primary.error;
 
   const map = new Map<string, any>();
-  const linkedSheets = (linked.data || []).map((row: any) => row.drum_sheets);
+  // 악보집·교재에 붙은 장르는 악보집 화면의 장르 탭에 쓰는 것이라, 낱장 악보 목록에서는 책을 뺀다
+  const linkedSheets = ((linked.data as any[]) || [])
+    .filter(
+      (row) =>
+        BOOK_LIST_CATEGORY_NAMES.includes(row.categories?.name) ||
+        row.drum_sheets?.categories?.name !== SHEET_BOOK_MAIN_CATEGORY_NAME,
+    )
+    .map((row) => row.drum_sheets);
   for (const sheet of [...((primary.data as any[]) || []), ...linkedSheets]) {
     if (sheet?.id && !map.has(sheet.id)) map.set(sheet.id, sheet);
   }
