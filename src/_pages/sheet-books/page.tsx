@@ -21,11 +21,12 @@ import {
   SHEET_BOOK_GENRE_I18N_KEYS,
   SHEET_BOOK_GENRE_NAMES,
   SHEET_BOOK_MAIN_CATEGORY_NAME,
+  isSoldAsLessonBook,
 } from '@/lib/sheetBookCategories';
 
 const SHEET_SELECT_FIELDS = `
   id, title, title_translations, artist, difficulty, created_at,
-  thumbnail_url, page_count, slug, price, sales_type, youtube_url
+  thumbnail_url, page_count, slug, price, sales_type, sales_count, youtube_url
 `;
 
 const ITEMS_PER_PAGE = 12;
@@ -40,6 +41,7 @@ interface SheetBookRow {
   page_count: number | null;
   slug: string;
   price: number | null;
+  sales_count: number | null;
 }
 
 interface SheetBookItem {
@@ -52,6 +54,7 @@ interface SheetBookItem {
   pageCount: number | null;
   slug: string;
   price: number;
+  salesCount: number;
   genres: string[];
 }
 
@@ -70,7 +73,7 @@ export default function SheetBooksPage() {
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
-  const [sortOption, setSortOption] = useState<'latest' | 'title' | 'priceLow' | 'priceHigh'>('latest');
+  const [sortOption, setSortOption] = useState<'popular' | 'latest' | 'title' | 'priceLow' | 'priceHigh'>('popular');
   const [selectedGenre, setSelectedGenre] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set());
@@ -161,7 +164,7 @@ export default function SheetBooksPage() {
       }
 
       setBooks(
-        rows.map((sheet) => ({
+        rows.filter((sheet) => !isSoldAsLessonBook(genreMap.get(sheet.id) ?? [])).map((sheet) => ({
           id: sheet.id,
           title: sheet.title,
           titleTranslations: sheet.title_translations ?? null,
@@ -171,6 +174,7 @@ export default function SheetBooksPage() {
           pageCount: sheet.page_count,
           slug: sheet.slug,
           price: Math.max(0, sheet.price ?? 0),
+          salesCount: sheet.sales_count ?? 0,
           genres: genreMap.get(sheet.id) ?? [],
         })),
       );
@@ -192,7 +196,7 @@ export default function SheetBooksPage() {
       setUser(currentUser);
       if (currentUser) {
         const favs = await fetchUserFavorites(currentUser.id);
-        setFavoriteIds(new Set(favs));
+        setFavoriteIds(new Set(favs.map((f) => f.sheet_id)));
       }
     };
     void initAuth();
@@ -220,6 +224,12 @@ export default function SheetBooksPage() {
       result = result.filter((b) => b.genres.includes(selectedGenre));
     }
     switch (sortOption) {
+      case 'popular':
+        // 많이 팔린 순서, 판매 수가 같으면 최신순
+        result.sort(
+          (a, b) => b.salesCount - a.salesCount || new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+        );
+        break;
       case 'title':
         result.sort((a, b) => getDisplayTitle(a).localeCompare(getDisplayTitle(b)));
         break;
@@ -252,7 +262,7 @@ export default function SheetBooksPage() {
     }
     setFavoriteLoadingIds((prev) => new Set(prev).add(sheetId));
     try {
-      const nowFav = await toggleFavorite(user.id, sheetId);
+      const nowFav = await toggleFavorite(sheetId, user.id);
       setFavoriteIds((prev) => {
         const next = new Set(prev);
         if (nowFav) next.add(sheetId);
@@ -297,13 +307,9 @@ export default function SheetBooksPage() {
       <MainHeader user={user} />
 
       <section className="relative bg-gradient-to-br from-indigo-700 via-violet-700 to-purple-800 text-white overflow-hidden">
-        <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold border border-white/25">
-            <i className="ri-book-marked-line" />
-            {t('sheetBooks.badge')}
-          </span>
-          <h1 className="mt-4 text-3xl font-bold sm:text-4xl">{t('sheetBooks.title')}</h1>
-          <p className="mt-3 max-w-2xl text-indigo-100">{t('sheetBooks.description')}</p>
+        <div className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+          <h1 className="text-2xl font-bold leading-tight sm:text-3xl">{t('sheetBooks.title')}</h1>
+          <p className="mt-2.5 max-w-3xl break-keep text-sm leading-relaxed text-indigo-100 sm:text-base">{t('sheetBooks.description')}</p>
         </div>
       </section>
 
@@ -330,6 +336,7 @@ export default function SheetBooksPage() {
                 onChange={(e) => setSortOption(e.target.value as typeof sortOption)}
                 className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm"
               >
+                <option value="popular">{t('categoriesPage.sortPopular')}</option>
                 <option value="latest">{t('sheetBooks.sort.latest')}</option>
                 <option value="title">{t('sheetBooks.sort.title')}</option>
                 <option value="priceLow">{t('sheetBooks.sort.priceLow')}</option>
@@ -339,7 +346,7 @@ export default function SheetBooksPage() {
           </div>
 
           {availableGenres.length > 0 && (
-            <div className="-mx-4 overflow-x-auto px-4 sm:mx-0">
+            <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0" style={{ scrollbarWidth: 'none' }}>
               <div className="flex gap-2 pb-1">
                 <button
                   type="button"
@@ -416,26 +423,30 @@ export default function SheetBooksPage() {
                           {book.pageCount}p
                         </span>
                       ) : null}
-                      <span className="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-0.5 text-[10px] font-bold text-indigo-700">PDF</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => handleToggleFavorite(book.id)}
-                      disabled={isFavLoading}
-                      className={`absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full shadow ${
-                        isFav ? 'bg-red-50 text-red-500' : 'bg-white/95 text-gray-500'
-                      }`}
-                    >
-                      {isFavLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <i className={`ri-heart-${isFav ? 'fill' : 'line'}`} />}
                     </button>
 
                     <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
-                      {primaryGenre ? (
-                        <span className="inline-flex w-fit rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
-                          {getGenreLabel(primaryGenre)}
-                        </span>
-                      ) : null}
+                      <div className="flex items-start gap-1.5">
+                        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 pt-1">
+                          {primaryGenre ? (
+                            <span className="inline-flex w-fit rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
+                              {getGenreLabel(primaryGenre)}
+                            </span>
+                          ) : null}
+                          <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-semibold text-gray-600">PDF</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleToggleFavorite(book.id)}
+                          disabled={isFavLoading}
+                          aria-label={isFav ? t('sheetDetail.removeFromFavorites') : t('sheetDetail.addToFavorites')}
+                          className={`-mb-1 -mr-1 -mt-1 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full transition-colors ${
+                            isFav ? 'bg-red-50 text-red-500' : 'text-gray-400 hover:text-red-500'
+                          }`}
+                        >
+                          {isFavLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <i className={`ri-heart-${isFav ? 'fill' : 'line'} text-lg`} />}
+                        </button>
+                      </div>
                       <button type="button" onClick={() => router.push(`/drum-sheet/${book.slug}`)} className="text-left">
                         <h3 className="text-sm font-bold text-gray-900 leading-snug break-words">{getDisplayTitle(book)}</h3>
                         <p className="text-xs text-gray-500 mt-0.5">{book.artist}</p>

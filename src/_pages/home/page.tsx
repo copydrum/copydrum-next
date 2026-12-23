@@ -33,6 +33,7 @@ import {
   SHEET_BOOK_GENRE_I18N_KEYS,
   SHEET_BOOK_GENRE_NAMES,
   SHEET_BOOK_MAIN_CATEGORY_NAME,
+  isSoldAsLessonBook,
 } from '@/lib/sheetBookCategories';
 interface DrumSheet {
   id: string;
@@ -549,8 +550,9 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
         .select('id, title, title_translations, artist, thumbnail_url, slug, created_at, price, page_count')
         .eq('category_id', mainCategory.id)
         .eq('is_active', true)
+        .order('sales_count', { ascending: false })
         .order('created_at', { ascending: false })
-        .limit(12);
+        .limit(30);
 
       if (sheetsError) throw sheetsError;
 
@@ -575,7 +577,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
       }
 
       setSheetBooks(
-        rows.map((sheet: any) => ({
+        rows.filter((s: { id: string }) => !isSoldAsLessonBook(genreMap.get(s.id) ?? [])).slice(0, 12).map((sheet: any) => ({
           id: sheet.id,
           title: sheet.title,
           title_translations: sheet.title_translations ?? null,
@@ -2073,14 +2075,6 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
                                 img.src = generateDefaultThumbnail(600, 800);
                               }}
                             />
-                            <span className="absolute top-2 left-2 bg-white/95 text-indigo-700 text-[11px] font-bold tracking-wider px-2 py-0.5 rounded-md shadow-sm">
-                              PDF
-                            </span>
-                            {primaryGenre && (
-                              <span className="absolute top-2 right-2 bg-indigo-600/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded-md shadow-sm">
-                                {getSheetBookGenreLabel(primaryGenre)}
-                              </span>
-                            )}
                             {book.page_count ? (
                               <span className="absolute bottom-2 left-2 bg-black/60 text-white text-[11px] font-semibold px-2 py-0.5 rounded-full backdrop-blur-sm">
                                 {book.page_count}p
@@ -2088,6 +2082,14 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
                             ) : null}
                           </div>
                           <div className="p-3">
+                            <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
+                              {primaryGenre && (
+                                <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
+                                  {getSheetBookGenreLabel(primaryGenre)}
+                                </span>
+                              )}
+                              <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-semibold text-gray-600">PDF</span>
+                            </div>
                             <h4 className="font-bold text-gray-900 text-sm line-clamp-2 leading-snug mb-1">
                               {getSheetBookTitle(book)}
                             </h4>
@@ -2136,14 +2138,6 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
                               img.src = generateDefaultThumbnail(600, 800);
                             }}
                           />
-                          <span className="absolute top-3 left-3 bg-white/95 text-indigo-700 text-[11px] font-bold tracking-wider px-2 py-0.5 rounded-md shadow-sm">
-                            PDF
-                          </span>
-                          {primaryGenre && (
-                            <span className="absolute top-3 right-3 bg-indigo-600/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded-md shadow-sm">
-                              {getSheetBookGenreLabel(primaryGenre)}
-                            </span>
-                          )}
                           {book.page_count ? (
                             <span className="absolute bottom-3 left-3 bg-black/60 text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full backdrop-blur-sm">
                               {book.page_count}p
@@ -2151,6 +2145,14 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
                           ) : null}
                         </div>
                         <div className="p-4">
+                          <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
+                            {primaryGenre && (
+                              <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
+                                {getSheetBookGenreLabel(primaryGenre)}
+                              </span>
+                            )}
+                            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-semibold text-gray-600">PDF</span>
+                          </div>
                           <h4 className="font-bold text-gray-900 text-sm line-clamp-2 leading-snug mb-1 hover:text-indigo-600 transition-colors">
                             {getSheetBookTitle(book)}
                           </h4>
