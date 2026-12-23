@@ -17,6 +17,7 @@
   "pageUnit": " páginas",
   "pageCount": "{{count}}p",
   "pageCountLabel": "{{count}} páginas",
+  "drummerLabel": "Batería: {{name}}",
   "difficultyNotSet": "No establecido",
   "previewSheet": "Vista previa de la partitura",
   "playYoutube": "Reproducir en YouTube",

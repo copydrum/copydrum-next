@@ -17,6 +17,7 @@
   "pageUnit": " halaman",
   "pageCount": "{{count}}p",
   "pageCountLabel": "{{count}} halaman",
+  "drummerLabel": "Drummer: {{name}}",
   "difficultyNotSet": "Tidak diatur",
   "previewSheet": "Pratinjau Lembaran",
   "playYoutube": "Putar di YouTube",

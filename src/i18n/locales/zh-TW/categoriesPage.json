@@ -17,6 +17,7 @@
   "pageUnit": " 頁",
   "pageCount": "{{count}} 頁",
   "pageCountLabel": "{{count}} 頁",
+  "drummerLabel": "鼓手：{{name}}",
   "difficultyNotSet": "未設定",
   "previewSheet": "預覽樂譜",
   "playYoutube": "在 YouTube 上播放",

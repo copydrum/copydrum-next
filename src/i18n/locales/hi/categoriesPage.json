@@ -17,6 +17,7 @@
   "pageUnit": " पृष्ठ",
   "pageCount": "{{count}}p",
   "pageCountLabel": "{{count}} पृष्ठ",
+  "drummerLabel": "ड्रमर: {{name}}",
   "difficultyNotSet": "सेट नहीं",
   "previewSheet": "शीट पूर्वावलोकन",
   "playYoutube": "YouTube पर चलाएं",

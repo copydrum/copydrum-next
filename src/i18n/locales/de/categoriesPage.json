@@ -17,6 +17,7 @@
   "pageUnit": " Seiten",
   "pageCount": "{{count}}p",
   "pageCountLabel": "{{count}} Seiten",
+  "drummerLabel": "Drums: {{name}}",
   "difficultyNotSet": "Nicht festgelegt",
   "previewSheet": "Notenblatt-Vorschau",
   "playYoutube": "Auf YouTube abspielen",

@@ -9,11 +9,20 @@ export const SHEET_SELECT = `${SHEET_COLUMNS}, drum_sheet_categories (category_i
 /** 장르마다 최신 210곡까지 보여 준다 */
 export const GENRE_LIST_LIMIT = 21 * 10;
 
+/** 영상 카드로 보여 주는 장르. 곡 수가 많지 않아 제한 없이 전부 보여 준다 */
+export const isVideoGenre = (name: string | null | undefined): boolean => name === '드럼솔로' || name === '드럼커버';
+const VIDEO_GENRE_LIMIT = 1000;
+
 /** 책을 그대로 보여 주는 장르. 나머지 장르는 낱장 악보만 보여 준다 */
 const BOOK_LIST_CATEGORY_NAMES = [SHEET_BOOK_MAIN_CATEGORY_NAME, '드럼레슨'];
 
 /** 장르 화면의 곡 목록. 바로 받는 곡과 구매 후 제작 곡을 나누지 않고 최근에 올린 순서대로 */
-export async function fetchGenreSheets(supabase: SupabaseClient, categoryId: string): Promise<any[]> {
+export async function fetchGenreSheets(
+  supabase: SupabaseClient,
+  categoryId: string,
+  categoryName?: string | null,
+): Promise<any[]> {
+  const limit = isVideoGenre(categoryName) ? VIDEO_GENRE_LIMIT : GENRE_LIST_LIMIT;
   const [primary, linked] = await Promise.all([
     supabase
       .from('drum_sheets')
@@ -21,7 +30,7 @@ export async function fetchGenreSheets(supabase: SupabaseClient, categoryId: str
       .eq('is_active', true)
       .eq('category_id', categoryId)
       .order('created_at', { ascending: false })
-      .limit(GENRE_LIST_LIMIT),
+      .limit(limit),
     // 다른 장르에 등록됐지만 이 장르에도 연결된 곡
     supabase
       .from('drum_sheet_categories')
@@ -45,5 +54,5 @@ export async function fetchGenreSheets(supabase: SupabaseClient, categoryId: str
   }
   return Array.from(map.values())
     .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
-    .slice(0, GENRE_LIST_LIMIT);
+    .slice(0, limit);
 }

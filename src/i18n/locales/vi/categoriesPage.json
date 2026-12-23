@@ -17,6 +17,7 @@
   "pageUnit": " trang",
   "pageCount": "{{count}}p",
   "pageCountLabel": "{{count}} trang",
+  "drummerLabel": "Tay trống: {{name}}",
   "difficultyNotSet": "Chưa đặt",
   "previewSheet": "Xem trước bản nhạc",
   "playYoutube": "Phát trên YouTube",

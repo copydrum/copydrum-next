@@ -17,6 +17,7 @@
   "pageUnit": " sayfa",
   "pageCount": "{{count}}s",
   "pageCountLabel": "{{count}} sayfa",
+  "drummerLabel": "Davul: {{name}}",
   "difficultyNotSet": "Ayarlanmamış",
   "previewSheet": "Nota Önizlemesi",
   "playYoutube": "YouTube'da Oynat",

@@ -17,6 +17,7 @@
   "pageUnit": " страниц",
   "pageCount": "{{count}}с",
   "pageCountLabel": "{{count}} страниц",
+  "drummerLabel": "Ударные: {{name}}",
   "difficultyNotSet": "Не установлено",
   "previewSheet": "Предпросмотр нот",
   "playYoutube": "Смотреть на YouTube",

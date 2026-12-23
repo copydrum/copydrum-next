@@ -33,7 +33,7 @@ export async function loadCategoriesInitialData(
     if (!category) return null;
     const categoryParam = params.category || category.slug || category.id;
 
-    const sheets = await fetchGenreSheets(supabase, category.id);
+    const sheets = await fetchGenreSheets(supabase, category.id, category.name);
 
     return { categories, sheets, categoryParam };
   } catch {

@@ -17,6 +17,7 @@
   "pageUnit": " หน้า",
   "pageCount": "{{count}}p",
   "pageCountLabel": "{{count}} หน้า",
+  "drummerLabel": "มือกลอง: {{name}}",
   "difficultyNotSet": "ยังไม่ได้ตั้งค่า",
   "previewSheet": "ดูตัวอย่างแผ่นเพลง",
   "playYoutube": "เล่นบน YouTube",

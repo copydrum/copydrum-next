@@ -15,7 +15,9 @@ import LocaleLink from '../../components/common/LocaleLink';
 import { processCashPurchase } from '../../lib/cashPurchases';
 import { hasPurchasedSheet } from '../../lib/purchaseCheck';
 import StarRating from '../../components/reviews/StarRating';
-import { GENRE_LIST_LIMIT, SHEET_SELECT, fetchGenreSheets } from '../../lib/categories/genreSheets';
+import { SHEET_SELECT, fetchGenreSheets, isVideoGenre } from '../../lib/categories/genreSheets';
+import VideoSheetImage from '../../components/categories/VideoSheetImage';
+import { splitCoverDrummer } from '../../lib/categories/coverDrummer';
 import { fetchReviewStatsMap, type ReviewStatsMap } from '../../lib/reviews/reviewStats';
 import { BankTransferInfoModal, PaymentMethodSelector, InsufficientCashModal, PayPalPaymentModal } from '../../components/payments';
 import { VirtualAccountInfoModal } from '../../components/payments/VirtualAccountInfoModal';
@@ -852,7 +854,8 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
           return;
         }
 
-        const sheets = await fetchGenreSheets(supabase, categoryId);
+        const listCategoryName = categories.find((cat) => cat.id === categoryId)?.name;
+        const sheets = await fetchGenreSheets(supabase, categoryId, listCategoryName);
         if (fetchId !== fetchIdRef.current) return;
         setDrumSheets(normalizeSheets(sheets));
       }
@@ -898,27 +901,6 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
       // ignore
     }
     return null;
-  };
-
-  const getYouTubeThumbnailUrl = (sheet: DrumSheet): string => {
-    if (sheet.thumbnail_url) return sheet.thumbnail_url;
-    const videoId = extractYouTubeVideoId(sheet.youtube_url);
-    if (videoId) return `https://i.ytimg.com/vi/${videoId}/hq720.jpg`;
-    return generateDefaultThumbnail(1280, 720);
-  };
-
-  // hq720·업로드 썸네일이 없으면 hqdefault → 기본 썸네일 순으로 대체.
-  // YouTube는 없는 썸네일에 오류 대신 120x90 회색 이미지를 주므로 로드 후 크기로도 판단한다.
-  const applyVideoThumbnailFallback = (img: HTMLImageElement, videoId: string | null) => {
-    const youtubeFallback = videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : null;
-    if (youtubeFallback && img.dataset.fallback !== 'youtube') {
-      img.dataset.fallback = 'youtube';
-      img.src = youtubeFallback;
-      return;
-    }
-    if (img.dataset.fallback === 'default') return;
-    img.dataset.fallback = 'default';
-    img.src = generateDefaultThumbnail(1280, 720);
   };
 
   // 모바일에서는 장르 탭이 가로 스크롤이라, 선택된 탭이 화면 밖이면 가운데로 옮긴다
@@ -1140,16 +1122,18 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
   const isYouTubeCategoryForLayout = (() => {
     if (!selectedCategory) return false;
     const cat = categories.find(c => c.id === selectedCategory || c.slug === selectedCategory);
-    return cat?.name === '드럼솔로' || cat?.name === '드럼커버';
+    return isVideoGenre(cat?.name);
   })();
   const itemsPerPage = isYouTubeCategoryForLayout ? ITEMS_PER_PAGE_YOUTUBE : ITEMS_PER_PAGE;
 
   const rawTotalPages = Math.ceil(filteredSheets.length / itemsPerPage);
-  const totalPages = isSearchMode ? rawTotalPages : Math.min(MAX_CATEGORY_PAGES, rawTotalPages);
+  // 드럼솔로·드럼커버는 전곡을 보여 주므로 쪽수를 제한하지 않는다
+  const isPageUnlimited = isSearchMode || isYouTubeCategoryForLayout;
+  const totalPages = isPageUnlimited ? rawTotalPages : Math.min(MAX_CATEGORY_PAGES, rawTotalPages);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const paginatedSheets = filteredSheets.slice(startIndex, endIndex);
-  const showCategoryLimitNotice = !isSearchMode && totalPages >= MAX_CATEGORY_PAGES && currentPage === MAX_CATEGORY_PAGES;
+  const showCategoryLimitNotice = !isPageUnlimited && totalPages >= MAX_CATEGORY_PAGES && currentPage === MAX_CATEGORY_PAGES;
 
   // 지금 보이는 쪽의 별점만 읽는다
   const visibleSheetIds = paginatedSheets.map((sheet) => sheet.id).join(',');
@@ -1192,7 +1176,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
   // Build SEO strings
   const selectedCategoryObj = categories.find(cat => cat.id === selectedCategory || cat.slug === selectedCategory);
   const categoryName = selectedCategoryObj ? getCategoryName(selectedCategoryObj.name) : '';
-  const isYouTubeCategory = selectedCategoryObj?.name === '드럼솔로' || selectedCategoryObj?.name === '드럼커버';
+  const isYouTubeCategory = isVideoGenre(selectedCategoryObj?.name);
   const categorySeo = categoryName ? buildCategorySeoStrings(categoryName, t) : {
     title: `${t('categoriesPage.pageTitle')} | COPYDRUM`,
     description: t('categoriesPage.pageDescription'),
@@ -1202,10 +1186,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
   const baseUrl = languageDomainMap[i18n.language as keyof typeof languageDomainMap] || (typeof window !== 'undefined' ? window.location.origin : '');
   const canonicalUrl = baseUrl ? `${baseUrl}/categories${selectedCategory ? `?category=${selectedCategory}` : ''}` : '/categories';
 
-  // 장르 화면은 최신 악보를 최대 10페이지 분량까지만 불러오므로, 꽉 찼으면 "이상"으로 표시한다
   const hasListFilters = Boolean(selectedDifficulty || priceRange.min || priceRange.max);
-  const isResultCapped =
-    isGenreList && !hasListFilters && filteredSheets.length >= GENRE_LIST_LIMIT;
 
   const genreCategories = genreList
     .map((name) => categories.find((cat) => cat.name === name))
@@ -1294,12 +1275,15 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
           void handleAddToCart(sheet.id);
         }}
         disabled={inCart}
-        className={`inline-flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
+        aria-label={label}
+        title={label}
+        className={`inline-flex flex-shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
           inCart ? 'bg-blue-50 text-blue-600' : 'bg-ink text-white hover:bg-ink-light'
         }`}
       >
         <i className={inCart ? 'ri-check-line' : 'ri-shopping-cart-2-line'} />
-        {label}
+        {/* 좁은 PC 화면에서는 글자가 세로로 깨져서 그림만 보여 준다 */}
+        <span className="hidden xl:inline">{label}</span>
       </button>
     );
   };
@@ -1474,16 +1458,17 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between md:mt-6">
           <div className="min-w-0">
             <h1 className="line-clamp-2 break-words text-xl font-extrabold text-gray-900 sm:truncate md:text-3xl">{headingTitle}</h1>
-            <p className="mt-0.5 text-sm text-gray-500" suppressHydrationWarning>
-              {listLoading
-                ? '\u00a0'
-                : t(isResultCapped ? 'categoriesPage.resultsCountMore' : 'categoriesPage.resultsCount', { count: filteredSheets.length })}
-              {(selectedArtist || selectedAlbum) && (
-                <button type="button" onClick={clearArtistAlbum} className="ml-3 font-medium text-blue-700 hover:underline">
-                  {t('categoriesPage.backToAllSheets')}
-                </button>
-              )}
-            </p>
+            {/* 곡 수는 검색·가수·앨범 결과에서만 보여 준다 (장르 화면에는 표시하지 않음) */}
+            {!isGenreList && (
+              <p className="mt-0.5 text-sm text-gray-500" suppressHydrationWarning>
+                {listLoading ? '\u00a0' : t('categoriesPage.resultsCount', { count: filteredSheets.length })}
+                {(selectedArtist || selectedAlbum) && (
+                  <button type="button" onClick={clearArtistAlbum} className="ml-3 font-medium text-blue-700 hover:underline">
+                    {t('categoriesPage.backToAllSheets')}
+                  </button>
+                )}
+              </p>
+            )}
             {isSearchMode && !listLoading && fuzzyQuery && fuzzyQuery === searchTerm.trim() && filteredSheets.length > 0 && (
               <p className="mt-1 text-sm text-amber-700">
                 <i className="ri-information-line mr-1 align-[-2px]" />
@@ -1579,32 +1564,36 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
           ) : isYouTubeCategory ? (
             /* 드럼솔로·드럼커버: 영상 썸네일 카드 */
             <div className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3">
-              {paginatedSheets.map((sheet) => {
-                const videoId = extractYouTubeVideoId(sheet.youtube_url);
+              {paginatedSheets.map((sheet, index) => {
+                const card = splitCoverDrummer(sheet.title, sheet.artist);
                 return (
                   <div key={sheet.id} className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-shadow hover:shadow-md">
                     <LocaleLink href={`/drum-sheet/${sheet.slug}`} prefetch={false} className="relative block text-left" aria-label={sheet.title}>
-                      <img
-                        src={getYouTubeThumbnailUrl(sheet)}
-                        alt=""
-                        loading="lazy"
-                        className="aspect-video w-full bg-gray-200 object-cover transition duration-300 group-hover:brightness-95"
-                        onError={(event) => applyVideoThumbnailFallback(event.currentTarget, videoId)}
-                        onLoad={(event) => {
-                          if (event.currentTarget.naturalWidth <= 120) applyVideoThumbnailFallback(event.currentTarget, videoId);
-                        }}
+                      <VideoSheetImage
+                        videoId={extractYouTubeVideoId(sheet.youtube_url)}
+                        thumbnailUrl={sheet.thumbnail_url}
+                        previewUrl={sheet.preview_image_url}
+                        priority={index < 6}
                       />
-                      <span className="absolute inset-0 flex items-center justify-center">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-rose-600 shadow md:h-12 md:w-12">
-                          <i className={`${videoId ? 'ri-play-fill' : 'ri-music-2-line'} text-xl md:text-2xl`} />
-                        </span>
-                      </span>
                     </LocaleLink>
                     <div className="flex flex-1 flex-col p-3 md:p-4">
                       <LocaleLink href={`/drum-sheet/${sheet.slug}`} prefetch={false} className="text-left">
-                        <h3 className="line-clamp-2 text-sm font-bold leading-snug text-gray-900 group-hover:text-blue-700 md:text-base">{sheet.title}</h3>
-                        <p className="mt-0.5 truncate text-xs text-gray-500 md:text-sm">{sheet.artist}</p>
+                        <h3 className="line-clamp-2 text-sm font-bold leading-snug text-gray-900 group-hover:text-blue-700 md:text-base">{card.title}</h3>
+                        <p className="mt-0.5 truncate text-xs text-gray-500 md:text-sm">{card.artist}</p>
+                        {card.drummer && (
+                          <p className="mt-0.5 truncate text-xs font-medium text-gray-700 md:text-sm">
+                            {t('categoriesPage.drummerLabel', { name: card.drummer })}
+                          </p>
+                        )}
                       </LocaleLink>
+                      {(sheet.difficulty || sheet.page_count) && (
+                        <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] text-gray-500 md:text-xs">
+                          {sheet.difficulty && (
+                            <span className="rounded-full bg-gray-100 px-2 py-0.5 font-semibold text-gray-700">{getDifficultyName(sheet.difficulty)}</span>
+                          )}
+                          {sheet.page_count ? <span>{t('freeLessons.card.pages', { count: sheet.page_count })}</span> : null}
+                        </p>
+                      )}
                       <div className="mt-auto flex items-center justify-between gap-2 pt-2">
                         <SalePrice
                           price={getDisplayPrice(sheet)}
@@ -1670,10 +1659,10 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
                 <table className="w-full table-fixed">
                   <thead className="border-b border-gray-100 bg-gray-50/80">
                     <tr className="text-left text-xs font-semibold text-gray-500">
-                      <th className="w-[46%] px-5 py-3">{t('categoriesPage.colSheet')}</th>
-                      <th className="w-[22%] px-4 py-3">{t('categoriesPage.tableAlbum')}</th>
-                      <th className="w-[12%] px-4 py-3">{t('categoriesPage.colPrice')}</th>
-                      <th className="w-[20%] px-5 py-3 text-right">{t('categoriesPage.colActions')}</th>
+                      <th className="w-[40%] px-5 py-3">{t('categoriesPage.colSheet')}</th>
+                      <th className="w-[17%] px-4 py-3">{t('categoriesPage.tableAlbum')}</th>
+                      <th className="w-[13%] px-4 py-3">{t('categoriesPage.colPrice')}</th>
+                      <th className="w-[30%] px-3 py-3 text-right xl:px-5">{t('categoriesPage.colActions')}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-100">
@@ -1749,7 +1738,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
                             regularClassName="text-sm font-bold text-gray-900"
                           />
                         </td>
-                        <td className="px-5 py-3">
+                        <td className="px-3 py-3 xl:px-5">
                           <div className="flex items-center justify-end gap-1.5">
                             {renderFavoriteButton(sheet)}
                             {renderCartButton(sheet, 'compact')}
@@ -1758,7 +1747,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
                               type="button"
                               onClick={() => void handleBuyNow(sheet)}
                               disabled={buyingNowSheetId === sheet.id}
-                              className="inline-flex items-center rounded-lg border border-blue-200 bg-white px-3 py-[7px] text-xs font-semibold text-blue-600 transition hover:!bg-blue-700 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white focus-visible:border-blue-600 focus-visible:bg-blue-600 focus-visible:text-white disabled:opacity-60"
+                              className="inline-flex flex-shrink-0 items-center whitespace-nowrap rounded-lg border border-blue-200 bg-white px-3 py-[7px] text-xs font-semibold text-blue-600 transition hover:!bg-blue-700 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white focus-visible:border-blue-600 focus-visible:bg-blue-600 focus-visible:text-white disabled:opacity-60"
                             >
                               {buyingNowSheetId === sheet.id ? t('sheet.buyNowProcessing') || '처리 중...' : t('sheet.buyNow')}
                             </button>
@@ -1851,7 +1840,8 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
               onClick={() => setShowFilters(false)}
               className="mt-6 w-full rounded-xl bg-blue-600 py-3.5 text-base font-bold text-white hover:bg-blue-700"
             >
-              {t('categoriesPage.applyFilters')} · {t('categoriesPage.resultsCount', { count: filteredSheets.length })}
+              {t('categoriesPage.applyFilters')}
+              {(!isGenreList || hasListFilters) && ` · ${t('categoriesPage.resultsCount', { count: filteredSheets.length })}`}
             </button>
           </div>
         </div>

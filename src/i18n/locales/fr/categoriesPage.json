@@ -17,6 +17,7 @@
   "pageUnit": " pages",
   "pageCount": "{{count}}p",
   "pageCountLabel": "{{count}} pages",
+  "drummerLabel": "Batterie : {{name}}",
   "difficultyNotSet": "Non défini",
   "previewSheet": "Aperçu de la partition",
   "playYoutube": "Lire sur YouTube",

@@ -32,6 +32,7 @@
   "pageUnit": " pages",
   "pageCount": "{{count}}p",
   "pageCountLabel": "{{count}} pages",
+  "drummerLabel": "Drummer: {{name}}",
   "difficultyNotSet": "Not set",
   "previewSheet": "Preview Sheet",
   "playYoutube": "Play on YouTube",

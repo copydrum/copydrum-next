@@ -32,6 +32,7 @@
   "pageUnit": "페이지",
   "pageCount": "{{count}}p",
   "pageCountLabel": "{{count}}페이지",
+  "drummerLabel": "드러머 {{name}}",
   "difficultyNotSet": "미설정",
   "previewSheet": "악보 미리보기",
   "playYoutube": "유튜브에서 재생",

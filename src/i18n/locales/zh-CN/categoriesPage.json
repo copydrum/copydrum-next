@@ -17,6 +17,7 @@
   "pageUnit": "页",
   "pageCount": "{{count}}页",
   "pageCountLabel": "{{count}}页",
+  "drummerLabel": "鼓手：{{name}}",
   "difficultyNotSet": "未设置",
   "previewSheet": "预览乐谱",
   "playYoutube": "在YouTube上播放",

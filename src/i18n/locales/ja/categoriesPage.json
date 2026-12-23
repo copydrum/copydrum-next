@@ -17,6 +17,7 @@
   "pageUnit": " ページ",
   "pageCount": "{{count}}p",
   "pageCountLabel": "{{count}} ページ",
+  "drummerLabel": "ドラマー：{{name}}",
   "difficultyNotSet": "未設定",
   "previewSheet": "楽譜プレビュー",
   "playYoutube": "YouTubeで再生",
