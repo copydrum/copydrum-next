@@ -24,6 +24,7 @@ import {
   type FreeLessonDetailData,
   type FreeLessonRelatedSheet,
 } from '@/lib/freeLessons';
+import { getLessonSupportUrl } from '@/config/featureFlags';
 import FreeLessonCard from './FreeLessonCard';
 import SignupGateModal from './SignupGateModal';
 import { useCurrentUser, useFreeLessonDownload } from './useFreeLessonDownload';
@@ -105,6 +106,7 @@ export default function FreeLessonDetailClient({ lesson, relatedLessons, related
   const description = localizedLessonText(lesson.description, lesson.description_en, locale);
   const isDownloading = downloadingId === lesson.id;
   const isDownloaded = downloadedIds.has(lesson.id);
+  const supportUrl = isDownloaded ? getLessonSupportUrl(locale) : null;
   const returnPath = `/free-lessons/${encodeURIComponent(lesson.slug)}?${FREE_LESSON_AUTO_DOWNLOAD_PARAM}=1`;
 
   const showToast = useCallback((message: string) => {
@@ -214,6 +216,21 @@ export default function FreeLessonDetailClient({ lesson, relatedLessons, related
           <i className="ri-gift-2-fill" />
           {bonus.short}
         </p>
+      )}
+
+      {supportUrl && (
+        <div className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-center">
+          <p className="text-xs leading-5 text-gray-600">{t('freeLessons.detail.supportText')}</p>
+          <a
+            href={supportUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-white px-4 py-2 text-xs font-bold text-amber-800 hover:bg-amber-100"
+          >
+            <i className="ri-cup-line text-base" />
+            {t('freeLessons.detail.supportButton')}
+          </a>
+        </div>
       )}
 
       <div className="mt-4 flex gap-2 border-t border-gray-100 pt-4">
