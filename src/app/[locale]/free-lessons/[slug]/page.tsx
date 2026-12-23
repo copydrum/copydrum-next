@@ -80,12 +80,12 @@ async function getRelatedSheets(ids: string[] | null): Promise<FreeLessonRelated
   }
 }
 
-// 레슨을 보는 사람에게 권할 교재: 부담 없는 가격부터 4권, 같은 가격이면 먼저 나온 책(VOL.1)부터
+// 레슨을 보는 사람에게 권할 교재: 가격이 낮은 4권 (같은 가격이면 많이 팔린 순서)
 async function getLessonBooks(): Promise<LessonBookSummary[]> {
   if (!DRUM_LESSON_BOOKS_PUBLIC_ENABLED) return [];
   try {
     const books = await fetchLessonBooks(createPublicServerClient());
-    return books.reverse().sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).slice(0, 4);
+    return books.sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).slice(0, 4);
   } catch {
     return [];
   }
