@@ -41,13 +41,10 @@ export default async function Categories({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const sp = await searchParams;
-  const pick = (key: string) => (typeof sp[key] === 'string' ? (sp[key] as string) : undefined);
   const locale = await getLocaleFromHeaders();
-  const initialData = await loadCategoriesInitialData(locale, {
-    category: pick('category'),
-    search: pick('search'),
-    artist: pick('artist'),
-    album: pick('album'),
-  });
+  const params = Object.fromEntries(
+    Object.entries(sp).map(([key, value]) => [key, typeof value === 'string' ? value : undefined]),
+  );
+  const initialData = await loadCategoriesInitialData(locale, params);
   return <CategoriesPage initialData={initialData} />;
 }

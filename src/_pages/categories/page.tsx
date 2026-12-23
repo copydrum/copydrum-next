@@ -1,7 +1,7 @@
 'use client';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 
-import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef, useTransition } from 'react';
 import { useSearchParams} from 'next/navigation';
 import { supabase } from '../../lib/supabase';
 import type { User } from '@supabase/supabase-js';
@@ -15,7 +15,15 @@ import LocaleLink from '../../components/common/LocaleLink';
 import { processCashPurchase } from '../../lib/cashPurchases';
 import { hasPurchasedSheet } from '../../lib/purchaseCheck';
 import StarRating from '../../components/reviews/StarRating';
-import { SHEET_SELECT, fetchGenreSheets, isVideoGenre } from '../../lib/categories/genreSheets';
+import {
+  SHEET_SELECT,
+  fetchGenrePage,
+  genrePageSize,
+  genreQueryKey,
+  isVideoGenre,
+  readGenreQuery,
+  type GenrePage,
+} from '../../lib/categories/genreSheets';
 import VideoSheetImage from '../../components/categories/VideoSheetImage';
 import { splitCoverDrummer } from '../../lib/categories/coverDrummer';
 import { fetchReviewStatsMap, type ReviewStatsMap } from '../../lib/reviews/reviewStats';
@@ -128,10 +136,17 @@ function normalizeSheetRows(data: any[]): DrumSheet[] {
   return Array.from(sheetMap.values());
 }
 
-/** 서버에서 미리 읽은 첫 화면 자료. 있으면 첫 HTML 에 장르·곡 목록이 바로 들어간다 (구글 Soft 404 방지) */
+/**
+ * 서버에서 읽은 장르 화면의 한 쪽. 첫 HTML 에 곡 목록이 바로 들어가고(구글 Soft 404 방지),
+ * 쪽·정렬·필터를 바꾸면 주소가 바뀌면서 새 쪽이 이 값으로 다시 온다.
+ */
 export interface CategoriesInitialData {
   categories: Category[];
   sheets: any[];
+  /** 조건에 맞는 전체 곡 수 */
+  total: number;
+  /** 이 쪽의 조건 (genreQueryKey) */
+  queryKey: string;
   /** 첫 화면에 보여 준 장르 (slug 또는 id) */
   categoryParam: string;
 }
@@ -143,7 +158,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
   const router = useLocaleRouter();
   const [user, setUser] = useState<User | null>(null);
   const [categories, setCategories] = useState<Category[]>(() => initialData?.categories ?? []);
-  const [drumSheets, setDrumSheets] = useState<DrumSheet[]>(() => (initialData ? normalizeSheetRows(initialData.sheets) : []));
+  const [drumSheets, setDrumSheets] = useState<DrumSheet[]>([]); // 검색·가수·앨범 결과
   // 일반 검색이 0곡이라 '비슷한 곡'(오타 허용)으로 보여 주는 중인 검색어
   const [fuzzyQuery, setFuzzyQuery] = useState('');
   const [reviewStats, setReviewStats] = useState<ReviewStatsMap>({});
@@ -166,8 +181,6 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
     return Number.isNaN(pageParam) || pageParam < 1 ? 1 : pageParam;
   });
   const ITEMS_PER_PAGE = 20;
-  const ITEMS_PER_PAGE_YOUTUBE = 21;
-  const MAX_CATEGORY_PAGES = 10;
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set());
   const [favoriteLoadingIds, setFavoriteLoadingIds] = useState<Set<string>>(new Set());
   const [buyingSheetId, setBuyingSheetId] = useState<string | null>(null);
@@ -181,11 +194,22 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
   const [mounted, setMounted] = useState(false);
   const isGenreList = !searchTerm.trim() && !selectedArtist && !selectedAlbum;
   const listKey = [selectedCategory, searchTerm.trim(), selectedArtist, selectedAlbum].join('|');
-  const [loadedListKey, setLoadedListKey] = useState<string | null>(() =>
-    initialData ? [initialData.categoryParam, '', '', ''].join('|') : null,
-  );
-  // 서버가 첫 목록을 이미 보냈으면 같은 목록을 처음 한 번은 다시 읽지 않는다
-  const skipFirstFetchRef = useRef(Boolean(initialData));
+  const [loadedListKey, setLoadedListKey] = useState<string | null>(null);
+
+  // 장르 목록은 주소의 조건(쪽·정렬·필터)대로 서버가 한 쪽씩 보낸다
+  const [isNavigating, startNavigation] = useTransition();
+  const isGenreUrl = !searchParams.get('search')?.trim() && !searchParams.get('artist') && !searchParams.get('album');
+  const genreQuery = readGenreQuery((key) => searchParams.get(key), initialData?.categoryParam);
+  const genreKey = genreQueryKey(genreQuery);
+  // 서버가 못 읽었을 때만 브라우저가 직접 읽은 쪽
+  const [clientGenrePage, setClientGenrePage] = useState<(GenrePage & { queryKey: string }) | null>(null);
+  const genrePage = !isGenreUrl
+    ? null
+    : initialData?.queryKey === genreKey
+      ? initialData
+      : clientGenrePage?.queryKey === genreKey
+        ? clientGenrePage
+        : null;
 
   useEffect(() => {
     setMounted(true);
@@ -239,28 +263,13 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
 
   const { addToCart, isInCart } = useCart();
 
-  // Helper: UUID 체크
-  const isUUID = (str: string) => {
-    return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(str);
-  };
-
-  // Helper: slug 또는 UUID를 category ID로 변환
-  const getCategoryId = useCallback((slugOrId: string): string | null => {
-    if (!slugOrId) return null;
-
-    // UUID면 그대로 반환
-    if (isUUID(slugOrId)) {
-      return slugOrId;
-    }
-
-    // slug로 카테고리 찾기
-    const category = categories.find(cat => cat.slug === slugOrId);
-    return category ? category.id : null;
-  }, [categories]);
+  const latestQueryRef = useRef(searchParams?.toString() ?? '');
+  const priceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const updateQueryParams = useCallback(
     (updates: Record<string, string | null | undefined>, options: { replace?: boolean } = {}) => {
-      const newParams = new URLSearchParams(searchParams?.toString() ?? '');
+      // 앞서 누른 조건이 아직 주소에 안 들어갔어도 빠뜨리지 않게 마지막으로 보낸 조건에 이어 붙인다
+      const newParams = new URLSearchParams(latestQueryRef.current);
       Object.entries(updates).forEach(([key, value]) => {
         if (
           value === undefined ||
@@ -275,13 +284,16 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
       });
       const qs = newParams.toString();
       const url = qs ? `/categories?${qs}` : '/categories';
-      if (options.replace) {
-        router.replace(url);
-      } else {
-        router.push(url);
-      }
+      latestQueryRef.current = qs;
+      startNavigation(() => {
+        if (options.replace) {
+          router.replace(url);
+        } else {
+          router.push(url);
+        }
+      });
     },
-    [searchParams, router]
+    [router]
   );
 
   useEffect(() => {
@@ -290,20 +302,38 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
   }, []);
 
   useEffect(() => {
-    if (!searchTerm.trim() && !selectedCategory && !selectedArtist && !selectedAlbum) {
-      return;
-    }
-    if (skipFirstFetchRef.current) {
-      skipFirstFetchRef.current = false;
-      if (initialData && listKey === [initialData.categoryParam, '', '', ''].join('|')) return;
-    }
+    // 장르 목록은 서버가 보낸 쪽을 쓴다
+    if (isGenreList) return;
     // categories가 로드된 후에만 실행 (slug 변환을 위해 필요)
     if (categories.length > 0 || !selectedCategory) {
       loadDrumSheets();
     }
   }, [selectedCategory, searchTerm, selectedArtist, selectedAlbum, categories]);
 
+  // 서버가 장르 목록을 못 읽었으면 브라우저가 직접 읽는다
   useEffect(() => {
+    if (!isGenreUrl || genrePage || isNavigating || !genreQuery.category || categories.length === 0) return;
+    let active = true;
+    const category = categories.find((cat) => cat.id === genreQuery.category || cat.slug === genreQuery.category);
+    (category
+      ? fetchGenrePage(supabase, categories, category, genreQuery, i18n.language)
+      : Promise.resolve({ sheets: [], total: 0 })
+    )
+      .catch((err): GenrePage => {
+        console.error('Drum sheets loading error:', err);
+        return { sheets: [], total: 0 };
+      })
+      .then((page) => {
+        if (active) setClientGenrePage({ ...page, queryKey: genreKey });
+      });
+    return () => {
+      active = false;
+    };
+  }, [isGenreUrl, genrePage, isNavigating, genreKey, categories]);
+
+  // 주소가 바뀌면 화면 상태를 맞춘다. 누른 조건은 주소보다 먼저 화면에 표시되므로 상태가 바뀔 때는 돌리지 않는다
+  useEffect(() => {
+    latestQueryRef.current = searchParams?.toString() ?? '';
     const categoryParam = searchParams.get('category');
     const searchParam = searchParams.get('search') || '';
     const sortParam = parseSortParam(searchParams.get('sort'));
@@ -346,7 +376,8 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
     if (selectedDifficulty !== difficultyParam) {
       setSelectedDifficulty(difficultyParam);
     }
-    if (priceRange.min !== priceMinParam || priceRange.max !== priceMaxParam) {
+    // 가격을 입력하는 중이면 덮어쓰지 않는다
+    if (!priceTimerRef.current && (priceRange.min !== priceMinParam || priceRange.max !== priceMaxParam)) {
       setPriceRange({ min: priceMinParam, max: priceMaxParam });
     }
     if (selectedArtist !== artistParam) {
@@ -358,18 +389,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
     if (currentPage !== normalizedPage) {
       setCurrentPage(normalizedPage);
     }
-  }, [
-    searchParams,
-    categories,
-    selectedCategory,
-    searchTerm,
-    sortBy,
-    selectedDifficulty,
-    priceRange,
-    selectedArtist,
-    selectedAlbum,
-    currentPage,
-  ]);
+  }, [searchParams, categories]);
 
 
   const checkAuth = async () => {
@@ -461,7 +481,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
   const loadDrumSheets = async () => {
     const trimmedSearch = searchTerm.trim();
     const requestKey = listKey;
-    if (!trimmedSearch && !selectedCategory && !selectedArtist && !selectedAlbum) {
+    if (!trimmedSearch && !selectedArtist && !selectedAlbum) {
       setDrumSheets([]);
       setLoadedListKey(requestKey);
       setLoading(false);
@@ -841,23 +861,6 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
 
         if (fetchId !== fetchIdRef.current) return;
         setDrumSheets(normalizeSheets(data || []));
-      } else {
-        // selectedCategory가 slug 또는 UUID일 수 있으므로 ID로 변환
-        const categoryId = getCategoryId(selectedCategory);
-
-        if (!categoryId) {
-          // 유효하지 않은 카테고리면 빈 결과 반환
-          console.error('❌ Category ID not found for:', selectedCategory);
-          if (fetchId !== fetchIdRef.current) return;
-          setDrumSheets([]);
-          setLoading(false);
-          return;
-        }
-
-        const listCategoryName = categories.find((cat) => cat.id === categoryId)?.name;
-        const sheets = await fetchGenreSheets(supabase, categoryId, listCategoryName);
-        if (fetchId !== fetchIdRef.current) return;
-        setDrumSheets(normalizeSheets(sheets));
       }
     } catch (err) {
       console.error('Drum sheets loading error:', err);
@@ -1048,6 +1051,9 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
 
   // Filtered sheets based on search, category, difficulty, price range, artist, album
   const filteredSheets = React.useMemo(() => {
+    // 장르 목록은 DB 에서 이미 거르고 정렬한 한 쪽이다
+    if (isGenreList) return normalizeSheetRows(genrePage?.sheets ?? []);
+
     let filtered = [...drumSheets];
 
     // 검색 필터링은 loadDrumSheets()에서 이미 수행됨 (공백 무시, 괄호 제거, 다중 단어 AND 등)
@@ -1117,23 +1123,15 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
     }
 
     return sorted;
-  }, [drumSheets, searchTerm, selectedCategory, selectedDifficulty, priceRange, effectiveSort, selectedArtist, selectedAlbum, currency, i18n.language]);
+  }, [isGenreList, genrePage, drumSheets, searchTerm, selectedCategory, selectedDifficulty, priceRange, effectiveSort, selectedArtist, selectedAlbum, currency, i18n.language]);
 
-  const isYouTubeCategoryForLayout = (() => {
-    if (!selectedCategory) return false;
-    const cat = categories.find(c => c.id === selectedCategory || c.slug === selectedCategory);
-    return isVideoGenre(cat?.name);
-  })();
-  const itemsPerPage = isYouTubeCategoryForLayout ? ITEMS_PER_PAGE_YOUTUBE : ITEMS_PER_PAGE;
-
-  const rawTotalPages = Math.ceil(filteredSheets.length / itemsPerPage);
-  // 드럼솔로·드럼커버는 전곡을 보여 주므로 쪽수를 제한하지 않는다
-  const isPageUnlimited = isSearchMode || isYouTubeCategoryForLayout;
-  const totalPages = isPageUnlimited ? rawTotalPages : Math.min(MAX_CATEGORY_PAGES, rawTotalPages);
+  const itemsPerPage = isGenreList
+    ? genrePageSize(categories.find((c) => c.id === selectedCategory || c.slug === selectedCategory)?.name)
+    : ITEMS_PER_PAGE;
+  const resultCount = isGenreList ? genrePage?.total ?? 0 : filteredSheets.length;
+  const totalPages = Math.ceil(resultCount / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
-  const endIndex = startIndex + itemsPerPage;
-  const paginatedSheets = filteredSheets.slice(startIndex, endIndex);
-  const showCategoryLimitNotice = !isPageUnlimited && totalPages >= MAX_CATEGORY_PAGES && currentPage === MAX_CATEGORY_PAGES;
+  const paginatedSheets = isGenreList ? filteredSheets : filteredSheets.slice(startIndex, startIndex + itemsPerPage);
 
   // 지금 보이는 쪽의 별점만 읽는다
   const visibleSheetIds = paginatedSheets.map((sheet) => sheet.id).join(',');
@@ -1150,10 +1148,15 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
 
   // 장르·검색 조건이 바뀐 직후에는 이전 목록이 남아 있으므로 새 목록이 올 때까지 로딩으로 취급
   const hasListCriteria = Boolean(selectedCategory || searchTerm.trim() || selectedArtist || selectedAlbum);
-  const listLoading = loading || (hasListCriteria && loadedListKey !== null && loadedListKey !== listKey);
+  const listLoading = isGenreList
+    ? !genrePage || genreQuery.category !== selectedCategory || (genrePage.sheets.length === 0 && genrePage.total > 0)
+    : loading || (hasListCriteria && loadedListKey !== listKey);
+  // 같은 장르에서 쪽·정렬·필터만 바꾸는 중: 목록을 지우지 않고 흐리게 둔다
+  const listRefreshing = isGenreList && isNavigating && !listLoading;
 
   useEffect(() => {
-    if (listLoading || !totalPages || currentPage <= totalPages) return;
+    // 마지막 쪽보다 뒤를 열었으면 마지막 쪽으로 옮긴다
+    if (isNavigating || (isGenreList ? !genrePage : listLoading) || !totalPages || currentPage <= totalPages) return;
     const clampedPage = Math.max(1, totalPages);
     setCurrentPage(clampedPage);
     updateQueryParams(
@@ -1162,7 +1165,7 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
       },
       { replace: true }
     );
-  }, [listLoading, totalPages, currentPage, updateQueryParams]);
+  }, [isNavigating, isGenreList, genrePage, listLoading, totalPages, currentPage, updateQueryParams]);
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -1214,12 +1217,20 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
   };
 
   const setPrice = (key: 'min' | 'max', value: string) => {
-    setPriceRange((prev) => ({ ...prev, [key]: value }));
+    const next = { ...priceRange, [key]: value };
+    setPriceRange(next);
     setCurrentPage(1);
-    updateQueryParams({ [key === 'min' ? 'priceMin' : 'priceMax']: value || null, page: null });
+    // 글자를 칠 때마다 목록을 다시 읽지 않게 입력이 멈추면 적용한다
+    if (priceTimerRef.current) clearTimeout(priceTimerRef.current);
+    priceTimerRef.current = setTimeout(() => {
+      priceTimerRef.current = null;
+      updateQueryParams({ priceMin: next.min || null, priceMax: next.max || null, page: null });
+    }, 400);
   };
 
   const resetFilters = () => {
+    if (priceTimerRef.current) clearTimeout(priceTimerRef.current);
+    priceTimerRef.current = null;
     setSelectedDifficulty('');
     setPriceRange({ min: '', max: '' });
     setCurrentPage(1);
@@ -1538,7 +1549,10 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
         )}
 
         {/* 목록 */}
-        <div className="mt-4 md:mt-5">
+        <div
+          aria-busy={listRefreshing}
+          className={`mt-4 transition-opacity md:mt-5 ${listRefreshing ? 'pointer-events-none opacity-50' : ''}`}
+        >
           {listLoading ? (
             <div className="py-20 text-center text-gray-500">
               <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-b-2 border-blue-600" />
@@ -1805,13 +1819,6 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
             </button>
           </div>
         )}
-        {showCategoryLimitNotice && (
-          <p className="mt-3 break-keep text-center text-xs leading-relaxed text-gray-500 md:text-sm">
-            {t('categoriesPage.paginationLimitTitle')}
-            <br />
-            {t('categoriesPage.paginationLimitDescription')}
-          </p>
-        )}
       </main>
 
       <Footer />
@@ -1841,7 +1848,9 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
               className="mt-6 w-full rounded-xl bg-blue-600 py-3.5 text-base font-bold text-white hover:bg-blue-700"
             >
               {t('categoriesPage.applyFilters')}
-              {(!isGenreList || hasListFilters) && ` · ${t('categoriesPage.resultsCount', { count: filteredSheets.length })}`}
+              {(!isGenreList || hasListFilters) && !listLoading &&
+                !listRefreshing &&
+                ` · ${t('categoriesPage.resultsCount', { count: resultCount })}`}
             </button>
           </div>
         </div>
