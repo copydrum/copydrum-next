@@ -11,12 +11,16 @@
     "rememberMe": "Ghi nhớ đăng nhập",
     "forgotPassword": "Quên mật khẩu?",
     "submit": "Đăng nhập",
-    "submitting": "Đang đăng nhập..."
+    "submitting": "Đang đăng nhập...",
+    "showPassword": "Hiện mật khẩu",
+    "hidePassword": "Ẩn mật khẩu"
   },
   "divider": "hoặc",
   "social": {
     "google": "Google",
-    "kakao": "Kakao"
+    "kakao": "Kakao",
+    "kakaoContinue": "Tiếp tục với Kakao",
+    "googleContinue": "Tiếp tục với Google"
   },
   "errors": {
     "kakaoLoginFailed": "Đăng nhập Kakao thất bại. Vui lòng thử lại.",
@@ -41,5 +45,6 @@
     "migrationCheckError": "Lỗi kiểm tra người dùng di chuyển:",
     "loginError": "Lỗi đăng nhập:"
   },
-  "defaultUserName": "Người dùng"
+  "defaultUserName": "Người dùng",
+  "subtitle": "Xem bản nhạc đã mua, số dư và điểm thưởng ở cùng một nơi."
 }

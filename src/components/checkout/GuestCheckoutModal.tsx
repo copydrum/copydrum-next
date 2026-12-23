@@ -10,7 +10,7 @@ import { useGuestCartStore } from '@/stores/guestCartStore';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function GuestCheckoutModal() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { isOpen, close, pendingSheet, cartCheckout } = useGuestCheckoutStore();
 
   const [email, setEmail] = useState('');
@@ -21,30 +21,19 @@ export default function GuestCheckoutModal() {
   const [setupMailSending, setSetupMailSending] = useState(false);
   const [setupMailSent, setSetupMailSent] = useState(false);
 
-  const isKo = i18n.language === 'ko';
   const text = {
-    title: isKo ? '회원가입 없이 구매하기' : 'Buy without signing up',
-    desc: isKo
-      ? '이메일만 입력하면 바로 결제·다운로드할 수 있어요. 결제 후 비밀번호 설정 메일을 보내드립니다.'
-      : 'Just enter your email to pay and download right away. We’ll email you a link to set a password.',
-    placeholder: isKo ? '이메일 주소' : 'Email address',
-    button: isKo ? '계속하기' : 'Continue',
-    loginInstead: isKo ? '이미 회원이신가요? 로그인' : 'Already a member? Sign in',
-    invalidEmail: isKo ? '유효한 이메일을 입력해 주세요.' : 'Please enter a valid email.',
-    exists: isKo
-      ? '이미 가입된 이메일입니다. 비밀번호로 로그인해 주세요.'
-      : 'This email already has an account. Please sign in with your password.',
-    failed: isKo
-      ? '게스트 결제 준비 중 오류가 발생했습니다. 다시 시도해 주세요.'
-      : 'Something went wrong preparing guest checkout. Please try again.',
-    cancel: isKo ? '닫기' : 'Close',
-    noPassword: isKo
-      ? '이전에 회원가입 없이 구매하셔서 비밀번호가 없으신가요?'
-      : 'Purchased before without signing up and have no password?',
-    sendSetupMail: isKo ? '비밀번호 설정 메일 받기' : 'Email me a password setup link',
-    setupMailSent: isKo
-      ? '비밀번호 설정 메일을 보냈습니다. 꼭 지금 사용 중인 이 기기(브라우저)에서 메일의 링크를 열어 주세요.'
-      : 'We sent a password setup email. Please open the link on this same device (browser).',
+    title: t('account.guestCheckout.title'),
+    desc: t('account.guestCheckout.desc'),
+    placeholder: t('account.guestCheckout.placeholder'),
+    button: t('account.guestCheckout.button'),
+    loginInstead: t('account.guestCheckout.loginInstead'),
+    invalidEmail: t('account.guestCheckout.invalidEmail'),
+    exists: t('account.guestCheckout.exists'),
+    failed: t('account.guestCheckout.failed'),
+    cancel: t('account.guestCheckout.cancel'),
+    noPassword: t('account.guestCheckout.noPassword'),
+    sendSetupMail: t('account.guestCheckout.sendSetupMail'),
+    setupMailSent: t('account.guestCheckout.setupMailSent'),
   };
 
   const handleSendSetupMail = async () => {

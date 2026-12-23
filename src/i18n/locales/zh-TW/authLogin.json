@@ -11,12 +11,16 @@
     "rememberMe": "記住我",
     "forgotPassword": "忘記密碼？",
     "submit": "登入",
-    "submitting": "正在登入..."
+    "submitting": "正在登入...",
+    "showPassword": "顯示密碼",
+    "hidePassword": "隱藏密碼"
   },
   "divider": "或",
   "social": {
     "google": "Google",
-    "kakao": "Kakao"
+    "kakao": "Kakao",
+    "kakaoContinue": "使用 Kakao 繼續",
+    "googleContinue": "使用 Google 繼續"
   },
   "errors": {
     "kakaoLoginFailed": "Kakao 登入失敗。請再試一次。",
@@ -41,5 +45,6 @@
     "migrationCheckError": "遷移使用者檢查錯誤：",
     "loginError": "登入錯誤："
   },
-  "defaultUserName": "使用者"
+  "defaultUserName": "使用者",
+  "subtitle": "在同一處查看已購買的樂譜、儲值金和回饋金。"
 }

@@ -1,0 +1,66 @@
+{
+  "loginGuest": {
+    "title": "Kayıt olmadan satın al",
+    "desc": "Ödemek ve hemen indirmek için e-posta adresinizi girmeniz yeterli. Şifre belirlemeniz için size e-postayla bir bağlantı göndeririz.",
+    "placeholder": "E-posta adresi",
+    "button": "Üye olmadan devam et",
+    "invalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
+    "exists": "Bu e-posta ile açılmış bir hesap var. Lütfen şifrenizle giriş yapın.",
+    "failed": "Üyeliksiz alışveriş hazırlanırken bir sorun oluştu. Lütfen tekrar deneyin."
+  },
+  "passwordSetup": {
+    "hint": "Kayıt olmadan satın aldıysanız veya Google/Kakao ile üye olduysanız henüz şifreniz olmayabilir.",
+    "button": "Şifre belirleme bağlantısı gönder",
+    "emailRequired": "Lütfen önce e-posta adresinizi girin.",
+    "sent": "Şifre belirleme e-postası gönderdik. Lütfen bağlantıyı bu cihazda (aynı tarayıcıda) açın.",
+    "failed": "E-posta gönderilemedi. Lütfen daha sonra tekrar deneyin."
+  },
+  "guestCheckout": {
+    "title": "Kayıt olmadan satın al",
+    "desc": "Ödemek ve hemen indirmek için e-posta adresinizi girmeniz yeterli. Şifre belirlemeniz için size e-postayla bir bağlantı göndeririz.",
+    "placeholder": "E-posta adresi",
+    "button": "Devam et",
+    "loginInstead": "Zaten üye misiniz? Giriş yapın",
+    "invalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
+    "exists": "Bu e-posta ile açılmış bir hesap var. Lütfen şifrenizle giriş yapın.",
+    "failed": "Üyeliksiz alışveriş hazırlanırken bir sorun oluştu. Lütfen tekrar deneyin.",
+    "cancel": "Kapat",
+    "noPassword": "Daha önce kayıt olmadan alışveriş yaptınız ve şifreniz yok mu?",
+    "sendSetupMail": "Şifre belirleme bağlantısı gönder",
+    "setupMailSent": "Şifre belirleme e-postası gönderdik. Lütfen bağlantıyı bu cihazda (aynı tarayıcıda) açın."
+  },
+  "password": {
+    "password": "Yeni şifre",
+    "passwordPlaceholder": "En az 8 karakter",
+    "confirm": "Şifreyi onayla",
+    "confirmPlaceholder": "Şifrenizi tekrar girin",
+    "submit": "Şifreyi kaydet",
+    "saving": "Kaydediliyor...",
+    "tooShort": "Şifre en az 8 karakter olmalıdır.",
+    "mismatch": "Şifreler eşleşmiyor.",
+    "samePassword": "Lütfen mevcut şifrenizden farklı bir şifre seçin.",
+    "weakPassword": "Lütfen daha güçlü bir şifre seçin (harf, rakam ve sembolleri birlikte kullanın).",
+    "reauth": "Güvenlik nedeniyle lütfen giriş sayfasındaki \"Şifrenizi mi unuttunuz?\" bağlantısından değiştirin.",
+    "failed": "Şifre kaydedilemedi. Lütfen tekrar deneyin.",
+    "success": "Şifreniz kaydedildi. Artık her cihazda e-posta ve şifrenizle giriş yapabilirsiniz.",
+    "title": "Şifre belirle veya değiştir",
+    "guestTitle": "Diğer cihazlarda indirmek için şifre belirleyin",
+    "desc": "Üye olmadan satın aldıysanız veya Google/Kakao ile kayıt olduysanız, e-posta ve şifrenizle de giriş yapabilmek için buradan şifre oluşturun.",
+    "guestDesc": "Kayıt olmadan satın aldınız. Diğer cihazlarda (örneğin bilgisayarda) {{email}} ile giriş yapıp notalarınızı indirmek için şimdi şifre belirleyin.",
+    "yourEmail": "e-posta adresiniz"
+  },
+  "downloadHelp": {
+    "title": "Notanızı kaydedemiyor musunuz?",
+    "share": "Dosyayı kaydet",
+    "shareHint": "Açılan pencerede \"Dosyalar'a Kaydet\" seçeneğini seçin.",
+    "inApp": "Bu sayfa başka bir uygulamanın içinde açık ve bu, kaydetmeyi engelleyebilir. Lütfen sayfayı {{browser}} ile açın, giriş yapın ve tekrar indirin.",
+    "normal": "Yine çalışmazsa lütfen {{browser}} ile veya bilgisayardan giriş yapıp tekrar indirin.",
+    "openChrome": "Chrome'da aç",
+    "copy": "Satın alımlar bağlantısını kopyala",
+    "copied": "Kopyalandı. Tarayıcınızın adres çubuğuna yapıştırın.",
+    "ask": "Hâlâ çalışmıyor mu? Müşteri desteğine yazın, dosyayı size gönderelim.",
+    "close": "Kapat",
+    "safari": "Safari",
+    "chrome": "Chrome"
+  }
+}

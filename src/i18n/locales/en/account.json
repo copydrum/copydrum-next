@@ -1,0 +1,66 @@
+{
+  "loginGuest": {
+    "title": "Buy without signing up",
+    "desc": "Just enter your email to pay and download right away. We’ll email you a link to set a password.",
+    "placeholder": "Email address",
+    "button": "Continue as guest",
+    "invalidEmail": "Please enter a valid email.",
+    "exists": "This email already has an account. Please sign in with your password.",
+    "failed": "Something went wrong preparing guest checkout. Please try again."
+  },
+  "passwordSetup": {
+    "hint": "If you purchased without signing up or joined with Google/Kakao, you may not have a password yet.",
+    "button": "Email me a password setup link",
+    "emailRequired": "Please enter your email first.",
+    "sent": "We sent a password setup email. Please open the link on this same device (browser).",
+    "failed": "Failed to send the email. Please try again later."
+  },
+  "guestCheckout": {
+    "title": "Buy without signing up",
+    "desc": "Just enter your email to pay and download right away. We’ll email you a link to set a password.",
+    "placeholder": "Email address",
+    "button": "Continue",
+    "loginInstead": "Already a member? Sign in",
+    "invalidEmail": "Please enter a valid email.",
+    "exists": "This email already has an account. Please sign in with your password.",
+    "failed": "Something went wrong preparing guest checkout. Please try again.",
+    "cancel": "Close",
+    "noPassword": "Purchased before without signing up and have no password?",
+    "sendSetupMail": "Email me a password setup link",
+    "setupMailSent": "We sent a password setup email. Please open the link on this same device (browser)."
+  },
+  "password": {
+    "password": "New password",
+    "passwordPlaceholder": "At least 8 characters",
+    "confirm": "Confirm password",
+    "confirmPlaceholder": "Re-enter your password",
+    "submit": "Save password",
+    "saving": "Saving...",
+    "tooShort": "Password must be at least 8 characters.",
+    "mismatch": "Passwords do not match.",
+    "samePassword": "Please choose a password different from your current one.",
+    "weakPassword": "Please choose a stronger password (mix letters, numbers and symbols).",
+    "reauth": "For security, please change it via \"Forgot password\" on the sign-in page.",
+    "failed": "Failed to save password. Please try again.",
+    "success": "Your password has been saved. You can now sign in on any device with your email and password.",
+    "title": "Set or change password",
+    "guestTitle": "Set a password to download on other devices",
+    "desc": "If you purchased as a guest or signed up with Google/Kakao, create a password here to also sign in with your email and password.",
+    "guestDesc": "You purchased without signing up. Set a password now to sign in on other devices (like a PC) with {{email}} and download your sheets.",
+    "yourEmail": "your email"
+  },
+  "downloadHelp": {
+    "title": "Trouble saving your sheet music?",
+    "share": "Save the file",
+    "shareHint": "Choose \"Save to Files\" in the window that opens.",
+    "inApp": "This page is open inside another app, which may block saving. Please open it in {{browser}}, sign in, and download again.",
+    "normal": "If it still doesn't work, please sign in with {{browser}} or on a computer and download again.",
+    "openChrome": "Open in Chrome",
+    "copy": "Copy purchases link",
+    "copied": "Copied. Paste it into your browser address bar.",
+    "ask": "Still not working? Contact support and we will send you the file.",
+    "close": "Close",
+    "safari": "Safari",
+    "chrome": "Chrome"
+  }
+}

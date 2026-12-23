@@ -11,12 +11,16 @@
     "rememberMe": "Se souvenir de moi",
     "forgotPassword": "Mot de passe oublié ?",
     "submit": "Se connecter",
-    "submitting": "Connexion en cours..."
+    "submitting": "Connexion en cours...",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe"
   },
   "divider": "ou",
   "social": {
     "google": "Google",
-    "kakao": "Kakao"
+    "kakao": "Kakao",
+    "kakaoContinue": "Continuer avec Kakao",
+    "googleContinue": "Continuer avec Google"
   },
   "errors": {
     "kakaoLoginFailed": "La connexion Kakao a échoué. Veuillez réessayer.",
@@ -41,5 +45,6 @@
     "migrationCheckError": "Erreur de vérification de l'utilisateur de migration :",
     "loginError": "Erreur de connexion :"
   },
-  "defaultUserName": "Utilisateur"
+  "defaultUserName": "Utilisateur",
+  "subtitle": "Vos partitions achetées, vos crédits et vos récompenses au même endroit."
 }

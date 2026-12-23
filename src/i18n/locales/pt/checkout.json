@@ -72,7 +72,10 @@
     "methodTitle": "Forma de pagamento",
     "method": {
       "lemonsqueezy": "Cartão",
-      "paypal": "PayPal"
+      "paypal": "PayPal",
+      "card": "Cartão",
+      "kakaopay": "Kakao Pay",
+      "virtual_account": "Transferência bancária"
     },
     "agree": "[Obrigatório] Concordo com a política de reembolso de créditos (créditos de bônus não são reembolsáveis)",
     "viewPolicy": "Ver",
@@ -106,7 +109,18 @@
       "bonusUpTo": "Até {{percent}}% de bônus ao recarregar",
       "myBalance": "Meus créditos",
       "chargeNow": "Recarregar"
-    }
+    },
+    "vaHint": "Será gerado um número de conta exclusivo. Os créditos são adicionados automaticamente assim que seu depósito for recebido, dentro do prazo de 24 horas.",
+    "vaTitle": "Sua conta para depósito está pronta",
+    "vaBank": "Banco",
+    "vaAccount": "Número da conta",
+    "vaHolder": "Titular da conta",
+    "vaAmount": "Valor",
+    "vaDue": "Depositar até",
+    "vaNotice": "Os créditos são adicionados automaticamente assim que recebermos o valor exato.",
+    "vaCopy": "Copiar",
+    "vaCopied": "Copiado",
+    "vaPending": "Carregando sua conta para depósito. Você também pode encontrá-la depois na Minha Página."
   },
   "rewardPoints": {
     "balance": "{{points}} disponíveis",
@@ -117,7 +131,10 @@
     "applyFailed": "Não foi possível aplicar suas recompensas",
     "insufficient": "Recompensas insuficientes. Atualize a página e tente novamente.",
     "notice": "As recompensas são aplicadas primeiro e o restante é cobrado na forma de pagamento abaixo.",
-    "apply": "Usar {{amount}} em recompensas"
+    "apply": "Usar {{amount}} em recompensas",
+    "title": "Usar recompensas",
+    "useAll": "Usar tudo",
+    "placeholder": "Valor"
   },
   "membership": {
     "toNext": "Gaste mais {{amount}} para chegar a {{tier}} ({{rate}}% de volta)",
@@ -127,5 +144,6 @@
   "confirmRemoveItem": "Remover '{{title}}' do carrinho?",
   "confirmClearAll": "Remover todos os itens do carrinho?",
   "purchasedExcludedBanner": "{{count}} partitura(s) que você já possui foram excluídas deste pedido.",
-  "removePurchasedFromCart": "Remover do carrinho"
+  "removePurchasedFromCart": "Remover do carrinho",
+  "removeItem": "Remover"
 }

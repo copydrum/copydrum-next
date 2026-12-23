@@ -1,0 +1,66 @@
+{
+  "loginGuest": {
+    "title": "Beli tanpa mendaftar",
+    "desc": "Cukup masukkan email Anda untuk membayar dan langsung mengunduh. Kami akan mengirim email berisi tautan untuk mengatur kata sandi.",
+    "placeholder": "Alamat email",
+    "button": "Lanjutkan sebagai tamu",
+    "invalidEmail": "Silakan masukkan email yang valid.",
+    "exists": "Email ini sudah memiliki akun. Silakan masuk dengan kata sandi Anda.",
+    "failed": "Terjadi kesalahan saat menyiapkan pembayaran sebagai tamu. Silakan coba lagi."
+  },
+  "passwordSetup": {
+    "hint": "Jika Anda membeli tanpa mendaftar atau bergabung lewat Google/Kakao, Anda mungkin belum punya kata sandi.",
+    "button": "Kirim tautan atur kata sandi",
+    "emailRequired": "Silakan masukkan email Anda terlebih dahulu.",
+    "sent": "Kami sudah mengirim email pengaturan kata sandi. Silakan buka tautannya di perangkat (browser) yang sama ini.",
+    "failed": "Gagal mengirim email. Silakan coba lagi nanti."
+  },
+  "guestCheckout": {
+    "title": "Beli tanpa mendaftar",
+    "desc": "Cukup masukkan email Anda untuk membayar dan langsung mengunduh. Kami akan mengirim email berisi tautan untuk mengatur kata sandi.",
+    "placeholder": "Alamat email",
+    "button": "Lanjutkan",
+    "loginInstead": "Sudah jadi anggota? Masuk",
+    "invalidEmail": "Silakan masukkan email yang valid.",
+    "exists": "Email ini sudah memiliki akun. Silakan masuk dengan kata sandi Anda.",
+    "failed": "Terjadi kesalahan saat menyiapkan pembayaran sebagai tamu. Silakan coba lagi.",
+    "cancel": "Tutup",
+    "noPassword": "Pernah membeli tanpa mendaftar dan belum punya kata sandi?",
+    "sendSetupMail": "Kirim tautan atur kata sandi",
+    "setupMailSent": "Kami sudah mengirim email pengaturan kata sandi. Silakan buka tautannya di perangkat (browser) yang sama ini."
+  },
+  "password": {
+    "password": "Kata sandi baru",
+    "passwordPlaceholder": "Minimal 8 karakter",
+    "confirm": "Konfirmasi kata sandi",
+    "confirmPlaceholder": "Masukkan ulang kata sandi Anda",
+    "submit": "Simpan kata sandi",
+    "saving": "Menyimpan...",
+    "tooShort": "Kata sandi minimal harus 8 karakter.",
+    "mismatch": "Kata sandi tidak cocok.",
+    "samePassword": "Silakan pilih kata sandi yang berbeda dari yang sekarang.",
+    "weakPassword": "Silakan pilih kata sandi yang lebih kuat (gabungkan huruf, angka, dan simbol).",
+    "reauth": "Demi keamanan, silakan ubah lewat \"Lupa kata sandi\" di halaman masuk.",
+    "failed": "Gagal menyimpan kata sandi. Silakan coba lagi.",
+    "success": "Kata sandi Anda sudah disimpan. Sekarang Anda dapat masuk di perangkat mana pun dengan email dan kata sandi.",
+    "title": "Atur atau ubah kata sandi",
+    "guestTitle": "Atur kata sandi untuk mengunduh di perangkat lain",
+    "desc": "Jika Anda membeli sebagai tamu atau mendaftar dengan Google/Kakao, buat kata sandi di sini agar juga bisa masuk dengan email dan kata sandi.",
+    "guestDesc": "Anda membeli tanpa mendaftar. Atur kata sandi sekarang untuk masuk di perangkat lain (seperti PC) dengan {{email}} dan mengunduh partitur Anda.",
+    "yourEmail": "email Anda"
+  },
+  "downloadHelp": {
+    "title": "Kesulitan menyimpan partitur?",
+    "share": "Simpan file",
+    "shareHint": "Pilih \"Simpan ke File\" di jendela yang terbuka.",
+    "inApp": "Halaman ini terbuka di dalam aplikasi lain, yang mungkin memblokir penyimpanan. Silakan buka di {{browser}}, masuk, lalu unduh lagi.",
+    "normal": "Jika masih tidak berhasil, silakan masuk lewat {{browser}} atau di komputer, lalu unduh lagi.",
+    "openChrome": "Buka di Chrome",
+    "copy": "Salin tautan pembelian",
+    "copied": "Tersalin. Tempelkan di bilah alamat browser Anda.",
+    "ask": "Masih tidak berhasil? Hubungi dukungan pelanggan dan kami akan mengirimkan filenya kepada Anda.",
+    "close": "Tutup",
+    "safari": "Safari",
+    "chrome": "Chrome"
+  }
+}

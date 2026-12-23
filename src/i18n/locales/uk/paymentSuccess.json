@@ -37,5 +37,13 @@
   "methodCard": "Оплата карткою",
   "methodInicis": "Оплата KG Inicis",
   "methodPaypal": "Оплата PayPal",
-  "methodDodo": "Оплата карткою"
+  "methodDodo": "Оплата карткою",
+  "methodRewardPoints": "Бонуси",
+  "pendingTitle": "Обробляємо ваш платіж",
+  "pendingMessage": "Платіж завершується. Зачекайте трохи.",
+  "pendingNote": "Зазвичай це займає від 30 секунд до 2 хвилин і завершується автоматично. Не закривайте цю сторінку.",
+  "pendingDoNotPayAgain": "Ваш платіж уже надіслано, не сплачуйте повторно.",
+  "pendingCheckingStatus": "Перевіряємо статус платежу...",
+  "pendingTakingTooLong": "Це триває довше, ніж зазвичай.",
+  "pendingContactSupport": "Якщо платіж не завершиться через 10 хвилин, напишіть у підтримку та вкажіть ID платежу."
 }

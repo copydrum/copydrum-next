@@ -29,7 +29,8 @@
         "price": "$50+",
         "description": "İleri seviye zorluk şarkıları"
       }
-    }
+    },
+    "deliveryBadge": "⚡ 1–3 günde hızlı teslim"
   },
   "form": {
     "title": "Özel Sipariş Talep Formu",
@@ -48,7 +49,8 @@
     "characters": "karakter",
     "submit": "Özel Sipariş Talebi Gönder",
     "submitting": "Gönderiliyor...",
-    "note": "Gönderimden sonra, Sayfam \"Özel Sipariş Geçmişi\" bölümünde ilerlemeyi kontrol edebilir ve tamamlandığında notayı indirebilirsiniz."
+    "note": "Gönderimden sonra, Sayfam \"Özel Sipariş Geçmişi\" bölümünde ilerlemeyi kontrol edebilir ve tamamlandığında notayı indirebilirsiniz.",
+    "accountNotice": "Talebiniz {{email}} hesabıyla gönderilecek"
   },
   "process": {
     "title": "Özel Sipariş Süreci",
@@ -84,7 +86,7 @@
       },
       "payment": {
         "question": "Hangi ödeme yöntemleri mevcut?",
-        "answer": "Şu anda yalnızca banka havalesi mevcuttur. Teklifle birlikte banka hesap bilgilerini sağlayacağız."
+        "answer": "Teklif hazır olduğunda sipariş sayfanızdan kart veya PayPal ile güvenle ödeme yapabilirsiniz. Talep ederseniz banka havalesi de mümkündür."
       }
     }
   },
@@ -97,5 +99,24 @@
   },
   "console": {
     "submitError": "Sipariş gönderme hatası:"
+  },
+  "guest": {
+    "emailLabel": "E-posta adresiniz",
+    "emailPlaceholder": "E-posta adresinizi girin",
+    "emailHint": "Kayıt olmanıza gerek yok. Talebinizi takip edebilmeniz için size bir hesap açarız.",
+    "loginInstead": "Zaten üye misiniz? Giriş yapın",
+    "invalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
+    "exists": "Bu e-posta ile açılmış bir hesap var. Lütfen önce giriş yapın."
+  },
+  "existing": {
+    "title": "Bu nota zaten sitemizde var",
+    "description": "Aynı şarkıysa hemen satın alabilirsiniz. Farklı bir versiyon mu gerekiyor? Talebinizi gönderebilirsiniz.",
+    "view": "Notayı gör"
+  },
+  "success": {
+    "title": "Talebinizi aldık",
+    "description": "Teklifi genellikle 24 saat içinde Sayfam bölümüne göndeririz. Teklif tutarını ödediğinizde hazırlamaya başlarız.",
+    "viewOrders": "Taleplerimi gör",
+    "newRequest": "Başka şarkı iste"
   }
 }

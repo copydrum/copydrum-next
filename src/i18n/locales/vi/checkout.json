@@ -72,7 +72,10 @@
     "methodTitle": "Phương thức thanh toán",
     "method": {
       "lemonsqueezy": "Thẻ",
-      "paypal": "PayPal"
+      "paypal": "PayPal",
+      "card": "Thẻ",
+      "kakaopay": "Kakao Pay",
+      "virtual_account": "Chuyển khoản"
     },
     "agree": "[Bắt buộc] Tôi đồng ý với chính sách hoàn tiền nạp (tiền thưởng không được hoàn lại)",
     "viewPolicy": "Xem",
@@ -106,7 +109,18 @@
       "bonusUpTo": "Thưởng đến {{percent}}% khi nạp tiền",
       "myBalance": "Số dư của tôi",
       "chargeNow": "Nạp tiền"
-    }
+    },
+    "vaHint": "Bạn sẽ được cấp một số tài khoản riêng. Số dư được cộng tự động khi khoản chuyển của bạn đến trong vòng 24 giờ.",
+    "vaTitle": "Tài khoản nhận tiền đã sẵn sàng",
+    "vaBank": "Ngân hàng",
+    "vaAccount": "Số tài khoản",
+    "vaHolder": "Chủ tài khoản",
+    "vaAmount": "Số tiền",
+    "vaDue": "Hạn chuyển khoản",
+    "vaNotice": "Số dư được cộng tự động khi chúng tôi nhận đúng số tiền.",
+    "vaCopy": "Sao chép",
+    "vaCopied": "Đã sao chép",
+    "vaPending": "Đang tải tài khoản nhận tiền. Bạn cũng có thể xem lại sau trong Trang của tôi."
   },
   "rewardPoints": {
     "balance": "Có {{points}}",
@@ -117,7 +131,10 @@
     "applyFailed": "Không thể áp dụng điểm thưởng",
     "insufficient": "Không đủ điểm thưởng. Vui lòng tải lại trang và thử lại.",
     "notice": "Điểm thưởng được trừ trước, phần còn lại thanh toán bằng phương thức bên dưới.",
-    "apply": "Dùng {{amount}} điểm thưởng"
+    "apply": "Dùng {{amount}} điểm thưởng",
+    "title": "Dùng điểm thưởng",
+    "useAll": "Dùng tất cả",
+    "placeholder": "Số điểm"
   },
   "membership": {
     "toNext": "Chi thêm {{amount}} để lên hạng {{tier}} (hoàn {{rate}}%)",
@@ -127,5 +144,6 @@
   "confirmRemoveItem": "Xóa '{{title}}' khỏi giỏ hàng?",
   "confirmClearAll": "Xóa tất cả sản phẩm khỏi giỏ hàng?",
   "purchasedExcludedBanner": "{{count}} bản nhạc bạn đã mua đã được loại khỏi đơn hàng này.",
-  "removePurchasedFromCart": "Xóa khỏi giỏ hàng"
+  "removePurchasedFromCart": "Xóa khỏi giỏ hàng",
+  "removeItem": "Xóa"
 }

@@ -72,7 +72,10 @@
     "methodTitle": "Metode pembayaran",
     "method": {
       "lemonsqueezy": "Kartu",
-      "paypal": "PayPal"
+      "paypal": "PayPal",
+      "card": "Kartu",
+      "kakaopay": "Kakao Pay",
+      "virtual_account": "Transfer bank"
     },
     "agree": "[Wajib] Saya menyetujui kebijakan pengembalian dana isi saldo (saldo bonus tidak dapat dikembalikan)",
     "viewPolicy": "Lihat",
@@ -106,7 +109,18 @@
       "bonusUpTo": "Bonus hingga {{percent}}% setiap isi saldo",
       "myBalance": "Saldo saya",
       "chargeNow": "Isi saldo"
-    }
+    },
+    "vaHint": "Anda akan mendapat nomor rekening khusus. Saldo ditambahkan otomatis setelah transfer Anda masuk dalam 24 jam.",
+    "vaTitle": "Rekening tujuan transfer sudah siap",
+    "vaBank": "Bank",
+    "vaAccount": "Nomor rekening",
+    "vaHolder": "Pemegang rekening",
+    "vaAmount": "Jumlah",
+    "vaDue": "Batas transfer",
+    "vaNotice": "Saldo ditambahkan otomatis setelah kami menerima jumlah yang tepat.",
+    "vaCopy": "Salin",
+    "vaCopied": "Tersalin",
+    "vaPending": "Memuat rekening tujuan transfer. Anda juga dapat melihatnya nanti di Halaman Saya."
   },
   "rewardPoints": {
     "balance": "{{points}} tersedia",
@@ -117,7 +131,10 @@
     "applyFailed": "Reward tidak dapat digunakan",
     "insufficient": "Reward tidak cukup. Muat ulang halaman dan coba lagi.",
     "notice": "Reward dipakai terlebih dahulu, sisanya dibayar dengan metode pembayaran di bawah.",
-    "apply": "Gunakan reward {{amount}}"
+    "apply": "Gunakan reward {{amount}}",
+    "title": "Gunakan reward",
+    "useAll": "Gunakan semua",
+    "placeholder": "Jumlah"
   },
   "membership": {
     "toNext": "Belanja {{amount}} lagi untuk naik ke {{tier}} (cashback {{rate}}%)",
@@ -127,5 +144,6 @@
   "confirmRemoveItem": "Hapus '{{title}}' dari keranjang?",
   "confirmClearAll": "Hapus semua item dari keranjang?",
   "purchasedExcludedBanner": "{{count}} partitur yang sudah Anda miliki dikecualikan dari pesanan ini.",
-  "removePurchasedFromCart": "Hapus dari keranjang"
+  "removePurchasedFromCart": "Hapus dari keranjang",
+  "removeItem": "Hapus"
 }

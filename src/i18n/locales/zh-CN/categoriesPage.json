@@ -94,5 +94,18 @@
   "addedToCart": "已成功加入购物车！",
   "viewDetails": "查看详情",
   "customOrderCta": "找不到想要的歌曲？",
-  "customOrderCtaButton": "申请定制打谱"
+  "customOrderCtaButton": "申请定制打谱",
+  "resultsCount": "{{count}} 份乐谱",
+  "resultsCountMore": "{{count}}+ 份乐谱",
+  "inCart": "已加购",
+  "applyFilters": "查看结果",
+  "removeFilter": "移除筛选",
+  "colSheet": "乐谱",
+  "colPrice": "价格",
+  "colActions": "加购",
+  "priceFrom": "{{value}} 起",
+  "priceTo": "{{value}} 以下",
+  "searchResultsTitle": "“{{query}}”的搜索结果",
+  "cartShort": "购物车",
+  "purchaseSuccess": "支付已完成！您可以在“我的页面”下载乐谱。"
 }

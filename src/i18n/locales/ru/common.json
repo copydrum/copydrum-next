@@ -1,3 +1,6 @@
 {
-  "badge_preorder": "Создаётся после покупки"
+  "badge_preorder": "Создаётся после покупки",
+  "breadcrumb": {
+    "home": "Главная"
+  }
 }

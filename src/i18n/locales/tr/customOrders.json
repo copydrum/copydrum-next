@@ -56,7 +56,8 @@
     "viewDetails": "Detayları Görüntüle",
     "quote": "Teklif",
     "checkQuote": "Teklifi Kontrol Et",
-    "workCompleted": "İş Tamamlandı"
+    "workCompleted": "İş Tamamlandı",
+    "proposedQuote": "Teklif edilen tutar"
   },
   "alerts": {
     "downloadLimitExceeded": "Tüm indirme denemelerini kullandınız. Lütfen müşteri hizmetleriyle iletişime geçin.",
@@ -67,5 +68,48 @@
   "warnings": {
     "downloadLimitExceeded": "İndirme limiti aşıldı. Ek indirmelere ihtiyacınız varsa lütfen müşteri hizmetleriyle iletişime geçin.",
     "downloadPeriodExpired": "İndirme süresi doldu. Lütfen müşteri hizmetleriyle iletişime geçin."
+  },
+  "detail": {
+    "orderNumber": "Sipariş",
+    "loginRequired": "Özel siparişinizi görmek için lütfen giriş yapın.",
+    "loadingOrder": "Sipariş bilgileri yükleniyor...",
+    "notFound": "Sipariş bilgisi bulunamadı.",
+    "referenceLink": "Referans Bağlantısı",
+    "watchVideo": "Videoyu izle",
+    "noLink": "Bağlantı verilmedi.",
+    "taxIncluded": "Vergi dahil",
+    "resultTitle": "Çalışma Sonucu",
+    "resultDesc": "Çalışma tamamlandığında nota PDF'ini aşağıdan indirebilirsiniz.",
+    "downloadableFiles": "{{count}} dosya mevcut",
+    "noFilesYet": "Henüz dosya yüklenmedi. Çalışma tamamlandığında size haber vereceğiz.",
+    "downloadPreparing": "İndirme hazırlanıyor...",
+    "downloadPdf": "PDF indir",
+    "downloadUsage": "Kullanılan indirme: {{used}}/{{limit}}",
+    "downloadUsageUnlimited": "Kullanılan indirme: {{used}} (sınırsız)",
+    "noFileAvailable": "Henüz indirilebilir dosya yok.",
+    "downloadUnavailable": "İndirme şu anda kullanılamıyor.",
+    "chatTitle": "Mesajlar",
+    "chatDesc": "Hazırlık durumunu sorun, ek isteklerinizi ekibimize iletin.",
+    "chatEmpty": "Henüz mesaj yok. Sorunuzu yazabilirsiniz.",
+    "me": "Ben",
+    "admin": "Yönetici",
+    "messagePlaceholder": "Ekibimize bir mesaj yazın.",
+    "sending": "Gönderiliyor...",
+    "sendMessage": "Mesaj gönder",
+    "chatFooterNote": "Mesajlarınız ekibimize anında ulaşır, yanıtlar burada görünür.",
+    "sendFailed": "Mesaj gönderilemedi.",
+    "payTitle": "Teklifinizi ödeyin",
+    "paySubtitle": "PayPal ile güvenle ödeyin, hazırlamaya hemen başlayalım.",
+    "payAmount": "Ödenecek tutar",
+    "payLoading": "yükleniyor...",
+    "payProcessing": "Ödeme işleniyor...",
+    "payDoNotClose": "Lütfen bu pencereyi kapatmayın.",
+    "payRetry": "Tekrar dene",
+    "payFailed": "Ödeme tamamlanamadı. Lütfen tekrar deneyin.",
+    "payPending": "Ödemeniz işleniyor. Lütfen birazdan bu sayfayı yenileyin.",
+    "payCard": "Kartla öde",
+    "payKakao": "KakaoPay ile öde",
+    "paySubtitleKr": "Kartla veya KakaoPay ile ödediğinizde hazırlamaya hemen başlarız.",
+    "payNoCashNote": "Özel siparişler bakiye veya bonus bakiye ile ödenemez. Lütfen kart, KakaoPay veya banka havalesi ile ödeyin."
   }
 }

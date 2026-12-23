@@ -94,5 +94,18 @@
   "addedToCart": "Ajouté au panier avec succès !",
   "viewDetails": "Voir les Détails",
   "customOrderCta": "Vous ne trouvez pas la chanson que vous cherchez ?",
-  "customOrderCtaButton": "Demander une transcription personnalisée"
+  "customOrderCtaButton": "Demander une transcription personnalisée",
+  "resultsCount": "Partitions : {{count}}",
+  "resultsCountMore": "Partitions : {{count}}+",
+  "inCart": "Dans le panier",
+  "applyFilters": "Voir les résultats",
+  "removeFilter": "Retirer le filtre",
+  "colSheet": "Partition",
+  "colPrice": "Prix",
+  "colActions": "Ajouter",
+  "priceFrom": "Dès {{value}}",
+  "priceTo": "Jusqu'à {{value}}",
+  "searchResultsTitle": "Résultats pour « {{query}} »",
+  "cartShort": "Panier",
+  "purchaseSuccess": "Paiement en crédits effectué ! Vous pouvez télécharger la partition depuis Ma Page."
 }

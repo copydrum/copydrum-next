@@ -94,3 +94,9 @@
     letter-spacing: -0.02em;
   }
 }
+
+/* 일본어·중국어는 띄어쓰기가 없어 keep-all 이면 줄이 바뀌지 않고 화면 밖으로 넘친다 */
+.break-keep:lang(ja),
+.break-keep:lang(zh) {
+  word-break: normal;
+}

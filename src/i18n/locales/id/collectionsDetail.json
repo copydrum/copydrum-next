@@ -4,7 +4,8 @@
     "noCollectionInfo": "Informasi koleksi yang diminta tidak tersedia.",
     "collectionNotFound": "Koleksi yang diminta tidak dapat ditemukan.",
     "loadError": "Terjadi kesalahan saat memuat informasi koleksi.",
-    "collectionNotAvailable": "Koleksi lembaran musik yang diminta tidak ada atau telah dinonaktifkan."
+    "collectionNotAvailable": "Koleksi lembaran musik yang diminta tidak ada atau telah dinonaktifkan.",
+    "purchaseFailed": "Gagal membuat pesanan. Silakan coba lagi."
   },
   "backToList": "Kembali ke Koleksi",
   "free": "Gratis",
@@ -34,8 +35,8 @@
     "mobilePrice": "Harga Koleksi",
     "mobileSave": "Hemat {{amount}} dibandingkan pembelian individual",
     "mobileInactive": "Koleksi ini saat ini tidak aktif.",
-    "buyCollection": "Buy Collection",
-    "goToCart": "Go to Cart"
+    "buyCollection": "Beli Koleksi",
+    "goToCart": "Buka Keranjang"
   },
   "alerts": {
     "noSheetInfo": "Informasi lembaran yang disertakan dalam koleksi tidak dapat ditemukan.",

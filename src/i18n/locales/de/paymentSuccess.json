@@ -37,5 +37,13 @@
   "methodCard": "Kartenzahlung",
   "methodInicis": "KG Inicis-Zahlung",
   "methodPaypal": "PayPal-Zahlung",
-  "methodDodo": "Kartenzahlung"
+  "methodDodo": "Kartenzahlung",
+  "methodRewardPoints": "Prämien",
+  "pendingTitle": "Ihre Zahlung wird verarbeitet",
+  "pendingMessage": "Ihre Zahlung wird gerade abgeschlossen. Bitte warten Sie einen Moment.",
+  "pendingNote": "Das dauert in der Regel 30 Sekunden bis 2 Minuten und läuft automatisch. Bitte schließen Sie diese Seite nicht.",
+  "pendingDoNotPayAgain": "Ihre Zahlung wurde bereits übermittelt. Bitte bezahlen Sie nicht noch einmal.",
+  "pendingCheckingStatus": "Zahlungsstatus wird geprüft...",
+  "pendingTakingTooLong": "Das dauert länger als üblich.",
+  "pendingContactSupport": "Wenn die Zahlung nach 10 Minuten nicht abgeschlossen ist, wenden Sie sich bitte mit der Zahlungs-ID an den Kundensupport."
 }

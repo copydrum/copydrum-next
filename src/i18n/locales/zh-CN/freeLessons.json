@@ -1,0 +1,122 @@
+{
+  "nav": {
+    "label": "免费课程"
+  },
+  "hero": {
+    "badge": "免费架子鼓课程",
+    "title": "免费架子鼓课程",
+    "subtitle": "观看教学视频，免费下载配套练习 PDF，马上开始练鼓。",
+    "stepWatch": "看视频学习",
+    "stepDownload": "获取免费 PDF",
+    "stepPractice": "看谱练习",
+    "lessonCount": "{{count}} 节课程",
+    "downloadCount": "{{count}} 次下载"
+  },
+  "banner": {
+    "guestTitle": "会员可免费下载所有课程 PDF",
+    "guestDescription": "注册只需一分钟。登录后即可下载任意课程 PDF。",
+    "signup": "免费注册",
+    "login": "登录"
+  },
+  "filters": {
+    "all": "全部",
+    "searchPlaceholder": "按标题或主题搜索课程",
+    "level": "难度",
+    "allLevels": "所有难度",
+    "sortLatest": "推荐和最新",
+    "sortPopular": "最热门",
+    "myDownloads": "我的下载",
+    "reset": "重置筛选",
+    "category": "主题"
+  },
+  "categories": {
+    "basics": "基础",
+    "groove": "律动",
+    "fill": "加花",
+    "rudiment": "基本功",
+    "technique": "技巧",
+    "song": "歌曲教学",
+    "reading": "读谱"
+  },
+  "levels": {
+    "beginner": "初级",
+    "intermediate": "中级",
+    "advanced": "高级"
+  },
+  "card": {
+    "pdf": "PDF",
+    "pages": "{{count}} 页",
+    "downloads": "{{count}} 次下载",
+    "downloaded": "已下载",
+    "new": "NEW",
+    "featured": "推荐",
+    "watch": "观看"
+  },
+  "list": {
+    "count": "{{count}} 节课程",
+    "featuredTitle": "推荐课程",
+    "allTitle": "全部课程",
+    "empty": "暂无课程。新课程即将上线！",
+    "emptyFiltered": "没有符合筛选条件的课程。请尝试其他主题或难度。"
+  },
+  "detail": {
+    "back": "免费课程",
+    "downloadPdf": "免费下载 PDF",
+    "downloadAgain": "重新下载 PDF",
+    "downloading": "正在准备下载...",
+    "downloadStarted": "下载已开始。祝您练习愉快！",
+    "supportText": "本课程免费。如果对您有帮助，可以请我喝杯咖啡。",
+    "supportButton": "请我喝杯咖啡",
+    "memberOnly": "会员专享 · 免费",
+    "loginToDownload": "登录后下载",
+    "noPdf": "PDF 即将上线",
+    "pdfPages": "PDF · {{count}} 页",
+    "bpm": "练习速度",
+    "level": "难度",
+    "category": "主题",
+    "downloads": "下载次数",
+    "downloadsValue": "{{count}}",
+    "watchOnYoutube": "在 YouTube 上观看",
+    "aboutLesson": "课程介绍",
+    "pdfPreview": "PDF 预览",
+    "pdfPreviewLocked": "注册后可免费下载完整 PDF",
+    "howToPractice": "练习方法",
+    "practiceStep1": "先完整观看视频，熟悉动作和声音。",
+    "practiceStep2": "打印 PDF，或在平板电脑上打开。",
+    "practiceStep3": "把节拍器调到慢速，准确无误地演奏。",
+    "practiceStep4": "感觉轻松后，每次提高 5–10 BPM，直到达到目标速度。",
+    "relatedSheets": "适合配合本课程练习的乐谱",
+    "relatedLessons": "更多免费课程",
+    "moreLessons": "查看更多课程",
+    "share": "复制链接",
+    "linkCopied": "链接已复制。",
+    "ctaTitle": "把学到的内容用到真正的歌曲里",
+    "ctaDescription": "COPYDRUM 提供 K-pop、流行、摇滚、CCM 等多种风格的鼓谱。",
+    "browseSheets": "浏览鼓谱"
+  },
+  "gate": {
+    "title": "免费注册，获取 PDF",
+    "description": "所有 COPYDRUM 会员都可免费获取课程 PDF。",
+    "benefit1": "下载所有免费课程 PDF",
+    "benefit2": "随时重新下载课程资料",
+    "benefit3": "已购乐谱可终身重新下载",
+    "signup": "免费注册",
+    "login": "已有账户 · 登录",
+    "close": "关闭"
+  },
+  "errors": {
+    "downloadFailed": "下载失败。请稍后重试。",
+    "rateLimited": "短时间内下载次数过多。请稍后重试。",
+    "notFound": "未找到 PDF。请联系客服。"
+  },
+  "home": {
+    "title": "免费架子鼓课程",
+    "badge": "免费",
+    "description": "看视频，拿 PDF，开始练习",
+    "viewAll": "查看全部"
+  },
+  "seo": {
+    "title": "免费架子鼓课程 | 看视频，用 PDF 练习 - COPYDRUM",
+    "description": "COPYDRUM 免费架子鼓教学视频，附配套练习 PDF。节奏、加花、基本功和律动，按难度分类。"
+  }
+}

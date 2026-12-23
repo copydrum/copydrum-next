@@ -94,5 +94,18 @@
   "addedToCart": "Adicionado ao carrinho com sucesso!",
   "viewDetails": "Ver Detalhes",
   "customOrderCta": "Não encontrou a música que procura?",
-  "customOrderCtaButton": "Solicitar transcrição personalizada"
+  "customOrderCtaButton": "Solicitar transcrição personalizada",
+  "resultsCount": "Partituras: {{count}}",
+  "resultsCountMore": "Partituras: {{count}}+",
+  "inCart": "No carrinho",
+  "applyFilters": "Ver resultados",
+  "removeFilter": "Remover filtro",
+  "colSheet": "Partitura",
+  "colPrice": "Preço",
+  "colActions": "Adicionar",
+  "priceFrom": "A partir de {{value}}",
+  "priceTo": "Até {{value}}",
+  "searchResultsTitle": "Resultados para \"{{query}}\"",
+  "cartShort": "Carrinho",
+  "purchaseSuccess": "Pagamento com créditos concluído! Você pode baixar a partitura na Minha Página."
 }

@@ -1508,12 +1508,12 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
                 </span>
               )}
             </button>
-            <div className="relative">
+            <div className="relative min-w-0">
               <select
                 value={effectiveSort}
                 onChange={(e) => changeSort(e.target.value)}
                 aria-label={t('categoriesPage.sort')}
-                className="h-10 appearance-none rounded-full border border-gray-200 bg-white pl-3.5 pr-8 text-sm font-semibold text-gray-700 outline-none hover:bg-gray-50 focus:ring-2 focus:ring-blue-100"
+                className="h-10 w-full appearance-none truncate rounded-full border border-gray-200 bg-white pl-3.5 pr-8 text-sm font-semibold text-gray-700 outline-none hover:bg-gray-50 focus:ring-2 focus:ring-blue-100"
               >
                 {isSearchMode && <option value="relevance">{t('categoriesPage.sortRelevance')}</option>}
                 <option value="popular">{t('categoriesPage.sortPopular')}</option>

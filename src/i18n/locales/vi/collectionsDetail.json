@@ -4,7 +4,8 @@
     "noCollectionInfo": "Thông tin bộ sưu tập được yêu cầu không có sẵn.",
     "collectionNotFound": "Không tìm thấy bộ sưu tập được yêu cầu.",
     "loadError": "Đã xảy ra lỗi khi tải thông tin bộ sưu tập.",
-    "collectionNotAvailable": "Bộ sưu tập bản nhạc được yêu cầu không tồn tại hoặc đã bị vô hiệu hóa."
+    "collectionNotAvailable": "Bộ sưu tập bản nhạc được yêu cầu không tồn tại hoặc đã bị vô hiệu hóa.",
+    "purchaseFailed": "Không thể tạo đơn hàng. Vui lòng thử lại."
   },
   "backToList": "Quay lại Bộ sưu tập",
   "free": "Miễn phí",
@@ -34,8 +35,8 @@
     "mobilePrice": "Giá bộ sưu tập",
     "mobileSave": "Tiết kiệm {{amount}} so với mua riêng lẻ",
     "mobileInactive": "Bộ sưu tập này hiện không hoạt động.",
-    "buyCollection": "Buy Collection",
-    "goToCart": "Go to Cart"
+    "buyCollection": "Mua bộ sưu tập",
+    "goToCart": "Đến giỏ hàng"
   },
   "alerts": {
     "noSheetInfo": "Không tìm thấy thông tin bản nhạc được bao gồm trong bộ sưu tập.",

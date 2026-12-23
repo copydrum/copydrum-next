@@ -56,7 +56,8 @@
     "viewDetails": "Ver Detalhes",
     "quote": "Orçamento",
     "checkQuote": "Verificar Orçamento",
-    "workCompleted": "Trabalho Concluído"
+    "workCompleted": "Trabalho Concluído",
+    "proposedQuote": "Orçamento proposto"
   },
   "alerts": {
     "downloadLimitExceeded": "Você usou todas as tentativas de download. Por favor, entre em contato com o atendimento ao cliente.",
@@ -67,5 +68,48 @@
   "warnings": {
     "downloadLimitExceeded": "Limite de download excedido. Por favor, entre em contato com o atendimento ao cliente se precisar de downloads adicionais.",
     "downloadPeriodExpired": "O período de download expirou. Por favor, entre em contato com o atendimento ao cliente."
+  },
+  "detail": {
+    "orderNumber": "Pedido",
+    "loginRequired": "Entre na sua conta para ver seu pedido personalizado.",
+    "loadingOrder": "Carregando informações do pedido...",
+    "notFound": "Informações do pedido não encontradas.",
+    "referenceLink": "Link de referência",
+    "watchVideo": "Ver vídeo",
+    "noLink": "Nenhum link informado.",
+    "taxIncluded": "Impostos incluídos",
+    "resultTitle": "Resultado do trabalho",
+    "resultDesc": "Quando o trabalho estiver concluído, você poderá baixar o PDF da partitura abaixo.",
+    "downloadableFiles": "Arquivos disponíveis: {{count}}",
+    "noFilesYet": "Nenhum arquivo enviado ainda. Avisaremos quando o trabalho estiver concluído.",
+    "downloadPreparing": "Preparando download...",
+    "downloadPdf": "Baixar PDF",
+    "downloadUsage": "Downloads usados: {{used}}/{{limit}}",
+    "downloadUsageUnlimited": "Downloads usados: {{used}} (ilimitado)",
+    "noFileAvailable": "Ainda não há arquivo para baixar.",
+    "downloadUnavailable": "O download não está disponível no momento.",
+    "chatTitle": "Conversa",
+    "chatDesc": "Pergunte sobre o andamento e envie outros pedidos à nossa equipe.",
+    "chatEmpty": "Nenhuma mensagem ainda. Fique à vontade para perguntar.",
+    "me": "Eu",
+    "admin": "Administrador",
+    "messagePlaceholder": "Escreva uma mensagem para nossa equipe.",
+    "sending": "Enviando...",
+    "sendMessage": "Enviar mensagem",
+    "chatFooterNote": "As mensagens chegam à nossa equipe em tempo real, e as respostas aparecem aqui.",
+    "sendFailed": "Não foi possível enviar a mensagem.",
+    "payTitle": "Pague seu orçamento",
+    "paySubtitle": "Pague com segurança pelo PayPal para começarmos a produção imediatamente.",
+    "payAmount": "Valor a pagar",
+    "payLoading": "carregando...",
+    "payProcessing": "Processando pagamento...",
+    "payDoNotClose": "Não feche esta janela.",
+    "payRetry": "Tentar novamente",
+    "payFailed": "Não foi possível concluir o pagamento. Tente novamente.",
+    "payPending": "Seu pagamento está sendo processado. Atualize esta página em instantes.",
+    "payCard": "Pagar com cartão",
+    "payKakao": "Pagar com KakaoPay",
+    "paySubtitleKr": "Assim que você pagar com cartão ou KakaoPay, a produção começa imediatamente.",
+    "payNoCashNote": "Pedidos personalizados não podem ser pagos com créditos nem créditos de bônus. Pague com cartão, KakaoPay ou transferência bancária."
   }
 }

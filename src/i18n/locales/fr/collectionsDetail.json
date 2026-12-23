@@ -4,7 +4,8 @@
     "noCollectionInfo": "Les informations de la collection demandée ne sont pas disponibles.",
     "collectionNotFound": "La collection demandée est introuvable.",
     "loadError": "Une erreur s'est produite lors du chargement des informations de la collection.",
-    "collectionNotAvailable": "La collection de partitions demandée n'existe pas ou a été désactivée."
+    "collectionNotAvailable": "La collection de partitions demandée n'existe pas ou a été désactivée.",
+    "purchaseFailed": "Impossible de créer la commande. Veuillez réessayer."
   },
   "backToList": "Retour aux collections",
   "free": "Gratuit",
@@ -34,8 +35,8 @@
     "mobilePrice": "Prix de la collection",
     "mobileSave": "Économisez {{amount}} par rapport à l'achat individuel",
     "mobileInactive": "Cette collection est actuellement inactive.",
-    "buyCollection": "Buy Collection",
-    "goToCart": "Go to Cart"
+    "buyCollection": "Acheter la collection",
+    "goToCart": "Aller au panier"
   },
   "alerts": {
     "noSheetInfo": "Les informations sur les partitions incluses dans la collection n'ont pas pu être trouvées.",

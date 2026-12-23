@@ -12,51 +12,32 @@ interface PasswordSettingsCardProps {
 }
 
 export default function PasswordSettingsCard({ variant = 'default', email }: PasswordSettingsCardProps) {
-  const { i18n } = useTranslation();
+  const { t } = useTranslation();
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
 
-  const isKo = i18n.language === 'ko';
   const isGuest = variant === 'guest';
   const text = {
-    title: isGuest
-      ? isKo
-        ? '다른 기기에서도 다운로드하려면 비밀번호를 설정하세요'
-        : 'Set a password to download on other devices'
-      : isKo
-        ? '비밀번호 설정/변경'
-        : 'Set or change password',
+    title: t(isGuest ? 'account.password.guestTitle' : 'account.password.title'),
     desc: isGuest
-      ? isKo
-        ? `회원가입 없이 구매하셨습니다. 지금 비밀번호를 정해 두시면 PC 등 다른 기기에서도 ${email || '이메일'}과 이 비밀번호로 로그인해 구매한 악보를 받을 수 있습니다.`
-        : `You purchased without signing up. Set a password now to sign in on other devices (like a PC) with ${email || 'your email'} and download your sheets.`
-      : isKo
-        ? '비회원으로 구매하셨거나 Google·카카오로 가입하셨다면, 여기서 비밀번호를 만들어 이메일과 비밀번호로도 로그인할 수 있습니다.'
-        : 'If you purchased as a guest or signed up with Google/Kakao, create a password here to also sign in with your email and password.',
-    password: isKo ? '새 비밀번호' : 'New password',
-    passwordPlaceholder: isKo ? '8자 이상 입력하세요' : 'At least 8 characters',
-    confirm: isKo ? '비밀번호 확인' : 'Confirm password',
-    confirmPlaceholder: isKo ? '비밀번호를 다시 입력하세요' : 'Re-enter your password',
-    submit: isKo ? '비밀번호 저장' : 'Save password',
-    saving: isKo ? '저장 중...' : 'Saving...',
-    tooShort: isKo ? '비밀번호는 8자 이상이어야 합니다.' : 'Password must be at least 8 characters.',
-    mismatch: isKo ? '비밀번호가 일치하지 않습니다.' : 'Passwords do not match.',
-    samePassword: isKo
-      ? '현재 비밀번호와 다른 비밀번호를 입력해 주세요.'
-      : 'Please choose a password different from your current one.',
-    weakPassword: isKo
-      ? '더 안전한 비밀번호를 입력해 주세요. (영문·숫자·특수문자 조합 권장)'
-      : 'Please choose a stronger password (mix letters, numbers and symbols).',
-    reauth: isKo
-      ? '보안을 위해 로그인 화면의 "비밀번호 찾기"로 변경해 주세요.'
-      : 'For security, please change it via "Forgot password" on the sign-in page.',
-    failed: isKo ? '비밀번호 저장에 실패했습니다. 다시 시도해 주세요.' : 'Failed to save password. Please try again.',
-    success: isKo
-      ? '비밀번호가 저장되었습니다. 이제 다른 기기에서도 이메일과 비밀번호로 로그인할 수 있습니다.'
-      : 'Your password has been saved. You can now sign in on any device with your email and password.',
+      ? t('account.password.guestDesc', { email: email || t('account.password.yourEmail') })
+      : t('account.password.desc'),
+    password: t('account.password.password'),
+    passwordPlaceholder: t('account.password.passwordPlaceholder'),
+    confirm: t('account.password.confirm'),
+    confirmPlaceholder: t('account.password.confirmPlaceholder'),
+    submit: t('account.password.submit'),
+    saving: t('account.password.saving'),
+    tooShort: t('account.password.tooShort'),
+    mismatch: t('account.password.mismatch'),
+    samePassword: t('account.password.samePassword'),
+    weakPassword: t('account.password.weakPassword'),
+    reauth: t('account.password.reauth'),
+    failed: t('account.password.failed'),
+    success: t('account.password.success'),
   };
 
   const handleSubmit = async (e: FormEvent) => {

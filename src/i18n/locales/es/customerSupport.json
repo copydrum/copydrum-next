@@ -30,6 +30,14 @@
       "customOrder": "Consulta de pedido personalizado",
       "technical": "Soporte técnico",
       "other": "Otra consulta"
+    },
+    "guestNotice": "Inicia sesión para ver nuestra respuesta en Mi Página. Si envías esto sin iniciar sesión, responderemos al correo que indiques.",
+    "success": {
+      "title": "Hemos recibido tu mensaje",
+      "member": "Te responderemos en un plazo de 24 horas en días laborables. Podrás ver la respuesta en Mi Página > Consulta 1:1.",
+      "guest": "Responderemos al correo que indicaste en un plazo de 24 horas en días laborables.",
+      "viewHistory": "Ver mis consultas",
+      "again": "Enviar otro mensaje"
     }
   },
   "contactInfo": {
@@ -66,7 +74,16 @@
           },
           "refund": {
             "question": "¿Cómo puedo obtener un reembolso?",
-            "answer": "Debido a la naturaleza de los productos digitales, los reembolsos solo están disponibles antes de la descarga. Los reembolsos son difíciles después de la descarga, por lo que por favor compre con cuidado."
+            "answer": "Debido a la naturaleza de los productos digitales, los reembolsos solo están disponibles antes de la descarga. Los reembolsos son difíciles después de la descarga, por lo que por favor compre con cuidado.",
+            "link": "Ver política de reembolso"
+          },
+          "bankTransfer": {
+            "question": "¿Cuándo puedo descargar si pago por transferencia bancaria?",
+            "answer": "Puedes descargar en cuanto se confirme el depósito. Hasta entonces, el pedido aparece como \"Esperando el depósito\" en el Historial de Compras, junto con los datos de la cuenta."
+          },
+          "guest": {
+            "question": "¿Puedo comprar sin crear una cuenta?",
+            "answer": "Sí. Solo tienes que ingresar tu correo para comprar. Creamos una cuenta para que conserves tus compras, y desde el correo que te enviamos puedes establecer una contraseña para iniciar sesión y volver a descargar cuando quieras."
           }
         }
       },
@@ -84,6 +101,19 @@
           "difficulty": {
             "question": "¿Cómo se clasifican los niveles de dificultad?",
             "answer": "Se clasifican como Principiante (patrones básicos), Intermedio (incluyendo patrones de variación) y Avanzado (incluyendo técnicas complejas)."
+          },
+          "download": {
+            "question": "¿Dónde descargo mis partituras?",
+            "answer": "Justo después del pago, puedes descargarlas desde el Historial de Compras y volver a descargarlas cuando quieras.",
+            "link": "Ir al Historial de Compras"
+          },
+          "notWorking": {
+            "question": "La descarga no funciona.",
+            "answer": "Si abriste el sitio dentro de una aplicación (como Instagram o KakaoTalk), ábrelo de nuevo en un navegador normal, como Chrome o Safari. Si sigue sin funcionar, cierra sesión y vuelve a iniciarla. Si el problema continúa, envíanos por chat tu número de pedido y el título de la canción."
+          },
+          "preorder": {
+            "question": "¿Cuándo recibiré una partitura que se hace tras la compra?",
+            "answer": "Empezamos a transcribir la partitura en cuanto se completa el pago. Cuando esté terminada, podrás descargarla desde el Historial de Compras. Hasta entonces, se muestra la fecha prevista de finalización."
           }
         }
       },
@@ -92,7 +122,8 @@
         "items": {
           "what": {
             "question": "¿Qué es el servicio de pedido personalizado?",
-            "answer": "Es un servicio personalizado donde los profesionales crean partituras de batería para su canción deseada."
+            "answer": "Es un servicio personalizado donde los profesionales crean partituras de batería para su canción deseada.",
+            "link": "Solicitar un pedido personalizado"
           },
           "duration": {
             "question": "¿Cuánto tiempo tarda la producción?",
@@ -101,10 +132,66 @@
           "cost": {
             "question": "¿Cómo se determina el costo de producción?",
             "answer": "Proporcionamos cotizaciones considerando integralmente la duración, complejidad y nivel de dificultad de la canción."
+          },
+          "payment": {
+            "question": "¿Dónde veo la cotización y cómo pago?",
+            "answer": "Cuando la cotización esté lista, podrás verla en Mi Página > Pedidos Personalizados y pagar directamente desde la página de detalles del pedido."
+          }
+        }
+      },
+      "cashPoints": {
+        "name": "Créditos/Recompensas",
+        "items": {
+          "cash": {
+            "question": "¿Qué son los créditos?",
+            "answer": "Los créditos son un saldo que recargas por adelantado y usas para comprar partituras. Cuanto más recargas, más créditos de bono recibes, hasta un 25 %. Puedes recargar créditos con el botón Créditos de la parte superior de la página."
+          },
+          "points": {
+            "question": "¿Cómo consigo y uso las recompensas?",
+            "answer": "En cada compra ganas un 3–7 % del importe que pagas, según tu nivel de miembro, y puedes usar las recompensas al pagar."
+          },
+          "pointsExpire": {
+            "question": "¿Caducan las recompensas?",
+            "answer": "Las recompensas se pueden usar durante 1 año desde el día en que las ganas. Mi Página muestra las recompensas que caducan en los próximos 30 días."
+          }
+        }
+      },
+      "myBook": {
+        "name": "Mi libro de batería",
+        "items": {
+          "what": {
+            "question": "¿Qué es Mi libro de batería?",
+            "answer": "Elige las canciones que quieras y las reuniremos en un solo libro PDF con portada e índice. Cuantas más canciones añadas, mayor será el descuento, y las canciones que ya tienes se añaden gratis.",
+            "link": "Crear mi libro de batería"
+          },
+          "download": {
+            "question": "¿Dónde consigo mi libro terminado?",
+            "answer": "Una vez confirmado el pago, el libro se crea automáticamente, normalmente en menos de un minuto. Puedes descargarlo en la sección \"Mi libro de batería\", en la parte superior del Historial de Compras."
+          }
+        }
+      },
+      "account": {
+        "name": "Cuenta",
+        "items": {
+          "socialPassword": {
+            "question": "Me registré con Google. ¿También puedo iniciar sesión con mi correo?",
+            "answer": "Sí. Establece una contraseña en Mi Página > Gestión de Perfil > Establecer o cambiar contraseña y también podrás iniciar sesión con tu correo y contraseña."
+          },
+          "forgotPassword": {
+            "question": "Olvidé mi contraseña.",
+            "answer": "Usa la opción \"¿Olvidó su contraseña?\" en la página de inicio de sesión e ingresa tu correo. Te enviaremos un enlace para establecer una nueva contraseña."
+          },
+          "deleteAccount": {
+            "question": "¿Cómo elimino mi cuenta?",
+            "answer": "Ve al final de Mi Página > Gestión de Perfil y elige \"Eliminar cuenta\". Todos tus datos, incluidas las compras, los créditos y las recompensas, se eliminarán de forma permanente y no se podrán recuperar."
           }
         }
       }
-    }
+    },
+    "searchPlaceholder": "Buscar en las preguntas frecuentes (p. ej., reembolso, descarga)",
+    "all": "Todas",
+    "noResults": "¿No encuentras tu pregunta? Escríbenos por chat o con el formulario de contacto.",
+    "askButton": "Contactar"
   },
   "errors": {
     "fillAllFields": "Por favor, complete todos los campos.",
@@ -115,5 +202,23 @@
   },
   "console": {
     "inquiryError": "Error al guardar la consulta del cliente:"
+  },
+  "channels": {
+    "chat": {
+      "title": "Chat en vivo",
+      "badge": "Lo más rápido",
+      "description": "Respondemos enseguida en horario de atención. Puedes dejar un mensaje en cualquier momento.",
+      "button": "Iniciar chat"
+    },
+    "inquiry": {
+      "title": "Formulario de contacto",
+      "description": "Envíanos los detalles y te responderemos en un plazo de 24 horas en días laborables.",
+      "button": "Enviar un mensaje"
+    },
+    "email": {
+      "title": "Correo electrónico",
+      "button": "Enviar correo"
+    },
+    "hours": "Horario de atención: días laborables 10:00 - 17:00 (KST) · Cerrado los fines de semana y festivos"
   }
 }

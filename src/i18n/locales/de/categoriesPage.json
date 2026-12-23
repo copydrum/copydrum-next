@@ -94,5 +94,18 @@
   "addedToCart": "Erfolgreich in den Warenkorb hinzugefügt!",
   "viewDetails": "Details anzeigen",
   "customOrderCta": "Das gewünschte Lied nicht gefunden?",
-  "customOrderCtaButton": "Individuelle Transkription anfragen"
+  "customOrderCtaButton": "Individuelle Transkription anfragen",
+  "resultsCount": "{{count}} Titel",
+  "resultsCountMore": "{{count}}+ Titel",
+  "inCart": "Im Warenkorb",
+  "applyFilters": "Ergebnisse anzeigen",
+  "removeFilter": "Filter entfernen",
+  "colSheet": "Noten",
+  "colPrice": "Preis",
+  "colActions": "Hinzufügen",
+  "priceFrom": "Ab {{value}}",
+  "priceTo": "Bis {{value}}",
+  "searchResultsTitle": "Ergebnisse für „{{query}}“",
+  "cartShort": "Warenkorb",
+  "purchaseSuccess": "Zahlung mit Guthaben abgeschlossen! Sie können die Noten unter „Meine Seite“ herunterladen."
 }

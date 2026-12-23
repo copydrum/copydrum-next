@@ -80,6 +80,15 @@
   "migrationNotice1": "Mevcut bir üyeyseniz, şifrenizi sıfırlamanız gerekebilir.",
   "migrationNotice2": "Lütfen Şifre Bul üzerinden sıfırlayın.",
   "nav": {
-    "sheetBooks": "Nota Kitapları"
+    "sheetBooks": "Nota Kitapları",
+    "customOrder": "Özel Sipariş",
+    "mypage": "Sayfam",
+    "purchaseHistory": "Satın Alma Geçmişi",
+    "logout": "Çıkış Yap",
+    "collections": "Koleksiyonlar",
+    "drumLesson": "Davul Dersi Kitapları"
+  },
+  "site": {
+    "name": "COPYDRUM"
   }
 }

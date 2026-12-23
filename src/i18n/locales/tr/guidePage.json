@@ -116,8 +116,15 @@
       },
       "cta": {
         "mypage": "Sayfam'ı Aç",
-        "orders": "Satın Alma Geçmişini Kontrol Et"
-      }
+        "orders": "Satın Alma Geçmişini Kontrol Et",
+        "purchases": "Satın Alma Geçmişi"
+      },
+      "points": [
+        "Notalarınızı Satın Alma Geçmişi'nden istediğiniz zaman tekrar indirebilirsiniz. Bu bölüm Sayfam'da sekme olarak da bulunur.",
+        "Dosyalar, telefonda veya tablette görüntüleyebileceğiniz ya da yazdırabileceğiniz yüksek kaliteli PDF'lerdir. Lütfen yalnızca kişisel çalışmanız için kullanın.",
+        "\"Satın alınca hazırlanır\" etiketli notalar ödemeden sonra yazılır ve hazır olduğunda Satın Alma Geçmişi'nde görünür. O zamana kadar tahmini tamamlanma tarihi gösterilir.",
+        "Instagram gibi bir uygulamanın içinde indirme çalışmıyorsa siteyi Chrome veya Safari gibi normal bir tarayıcıda açın."
+      ]
     },
     "discounts": {
       "title": "İndirimleri ve Avantajları Maksimize Edin",
@@ -141,6 +148,63 @@
         "eventSale": "Flaş indirimleri gör",
         "customOrder": "Özel Sipariş Başvurusu",
         "customOrders": "Devam Eden Siparişleri Kontrol Et"
+      }
+    },
+    "search": {
+      "title": "İstediğiniz notayı bulun",
+      "points": [
+        "Daha doğru sonuçlar için şarkı adını sanatçıyla birlikte yazın. Boşluklar ve parantezler fark etmez.",
+        "Katalog sayfasında tür, zorluk ve fiyata göre filtreleyin.",
+        "İstediğiniz versiyon olduğundan emin olmak için nota sayfasındaki önizleme görsellerine ve performans videosuna bakın.",
+        "Şarkıyı bulamadınız mı? Özel sipariş isteyin. Sonuç vermeyen bir aramadan geldiğinizde şarkı adı sizin için doldurulur."
+      ],
+      "cta": {
+        "categories": "Nota kataloğu",
+        "eventSale": "Flaş İndirim"
+      }
+    },
+    "payment": {
+      "title": "Ödeme yapma",
+      "points": [
+        "Kredi/banka kartı veya PayPal ile ödeyebilir, bakiyenizi ve ödüllerinizi de kullanabilirsiniz.",
+        "Birkaç şarkıyı sepete ekleyip hepsini birden ödeyin.",
+        "Kayıt olmadan satın aldığınızda size bir hesap açılır. İstediğiniz zaman tekrar giriş yapmak için gönderdiğimiz e-postadan şifre belirleyin."
+      ],
+      "cta": {
+        "cart": "Sepet"
+      }
+    },
+    "benefits": {
+      "title": "Bakiye ve ödüllerden daha fazla yararlanın",
+      "points": [
+        "Önceden bakiye yükleyin, tutara göre %25'e varan bonus bakiye kazanın.",
+        "Her alışverişte üyelik seviyenize göre ödediğiniz tutarın %3–7'si kadar ödül kazanın.",
+        "Ödülleri ödeme sırasında kullanın. Kazandığınız günden itibaren 1 yıl geçerlidir.",
+        "Flaş İndirim bölümünde sınırlı süreli indirimler bulunur. Süre dolduğunda fiyatlar normale döner."
+      ],
+      "cta": {
+        "mypage": "Bakiyem ve Ödüllerim",
+        "eventSale": "Flaş İndirim"
+      }
+    },
+    "services": {
+      "title": "Diğer hizmetler",
+      "items": {
+        "customOrder": {
+          "title": "Özel Sipariş",
+          "detail": "Uzmanlarımız sitede olmayan şarkıları notaya döker. Şarkıyı dinledikten sonra teklif göndeririz. Ödemeden sonra genellikle 1–3 gün sürer.",
+          "cta": "İste"
+        },
+        "myBook": {
+          "title": "Davul Kitabım",
+          "detail": "Şarkıları seçin, kapağı ve içindekiler sayfası olan tek bir PDF kitap alın. Ne kadar çok eklerseniz indirim o kadar artar.",
+          "cta": "Oluştur"
+        },
+        "freeLessons": {
+          "title": "Ücretsiz Dersler",
+          "detail": "Hemen çalışabileceğiniz groove ve fill'ler için ders videolarına ve notalara ücretsiz ulaşın.",
+          "cta": "İzle"
+        }
       }
     }
   },
@@ -203,5 +267,40 @@
       "Hesap kaydı, sipariş işleme ve müşteri desteği için e-posta, ad ve ödeme bilgileri gibi minimal kişisel bilgiler topluyoruz. Bu bilgiler Supabase tabanlı güvenlik ortamında güvenli bir şekilde saklanır. Kişisel bilgileri hizmet sağlamak dışında başka amaçlarla kullanmıyoruz ve üçüncü taraflarla paylaşırken önceden onay prosedürlerine sıkı sıkıya uyuyoruz.",
       "Müşteriler, Sayfam veya Müşteri Desteği aracılığıyla kişisel bilgilerini görüntüleme, değiştirme veya silme talebinde bulunabilir ve bu tür talepler gecikmeden işlenecektir. Kişisel bilgi korumasıyla ilgili sorgular için lütfen Müşteri Desteği 1:1 sorgusu veya e-posta aracılığıyla bizimle iletişime geçin."
     ]
+  },
+  "title": "Nasıl Kullanılır",
+  "subtitle": "Nota bulma, satın alma ve indirme hakkında her şey, ayrıca bilmeye değer avantajlar.",
+  "jump": {
+    "start": "İlk alışveriş",
+    "search": "Nota bulma",
+    "payment": "Ödeme",
+    "download": "İndirme",
+    "benefits": "Bakiye ve Ödüller",
+    "services": "Diğer hizmetler"
+  },
+  "quickStart": {
+    "title": "3 adımda ilk alışverişiniz",
+    "note": "Kayıt olmanıza gerek yok, yalnızca e-posta adresinizle satın alabilirsiniz.",
+    "steps": {
+      "find": {
+        "title": "Nota bulun",
+        "detail": "Şarkı adına veya sanatçıya göre arayın ya da türlere göz atın."
+      },
+      "pay": {
+        "title": "Ödeyin",
+        "detail": "Hemen satın alın ya da birkaç şarkıyı sepete ekleyip hepsini birden ödeyin."
+      },
+      "download": {
+        "title": "PDF'i indirin",
+        "detail": "Ödemeden hemen sonra PDF'i Satın Alma Geçmişi'nden indirin."
+      }
+    },
+    "cta": "Notalara göz at"
+  },
+  "help": {
+    "title": "Hâlâ sorunuz mu var?",
+    "description": "Önce SSS'ye bakın. Yine yardıma ihtiyacınız olursa istediğiniz zaman sohbetten sorun.",
+    "faq": "SSS",
+    "chat": "Canlı sohbet"
   }
 }

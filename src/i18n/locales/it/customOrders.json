@@ -56,7 +56,8 @@
     "viewDetails": "Visualizza dettagli",
     "quote": "Preventivo",
     "checkQuote": "Controlla preventivo",
-    "workCompleted": "Lavoro completato"
+    "workCompleted": "Lavoro completato",
+    "proposedQuote": "Preventivo proposto"
   },
   "alerts": {
     "downloadLimitExceeded": "Hai utilizzato tutti i tentativi di download. Contatta il servizio clienti.",
@@ -67,5 +68,48 @@
   "warnings": {
     "downloadLimitExceeded": "Limite di download superato. Contatta il servizio clienti se hai bisogno di download aggiuntivi.",
     "downloadPeriodExpired": "Il periodo di download è scaduto. Contatta il servizio clienti."
+  },
+  "detail": {
+    "orderNumber": "Ordine",
+    "loginRequired": "Accedi per vedere il tuo ordine personalizzato.",
+    "loadingOrder": "Caricamento informazioni ordine...",
+    "notFound": "Informazioni sull'ordine non trovate.",
+    "referenceLink": "Link di riferimento",
+    "watchVideo": "Guarda il video",
+    "noLink": "Nessun link fornito.",
+    "taxIncluded": "Tasse incluse",
+    "resultTitle": "Lavoro completato",
+    "resultDesc": "Quando il lavoro è completato, puoi scaricare qui sotto il PDF dello spartito.",
+    "downloadableFiles": "File disponibili: {{count}}",
+    "noFilesYet": "Nessun file caricato per ora. Ti avviseremo quando il lavoro sarà completato.",
+    "downloadPreparing": "Preparazione download...",
+    "downloadPdf": "Scarica PDF",
+    "downloadUsage": "Download usati: {{used}}/{{limit}}",
+    "downloadUsageUnlimited": "Download usati: {{used}} (illimitati)",
+    "noFileAvailable": "Nessun file da scaricare per ora.",
+    "downloadUnavailable": "Il download non è disponibile al momento.",
+    "chatTitle": "Conversazione",
+    "chatDesc": "Chiedi a che punto siamo e invia altre richieste al nostro team.",
+    "chatEmpty": "Ancora nessun messaggio. Scrivici pure se hai una domanda.",
+    "me": "Io",
+    "admin": "Amministratore",
+    "messagePlaceholder": "Scrivi un messaggio al nostro team.",
+    "sending": "Invio in corso...",
+    "sendMessage": "Invia messaggio",
+    "chatFooterNote": "I messaggi arrivano al nostro team in tempo reale e le risposte compaiono qui.",
+    "sendFailed": "Impossibile inviare il messaggio.",
+    "payTitle": "Paga il preventivo",
+    "paySubtitle": "Paga in sicurezza con PayPal per avviare subito la produzione.",
+    "payAmount": "Importo da pagare",
+    "payLoading": "caricamento...",
+    "payProcessing": "Elaborazione pagamento...",
+    "payDoNotClose": "Non chiudere questa finestra.",
+    "payRetry": "Riprova",
+    "payFailed": "Impossibile completare il pagamento. Riprova.",
+    "payPending": "Il pagamento è in elaborazione. Aggiorna questa pagina tra qualche istante.",
+    "payCard": "Paga con carta",
+    "payKakao": "Paga con KakaoPay",
+    "paySubtitleKr": "Appena paghi con carta o KakaoPay, la produzione inizia subito.",
+    "payNoCashNote": "Gli ordini personalizzati non si possono pagare con i crediti o i crediti bonus. Paga con carta, KakaoPay o bonifico bancario."
   }
 }

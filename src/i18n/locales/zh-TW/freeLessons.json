@@ -1,0 +1,122 @@
+{
+  "nav": {
+    "label": "免費課程"
+  },
+  "hero": {
+    "badge": "免費爵士鼓課程",
+    "title": "免費爵士鼓課程",
+    "subtitle": "觀看教學影片，免費下載搭配的練習 PDF，馬上開始打鼓。",
+    "stepWatch": "看影片學習",
+    "stepDownload": "取得免費 PDF",
+    "stepPractice": "看譜練習",
+    "lessonCount": "{{count}} 堂課程",
+    "downloadCount": "{{count}} 次下載"
+  },
+  "banner": {
+    "guestTitle": "會員可免費下載所有課程 PDF",
+    "guestDescription": "註冊只需一分鐘。登入後即可下載任何課程 PDF。",
+    "signup": "免費註冊",
+    "login": "登入"
+  },
+  "filters": {
+    "all": "全部",
+    "searchPlaceholder": "依標題或主題搜尋課程",
+    "level": "難度",
+    "allLevels": "所有難度",
+    "sortLatest": "推薦與最新",
+    "sortPopular": "最熱門",
+    "myDownloads": "我的下載",
+    "reset": "重設篩選",
+    "category": "主題"
+  },
+  "categories": {
+    "basics": "基礎",
+    "groove": "律動",
+    "fill": "過門",
+    "rudiment": "基本功",
+    "technique": "技巧",
+    "song": "歌曲教學",
+    "reading": "讀譜"
+  },
+  "levels": {
+    "beginner": "初級",
+    "intermediate": "中級",
+    "advanced": "高級"
+  },
+  "card": {
+    "pdf": "PDF",
+    "pages": "{{count}} 頁",
+    "downloads": "{{count}} 次下載",
+    "downloaded": "已下載",
+    "new": "NEW",
+    "featured": "推薦",
+    "watch": "觀看"
+  },
+  "list": {
+    "count": "{{count}} 堂課程",
+    "featuredTitle": "推薦課程",
+    "allTitle": "全部課程",
+    "empty": "目前沒有課程。新課程即將推出！",
+    "emptyFiltered": "沒有符合篩選條件的課程。請試試其他主題或難度。"
+  },
+  "detail": {
+    "back": "免費課程",
+    "downloadPdf": "免費下載 PDF",
+    "downloadAgain": "重新下載 PDF",
+    "downloading": "正在準備下載...",
+    "downloadStarted": "下載已開始。祝您練習愉快！",
+    "supportText": "本課程免費。如果對您有幫助，可以請我喝杯咖啡。",
+    "supportButton": "請我喝杯咖啡",
+    "memberOnly": "會員專屬 · 免費",
+    "loginToDownload": "登入後下載",
+    "noPdf": "PDF 即將推出",
+    "pdfPages": "PDF · {{count}} 頁",
+    "bpm": "練習速度",
+    "level": "難度",
+    "category": "主題",
+    "downloads": "下載次數",
+    "downloadsValue": "{{count}}",
+    "watchOnYoutube": "在 YouTube 上觀看",
+    "aboutLesson": "課程介紹",
+    "pdfPreview": "PDF 預覽",
+    "pdfPreviewLocked": "註冊後可免費下載完整 PDF",
+    "howToPractice": "練習方法",
+    "practiceStep1": "先完整看過影片，熟悉動作和聲音。",
+    "practiceStep2": "列印 PDF，或在平板電腦上開啟。",
+    "practiceStep3": "把節拍器調到慢速，準確無誤地演奏。",
+    "practiceStep4": "打起來輕鬆後，每次提高 5–10 BPM，直到達到目標速度。",
+    "relatedSheets": "適合搭配本課程練習的樂譜",
+    "relatedLessons": "更多免費課程",
+    "moreLessons": "查看更多課程",
+    "share": "複製連結",
+    "linkCopied": "連結已複製。",
+    "ctaTitle": "把學到的內容用在真正的歌曲裡",
+    "ctaDescription": "COPYDRUM 提供 K-pop、流行、搖滾、CCM 等多種曲風的鼓譜。",
+    "browseSheets": "瀏覽鼓譜"
+  },
+  "gate": {
+    "title": "免費註冊，取得 PDF",
+    "description": "所有 COPYDRUM 會員都可免費取得課程 PDF。",
+    "benefit1": "下載所有免費課程 PDF",
+    "benefit2": "隨時重新下載課程資料",
+    "benefit3": "已購買的樂譜可終身重新下載",
+    "signup": "免費註冊",
+    "login": "已有帳號 · 登入",
+    "close": "關閉"
+  },
+  "errors": {
+    "downloadFailed": "下載失敗。請稍後再試。",
+    "rateLimited": "短時間內下載次數過多。請稍後再試。",
+    "notFound": "找不到 PDF。請聯絡客服。"
+  },
+  "home": {
+    "title": "免費爵士鼓課程",
+    "badge": "免費",
+    "description": "看影片，拿 PDF，開始練習",
+    "viewAll": "查看全部"
+  },
+  "seo": {
+    "title": "免費爵士鼓課程 | 看影片，用 PDF 練習 - COPYDRUM",
+    "description": "COPYDRUM 免費爵士鼓教學影片，附搭配的練習 PDF。節奏、過門、基本功和律動，依難度分類。"
+  }
+}

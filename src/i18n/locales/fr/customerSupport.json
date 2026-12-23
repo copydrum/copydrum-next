@@ -30,6 +30,14 @@
       "customOrder": "Demande de commande personnalisée",
       "technical": "Support technique",
       "other": "Autre demande"
+    },
+    "guestNotice": "Connectez-vous pour voir notre réponse dans Ma Page. Si vous envoyez ce message sans vous connecter, nous répondrons à l'adresse e-mail indiquée.",
+    "success": {
+      "title": "Votre message a bien été reçu",
+      "member": "Nous vous répondrons sous 24 heures les jours ouvrés. Vous trouverez la réponse dans Ma Page > Demande 1:1.",
+      "guest": "Nous répondrons à l'adresse e-mail indiquée sous 24 heures les jours ouvrés.",
+      "viewHistory": "Voir mes demandes",
+      "again": "Envoyer un autre message"
     }
   },
   "contactInfo": {
@@ -66,7 +74,16 @@
           },
           "refund": {
             "question": "Comment puis-je obtenir un remboursement ?",
-            "answer": "En raison de la nature des produits numériques, les remboursements ne sont disponibles qu'avant le téléchargement. Les remboursements sont difficiles après le téléchargement, veuillez donc acheter avec précaution."
+            "answer": "En raison de la nature des produits numériques, les remboursements ne sont disponibles qu'avant le téléchargement. Les remboursements sont difficiles après le téléchargement, veuillez donc acheter avec précaution.",
+            "link": "Voir la politique de remboursement"
+          },
+          "bankTransfer": {
+            "question": "Quand puis-je télécharger après un paiement par virement bancaire ?",
+            "answer": "Vous pouvez télécharger dès que la réception du virement est confirmée. D'ici là, la commande apparaît avec la mention « En attente du virement » dans l'Historique des Achats, avec les coordonnées bancaires."
+          },
+          "guest": {
+            "question": "Puis-je acheter sans créer de compte ?",
+            "answer": "Oui. Il suffit de saisir votre e-mail pour acheter. Nous créons un compte pour vous afin que vous conserviez vos achats. Grâce à l'e-mail que nous vous envoyons, vous pouvez définir un mot de passe pour vous connecter et télécharger à nouveau à tout moment."
           }
         }
       },
@@ -84,6 +101,19 @@
           "difficulty": {
             "question": "Comment les niveaux de difficulté sont-ils classés ?",
             "answer": "Ils sont classés comme Débutant (motifs de base), Intermédiaire (incluant les motifs de variation) et Avancé (incluant les techniques complexes)."
+          },
+          "download": {
+            "question": "Où télécharger mes partitions ?",
+            "answer": "Juste après le paiement, vous pouvez les télécharger depuis l'Historique des Achats, puis à nouveau à tout moment.",
+            "link": "Aller à l'Historique des Achats"
+          },
+          "notWorking": {
+            "question": "Le téléchargement ne fonctionne pas.",
+            "answer": "Si vous avez ouvert le site dans une application (comme Instagram ou KakaoTalk), rouvrez-le dans un navigateur classique tel que Chrome ou Safari. Si cela ne fonctionne toujours pas, déconnectez-vous puis reconnectez-vous. Si le problème persiste, envoyez-nous votre numéro de commande et le titre de la chanson par chat."
+          },
+          "preorder": {
+            "question": "Quand vais-je recevoir une partition réalisée après l'achat ?",
+            "answer": "Nous commençons la transcription dès que le paiement est effectué. Une fois la partition terminée, vous pouvez la télécharger depuis l'Historique des Achats. D'ici là, la date de fin prévue y est affichée."
           }
         }
       },
@@ -92,7 +122,8 @@
         "items": {
           "what": {
             "question": "Qu'est-ce que le service de commande personnalisée ?",
-            "answer": "C'est un service personnalisé où des professionnels créent des partitions de batterie pour la chanson de votre choix."
+            "answer": "C'est un service personnalisé où des professionnels créent des partitions de batterie pour la chanson de votre choix.",
+            "link": "Demander une commande personnalisée"
           },
           "duration": {
             "question": "Combien de temps prend la production ?",
@@ -101,10 +132,66 @@
           "cost": {
             "question": "Comment le coût de production est-il déterminé ?",
             "answer": "Nous fournissons des devis en considérant globalement la longueur, la complexité et le niveau de difficulté de la chanson."
+          },
+          "payment": {
+            "question": "Où voir le devis et payer ?",
+            "answer": "Une fois le devis prêt, vous pouvez le consulter dans Ma Page > Commandes Personnalisées et payer directement depuis la page de détail de la commande."
+          }
+        }
+      },
+      "cashPoints": {
+        "name": "Crédits/Récompenses",
+        "items": {
+          "cash": {
+            "question": "Que sont les crédits ?",
+            "answer": "Les crédits sont un solde que vous rechargez à l'avance et utilisez pour acheter des partitions. Plus vous rechargez, plus vous recevez de crédits bonus, jusqu'à 25 %. Vous pouvez recharger vos crédits avec le bouton Crédits en haut de la page."
+          },
+          "points": {
+            "question": "Comment gagner et utiliser des récompenses ?",
+            "answer": "À chaque achat, vous gagnez 3–7 % du montant payé selon votre niveau de membre. Vous pouvez utiliser vos récompenses au moment du paiement."
+          },
+          "pointsExpire": {
+            "question": "Les récompenses expirent-elles ?",
+            "answer": "Les récompenses sont utilisables pendant 1 an à compter du jour où vous les gagnez. Ma Page affiche les récompenses qui expirent dans les 30 jours."
+          }
+        }
+      },
+      "myBook": {
+        "name": "Mon recueil de batterie",
+        "items": {
+          "what": {
+            "question": "Qu'est-ce que Mon recueil de batterie ?",
+            "answer": "Choisissez les chansons que vous voulez et nous les réunissons dans un seul recueil PDF avec couverture et table des matières. Plus vous ajoutez de chansons, plus la réduction est importante. Les chansons que vous possédez déjà s'ajoutent gratuitement.",
+            "link": "Créer mon recueil de batterie"
+          },
+          "download": {
+            "question": "Où récupérer mon recueil terminé ?",
+            "answer": "Une fois le paiement confirmé, le recueil est créé automatiquement, généralement en moins d'une minute. Vous pouvez le télécharger dans la section « Mon recueil de batterie » en haut de l'Historique des Achats."
+          }
+        }
+      },
+      "account": {
+        "name": "Compte",
+        "items": {
+          "socialPassword": {
+            "question": "Je me suis inscrit(e) avec Google. Puis-je aussi me connecter par e-mail ?",
+            "answer": "Oui. Définissez un mot de passe dans Ma Page > Gestion du Profil > Définir ou changer le mot de passe, et vous pourrez aussi vous connecter avec votre e-mail et votre mot de passe."
+          },
+          "forgotPassword": {
+            "question": "J'ai oublié mon mot de passe.",
+            "answer": "Cliquez sur « Mot de passe oublié ? » sur la page de connexion et saisissez votre e-mail. Nous vous enverrons un lien pour définir un nouveau mot de passe."
+          },
+          "deleteAccount": {
+            "question": "Comment supprimer mon compte ?",
+            "answer": "Allez en bas de Ma Page > Gestion du Profil et choisissez « Supprimer le compte ». Toutes vos données, y compris vos achats, vos crédits et vos récompenses, seront définitivement supprimées et ne pourront pas être récupérées."
           }
         }
       }
-    }
+    },
+    "searchPlaceholder": "Rechercher dans la FAQ (ex. : remboursement, téléchargement)",
+    "all": "Tout",
+    "noResults": "Vous ne trouvez pas votre question ? Écrivez-nous par chat ou via le formulaire de contact.",
+    "askButton": "Nous contacter"
   },
   "errors": {
     "fillAllFields": "Veuillez remplir tous les champs.",
@@ -115,5 +202,23 @@
   },
   "console": {
     "inquiryError": "Échec de l'enregistrement de la demande client :"
+  },
+  "channels": {
+    "chat": {
+      "title": "Chat en direct",
+      "badge": "Le plus rapide",
+      "description": "Nous répondons tout de suite pendant les heures d'ouverture. Vous pouvez laisser un message à tout moment.",
+      "button": "Ouvrir le chat"
+    },
+    "inquiry": {
+      "title": "Formulaire de contact",
+      "description": "Décrivez-nous votre demande et nous vous répondrons sous 24 heures les jours ouvrés.",
+      "button": "Envoyer un message"
+    },
+    "email": {
+      "title": "E-mail",
+      "button": "Envoyer un e-mail"
+    },
+    "hours": "Horaires : en semaine 10:00 - 17:00 (KST) · Fermé le week-end et les jours fériés"
   }
 }

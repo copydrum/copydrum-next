@@ -4,7 +4,8 @@
     "noCollectionInfo": "找不到請求的收藏資訊。",
     "collectionNotFound": "找不到請求的收藏。",
     "loadError": "載入收藏資訊時發生錯誤。",
-    "collectionNotAvailable": "請求的樂譜收藏不存在或已被停用。"
+    "collectionNotAvailable": "請求的樂譜收藏不存在或已被停用。",
+    "purchaseFailed": "建立訂單失敗。請再試一次。"
   },
   "backToList": "返回收藏列表",
   "free": "免費",
@@ -34,8 +35,8 @@
     "mobilePrice": "收藏價格",
     "mobileSave": "與個別購買相比節省 {{amount}}",
     "mobileInactive": "此收藏目前未啟用。",
-    "buyCollection": "Buy Collection",
-    "goToCart": "Go to Cart"
+    "buyCollection": "購買收藏",
+    "goToCart": "前往購物車"
   },
   "alerts": {
     "noSheetInfo": "找不到收藏中包含的樂譜資訊。",

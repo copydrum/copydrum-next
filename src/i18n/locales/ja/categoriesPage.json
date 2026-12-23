@@ -94,5 +94,18 @@
   "addedToCart": "カートに正常に追加しました！",
   "viewDetails": "詳細を見る",
   "customOrderCta": "お探しの曲が見つかりませんか？",
-  "customOrderCtaButton": "オーダーメイド制作を申請"
+  "customOrderCtaButton": "オーダーメイド制作を申請",
+  "resultsCount": "{{count}}曲",
+  "resultsCountMore": "{{count}}曲以上",
+  "inCart": "追加済み",
+  "applyFilters": "結果を見る",
+  "removeFilter": "フィルターを解除",
+  "colSheet": "楽譜",
+  "colPrice": "価格",
+  "colActions": "追加",
+  "priceFrom": "{{value}}以上",
+  "priceTo": "{{value}}以下",
+  "searchResultsTitle": "「{{query}}」の検索結果",
+  "cartShort": "カート",
+  "purchaseSuccess": "お支払いが完了しました。楽譜はマイページからダウンロードできます。"
 }

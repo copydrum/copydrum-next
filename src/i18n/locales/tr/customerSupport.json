@@ -30,6 +30,14 @@
       "customOrder": "Özel Sipariş Sorgusu",
       "technical": "Teknik Destek",
       "other": "Diğer Sorgu"
+    },
+    "guestNotice": "Yanıtımızı Sayfam bölümünde görmek için giriş yapın. Giriş yapmadan gönderirseniz girdiğiniz e-posta adresine yanıt veririz.",
+    "success": {
+      "title": "Mesajınızı aldık",
+      "member": "İş günlerinde 24 saat içinde yanıt veririz. Yanıtı Sayfam > 1:1 Sorgu bölümünde görebilirsiniz.",
+      "guest": "İş günlerinde 24 saat içinde girdiğiniz e-posta adresine yanıt veririz.",
+      "viewHistory": "Sorgularımı gör",
+      "again": "Başka mesaj gönder"
     }
   },
   "contactInfo": {
@@ -66,7 +74,16 @@
           },
           "refund": {
             "question": "Nasıl iade alabilirim?",
-            "answer": "Dijital ürünlerin doğası gereği, iadeler yalnızca indirme öncesi mevcuttur. İndirme sonrası iade zordur, bu nedenle lütfen dikkatli satın alın."
+            "answer": "Dijital ürünlerin doğası gereği, iadeler yalnızca indirme öncesi mevcuttur. İndirme sonrası iade zordur, bu nedenle lütfen dikkatli satın alın.",
+            "link": "İade politikasını gör"
+          },
+          "bankTransfer": {
+            "question": "Banka havalesiyle ödedikten sonra ne zaman indirebilirim?",
+            "answer": "Ödemeniz onaylanır onaylanmaz indirebilirsiniz. O zamana kadar sipariş, Satın Alma Geçmişi'nde hesap bilgileriyle birlikte 'Havale bekleniyor' olarak görünür."
+          },
+          "guest": {
+            "question": "Hesap açmadan satın alabilir miyim?",
+            "answer": "Evet. Satın almak için e-posta adresinizi girmeniz yeterli. Satın aldıklarınızı saklayabilmeniz için size bir hesap açarız. Gönderdiğimiz e-postadan şifre belirleyerek istediğiniz zaman giriş yapıp tekrar indirebilirsiniz."
           }
         }
       },
@@ -84,6 +101,19 @@
           "difficulty": {
             "question": "Zorluk seviyeleri nasıl sınıflandırılır?",
             "answer": "Başlangıç (temel kalıplar), Orta (varyasyon kalıpları dahil) ve İleri (karmaşık teknikler dahil) olarak sınıflandırılır."
+          },
+          "download": {
+            "question": "Notalarımı nereden indirebilirim?",
+            "answer": "Ödemeden hemen sonra Satın Alma Geçmişi'nden indirebilir, istediğiniz zaman tekrar indirebilirsiniz.",
+            "link": "Satın Alma Geçmişi'ne git"
+          },
+          "notWorking": {
+            "question": "İndirme çalışmıyor.",
+            "answer": "Siteyi bir uygulamanın içinde (Instagram veya KakaoTalk gibi) açtıysanız lütfen Chrome veya Safari gibi normal bir tarayıcıda yeniden açın. Yine çalışmazsa çıkış yapıp tekrar giriş yapın. Sorun devam ederse sipariş numaranızı ve şarkı adını sohbetten bize gönderin."
+          },
+          "preorder": {
+            "question": "Satın alındıktan sonra hazırlanan nota ne zaman gelir?",
+            "answer": "Ödeme tamamlanır tamamlanmaz notayı yazmaya başlarız. Hazır olduğunda Satın Alma Geçmişi'nden indirebilirsiniz. O zamana kadar tahmini tamamlanma tarihi gösterilir."
           }
         }
       },
@@ -92,7 +122,8 @@
         "items": {
           "what": {
             "question": "Özel sipariş hizmeti nedir?",
-            "answer": "Profesyonellerin istediğiniz şarkı için davul notası oluşturduğu özelleştirilmiş bir hizmettir."
+            "answer": "Profesyonellerin istediğiniz şarkı için davul notası oluşturduğu özelleştirilmiş bir hizmettir.",
+            "link": "Özel sipariş iste"
           },
           "duration": {
             "question": "Üretim ne kadar sürer?",
@@ -101,10 +132,66 @@
           "cost": {
             "question": "Üretim maliyeti nasıl belirlenir?",
             "answer": "Şarkının uzunluğu, karmaşıklığı ve zorluk seviyesini kapsamlı bir şekilde değerlendirerek teklifler sağlıyoruz."
+          },
+          "payment": {
+            "question": "Teklifi nerede görüp ödeyebilirim?",
+            "answer": "Teklif hazır olduğunda Sayfam > Özel Siparişler bölümünde görebilir ve doğrudan sipariş detay sayfasından ödeyebilirsiniz."
+          }
+        }
+      },
+      "cashPoints": {
+        "name": "Bakiye/Ödüller",
+        "items": {
+          "cash": {
+            "question": "Bakiye nedir?",
+            "answer": "Bakiye, önceden yükleyip nota satın alırken kullandığınız tutardır. Ne kadar çok yüklerseniz o kadar çok bonus bakiye kazanırsınız (en fazla %25). Sayfanın üst kısmındaki Bakiye düğmesinden yükleme yapabilirsiniz."
+          },
+          "points": {
+            "question": "Ödülleri nasıl kazanır ve kullanırım?",
+            "answer": "Her alışverişte üyelik seviyenize göre ödediğiniz tutarın %3–7'si kadar ödül kazanırsınız ve ödülleri ödeme sırasında kullanabilirsiniz."
+          },
+          "pointsExpire": {
+            "question": "Ödüllerin süresi doluyor mu?",
+            "answer": "Ödüller, kazandığınız günden itibaren 1 yıl boyunca kullanılabilir. Sayfam bölümünde 30 gün içinde süresi dolacak ödüller gösterilir."
+          }
+        }
+      },
+      "myBook": {
+        "name": "Davul Kitabım",
+        "items": {
+          "what": {
+            "question": "Davul Kitabım nedir?",
+            "answer": "İstediğiniz şarkıları seçin, kapağı ve içindekiler sayfası olan tek bir PDF kitapta toplayalım. Ne kadar çok şarkı eklerseniz indirim o kadar artar. Zaten sahip olduğunuz şarkıları ücretsiz ekleyebilirsiniz.",
+            "link": "Davul Kitabımı oluştur"
+          },
+          "download": {
+            "question": "Hazırlanan kitabımı nereden alırım?",
+            "answer": "Ödeme onaylandığında kitap otomatik olarak, genellikle bir dakika içinde hazırlanır. Satın Alma Geçmişi'nin en üstündeki 'Davul Kitabım' bölümünden indirebilirsiniz."
+          }
+        }
+      },
+      "account": {
+        "name": "Hesap",
+        "items": {
+          "socialPassword": {
+            "question": "Google ile kayıt oldum. E-postayla da giriş yapabilir miyim?",
+            "answer": "Evet. Sayfam > Profil Yönetimi > Şifre belirle veya değiştir bölümünden şifre belirlerseniz e-posta ve şifrenizle de giriş yapabilirsiniz."
+          },
+          "forgotPassword": {
+            "question": "Şifremi unuttum.",
+            "answer": "Giriş sayfasındaki 'Şifrenizi mi unuttunuz?' bağlantısına tıklayıp e-posta adresinizi girin. Size yeni şifre belirlemeniz için bir bağlantı göndeririz."
+          },
+          "deleteAccount": {
+            "question": "Hesabımı nasıl silerim?",
+            "answer": "Sayfam > Profil Yönetimi sayfasının en altına gidip 'Hesabı sil' seçeneğini seçin. Satın aldıklarınız, bakiyeniz ve ödülleriniz dahil tüm verileriniz kalıcı olarak silinir ve geri getirilemez."
           }
         }
       }
-    }
+    },
+    "searchPlaceholder": "SSS'de ara (örn. iade, indirme)",
+    "all": "Tümü",
+    "noResults": "Sorunuzu bulamadınız mı? Sohbetten veya iletişim formundan bize yazın.",
+    "askButton": "Bize ulaşın"
   },
   "errors": {
     "fillAllFields": "Lütfen tüm alanları doldurun.",
@@ -115,5 +202,23 @@
   },
   "console": {
     "inquiryError": "Müşteri sorgusu kaydetme hatası:"
+  },
+  "channels": {
+    "chat": {
+      "title": "Canlı Sohbet",
+      "badge": "En hızlısı",
+      "description": "Çalışma saatlerinde hemen yanıt veriyoruz. İstediğiniz zaman mesaj bırakabilirsiniz.",
+      "button": "Sohbet başlat"
+    },
+    "inquiry": {
+      "title": "İletişim Formu",
+      "description": "Ayrıntıları bize gönderin, iş günlerinde 24 saat içinde yanıtlayalım.",
+      "button": "Mesaj gönder"
+    },
+    "email": {
+      "title": "E-posta",
+      "button": "E-posta gönder"
+    },
+    "hours": "Çalışma saatleri: Hafta içi 10:00 - 17:00 (KST) · Hafta sonları ve resmi tatillerde kapalı"
   }
 }

@@ -1,0 +1,122 @@
+{
+  "nav": {
+    "label": "Pelajaran Gratis"
+  },
+  "hero": {
+    "badge": "PELAJARAN DRUM GRATIS",
+    "title": "Pelajaran Drum Gratis",
+    "subtitle": "Tonton video pelajaran, lalu unduh gratis PDF latihannya dan mulai bermain.",
+    "stepWatch": "Belajar dari video",
+    "stepDownload": "Dapatkan PDF gratis",
+    "stepPractice": "Latihan dengan partitur",
+    "lessonCount": "{{count}} pelajaran",
+    "downloadCount": "{{count}} unduhan"
+  },
+  "banner": {
+    "guestTitle": "Semua PDF pelajaran gratis untuk anggota",
+    "guestDescription": "Pendaftaran hanya butuh satu menit. Masuk dan langsung unduh PDF pelajaran mana pun.",
+    "signup": "Daftar gratis",
+    "login": "Masuk"
+  },
+  "filters": {
+    "all": "Semua",
+    "searchPlaceholder": "Cari pelajaran berdasarkan judul atau topik",
+    "level": "Level",
+    "allLevels": "Semua level",
+    "sortLatest": "Unggulan & terbaru",
+    "sortPopular": "Terpopuler",
+    "myDownloads": "Unduhan saya",
+    "reset": "Reset filter",
+    "category": "Topik"
+  },
+  "categories": {
+    "basics": "Dasar",
+    "groove": "Groove",
+    "fill": "Fill",
+    "rudiment": "Rudimen",
+    "technique": "Teknik",
+    "song": "Belajar Lagu",
+    "reading": "Membaca Not"
+  },
+  "levels": {
+    "beginner": "Pemula",
+    "intermediate": "Menengah",
+    "advanced": "Lanjutan"
+  },
+  "card": {
+    "pdf": "PDF",
+    "pages": "{{count}} hlm.",
+    "downloads": "{{count}} unduhan",
+    "downloaded": "Sudah diunduh",
+    "new": "BARU",
+    "featured": "Unggulan",
+    "watch": "Tonton"
+  },
+  "list": {
+    "count": "{{count}} pelajaran",
+    "featuredTitle": "Pelajaran unggulan",
+    "allTitle": "Semua pelajaran",
+    "empty": "Belum ada pelajaran. Pelajaran baru segera hadir!",
+    "emptyFiltered": "Tidak ada pelajaran yang cocok dengan filter ini. Coba topik atau level lain."
+  },
+  "detail": {
+    "back": "Pelajaran gratis",
+    "downloadPdf": "Unduh PDF gratis",
+    "downloadAgain": "Unduh PDF lagi",
+    "downloading": "Menyiapkan unduhan...",
+    "downloadStarted": "Unduhan sudah dimulai. Selamat berlatih!",
+    "supportText": "Pelajaran ini gratis. Jika bermanfaat, Anda bisa mentraktir saya kopi.",
+    "supportButton": "Traktir saya kopi",
+    "memberOnly": "Khusus anggota · Gratis",
+    "loginToDownload": "Masuk untuk mengunduh",
+    "noPdf": "PDF segera hadir",
+    "pdfPages": "PDF · {{count}} halaman",
+    "bpm": "Tempo latihan",
+    "level": "Level",
+    "category": "Topik",
+    "downloads": "Unduhan",
+    "downloadsValue": "{{count}}",
+    "watchOnYoutube": "Tonton di YouTube",
+    "aboutLesson": "Tentang pelajaran ini",
+    "pdfPreview": "Pratinjau PDF",
+    "pdfPreviewLocked": "Daftar untuk mengunduh PDF lengkap secara gratis",
+    "howToPractice": "Cara berlatih",
+    "practiceStep1": "Tonton seluruh video terlebih dahulu agar terbiasa dengan gerakan dan suaranya.",
+    "practiceStep2": "Cetak PDF atau buka di tablet.",
+    "practiceStep3": "Mulai dengan metronom lambat dan mainkan dengan tepat tanpa kesalahan.",
+    "practiceStep4": "Setelah terasa mudah, naikkan tempo 5–10 BPM sampai mencapai target.",
+    "relatedSheets": "Partitur untuk latihan bersama pelajaran ini",
+    "relatedLessons": "Pelajaran gratis lainnya",
+    "moreLessons": "Lihat pelajaran lainnya",
+    "share": "Salin tautan",
+    "linkCopied": "Tautan disalin.",
+    "ctaTitle": "Terapkan yang Anda pelajari ke lagu sungguhan",
+    "ctaDescription": "COPYDRUM punya partitur drum untuk K-pop, pop, rock, CCM, dan lainnya.",
+    "browseSheets": "Jelajahi partitur drum"
+  },
+  "gate": {
+    "title": "Daftar gratis untuk mendapatkan PDF",
+    "description": "PDF pelajaran gratis untuk semua anggota COPYDRUM.",
+    "benefit1": "Unduh semua PDF pelajaran gratis",
+    "benefit2": "Unduh ulang pelajaran Anda kapan saja",
+    "benefit3": "Unduh ulang seumur hidup untuk partitur yang dibeli",
+    "signup": "Daftar gratis",
+    "login": "Saya sudah punya akun · Masuk",
+    "close": "Tutup"
+  },
+  "errors": {
+    "downloadFailed": "Unduhan gagal. Silakan coba lagi sebentar lagi.",
+    "rateLimited": "Terlalu banyak unduhan dalam waktu singkat. Silakan coba lagi nanti.",
+    "notFound": "PDF tidak ditemukan. Silakan hubungi dukungan pelanggan."
+  },
+  "home": {
+    "title": "Pelajaran Drum Gratis",
+    "badge": "GRATIS",
+    "description": "Tonton videonya, ambil PDF-nya, dan mulai berlatih",
+    "viewAll": "Lihat semua"
+  },
+  "seo": {
+    "title": "Pelajaran Drum Gratis | Tonton Video, Latihan dengan PDF - COPYDRUM",
+    "description": "Video pelajaran drum gratis lengkap dengan PDF latihan dari COPYDRUM. Beat, fill, rudimen, dan groove disusun per level."
+  }
+}

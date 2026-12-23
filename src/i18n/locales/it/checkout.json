@@ -72,7 +72,10 @@
     "methodTitle": "Metodo di pagamento",
     "method": {
       "lemonsqueezy": "Carta",
-      "paypal": "PayPal"
+      "paypal": "PayPal",
+      "card": "Carta",
+      "kakaopay": "Kakao Pay",
+      "virtual_account": "Bonifico bancario"
     },
     "agree": "[Obbligatorio] Accetto la politica di rimborso dei crediti (i crediti bonus non sono rimborsabili)",
     "viewPolicy": "Vedi",
@@ -106,7 +109,18 @@
       "bonusUpTo": "Fino al {{percent}}% di bonus a ogni ricarica",
       "myBalance": "I miei crediti",
       "chargeNow": "Ricarica"
-    }
+    },
+    "vaHint": "Riceverai un numero di conto dedicato. I crediti vengono aggiunti automaticamente appena arriva il tuo versamento, da effettuare entro 24 ore.",
+    "vaTitle": "Il conto per il versamento è pronto",
+    "vaBank": "Banca",
+    "vaAccount": "Numero conto",
+    "vaHolder": "Intestatario conto",
+    "vaAmount": "Importo",
+    "vaDue": "Versare entro",
+    "vaNotice": "I crediti vengono aggiunti automaticamente appena riceviamo l'importo esatto.",
+    "vaCopy": "Copia",
+    "vaCopied": "Copiato",
+    "vaPending": "Caricamento del conto per il versamento. Puoi trovarlo anche più tardi in La Mia Pagina."
   },
   "rewardPoints": {
     "balance": "{{points}} disponibili",
@@ -117,7 +131,10 @@
     "applyFailed": "Non è stato possibile applicare i premi",
     "insufficient": "Premi insufficienti. Aggiorna la pagina e riprova.",
     "notice": "I premi vengono applicati per primi, il resto viene addebitato con il metodo di pagamento qui sotto.",
-    "apply": "Usa {{amount}} di premi"
+    "apply": "Usa {{amount}} di premi",
+    "title": "Usa premi",
+    "useAll": "Usa tutti",
+    "placeholder": "Importo"
   },
   "membership": {
     "toNext": "Spendi altri {{amount}} per diventare {{tier}} ({{rate}}% di ritorno)",
@@ -127,5 +144,6 @@
   "confirmRemoveItem": "Rimuovere '{{title}}' dal carrello?",
   "confirmClearAll": "Rimuovere tutti gli articoli dal carrello?",
   "purchasedExcludedBanner": "{{count}} spartiti già acquistati sono stati esclusi da questo ordine.",
-  "removePurchasedFromCart": "Rimuovi dal carrello"
+  "removePurchasedFromCart": "Rimuovi dal carrello",
+  "removeItem": "Rimuovi"
 }

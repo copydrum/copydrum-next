@@ -30,6 +30,14 @@
       "customOrder": "Individuelle Bestellungsanfrage",
       "technical": "Technischer Support",
       "other": "Sonstige Anfrage"
+    },
+    "guestNotice": "Melden Sie sich an, um unsere Antwort unter „Meine Seite“ zu sehen. Wenn Sie die Nachricht ohne Anmeldung senden, antworten wir an die angegebene E-Mail-Adresse.",
+    "success": {
+      "title": "Ihre Nachricht ist bei uns eingegangen",
+      "member": "Wir antworten an Werktagen innerhalb von 24 Stunden. Die Antwort finden Sie unter Meine Seite > 1:1 Anfrage.",
+      "guest": "Wir antworten an Werktagen innerhalb von 24 Stunden an die angegebene E-Mail-Adresse.",
+      "viewHistory": "Meine Anfragen ansehen",
+      "again": "Weitere Nachricht senden"
     }
   },
   "contactInfo": {
@@ -66,7 +74,16 @@
           },
           "refund": {
             "question": "Wie kann ich eine Rückerstattung erhalten?",
-            "answer": "Aufgrund der Natur digitaler Produkte sind Rückerstattungen nur vor dem Download verfügbar. Rückerstattungen sind nach dem Download schwierig, bitte kaufen Sie sorgfältig."
+            "answer": "Aufgrund der Natur digitaler Produkte sind Rückerstattungen nur vor dem Download verfügbar. Rückerstattungen sind nach dem Download schwierig, bitte kaufen Sie sorgfältig.",
+            "link": "Rückerstattungsrichtlinie ansehen"
+          },
+          "bankTransfer": {
+            "question": "Wann kann ich nach einer Banküberweisung herunterladen?",
+            "answer": "Sie können herunterladen, sobald der Zahlungseingang bestätigt ist. Bis dahin steht die Bestellung in der Kaufhistorie auf „Zahlungseingang ausstehend“, zusammen mit den Kontodaten."
+          },
+          "guest": {
+            "question": "Kann ich ohne Konto kaufen?",
+            "answer": "Ja. Zum Kaufen genügt Ihre E-Mail-Adresse. Wir legen ein Konto für Sie an, damit Ihre Käufe gespeichert bleiben. Über die E-Mail, die wir Ihnen senden, können Sie ein Passwort festlegen, sich damit anmelden und jederzeit erneut herunterladen."
           }
         }
       },
@@ -84,6 +101,19 @@
           "difficulty": {
             "question": "Wie werden Schwierigkeitsgrade klassifiziert?",
             "answer": "Sie werden als Anfänger (Grundmuster), Mittelstufe (einschließlich Variationsmuster) und Fortgeschritten (einschließlich komplexer Techniken) klassifiziert."
+          },
+          "download": {
+            "question": "Wo kann ich meine Noten herunterladen?",
+            "answer": "Direkt nach der Zahlung in der Kaufhistorie. Dort können Sie die Noten auch später jederzeit erneut herunterladen.",
+            "link": "Zur Kaufhistorie"
+          },
+          "notWorking": {
+            "question": "Der Download funktioniert nicht.",
+            "answer": "Wenn Sie die Website innerhalb einer App (z. B. Instagram oder KakaoTalk) geöffnet haben, öffnen Sie sie bitte in einem normalen Browser wie Chrome oder Safari. Wenn es dann immer noch nicht klappt, melden Sie sich ab und wieder an. Besteht das Problem weiter, senden Sie uns im Chat Ihre Bestellnummer und den Songtitel."
+          },
+          "preorder": {
+            "question": "Wann erhalte ich Noten, die erst nach dem Kauf erstellt werden?",
+            "answer": "Wir beginnen mit der Transkription, sobald die Zahlung abgeschlossen ist. Die fertigen Noten können Sie in der Kaufhistorie herunterladen. Bis dahin wird dort das voraussichtliche Fertigstellungsdatum angezeigt."
           }
         }
       },
@@ -92,7 +122,8 @@
         "items": {
           "what": {
             "question": "Was ist der Service für individuelle Bestellungen?",
-            "answer": "Es ist ein maßgeschneiderter Service, bei dem Profis Schlagzeug-Notenblätter für Ihr gewünschtes Lied erstellen."
+            "answer": "Es ist ein maßgeschneiderter Service, bei dem Profis Schlagzeug-Notenblätter für Ihr gewünschtes Lied erstellen.",
+            "link": "Individuelle Bestellung anfragen"
           },
           "duration": {
             "question": "Wie lange dauert die Produktion?",
@@ -101,10 +132,66 @@
           "cost": {
             "question": "Wie wird die Produktionskosten bestimmt?",
             "answer": "Wir erstellen Angebote, indem wir die Länge, Komplexität und den Schwierigkeitsgrad des Songs umfassend berücksichtigen."
+          },
+          "payment": {
+            "question": "Wo sehe ich das Angebot und wie bezahle ich?",
+            "answer": "Sobald das Angebot fertig ist, sehen Sie es unter Meine Seite > Individuelle Bestellungen und können direkt auf der Bestelldetailseite bezahlen."
+          }
+        }
+      },
+      "cashPoints": {
+        "name": "Guthaben/Prämien",
+        "items": {
+          "cash": {
+            "question": "Was ist Guthaben?",
+            "answer": "Guthaben ist ein Betrag, den Sie im Voraus aufladen und für den Kauf von Noten verwenden. Je mehr Sie aufladen, desto mehr Bonusguthaben erhalten Sie, bis zu 25 %. Aufladen können Sie über die Schaltfläche „Guthaben“ oben auf der Seite."
+          },
+          "points": {
+            "question": "Wie sammle und nutze ich Prämien?",
+            "answer": "Bei jedem Kauf erhalten Sie je nach Mitgliedsstufe 3–7 % des bezahlten Betrags als Prämien. Diese können Sie an der Kasse einlösen."
+          },
+          "pointsExpire": {
+            "question": "Verfallen Prämien?",
+            "answer": "Prämien sind ab dem Tag der Gutschrift 1 Jahr lang gültig. Unter „Meine Seite“ sehen Sie, welche Prämien innerhalb von 30 Tagen ablaufen."
+          }
+        }
+      },
+      "myBook": {
+        "name": "Mein Drum-Notenheft",
+        "items": {
+          "what": {
+            "question": "Was ist „Mein Drum-Notenheft“?",
+            "answer": "Wählen Sie die gewünschten Songs aus, und wir stellen sie zu einem einzigen PDF-Heft mit Deckblatt und Inhaltsverzeichnis zusammen. Je mehr Songs Sie hinzufügen, desto höher ist der Rabatt. Songs, die Sie bereits besitzen, können Sie kostenlos hinzufügen.",
+            "link": "Mein Drum-Notenheft erstellen"
+          },
+          "download": {
+            "question": "Wo finde ich mein fertiges Heft?",
+            "answer": "Sobald die Zahlung bestätigt ist, wird das Heft automatisch erstellt, meist innerhalb einer Minute. Sie können es oben in der Kaufhistorie im Bereich „Mein Drum-Notenheft“ herunterladen."
+          }
+        }
+      },
+      "account": {
+        "name": "Konto",
+        "items": {
+          "socialPassword": {
+            "question": "Ich habe mich mit Google registriert. Kann ich mich auch mit E-Mail anmelden?",
+            "answer": "Ja. Legen Sie unter Meine Seite > Profilverwaltung > Passwort festlegen oder ändern ein Passwort fest. Danach können Sie sich auch mit E-Mail-Adresse und Passwort anmelden."
+          },
+          "forgotPassword": {
+            "question": "Ich habe mein Passwort vergessen.",
+            "answer": "Klicken Sie auf der Anmeldeseite auf „Passwort vergessen?“ und geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen einen Link, mit dem Sie ein neues Passwort festlegen können."
+          },
+          "deleteAccount": {
+            "question": "Wie lösche ich mein Konto?",
+            "answer": "Wählen Sie ganz unten unter Meine Seite > Profilverwaltung die Option „Konto löschen“. Alle Ihre Daten, einschließlich Käufe, Guthaben und Prämien, werden dauerhaft gelöscht und können nicht wiederhergestellt werden."
           }
         }
       }
-    }
+    },
+    "searchPlaceholder": "FAQ durchsuchen (z. B. Erstattung, Download)",
+    "all": "Alle",
+    "noResults": "Ihre Frage ist nicht dabei? Schreiben Sie uns im Chat oder über das Kontaktformular.",
+    "askButton": "Kontakt aufnehmen"
   },
   "errors": {
     "fillAllFields": "Bitte füllen Sie alle Felder aus.",
@@ -115,5 +202,23 @@
   },
   "console": {
     "inquiryError": "Fehler beim Speichern der Kundenanfrage:"
+  },
+  "channels": {
+    "chat": {
+      "title": "Live-Chat",
+      "badge": "Am schnellsten",
+      "description": "Während der Geschäftszeiten antworten wir sofort. Eine Nachricht können Sie jederzeit hinterlassen.",
+      "button": "Chat starten"
+    },
+    "inquiry": {
+      "title": "Kontaktformular",
+      "description": "Schildern Sie uns Ihr Anliegen. Wir antworten an Werktagen innerhalb von 24 Stunden.",
+      "button": "Nachricht senden"
+    },
+    "email": {
+      "title": "E-Mail",
+      "button": "E-Mail senden"
+    },
+    "hours": "Geschäftszeiten: Werktags 10:00 - 17:00 (KST) · An Wochenenden und Feiertagen geschlossen"
   }
 }

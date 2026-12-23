@@ -37,5 +37,13 @@
   "methodCard": "Pago con Tarjeta",
   "methodInicis": "Pago con KG Inicis",
   "methodPaypal": "Pago con PayPal",
-  "methodDodo": "Pago con Tarjeta"
+  "methodDodo": "Pago con Tarjeta",
+  "methodRewardPoints": "Recompensas",
+  "pendingTitle": "Procesando tu pago",
+  "pendingMessage": "Tu pago se está finalizando. Espera un momento.",
+  "pendingNote": "Normalmente tarda entre 30 segundos y 2 minutos y se completa automáticamente. No cierres esta página.",
+  "pendingDoNotPayAgain": "Tu pago ya se ha enviado. No vuelvas a pagar.",
+  "pendingCheckingStatus": "Comprobando el estado del pago...",
+  "pendingTakingTooLong": "Está tardando más de lo habitual.",
+  "pendingContactSupport": "Si no se completa en 10 minutos, contacta con atención al cliente e indica el ID de pago."
 }

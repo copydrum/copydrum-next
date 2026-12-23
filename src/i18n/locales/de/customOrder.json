@@ -49,7 +49,8 @@
     "characters": "Zeichen",
     "submit": "Individuelle Bestellungsanfrage senden",
     "submitting": "Wird gesendet...",
-    "note": "Nach der Übermittlung können Sie den Fortschritt in Meine Seite \"Individuelle Bestellhistorie\" überprüfen und die Notenblätter nach Abschluss herunterladen."
+    "note": "Nach der Übermittlung können Sie den Fortschritt in Meine Seite \"Individuelle Bestellhistorie\" überprüfen und die Notenblätter nach Abschluss herunterladen.",
+    "accountNotice": "Ihre Anfrage wird als {{email}} gesendet"
   },
   "process": {
     "title": "Prozess für individuelle Bestellung",
@@ -85,7 +86,7 @@
       },
       "payment": {
         "question": "Welche Zahlungsmethoden sind verfügbar?",
-        "answer": "Derzeit ist nur Banküberweisung verfügbar. Wir stellen die Bankkontoinformationen zusammen mit dem Angebot bereit."
+        "answer": "Sobald das Angebot vorliegt, können Sie direkt auf Ihrer Bestellseite sicher per Karte oder PayPal bezahlen. Auf Anfrage ist auch eine Banküberweisung möglich."
       }
     }
   },
@@ -98,5 +99,24 @@
   },
   "console": {
     "submitError": "Fehler beim Senden der Bestellung:"
+  },
+  "guest": {
+    "emailLabel": "Ihre E-Mail",
+    "emailPlaceholder": "E-Mail-Adresse eingeben",
+    "emailHint": "Keine Registrierung nötig. Wir legen ein Konto an, damit Sie Ihre Anfrage verfolgen können.",
+    "loginInstead": "Bereits Mitglied? Anmelden",
+    "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "exists": "Zu dieser E-Mail-Adresse gibt es bereits ein Konto. Bitte melden Sie sich zuerst an."
+  },
+  "existing": {
+    "title": "Diese Noten gibt es bereits",
+    "description": "Wenn es derselbe Song ist, können Sie die Noten sofort kaufen. Sie brauchen eine andere Version? Dann senden Sie Ihre Anfrage einfach ab.",
+    "view": "Noten ansehen"
+  },
+  "success": {
+    "title": "Ihre Anfrage ist eingegangen",
+    "description": "In der Regel finden Sie das Angebot innerhalb von 24 Stunden unter „Meine Seite“. Die Erstellung beginnt, sobald Sie das Angebot bezahlt haben.",
+    "viewOrders": "Meine Anfragen ansehen",
+    "newRequest": "Weiteren Song anfragen"
   }
 }

@@ -94,5 +94,18 @@
   "addedToCart": "已成功加入購物車！",
   "viewDetails": "查看詳情",
   "customOrderCta": "找不到想要的歌曲？",
-  "customOrderCtaButton": "申請客製編譜"
+  "customOrderCtaButton": "申請客製編譜",
+  "resultsCount": "{{count}} 份樂譜",
+  "resultsCountMore": "{{count}}+ 份樂譜",
+  "inCart": "已加入",
+  "applyFilters": "查看結果",
+  "removeFilter": "移除篩選",
+  "colSheet": "樂譜",
+  "colPrice": "價格",
+  "colActions": "加入",
+  "priceFrom": "{{value}} 以上",
+  "priceTo": "{{value}} 以下",
+  "searchResultsTitle": "「{{query}}」的搜尋結果",
+  "cartShort": "購物車",
+  "purchaseSuccess": "付款已完成！您可以在「我的頁面」下載樂譜。"
 }

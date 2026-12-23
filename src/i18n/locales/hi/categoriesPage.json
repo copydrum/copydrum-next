@@ -94,5 +94,18 @@
   "addedToCart": "कार्ट में सफलतापूर्वक जोड़ा गया!",
   "viewDetails": "विवरण देखें",
   "customOrderCta": "जो गाना चाहिए वह नहीं मिला?",
-  "customOrderCtaButton": "कस्टम ट्रांसक्रिप्शन अनुरोध करें"
+  "customOrderCtaButton": "कस्टम ट्रांसक्रिप्शन अनुरोध करें",
+  "resultsCount": "{{count}} शीट",
+  "resultsCountMore": "{{count}}+ शीट",
+  "inCart": "कार्ट में है",
+  "applyFilters": "परिणाम देखें",
+  "removeFilter": "फ़िल्टर हटाएं",
+  "colSheet": "शीट",
+  "colPrice": "कीमत",
+  "colActions": "जोड़ें",
+  "priceFrom": "{{value}} से",
+  "priceTo": "{{value}} तक",
+  "searchResultsTitle": "\"{{query}}\" के परिणाम",
+  "cartShort": "कार्ट",
+  "purchaseSuccess": "भुगतान पूरा हुआ! आप माई पेज से शीट म्यूज़िक डाउनलोड कर सकते हैं।"
 }

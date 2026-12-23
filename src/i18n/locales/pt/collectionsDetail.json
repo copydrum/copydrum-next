@@ -4,7 +4,8 @@
     "noCollectionInfo": "As informações da coleção solicitada não estão disponíveis.",
     "collectionNotFound": "A coleção solicitada não foi encontrada.",
     "loadError": "Ocorreu um erro ao carregar as informações da coleção.",
-    "collectionNotAvailable": "A coleção de partituras solicitada não existe ou foi desativada."
+    "collectionNotAvailable": "A coleção de partituras solicitada não existe ou foi desativada.",
+    "purchaseFailed": "Não foi possível criar o pedido. Tente novamente."
   },
   "backToList": "Voltar para Coleções",
   "free": "Grátis",
@@ -34,8 +35,8 @@
     "mobilePrice": "Preço da Coleção",
     "mobileSave": "Economize {{amount}} comparado à compra individual",
     "mobileInactive": "Esta coleção está atualmente inativa.",
-    "buyCollection": "Buy Collection",
-    "goToCart": "Go to Cart"
+    "buyCollection": "Comprar coleção",
+    "goToCart": "Ir para o carrinho"
   },
   "alerts": {
     "noSheetInfo": "As informações da partitura incluída na coleção não puderam ser encontradas.",

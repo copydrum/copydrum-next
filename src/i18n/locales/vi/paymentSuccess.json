@@ -37,5 +37,13 @@
   "methodCard": "Thanh toán bằng Thẻ",
   "methodInicis": "Thanh toán KG Inicis",
   "methodPaypal": "Thanh toán PayPal",
-  "methodDodo": "Thanh toán bằng Thẻ"
+  "methodDodo": "Thanh toán bằng Thẻ",
+  "methodRewardPoints": "Điểm thưởng",
+  "pendingTitle": "Đang xử lý thanh toán",
+  "pendingMessage": "Thanh toán của bạn đang được hoàn tất. Vui lòng chờ một chút.",
+  "pendingNote": "Quá trình này thường mất từ 30 giây đến 2 phút và tự động hoàn tất. Vui lòng không đóng trang này.",
+  "pendingDoNotPayAgain": "Thanh toán của bạn đã được gửi. Vui lòng không thanh toán lại.",
+  "pendingCheckingStatus": "Đang kiểm tra trạng thái thanh toán...",
+  "pendingTakingTooLong": "Quá trình này đang lâu hơn bình thường.",
+  "pendingContactSupport": "Nếu chưa hoàn tất sau 10 phút, vui lòng liên hệ bộ phận hỗ trợ kèm mã thanh toán."
 }

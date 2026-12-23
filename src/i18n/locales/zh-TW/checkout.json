@@ -72,7 +72,10 @@
     "methodTitle": "付款方式",
     "method": {
       "lemonsqueezy": "信用卡",
-      "paypal": "PayPal"
+      "paypal": "PayPal",
+      "card": "信用卡",
+      "kakaopay": "Kakao Pay",
+      "virtual_account": "銀行轉帳"
     },
     "agree": "[必選] 我同意儲值退款政策（加贈部分恕不退款）",
     "viewPolicy": "查看",
@@ -106,7 +109,18 @@
       "bonusUpTo": "儲值最高加贈{{percent}}%",
       "myBalance": "我的儲值金",
       "chargeNow": "立即儲值"
-    }
+    },
+    "vaHint": "系統會為您產生專屬匯款帳號。請在 24 小時內匯款，入帳後會自動儲值。",
+    "vaTitle": "您的匯款帳號已產生",
+    "vaBank": "銀行",
+    "vaAccount": "帳戶號碼",
+    "vaHolder": "帳戶持有人",
+    "vaAmount": "匯款金額",
+    "vaDue": "匯款期限",
+    "vaNotice": "收到金額完全相符的匯款後，會自動儲值。",
+    "vaCopy": "複製",
+    "vaCopied": "已複製",
+    "vaPending": "正在載入匯款帳號。您稍後也可以在「我的頁面」查看。"
   },
   "rewardPoints": {
     "balance": "可用 {{points}}",
@@ -117,7 +131,10 @@
     "applyFailed": "無法使用回饋金",
     "insufficient": "回饋金不足，請重新整理頁面後再試。",
     "notice": "優先折抵回饋金，剩餘金額以下方付款方式支付。",
-    "apply": "折抵 {{amount}} 回饋金"
+    "apply": "折抵 {{amount}} 回饋金",
+    "title": "使用回饋金",
+    "useAll": "全部使用",
+    "placeholder": "使用金額"
   },
   "membership": {
     "toNext": "再消費 {{amount}} 即可升級為 {{tier}}（回饋 {{rate}}%）",
@@ -127,5 +144,6 @@
   "confirmRemoveItem": "確定要從購物車中刪除「{{title}}」嗎？",
   "confirmClearAll": "確定要刪除購物車中的所有商品嗎？",
   "purchasedExcludedBanner": "已購買的 {{count}} 份樂譜已從本次訂單中排除。",
-  "removePurchasedFromCart": "從購物車中刪除"
+  "removePurchasedFromCart": "從購物車中刪除",
+  "removeItem": "刪除"
 }

@@ -4,7 +4,8 @@
     "noCollectionInfo": "ข้อมูลคอลเลกชันที่ร้องขอไม่พร้อมใช้งาน",
     "collectionNotFound": "ไม่พบคอลเลกชันที่ร้องขอ",
     "loadError": "เกิดข้อผิดพลาดขณะโหลดข้อมูลคอลเลกชัน",
-    "collectionNotAvailable": "คอลเลกชันแผ่นเพลงที่ร้องขอไม่มีอยู่หรือถูกปิดใช้งานแล้ว"
+    "collectionNotAvailable": "คอลเลกชันแผ่นเพลงที่ร้องขอไม่มีอยู่หรือถูกปิดใช้งานแล้ว",
+    "purchaseFailed": "สร้างคำสั่งซื้อไม่สำเร็จ กรุณาลองอีกครั้ง"
   },
   "backToList": "กลับไปยังคอลเลกชัน",
   "free": "ฟรี",
@@ -34,8 +35,8 @@
     "mobilePrice": "ราคาคอลเลกชัน",
     "mobileSave": "ประหยัด {{amount}} เมื่อเทียบกับการซื้อรายตัว",
     "mobileInactive": "คอลเลกชันนี้ถูกปิดใช้งานชั่วคราว",
-    "buyCollection": "Buy Collection",
-    "goToCart": "Go to Cart"
+    "buyCollection": "ซื้อคอลเลกชัน",
+    "goToCart": "ไปที่ตะกร้า"
   },
   "alerts": {
     "noSheetInfo": "ไม่พบข้อมูลแผ่นเพลงที่รวมอยู่ในคอลเลกชัน",

@@ -1,0 +1,66 @@
+{
+  "loginGuest": {
+    "title": "Mua không cần đăng ký",
+    "desc": "Chỉ cần nhập email để thanh toán và tải ngay. Chúng tôi sẽ gửi email kèm liên kết đặt mật khẩu cho bạn.",
+    "placeholder": "Địa chỉ email",
+    "button": "Tiếp tục với tư cách khách",
+    "invalidEmail": "Vui lòng nhập email hợp lệ.",
+    "exists": "Email này đã có tài khoản. Vui lòng đăng nhập bằng mật khẩu của bạn.",
+    "failed": "Đã xảy ra lỗi khi chuẩn bị thanh toán cho khách. Vui lòng thử lại."
+  },
+  "passwordSetup": {
+    "hint": "Nếu bạn đã mua mà không đăng ký hoặc tham gia bằng Google/Kakao, có thể bạn chưa có mật khẩu.",
+    "button": "Gửi email đặt mật khẩu cho tôi",
+    "emailRequired": "Vui lòng nhập email trước.",
+    "sent": "Chúng tôi đã gửi email đặt mật khẩu. Vui lòng mở liên kết trên chính thiết bị (trình duyệt) này.",
+    "failed": "Không gửi được email. Vui lòng thử lại sau."
+  },
+  "guestCheckout": {
+    "title": "Mua không cần đăng ký",
+    "desc": "Chỉ cần nhập email để thanh toán và tải ngay. Chúng tôi sẽ gửi email kèm liên kết đặt mật khẩu cho bạn.",
+    "placeholder": "Địa chỉ email",
+    "button": "Tiếp tục",
+    "loginInstead": "Đã là thành viên? Đăng nhập",
+    "invalidEmail": "Vui lòng nhập email hợp lệ.",
+    "exists": "Email này đã có tài khoản. Vui lòng đăng nhập bằng mật khẩu của bạn.",
+    "failed": "Đã xảy ra lỗi khi chuẩn bị thanh toán cho khách. Vui lòng thử lại.",
+    "cancel": "Đóng",
+    "noPassword": "Bạn từng mua mà không đăng ký và chưa có mật khẩu?",
+    "sendSetupMail": "Gửi email đặt mật khẩu cho tôi",
+    "setupMailSent": "Chúng tôi đã gửi email đặt mật khẩu. Vui lòng mở liên kết trên chính thiết bị (trình duyệt) này."
+  },
+  "password": {
+    "password": "Mật khẩu mới",
+    "passwordPlaceholder": "Ít nhất 8 ký tự",
+    "confirm": "Xác nhận mật khẩu",
+    "confirmPlaceholder": "Nhập lại mật khẩu của bạn",
+    "submit": "Lưu mật khẩu",
+    "saving": "Đang lưu...",
+    "tooShort": "Mật khẩu phải có ít nhất 8 ký tự.",
+    "mismatch": "Mật khẩu không khớp.",
+    "samePassword": "Vui lòng chọn mật khẩu khác với mật khẩu hiện tại.",
+    "weakPassword": "Vui lòng chọn mật khẩu mạnh hơn (kết hợp chữ cái, số và ký hiệu).",
+    "reauth": "Vì lý do bảo mật, vui lòng đổi mật khẩu qua mục \"Quên mật khẩu\" ở trang đăng nhập.",
+    "failed": "Không lưu được mật khẩu. Vui lòng thử lại.",
+    "success": "Đã lưu mật khẩu. Giờ bạn có thể đăng nhập trên mọi thiết bị bằng email và mật khẩu.",
+    "title": "Đặt hoặc đổi mật khẩu",
+    "guestTitle": "Đặt mật khẩu để tải trên thiết bị khác",
+    "desc": "Nếu bạn đã mua với tư cách khách hoặc đăng ký bằng Google/Kakao, hãy tạo mật khẩu tại đây để có thể đăng nhập bằng cả email và mật khẩu.",
+    "guestDesc": "Bạn đã mua mà không đăng ký. Hãy đặt mật khẩu ngay để đăng nhập trên thiết bị khác (như máy tính) bằng {{email}} và tải bản nhạc.",
+    "yourEmail": "email của bạn"
+  },
+  "downloadHelp": {
+    "title": "Không lưu được bản nhạc?",
+    "share": "Lưu tệp",
+    "shareHint": "Chọn \"Lưu vào Tệp\" trong cửa sổ vừa mở.",
+    "inApp": "Trang này đang mở trong một ứng dụng khác nên có thể không lưu được. Vui lòng mở trang bằng {{browser}}, đăng nhập và tải lại.",
+    "normal": "Nếu vẫn không được, vui lòng đăng nhập bằng {{browser}} hoặc trên máy tính rồi tải lại.",
+    "openChrome": "Mở bằng Chrome",
+    "copy": "Sao chép liên kết đơn mua",
+    "copied": "Đã sao chép. Hãy dán vào thanh địa chỉ của trình duyệt.",
+    "ask": "Vẫn không được? Hãy liên hệ bộ phận hỗ trợ, chúng tôi sẽ gửi tệp cho bạn.",
+    "close": "Đóng",
+    "safari": "Safari",
+    "chrome": "Chrome"
+  }
+}

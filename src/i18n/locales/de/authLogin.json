@@ -11,12 +11,16 @@
     "rememberMe": "Angemeldet bleiben",
     "forgotPassword": "Passwort vergessen?",
     "submit": "Anmelden",
-    "submitting": "Wird angemeldet..."
+    "submitting": "Wird angemeldet...",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen"
   },
   "divider": "oder",
   "social": {
     "google": "Google",
-    "kakao": "Kakao"
+    "kakao": "Kakao",
+    "kakaoContinue": "Weiter mit Kakao",
+    "googleContinue": "Weiter mit Google"
   },
   "errors": {
     "kakaoLoginFailed": "Kakao-Anmeldung fehlgeschlagen. Bitte versuchen Sie es erneut.",
@@ -41,5 +45,6 @@
     "migrationCheckError": "Fehler beim Überprüfen des Migrationsbenutzers:",
     "loginError": "Anmeldefehler:"
   },
-  "defaultUserName": "Benutzer"
+  "defaultUserName": "Benutzer",
+  "subtitle": "Gekaufte Noten, Guthaben und Prämien an einem Ort."
 }

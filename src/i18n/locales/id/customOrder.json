@@ -49,7 +49,8 @@
     "characters": "karakter",
     "submit": "Kirim Permintaan Pesanan Kustom",
     "submitting": "Mengirim...",
-    "note": "Setelah pengiriman, Anda dapat memeriksa kemajuan di Halaman Saya \"Riwayat Pesanan Kustom\" dan mengunduh lembaran musik setelah selesai."
+    "note": "Setelah pengiriman, Anda dapat memeriksa kemajuan di Halaman Saya \"Riwayat Pesanan Kustom\" dan mengunduh lembaran musik setelah selesai.",
+    "accountNotice": "Permintaan Anda akan dikirim sebagai {{email}}"
   },
   "process": {
     "title": "Proses Pesanan Kustom",
@@ -85,7 +86,7 @@
       },
       "payment": {
         "question": "Metode pembayaran apa yang tersedia?",
-        "answer": "Saat ini, hanya transfer bank yang tersedia. Kami akan memberikan informasi rekening bank bersama dengan penawaran."
+        "answer": "Setelah penawaran siap, Anda dapat membayar dengan aman menggunakan kartu atau PayPal langsung dari halaman pesanan. Transfer bank juga tersedia atas permintaan."
       }
     }
   },
@@ -98,5 +99,24 @@
   },
   "console": {
     "submitError": "Kesalahan mengirim pesanan:"
+  },
+  "guest": {
+    "emailLabel": "Email Anda",
+    "emailPlaceholder": "Masukkan alamat email Anda",
+    "emailHint": "Tidak perlu mendaftar. Kami akan membuatkan akun agar Anda dapat memantau permintaan Anda.",
+    "loginInstead": "Sudah jadi anggota? Masuk",
+    "invalidEmail": "Silakan masukkan email yang valid.",
+    "exists": "Email ini sudah memiliki akun. Silakan masuk terlebih dahulu."
+  },
+  "existing": {
+    "title": "Kami sudah punya partitur ini",
+    "description": "Jika lagunya sama, Anda bisa langsung membelinya. Butuh versi lain? Silakan kirim permintaan Anda.",
+    "view": "Lihat partitur"
+  },
+  "success": {
+    "title": "Permintaan Anda sudah kami terima",
+    "description": "Kami biasanya mengirim penawaran ke Halaman Saya dalam 24 jam. Pengerjaan dimulai setelah Anda membayar penawaran tersebut.",
+    "viewOrders": "Lihat permintaan saya",
+    "newRequest": "Minta lagu lain"
   }
 }

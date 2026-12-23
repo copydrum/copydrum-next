@@ -1,0 +1,122 @@
+{
+  "nav": {
+    "label": "Lecciones gratis"
+  },
+  "hero": {
+    "badge": "LECCIONES DE BATERÍA GRATIS",
+    "title": "Lecciones de batería gratis",
+    "subtitle": "Mira el video de la lección, descarga gratis el PDF de práctica correspondiente y empieza a tocar.",
+    "stepWatch": "Aprende con el video",
+    "stepDownload": "Descarga el PDF gratis",
+    "stepPractice": "Practica con la partitura",
+    "lessonCount": "Lecciones: {{count}}",
+    "downloadCount": "Descargas: {{count}}"
+  },
+  "banner": {
+    "guestTitle": "Todos los PDF de las lecciones son gratis para miembros",
+    "guestDescription": "Registrarse lleva un minuto. Inicia sesión y descarga al momento cualquier PDF de las lecciones.",
+    "signup": "Regístrate gratis",
+    "login": "Iniciar sesión"
+  },
+  "filters": {
+    "all": "Todas",
+    "searchPlaceholder": "Buscar lecciones por título o tema",
+    "level": "Nivel",
+    "allLevels": "Todos los niveles",
+    "sortLatest": "Destacadas y recientes",
+    "sortPopular": "Más populares",
+    "myDownloads": "Mis descargas",
+    "reset": "Restablecer filtros",
+    "category": "Tema"
+  },
+  "categories": {
+    "basics": "Fundamentos",
+    "groove": "Grooves",
+    "fill": "Fills",
+    "rudiment": "Rudimentos",
+    "technique": "Técnica",
+    "song": "Canciones",
+    "reading": "Lectura"
+  },
+  "levels": {
+    "beginner": "Principiante",
+    "intermediate": "Intermedio",
+    "advanced": "Avanzado"
+  },
+  "card": {
+    "pdf": "PDF",
+    "pages": "{{count}} pág.",
+    "downloads": "Descargas: {{count}}",
+    "downloaded": "Descargado",
+    "new": "NUEVO",
+    "featured": "Destacada",
+    "watch": "Ver"
+  },
+  "list": {
+    "count": "Lecciones: {{count}}",
+    "featuredTitle": "Lecciones destacadas",
+    "allTitle": "Todas las lecciones",
+    "empty": "Aún no hay lecciones. ¡Pronto habrá lecciones nuevas!",
+    "emptyFiltered": "Ninguna lección coincide con estos filtros. Prueba con otro tema o nivel."
+  },
+  "detail": {
+    "back": "Lecciones gratis",
+    "downloadPdf": "Descargar PDF gratis",
+    "downloadAgain": "Descargar PDF de nuevo",
+    "downloading": "Preparando la descarga...",
+    "downloadStarted": "Tu descarga ha comenzado. ¡Disfruta practicando!",
+    "supportText": "Esta lección es gratis. Si te ha ayudado, puedes invitarme a un café.",
+    "supportButton": "Invítame a un café",
+    "memberOnly": "Solo para miembros · Gratis",
+    "loginToDownload": "Inicia sesión para descargar",
+    "noPdf": "PDF próximamente",
+    "pdfPages": "PDF · {{count}} pág.",
+    "bpm": "Tempo de práctica",
+    "level": "Nivel",
+    "category": "Tema",
+    "downloads": "Descargas",
+    "downloadsValue": "{{count}}",
+    "watchOnYoutube": "Ver en YouTube",
+    "aboutLesson": "Sobre esta lección",
+    "pdfPreview": "Vista previa del PDF",
+    "pdfPreviewLocked": "Regístrate para descargar gratis el PDF completo",
+    "howToPractice": "Cómo practicar",
+    "practiceStep1": "Mira primero todo el video para familiarizarte con los movimientos y el sonido.",
+    "practiceStep2": "Imprime el PDF o ábrelo en una tableta.",
+    "practiceStep3": "Empieza con el metrónomo lento y toca con precisión, sin errores.",
+    "practiceStep4": "Cuando te resulte fácil, sube el tempo 5–10 BPM cada vez hasta llegar al objetivo.",
+    "relatedSheets": "Partituras para practicar con esta lección",
+    "relatedLessons": "Más lecciones gratis",
+    "moreLessons": "Ver más lecciones",
+    "share": "Copiar enlace",
+    "linkCopied": "Enlace copiado.",
+    "ctaTitle": "Lleva lo que aprendiste a canciones reales",
+    "ctaDescription": "COPYDRUM tiene partituras de batería de K-pop, pop, rock, CCM y más.",
+    "browseSheets": "Explorar partituras"
+  },
+  "gate": {
+    "title": "Regístrate gratis para obtener el PDF",
+    "description": "Los PDF de las lecciones son gratis para todos los miembros de COPYDRUM.",
+    "benefit1": "Descarga todos los PDF de las lecciones gratis",
+    "benefit2": "Vuelve a descargar tus lecciones cuando quieras",
+    "benefit3": "Vuelve a descargar de por vida las partituras compradas",
+    "signup": "Regístrate gratis",
+    "login": "Ya tengo una cuenta · Iniciar sesión",
+    "close": "Cerrar"
+  },
+  "errors": {
+    "downloadFailed": "La descarga ha fallado. Inténtalo de nuevo en un momento.",
+    "rateLimited": "Demasiadas descargas en poco tiempo. Inténtalo de nuevo más tarde.",
+    "notFound": "No se encontró el PDF. Contacta con atención al cliente."
+  },
+  "home": {
+    "title": "Lecciones de batería gratis",
+    "badge": "GRATIS",
+    "description": "Mira el video, descarga el PDF y empieza a practicar",
+    "viewAll": "Ver todo"
+  },
+  "seo": {
+    "title": "Lecciones de batería gratis | Mira el video, practica con el PDF - COPYDRUM",
+    "description": "Videos de lecciones de batería gratis con sus PDF de práctica, de COPYDRUM. Ritmos, fills, rudimentos y grooves organizados por nivel."
+  }
+}

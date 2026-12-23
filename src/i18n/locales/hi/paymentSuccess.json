@@ -37,5 +37,13 @@
   "methodCard": "कार्ड भुगतान",
   "methodInicis": "KG Inicis भुगतान",
   "methodPaypal": "PayPal भुगतान",
-  "methodDodo": "कार्ड भुगतान"
+  "methodDodo": "कार्ड भुगतान",
+  "methodRewardPoints": "रिवॉर्ड",
+  "pendingTitle": "आपका भुगतान प्रोसेस हो रहा है",
+  "pendingMessage": "आपका भुगतान पूरा किया जा रहा है। कृपया थोड़ा इंतज़ार करें।",
+  "pendingNote": "इसमें आम तौर पर 30 सेकंड से 2 मिनट लगते हैं और यह अपने आप पूरा हो जाता है। कृपया यह पेज बंद न करें।",
+  "pendingDoNotPayAgain": "आपका भुगतान भेजा जा चुका है, कृपया दोबारा भुगतान न करें।",
+  "pendingCheckingStatus": "भुगतान की स्थिति जांची जा रही है...",
+  "pendingTakingTooLong": "इसमें सामान्य से ज़्यादा समय लग रहा है।",
+  "pendingContactSupport": "अगर यह 10 मिनट में पूरा न हो, तो कृपया भुगतान ID के साथ सहायता टीम से संपर्क करें।"
 }

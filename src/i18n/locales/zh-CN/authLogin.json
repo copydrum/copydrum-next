@@ -11,12 +11,16 @@
     "rememberMe": "记住我",
     "forgotPassword": "忘记密码？",
     "submit": "登录",
-    "submitting": "正在登录..."
+    "submitting": "正在登录...",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码"
   },
   "divider": "或",
   "social": {
     "google": "Google",
-    "kakao": "Kakao"
+    "kakao": "Kakao",
+    "kakaoContinue": "使用 Kakao 继续",
+    "googleContinue": "使用 Google 继续"
   },
   "errors": {
     "kakaoLoginFailed": "Kakao登录失败。请重试。",
@@ -41,5 +45,6 @@
     "migrationCheckError": "迁移用户检查错误：",
     "loginError": "登录错误："
   },
-  "defaultUserName": "用户"
+  "defaultUserName": "用户",
+  "subtitle": "在一处查看已购乐谱、余额和奖励金。"
 }

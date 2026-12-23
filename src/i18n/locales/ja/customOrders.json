@@ -56,7 +56,8 @@
     "viewDetails": "詳細を見る",
     "quote": "見積もり",
     "checkQuote": "見積もりを確認",
-    "workCompleted": "制作完了"
+    "workCompleted": "制作完了",
+    "proposedQuote": "提示された見積もり"
   },
   "alerts": {
     "downloadLimitExceeded": "ダウンロード試行回数を使い切りました。カスタマーサポートにお問い合わせください。",
@@ -67,5 +68,48 @@
   "warnings": {
     "downloadLimitExceeded": "ダウンロード制限を超えました。追加のダウンロードが必要な場合は、カスタマーサポートにお問い合わせください。",
     "downloadPeriodExpired": "ダウンロード期間が期限切れです。カスタマーサポートにお問い合わせください。"
+  },
+  "detail": {
+    "orderNumber": "注文番号",
+    "loginRequired": "カスタム注文を確認するにはログインしてください。",
+    "loadingOrder": "注文情報を読み込み中...",
+    "notFound": "注文情報が見つかりません。",
+    "referenceLink": "参考リンク",
+    "watchVideo": "動画を見る",
+    "noLink": "登録されたリンクはありません。",
+    "taxIncluded": "税込",
+    "resultTitle": "制作結果",
+    "resultDesc": "制作が完了すると、下から楽譜のPDFをダウンロードできます。",
+    "downloadableFiles": "ダウンロード可能なファイル：{{count}}件",
+    "noFilesYet": "まだファイルがアップロードされていません。制作が完了したらお知らせします。",
+    "downloadPreparing": "ダウンロード準備中...",
+    "downloadPdf": "PDFをダウンロード",
+    "downloadUsage": "ダウンロード {{used}}/{{limit}}回使用",
+    "downloadUsageUnlimited": "ダウンロード {{used}}回使用（無制限）",
+    "noFileAvailable": "ダウンロードできるファイルはまだありません。",
+    "downloadUnavailable": "現在ダウンロードできません。",
+    "chatTitle": "メッセージ",
+    "chatDesc": "制作状況の確認や追加のご要望を担当者に送れます。",
+    "chatEmpty": "まだメッセージはありません。お気軽にご質問ください。",
+    "me": "自分",
+    "admin": "管理者",
+    "messagePlaceholder": "担当者へのメッセージを入力してください。",
+    "sending": "送信中...",
+    "sendMessage": "メッセージを送信",
+    "chatFooterNote": "メッセージは担当者にリアルタイムで届き、返信はここに表示されます。",
+    "sendFailed": "メッセージを送信できませんでした。",
+    "payTitle": "見積もり金額のお支払い",
+    "paySubtitle": "PayPalで安全にお支払いいただくと、すぐに制作を開始します。",
+    "payAmount": "お支払い金額",
+    "payLoading": "読み込み中...",
+    "payProcessing": "お支払いを処理中...",
+    "payDoNotClose": "このウィンドウを閉じないでください。",
+    "payRetry": "もう一度試す",
+    "payFailed": "お支払いを完了できませんでした。もう一度お試しください。",
+    "payPending": "お支払いを処理しています。しばらくしてからこのページを再読み込みしてください。",
+    "payCard": "カードで支払う",
+    "payKakao": "KakaoPayで支払う",
+    "paySubtitleKr": "カードまたはKakaoPayでお支払いいただくと、すぐに制作を開始します。",
+    "payNoCashNote": "カスタム注文には、ドラムキャッシュ残高やボーナスキャッシュはご利用いただけません。カード、KakaoPay、銀行振込でお支払いください。"
   }
 }

@@ -94,5 +94,18 @@
   "addedToCart": "Đã thêm vào giỏ hàng thành công!",
   "viewDetails": "Xem Chi Tiết",
   "customOrderCta": "Không tìm thấy bài hát bạn muốn?",
-  "customOrderCtaButton": "Yêu cầu ký âm tùy chỉnh"
+  "customOrderCtaButton": "Yêu cầu ký âm tùy chỉnh",
+  "resultsCount": "{{count}} bản nhạc",
+  "resultsCountMore": "{{count}}+ bản nhạc",
+  "inCart": "Đã trong giỏ",
+  "applyFilters": "Xem kết quả",
+  "removeFilter": "Bỏ bộ lọc",
+  "colSheet": "Bản nhạc",
+  "colPrice": "Giá",
+  "colActions": "Thêm",
+  "priceFrom": "Từ {{value}}",
+  "priceTo": "Đến {{value}}",
+  "searchResultsTitle": "Kết quả cho \"{{query}}\"",
+  "cartShort": "Giỏ hàng",
+  "purchaseSuccess": "Đã thanh toán xong! Bạn có thể tải bản nhạc trong Trang của tôi."
 }

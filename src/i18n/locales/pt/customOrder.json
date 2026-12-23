@@ -49,7 +49,8 @@
     "characters": "caracteres",
     "submit": "Enviar Solicitação de Pedido Personalizado",
     "submitting": "Enviando...",
-    "note": "Após o envio, você pode verificar o progresso na Minha Página \"Histórico de Pedidos Personalizados\" e baixar a partitura quando concluída."
+    "note": "Após o envio, você pode verificar o progresso na Minha Página \"Histórico de Pedidos Personalizados\" e baixar a partitura quando concluída.",
+    "accountNotice": "Sua solicitação será enviada como {{email}}"
   },
   "process": {
     "title": "Processo de Pedido Personalizado",
@@ -85,7 +86,7 @@
       },
       "payment": {
         "question": "Quais métodos de pagamento estão disponíveis?",
-        "answer": "Atualmente, apenas transferência bancária está disponível. Forneceremos informações da conta bancária junto com o orçamento."
+        "answer": "Quando o orçamento estiver pronto, você pode pagar com segurança por cartão ou PayPal diretamente na página do pedido. Transferência bancária também está disponível mediante solicitação."
       }
     }
   },
@@ -98,5 +99,24 @@
   },
   "console": {
     "submitError": "Erro ao enviar pedido:"
+  },
+  "guest": {
+    "emailLabel": "Seu e-mail",
+    "emailPlaceholder": "Digite seu e-mail",
+    "emailHint": "Não precisa se cadastrar. Criaremos uma conta para você acompanhar sua solicitação.",
+    "loginInstead": "Já é membro? Entrar",
+    "invalidEmail": "Digite um e-mail válido.",
+    "exists": "Já existe uma conta com este e-mail. Entre primeiro."
+  },
+  "existing": {
+    "title": "Já temos esta partitura",
+    "description": "Se for a mesma música, você pode comprar agora mesmo. Precisa de outra versão? É só enviar sua solicitação.",
+    "view": "Ver partitura"
+  },
+  "success": {
+    "title": "Recebemos sua solicitação",
+    "description": "Normalmente enviamos o orçamento para a Minha Página em até 24 horas. A produção começa depois que você paga o orçamento.",
+    "viewOrders": "Ver minhas solicitações",
+    "newRequest": "Pedir outra música"
   }
 }

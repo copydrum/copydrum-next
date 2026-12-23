@@ -1,3 +1,6 @@
 {
-  "badge_preorder": "Dibuat setelah dibeli"
+  "badge_preorder": "Dibuat setelah dibeli",
+  "breadcrumb": {
+    "home": "Beranda"
+  }
 }

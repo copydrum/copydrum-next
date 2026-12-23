@@ -11,12 +11,16 @@
     "rememberMe": "Запомнить меня",
     "forgotPassword": "Забыли пароль?",
     "submit": "Войти",
-    "submitting": "Вход..."
+    "submitting": "Вход...",
+    "showPassword": "Показать пароль",
+    "hidePassword": "Скрыть пароль"
   },
   "divider": "или",
   "social": {
     "google": "Google",
-    "kakao": "Kakao"
+    "kakao": "Kakao",
+    "kakaoContinue": "Продолжить с Kakao",
+    "googleContinue": "Продолжить с Google"
   },
   "errors": {
     "kakaoLoginFailed": "Не удалось войти через Kakao. Пожалуйста, попробуйте снова.",
@@ -41,5 +45,6 @@
     "migrationCheckError": "Ошибка проверки миграции пользователя:",
     "loginError": "Ошибка входа:"
   },
-  "defaultUserName": "Пользователь"
+  "defaultUserName": "Пользователь",
+  "subtitle": "Купленные ноты, баланс и бонусы в одном месте."
 }

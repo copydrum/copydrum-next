@@ -44,5 +44,6 @@
   "pendingDoNotPayAgain": "お支払いは既に送信済みです。再度お支払いしないでください。",
   "pendingCheckingStatus": "お支払い状況を確認中...",
   "pendingTakingTooLong": "通常より処理に時間がかかっています。",
-  "pendingContactSupport": "10分経っても完了しない場合は、決済IDと共にカスタマーサポートまでお問い合わせください。"
+  "pendingContactSupport": "10分経っても完了しない場合は、決済IDと共にカスタマーサポートまでお問い合わせください。",
+  "methodRewardPoints": "ポイント"
 }

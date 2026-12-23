@@ -11,12 +11,16 @@
     "rememberMe": "จดจำฉัน",
     "forgotPassword": "ลืมรหัสผ่าน?",
     "submit": "เข้าสู่ระบบ",
-    "submitting": "กำลังเข้าสู่ระบบ..."
+    "submitting": "กำลังเข้าสู่ระบบ...",
+    "showPassword": "แสดงรหัสผ่าน",
+    "hidePassword": "ซ่อนรหัสผ่าน"
   },
   "divider": "หรือ",
   "social": {
     "google": "Google",
-    "kakao": "Kakao"
+    "kakao": "Kakao",
+    "kakaoContinue": "ดำเนินการต่อด้วย Kakao",
+    "googleContinue": "ดำเนินการต่อด้วย Google"
   },
   "errors": {
     "kakaoLoginFailed": "เข้าสู่ระบบด้วย Kakao ล้มเหลว กรุณาลองอีกครั้ง",
@@ -41,5 +45,6 @@
     "migrationCheckError": "ข้อผิดพลาดในการตรวจสอบผู้ใช้ migration:",
     "loginError": "ข้อผิดพลาดการเข้าสู่ระบบ:"
   },
-  "defaultUserName": "ผู้ใช้"
+  "defaultUserName": "ผู้ใช้",
+  "subtitle": "ดูโน้ตเพลงที่ซื้อ เครดิต และรางวัลสะสมของคุณได้ในที่เดียว"
 }

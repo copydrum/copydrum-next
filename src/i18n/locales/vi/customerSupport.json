@@ -30,6 +30,14 @@
       "customOrder": "Yêu cầu đặt hàng tùy chỉnh",
       "technical": "Hỗ trợ kỹ thuật",
       "other": "Yêu cầu khác"
+    },
+    "guestNotice": "Đăng nhập để xem câu trả lời trong Trang của tôi. Nếu bạn gửi mà không đăng nhập, chúng tôi sẽ trả lời qua email bạn nhập.",
+    "success": {
+      "title": "Chúng tôi đã nhận được tin nhắn của bạn",
+      "member": "Chúng tôi sẽ trả lời trong vòng 24 giờ vào ngày làm việc. Bạn có thể xem câu trả lời trong Trang của tôi > Câu hỏi 1:1.",
+      "guest": "Chúng tôi sẽ trả lời qua email bạn đã nhập trong vòng 24 giờ vào ngày làm việc.",
+      "viewHistory": "Xem câu hỏi của tôi",
+      "again": "Gửi câu hỏi khác"
     }
   },
   "contactInfo": {
@@ -66,7 +74,16 @@
           },
           "refund": {
             "question": "Làm thế nào tôi có thể được hoàn tiền?",
-            "answer": "Do tính chất của sản phẩm kỹ thuật số, hoàn tiền chỉ có sẵn trước khi tải xuống. Hoàn tiền khó khăn sau khi tải xuống, vì vậy vui lòng mua cẩn thận."
+            "answer": "Do tính chất của sản phẩm kỹ thuật số, hoàn tiền chỉ có sẵn trước khi tải xuống. Hoàn tiền khó khăn sau khi tải xuống, vì vậy vui lòng mua cẩn thận.",
+            "link": "Xem chính sách hoàn tiền"
+          },
+          "bankTransfer": {
+            "question": "Sau khi chuyển khoản, khi nào tôi tải được bản nhạc?",
+            "answer": "Bạn có thể tải ngay khi khoản chuyển được xác nhận. Trước đó, đơn hàng hiển thị là 'Chờ chuyển khoản' trong Lịch sử mua hàng, kèm thông tin tài khoản."
+          },
+          "guest": {
+            "question": "Tôi có thể mua mà không cần tạo tài khoản không?",
+            "answer": "Có. Bạn chỉ cần nhập email để mua. Chúng tôi sẽ tạo tài khoản để lưu lại các bản nhạc bạn đã mua. Bạn có thể đặt mật khẩu từ email chúng tôi gửi để đăng nhập và tải lại bất cứ lúc nào."
           }
         }
       },
@@ -84,6 +101,19 @@
           "difficulty": {
             "question": "Các cấp độ độ khó được phân loại như thế nào?",
             "answer": "Chúng được phân loại là Người mới bắt đầu (mẫu cơ bản), Trung cấp (bao gồm mẫu biến thể) và Nâng cao (bao gồm kỹ thuật phức tạp)."
+          },
+          "download": {
+            "question": "Tôi tải bản nhạc đã mua ở đâu?",
+            "answer": "Bạn có thể tải trong Lịch sử mua hàng ngay sau khi thanh toán và tải lại bất cứ lúc nào.",
+            "link": "Đến Lịch sử mua hàng"
+          },
+          "notWorking": {
+            "question": "Tôi không tải xuống được.",
+            "answer": "Nếu bạn mở trang trong một ứng dụng (như Instagram hoặc KakaoTalk), vui lòng mở lại bằng trình duyệt thông thường như Chrome hoặc Safari. Nếu vẫn không được, hãy đăng xuất rồi đăng nhập lại. Nếu lỗi vẫn tiếp diễn, hãy gửi cho chúng tôi mã đơn hàng và tên bài hát qua trò chuyện."
+          },
+          "preorder": {
+            "question": "Khi nào tôi nhận được bản nhạc soạn sau khi mua?",
+            "answer": "Chúng tôi bắt đầu ký âm ngay khi thanh toán hoàn tất. Khi xong, bạn có thể tải bản nhạc trong Lịch sử mua hàng. Trong thời gian chờ, ngày dự kiến hoàn thành sẽ được hiển thị ở đó."
           }
         }
       },
@@ -92,7 +122,8 @@
         "items": {
           "what": {
             "question": "Dịch vụ đặt hàng tùy chỉnh là gì?",
-            "answer": "Đây là dịch vụ tùy chỉnh nơi các chuyên gia tạo bản nhạc trống cho bài hát bạn muốn."
+            "answer": "Đây là dịch vụ tùy chỉnh nơi các chuyên gia tạo bản nhạc trống cho bài hát bạn muốn.",
+            "link": "Yêu cầu đặt hàng tùy chỉnh"
           },
           "duration": {
             "question": "Sản xuất mất bao lâu?",
@@ -101,10 +132,66 @@
           "cost": {
             "question": "Chi phí sản xuất được xác định như thế nào?",
             "answer": "Chúng tôi cung cấp báo giá bằng cách xem xét toàn diện độ dài, độ phức tạp và cấp độ độ khó của bài hát."
+          },
+          "payment": {
+            "question": "Tôi xem báo giá và thanh toán ở đâu?",
+            "answer": "Khi có báo giá, bạn có thể xem trong Trang của tôi > Đặt hàng tùy chỉnh và thanh toán ngay trên trang chi tiết đơn hàng."
+          }
+        }
+      },
+      "cashPoints": {
+        "name": "Số dư/Điểm thưởng",
+        "items": {
+          "cash": {
+            "question": "Số dư là gì?",
+            "answer": "Số dư là khoản tiền bạn nạp trước để mua bản nhạc. Nạp càng nhiều, bạn càng được thưởng thêm nhiều, tối đa 25%. Bạn có thể nạp tiền từ nút Số dư ở đầu trang."
+          },
+          "points": {
+            "question": "Tích và dùng điểm thưởng như thế nào?",
+            "answer": "Mỗi lần mua, bạn nhận 3–7% số tiền thanh toán tùy theo hạng thành viên, và có thể dùng điểm thưởng khi thanh toán."
+          },
+          "pointsExpire": {
+            "question": "Điểm thưởng có hết hạn không?",
+            "answer": "Điểm thưởng dùng được trong 1 năm kể từ ngày nhận. Trang của tôi hiển thị số điểm sẽ hết hạn trong vòng 30 ngày."
+          }
+        }
+      },
+      "myBook": {
+        "name": "Sách nhạc trống của tôi",
+        "items": {
+          "what": {
+            "question": "Sách nhạc trống của tôi là gì?",
+            "answer": "Hãy chọn những bài bạn muốn, chúng tôi sẽ ghép thành một cuốn sách PDF có bìa và mục lục. Càng thêm nhiều bài, mức giảm giá càng lớn, và những bài bạn đã mua được thêm miễn phí.",
+            "link": "Tạo Sách nhạc trống của tôi"
+          },
+          "download": {
+            "question": "Tôi nhận cuốn sách hoàn thành ở đâu?",
+            "answer": "Khi thanh toán được xác nhận, sách sẽ được tạo tự động, thường trong vòng một phút. Bạn có thể tải ở mục 'Sách nhạc trống của tôi' phía trên cùng của Lịch sử mua hàng."
+          }
+        }
+      },
+      "account": {
+        "name": "Tài khoản",
+        "items": {
+          "socialPassword": {
+            "question": "Tôi đăng ký bằng Google. Tôi có thể đăng nhập bằng email nữa không?",
+            "answer": "Có. Hãy đặt mật khẩu trong Trang của tôi > Quản lý hồ sơ > Cài đặt mật khẩu, sau đó bạn có thể đăng nhập bằng cả email và mật khẩu."
+          },
+          "forgotPassword": {
+            "question": "Tôi quên mật khẩu.",
+            "answer": "Chọn 'Quên mật khẩu' ở trang đăng nhập và nhập email của bạn. Chúng tôi sẽ gửi liên kết để đặt mật khẩu mới."
+          },
+          "deleteAccount": {
+            "question": "Làm thế nào để xóa tài khoản?",
+            "answer": "Vào cuối trang Trang của tôi > Quản lý hồ sơ và chọn 'Xóa tài khoản'. Toàn bộ dữ liệu của bạn, gồm các bản nhạc đã mua, số dư và điểm thưởng, sẽ bị xóa vĩnh viễn và không thể khôi phục."
           }
         }
       }
-    }
+    },
+    "searchPlaceholder": "Tìm câu hỏi thường gặp (vd: hoàn tiền, tải xuống)",
+    "all": "Tất cả",
+    "noResults": "Không tìm thấy câu hỏi của bạn? Hãy cho chúng tôi biết qua trò chuyện hoặc biểu mẫu liên hệ.",
+    "askButton": "Liên hệ"
   },
   "errors": {
     "fillAllFields": "Vui lòng điền vào tất cả các trường.",
@@ -115,5 +202,23 @@
   },
   "console": {
     "inquiryError": "Lỗi lưu yêu cầu khách hàng:"
+  },
+  "channels": {
+    "chat": {
+      "title": "Trò chuyện trực tuyến",
+      "badge": "Nhanh nhất",
+      "description": "Chúng tôi trả lời ngay trong giờ làm việc. Bạn có thể để lại tin nhắn bất cứ lúc nào.",
+      "button": "Bắt đầu trò chuyện"
+    },
+    "inquiry": {
+      "title": "Biểu mẫu liên hệ",
+      "description": "Hãy gửi nội dung chi tiết, chúng tôi sẽ trả lời trong vòng 24 giờ vào ngày làm việc.",
+      "button": "Gửi câu hỏi"
+    },
+    "email": {
+      "title": "Email",
+      "button": "Gửi email"
+    },
+    "hours": "Giờ làm việc: Ngày thường 10:00 - 17:00 (KST) · Nghỉ cuối tuần và ngày lễ"
   }
 }

@@ -993,12 +993,12 @@ export default function SheetDetailClient({
               onClick={handleAddToCart}
               disabled={inCart}
               aria-label={inCart ? t('sheetDetail.inCart') : t('categoriesPage.addToCart')}
-              className={`flex h-12 w-14 flex-shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl transition active:scale-95 ${
+              className={`flex h-12 min-w-[56px] max-w-[104px] flex-shrink-0 px-2 flex-col items-center justify-center gap-0.5 rounded-xl transition active:scale-95 ${
                 inCart ? 'bg-blue-50 text-blue-600' : 'bg-ink text-white'
               }`}
             >
               <i className={`${inCart ? 'ri-check-line' : 'ri-shopping-cart-2-line'} text-lg leading-none`} />
-              <span className="text-[11px] font-semibold leading-none">{inCart ? t('sheetDetail.inCart') : t('categoriesPage.cartShort')}</span>
+              <span className="text-center text-[11px] font-semibold leading-none">{inCart ? t('sheetDetail.inCart') : t('categoriesPage.cartShort')}</span>
             </button>
             <AddToMyBookButton sheet={sheet} variant="compact" />
             <button

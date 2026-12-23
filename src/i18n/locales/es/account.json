@@ -1,0 +1,66 @@
+{
+  "loginGuest": {
+    "title": "Comprar sin registrarse",
+    "desc": "Solo tienes que ingresar tu correo para pagar y descargar al momento. Te enviaremos por correo un enlace para establecer una contraseña.",
+    "placeholder": "Correo electrónico",
+    "button": "Continuar como invitado",
+    "invalidEmail": "Ingresa un correo electrónico válido.",
+    "exists": "Ya existe una cuenta con este correo. Inicia sesión con tu contraseña.",
+    "failed": "Hubo un problema al preparar la compra como invitado. Inténtalo de nuevo."
+  },
+  "passwordSetup": {
+    "hint": "Si compraste sin registrarte o te uniste con Google/Kakao, puede que aún no tengas contraseña.",
+    "button": "Enviarme un enlace para crear la contraseña",
+    "emailRequired": "Ingresa primero tu correo electrónico.",
+    "sent": "Te hemos enviado un correo para establecer la contraseña. Abre el enlace en este mismo dispositivo (navegador).",
+    "failed": "No se pudo enviar el correo. Inténtalo de nuevo más tarde."
+  },
+  "guestCheckout": {
+    "title": "Comprar sin registrarse",
+    "desc": "Solo tienes que ingresar tu correo para pagar y descargar al momento. Te enviaremos por correo un enlace para establecer una contraseña.",
+    "placeholder": "Correo electrónico",
+    "button": "Continuar",
+    "loginInstead": "¿Ya tienes cuenta? Inicia sesión",
+    "invalidEmail": "Ingresa un correo electrónico válido.",
+    "exists": "Ya existe una cuenta con este correo. Inicia sesión con tu contraseña.",
+    "failed": "Hubo un problema al preparar la compra como invitado. Inténtalo de nuevo.",
+    "cancel": "Cerrar",
+    "noPassword": "¿Ya compraste sin registrarte y no tienes contraseña?",
+    "sendSetupMail": "Enviarme un enlace para crear la contraseña",
+    "setupMailSent": "Te hemos enviado un correo para establecer la contraseña. Abre el enlace en este mismo dispositivo (navegador)."
+  },
+  "password": {
+    "password": "Nueva contraseña",
+    "passwordPlaceholder": "Al menos 8 caracteres",
+    "confirm": "Confirmar contraseña",
+    "confirmPlaceholder": "Vuelve a ingresar tu contraseña",
+    "submit": "Guardar contraseña",
+    "saving": "Guardando...",
+    "tooShort": "La contraseña debe tener al menos 8 caracteres.",
+    "mismatch": "Las contraseñas no coinciden.",
+    "samePassword": "Elige una contraseña distinta de la actual.",
+    "weakPassword": "Elige una contraseña más segura (combina letras, números y símbolos).",
+    "reauth": "Por seguridad, cámbiala desde \"¿Olvidó su contraseña?\" en la página de inicio de sesión.",
+    "failed": "No se pudo guardar la contraseña. Inténtalo de nuevo.",
+    "success": "Tu contraseña se ha guardado. Ya puedes iniciar sesión en cualquier dispositivo con tu correo y contraseña.",
+    "title": "Establecer o cambiar contraseña",
+    "guestTitle": "Establece una contraseña para descargar en otros dispositivos",
+    "desc": "Si compraste como invitado o te registraste con Google/Kakao, crea aquí una contraseña para iniciar sesión también con tu correo y contraseña.",
+    "guestDesc": "Compraste sin registrarte. Establece ahora una contraseña para iniciar sesión en otros dispositivos (como un PC) con {{email}} y descargar tus partituras.",
+    "yourEmail": "tu correo"
+  },
+  "downloadHelp": {
+    "title": "¿Problemas para guardar tu partitura?",
+    "share": "Guardar el archivo",
+    "shareHint": "Elige \"Guardar en Archivos\" en la ventana que se abre.",
+    "inApp": "Esta página está abierta dentro de otra aplicación, lo que puede impedir guardar el archivo. Ábrela en {{browser}}, inicia sesión y descárgalo de nuevo.",
+    "normal": "Si sigue sin funcionar, inicia sesión con {{browser}} o en una computadora y descárgalo de nuevo.",
+    "openChrome": "Abrir en Chrome",
+    "copy": "Copiar enlace a mis compras",
+    "copied": "Copiado. Pégalo en la barra de direcciones de tu navegador.",
+    "ask": "¿Sigue sin funcionar? Contacta con atención al cliente y te enviaremos el archivo.",
+    "close": "Cerrar",
+    "safari": "Safari",
+    "chrome": "Chrome"
+  }
+}

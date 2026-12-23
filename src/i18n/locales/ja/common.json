@@ -1,3 +1,6 @@
 {
-  "badge_preorder": "購入後に制作"
+  "badge_preorder": "購入後に制作",
+  "breadcrumb": {
+    "home": "ホーム"
+  }
 }

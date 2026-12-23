@@ -55,7 +55,7 @@ const inputClass =
   'block h-12 w-full rounded-xl border border-gray-200 bg-white px-4 text-[15px] text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100';
 
 export default function Login() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const router = useLocaleRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -73,33 +73,22 @@ export default function Login() {
   const [guestError, setGuestError] = useState('');
   const [showPasswordSetupHint, setShowPasswordSetupHint] = useState(false);
   const [setupMailSending, setSetupMailSending] = useState(false);
-  const isKo = i18n.language === 'ko';
   const guestText = {
-    title: isKo ? '회원가입 없이 구매하기' : 'Buy without signing up',
-    desc: isKo
-      ? '이메일만 입력하면 바로 결제하고 다운로드할 수 있어요. 결제 후 비밀번호 설정 메일을 보내드립니다.'
-      : 'Just enter your email to pay and download right away. We’ll email you a link to set a password.',
-    placeholder: isKo ? '이메일 주소' : 'Email address',
-    button: isKo ? '게스트로 계속하기' : 'Continue as guest',
-    invalidEmail: isKo ? '유효한 이메일을 입력해 주세요.' : 'Please enter a valid email.',
-    exists: isKo
-      ? '이미 가입된 이메일입니다. 비밀번호로 로그인해 주세요.'
-      : 'This email already has an account. Please sign in with your password.',
-    failed: isKo
-      ? '게스트 결제 준비 중 오류가 발생했습니다. 다시 시도해 주세요.'
-      : 'Something went wrong preparing guest checkout. Please try again.',
+    title: t('account.loginGuest.title'),
+    desc: t('account.loginGuest.desc'),
+    placeholder: t('account.loginGuest.placeholder'),
+    button: t('account.loginGuest.button'),
+    invalidEmail: t('account.loginGuest.invalidEmail'),
+    exists: t('account.loginGuest.exists'),
+    failed: t('account.loginGuest.failed'),
   };
 
   const passwordSetupText = {
-    hint: isKo
-      ? '회원가입 없이 구매하셨거나 Google·카카오로 가입하셨다면 아직 비밀번호가 없을 수 있어요.'
-      : 'If you purchased without signing up or joined with Google/Kakao, you may not have a password yet.',
-    button: isKo ? '비밀번호 설정 메일 받기' : 'Email me a password setup link',
-    emailRequired: isKo ? '이메일을 먼저 입력해 주세요.' : 'Please enter your email first.',
-    sent: isKo
-      ? '비밀번호 설정 메일을 보냈습니다. 꼭 지금 사용 중인 이 기기(브라우저)에서 메일의 링크를 열어 주세요.'
-      : 'We sent a password setup email. Please open the link on this same device (browser).',
-    failed: isKo ? '메일 발송에 실패했습니다. 잠시 후 다시 시도해 주세요.' : 'Failed to send the email. Please try again later.',
+    hint: t('account.passwordSetup.hint'),
+    button: t('account.passwordSetup.button'),
+    emailRequired: t('account.passwordSetup.emailRequired'),
+    sent: t('account.passwordSetup.sent'),
+    failed: t('account.passwordSetup.failed'),
   };
 
   const handleSendPasswordSetupMail = async () => {

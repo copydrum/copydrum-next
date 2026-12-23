@@ -109,7 +109,7 @@ export default function RelatedSheets({
               />
               <p className="text-sm font-bold text-blue-600 mt-1">
                 {(s.price ?? 0) === 0 ? (
-                  i18n.language === 'ko' ? '무료' : 'Free'
+                  t('freeSheets.price.free')
                 ) : (
                   <SalePrice
                     price={s.price ?? 0}

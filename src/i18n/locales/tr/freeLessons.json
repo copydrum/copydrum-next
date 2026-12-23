@@ -1,0 +1,122 @@
+{
+  "nav": {
+    "label": "Ücretsiz Dersler"
+  },
+  "hero": {
+    "badge": "ÜCRETSİZ DAVUL DERSLERİ",
+    "title": "Ücretsiz Davul Dersleri",
+    "subtitle": "Ders videosunu izleyin, dersin çalışma PDF'ini ücretsiz indirin ve çalmaya başlayın.",
+    "stepWatch": "Videodan öğrenin",
+    "stepDownload": "Ücretsiz PDF'i indirin",
+    "stepPractice": "Notayla çalışın",
+    "lessonCount": "{{count}} ders",
+    "downloadCount": "{{count}} indirme"
+  },
+  "banner": {
+    "guestTitle": "Tüm ders PDF'leri üyelere ücretsiz",
+    "guestDescription": "Kayıt olmak bir dakika sürer. Giriş yapın ve istediğiniz dersin PDF'ini hemen indirin.",
+    "signup": "Ücretsiz kayıt ol",
+    "login": "Giriş yap"
+  },
+  "filters": {
+    "all": "Tümü",
+    "searchPlaceholder": "Başlık veya konuya göre ders ara",
+    "level": "Seviye",
+    "allLevels": "Tüm seviyeler",
+    "sortLatest": "Öne çıkan ve yeni",
+    "sortPopular": "En popüler",
+    "myDownloads": "İndirdiklerim",
+    "reset": "Filtreleri sıfırla",
+    "category": "Konu"
+  },
+  "categories": {
+    "basics": "Temel",
+    "groove": "Groove",
+    "fill": "Fill",
+    "rudiment": "Rudiment",
+    "technique": "Teknik",
+    "song": "Şarkı Dersleri",
+    "reading": "Nota Okuma"
+  },
+  "levels": {
+    "beginner": "Başlangıç",
+    "intermediate": "Orta",
+    "advanced": "İleri"
+  },
+  "card": {
+    "pdf": "PDF",
+    "pages": "{{count}} sayfa",
+    "downloads": "{{count}} indirme",
+    "downloaded": "İndirildi",
+    "new": "YENİ",
+    "featured": "Öne çıkan",
+    "watch": "İzle"
+  },
+  "list": {
+    "count": "{{count}} ders",
+    "featuredTitle": "Öne çıkan dersler",
+    "allTitle": "Tüm dersler",
+    "empty": "Henüz ders yok. Yeni dersler yakında!",
+    "emptyFiltered": "Bu filtrelere uyan ders yok. Başka bir konu veya seviye deneyin."
+  },
+  "detail": {
+    "back": "Ücretsiz dersler",
+    "downloadPdf": "Ücretsiz PDF indir",
+    "downloadAgain": "PDF'i tekrar indir",
+    "downloading": "İndirme hazırlanıyor...",
+    "downloadStarted": "İndirme başladı. İyi çalışmalar!",
+    "supportText": "Bu ders ücretsizdir. Faydası olduysa bana bir kahve ısmarlayabilirsiniz.",
+    "supportButton": "Kahve ısmarla",
+    "memberOnly": "Üyelere özel · Ücretsiz",
+    "loginToDownload": "İndirmek için giriş yapın",
+    "noPdf": "PDF yakında",
+    "pdfPages": "PDF · {{count}} sayfa",
+    "bpm": "Çalışma temposu",
+    "level": "Seviye",
+    "category": "Konu",
+    "downloads": "İndirme",
+    "downloadsValue": "{{count}}",
+    "watchOnYoutube": "YouTube'da izle",
+    "aboutLesson": "Bu ders hakkında",
+    "pdfPreview": "PDF önizleme",
+    "pdfPreviewLocked": "PDF'in tamamını ücretsiz indirmek için kayıt olun",
+    "howToPractice": "Nasıl çalışmalı",
+    "practiceStep1": "Önce videonun tamamını izleyin, hareketlere ve sese alışın.",
+    "practiceStep2": "PDF'i yazdırın veya tablette açın.",
+    "practiceStep3": "Metronomu yavaş başlatın ve hatasız, doğru çalın.",
+    "practiceStep4": "Kolay gelmeye başlayınca hedefe ulaşana kadar tempoyu 5–10 BPM artırın.",
+    "relatedSheets": "Bu dersle çalışabileceğiniz notalar",
+    "relatedLessons": "Diğer ücretsiz dersler",
+    "moreLessons": "Daha fazla ders gör",
+    "share": "Bağlantıyı kopyala",
+    "linkCopied": "Bağlantı kopyalandı.",
+    "ctaTitle": "Öğrendiklerinizi gerçek şarkılarda uygulayın",
+    "ctaDescription": "COPYDRUM'da K-pop, pop, rock, CCM ve daha birçok türde davul notası var.",
+    "browseSheets": "Davul notalarına göz at"
+  },
+  "gate": {
+    "title": "PDF'i almak için ücretsiz kayıt olun",
+    "description": "Ders PDF'leri tüm COPYDRUM üyelerine ücretsizdir.",
+    "benefit1": "Tüm ücretsiz ders PDF'lerini indirin",
+    "benefit2": "Derslerinizi istediğiniz zaman tekrar indirin",
+    "benefit3": "Satın alınan notaları ömür boyu yeniden indirme",
+    "signup": "Ücretsiz kayıt ol",
+    "login": "Zaten hesabım var · Giriş yap",
+    "close": "Kapat"
+  },
+  "errors": {
+    "downloadFailed": "İndirme başarısız oldu. Lütfen birazdan tekrar deneyin.",
+    "rateLimited": "Kısa sürede çok fazla indirme yapıldı. Lütfen daha sonra tekrar deneyin.",
+    "notFound": "PDF bulunamadı. Lütfen müşteri desteğine başvurun."
+  },
+  "home": {
+    "title": "Ücretsiz Davul Dersleri",
+    "badge": "ÜCRETSİZ",
+    "description": "Videoyu izleyin, PDF'i indirin ve çalışmaya başlayın",
+    "viewAll": "Tümünü gör"
+  },
+  "seo": {
+    "title": "Ücretsiz Davul Dersleri | Videoyu izleyin, PDF ile çalışın - COPYDRUM",
+    "description": "COPYDRUM'dan ücretsiz davul dersi videoları ve derslere uygun çalışma PDF'leri. Seviyeye göre düzenlenmiş ritim, fill, rudiment ve groove'lar."
+  }
+}

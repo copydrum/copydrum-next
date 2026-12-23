@@ -1,0 +1,66 @@
+{
+  "loginGuest": {
+    "title": "Acheter sans inscription",
+    "desc": "Saisissez simplement votre e-mail pour payer et télécharger tout de suite. Nous vous enverrons par e-mail un lien pour définir un mot de passe.",
+    "placeholder": "Adresse e-mail",
+    "button": "Continuer sans compte",
+    "invalidEmail": "Veuillez entrer une adresse e-mail valide.",
+    "exists": "Un compte existe déjà avec cet e-mail. Veuillez vous connecter avec votre mot de passe.",
+    "failed": "Un problème est survenu lors de la préparation de l'achat sans compte. Veuillez réessayer."
+  },
+  "passwordSetup": {
+    "hint": "Si vous avez acheté sans vous inscrire ou créé votre compte avec Google/Kakao, vous n'avez peut-être pas encore de mot de passe.",
+    "button": "Recevoir un lien pour définir le mot de passe",
+    "emailRequired": "Veuillez d'abord entrer votre e-mail.",
+    "sent": "Nous vous avons envoyé un e-mail pour définir votre mot de passe. Veuillez ouvrir le lien sur ce même appareil (navigateur).",
+    "failed": "L'e-mail n'a pas pu être envoyé. Veuillez réessayer plus tard."
+  },
+  "guestCheckout": {
+    "title": "Acheter sans inscription",
+    "desc": "Saisissez simplement votre e-mail pour payer et télécharger tout de suite. Nous vous enverrons par e-mail un lien pour définir un mot de passe.",
+    "placeholder": "Adresse e-mail",
+    "button": "Continuer",
+    "loginInstead": "Déjà membre ? Se connecter",
+    "invalidEmail": "Veuillez entrer une adresse e-mail valide.",
+    "exists": "Un compte existe déjà avec cet e-mail. Veuillez vous connecter avec votre mot de passe.",
+    "failed": "Un problème est survenu lors de la préparation de l'achat sans compte. Veuillez réessayer.",
+    "cancel": "Fermer",
+    "noPassword": "Vous avez déjà acheté sans vous inscrire et n'avez pas de mot de passe ?",
+    "sendSetupMail": "Recevoir un lien pour définir le mot de passe",
+    "setupMailSent": "Nous vous avons envoyé un e-mail pour définir votre mot de passe. Veuillez ouvrir le lien sur ce même appareil (navigateur)."
+  },
+  "password": {
+    "password": "Nouveau mot de passe",
+    "passwordPlaceholder": "Au moins 8 caractères",
+    "confirm": "Confirmer le mot de passe",
+    "confirmPlaceholder": "Ressaisissez votre mot de passe",
+    "submit": "Enregistrer le mot de passe",
+    "saving": "Enregistrement...",
+    "tooShort": "Le mot de passe doit contenir au moins 8 caractères.",
+    "mismatch": "Les mots de passe ne correspondent pas.",
+    "samePassword": "Veuillez choisir un mot de passe différent de l'actuel.",
+    "weakPassword": "Veuillez choisir un mot de passe plus sûr (mélangez lettres, chiffres et symboles).",
+    "reauth": "Par sécurité, veuillez le changer via « Mot de passe oublié ? » sur la page de connexion.",
+    "failed": "Le mot de passe n'a pas pu être enregistré. Veuillez réessayer.",
+    "success": "Votre mot de passe a été enregistré. Vous pouvez maintenant vous connecter sur n'importe quel appareil avec votre e-mail et votre mot de passe.",
+    "title": "Définir ou changer le mot de passe",
+    "guestTitle": "Définissez un mot de passe pour télécharger sur d'autres appareils",
+    "desc": "Si vous avez acheté sans compte ou si vous vous êtes inscrit(e) avec Google/Kakao, créez ici un mot de passe pour vous connecter aussi avec votre e-mail et votre mot de passe.",
+    "guestDesc": "Vous avez acheté sans vous inscrire. Définissez maintenant un mot de passe pour vous connecter sur d'autres appareils (comme un PC) avec {{email}} et télécharger vos partitions.",
+    "yourEmail": "votre e-mail"
+  },
+  "downloadHelp": {
+    "title": "Un problème pour enregistrer votre partition ?",
+    "share": "Enregistrer le fichier",
+    "shareHint": "Choisissez « Enregistrer dans Fichiers » dans la fenêtre qui s'ouvre.",
+    "inApp": "Cette page est ouverte dans une autre application, ce qui peut bloquer l'enregistrement. Veuillez l'ouvrir dans {{browser}}, vous connecter et relancer le téléchargement.",
+    "normal": "Si cela ne fonctionne toujours pas, connectez-vous avec {{browser}} ou sur un ordinateur, puis relancez le téléchargement.",
+    "openChrome": "Ouvrir dans Chrome",
+    "copy": "Copier le lien vers mes achats",
+    "copied": "Copié. Collez-le dans la barre d'adresse de votre navigateur.",
+    "ask": "Toujours un problème ? Contactez le service client et nous vous enverrons le fichier.",
+    "close": "Fermer",
+    "safari": "Safari",
+    "chrome": "Chrome"
+  }
+}

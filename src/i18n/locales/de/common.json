@@ -1,3 +1,6 @@
 {
-  "badge_preorder": "Nach Kauf erstellt"
+  "badge_preorder": "Nach Kauf erstellt",
+  "breadcrumb": {
+    "home": "Startseite"
+  }
 }

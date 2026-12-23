@@ -56,7 +56,8 @@
     "viewDetails": "Lihat Detail",
     "quote": "Penawaran",
     "checkQuote": "Periksa Penawaran",
-    "workCompleted": "Pekerjaan Selesai"
+    "workCompleted": "Pekerjaan Selesai",
+    "proposedQuote": "Harga yang ditawarkan"
   },
   "alerts": {
     "downloadLimitExceeded": "Anda telah menggunakan semua percobaan unduhan. Silakan hubungi layanan pelanggan.",
@@ -67,5 +68,48 @@
   "warnings": {
     "downloadLimitExceeded": "Batas unduhan terlampaui. Silakan hubungi layanan pelanggan jika Anda memerlukan unduhan tambahan.",
     "downloadPeriodExpired": "Periode unduhan telah kedaluwarsa. Silakan hubungi layanan pelanggan."
+  },
+  "detail": {
+    "orderNumber": "No. pesanan",
+    "loginRequired": "Silakan masuk untuk melihat pesanan kustom Anda.",
+    "loadingOrder": "Memuat informasi pesanan...",
+    "notFound": "Informasi pesanan tidak ditemukan.",
+    "referenceLink": "Tautan Referensi",
+    "watchVideo": "Tonton video",
+    "noLink": "Tidak ada tautan.",
+    "taxIncluded": "Termasuk pajak",
+    "resultTitle": "Hasil Pengerjaan",
+    "resultDesc": "Setelah pengerjaan selesai, Anda dapat mengunduh PDF partitur di bawah ini.",
+    "downloadableFiles": "{{count}} file tersedia",
+    "noFilesYet": "Belum ada file yang diunggah. Kami akan memberi tahu Anda setelah pengerjaan selesai.",
+    "downloadPreparing": "Menyiapkan unduhan...",
+    "downloadPdf": "Unduh PDF",
+    "downloadUsage": "Unduhan terpakai {{used}}/{{limit}}",
+    "downloadUsageUnlimited": "Unduhan terpakai {{used}} (tanpa batas)",
+    "noFileAvailable": "Belum ada file yang dapat diunduh.",
+    "downloadUnavailable": "Unduhan tidak tersedia saat ini.",
+    "chatTitle": "Percakapan",
+    "chatDesc": "Tanyakan progres dan kirim permintaan tambahan kepada tim kami.",
+    "chatEmpty": "Belum ada pesan. Silakan ajukan pertanyaan.",
+    "me": "Saya",
+    "admin": "Admin",
+    "messagePlaceholder": "Tulis pesan untuk tim kami.",
+    "sending": "Mengirim...",
+    "sendMessage": "Kirim pesan",
+    "chatFooterNote": "Pesan dikirim ke tim kami secara real time, dan balasannya muncul di sini.",
+    "sendFailed": "Gagal mengirim pesan.",
+    "payTitle": "Bayar penawaran",
+    "paySubtitle": "Bayar dengan aman lewat PayPal agar pengerjaan langsung dimulai.",
+    "payAmount": "Total bayar",
+    "payLoading": "memuat...",
+    "payProcessing": "Memproses pembayaran...",
+    "payDoNotClose": "Mohon jangan tutup jendela ini.",
+    "payRetry": "Coba lagi",
+    "payFailed": "Pembayaran tidak dapat diselesaikan. Silakan coba lagi.",
+    "payPending": "Pembayaran Anda sedang diproses. Silakan muat ulang halaman ini sebentar lagi.",
+    "payCard": "Bayar dengan kartu",
+    "payKakao": "Bayar dengan KakaoPay",
+    "paySubtitleKr": "Setelah Anda membayar dengan kartu atau KakaoPay, pengerjaan langsung dimulai.",
+    "payNoCashNote": "Pesanan kustom tidak dapat dibayar dengan saldo atau bonus saldo. Silakan bayar dengan kartu, KakaoPay, atau transfer bank."
   }
 }

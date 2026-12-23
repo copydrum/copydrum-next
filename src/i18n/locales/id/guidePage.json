@@ -116,8 +116,15 @@
       },
       "cta": {
         "mypage": "Buka Halaman Saya",
-        "orders": "Periksa Riwayat Pembelian"
-      }
+        "orders": "Periksa Riwayat Pembelian",
+        "purchases": "Riwayat Pembelian"
+      },
+      "points": [
+        "Anda dapat mengunduh ulang partitur kapan saja dari Riwayat Pembelian, yang juga tersedia sebagai tab di Halaman Saya.",
+        "File berupa PDF berkualitas tinggi yang dapat dilihat di ponsel atau tablet, atau dicetak. Mohon gunakan hanya untuk latihan pribadi.",
+        "Partitur bertanda \"Dibuat setelah dibeli\" ditranskripsi setelah pembayaran dan muncul di Riwayat Pembelian setelah selesai. Sebelum itu, perkiraan tanggal selesai ditampilkan.",
+        "Jika unduhan tidak berfungsi di dalam aplikasi seperti Instagram, buka situs di browser biasa seperti Chrome atau Safari."
+      ]
     },
     "discounts": {
       "title": "Maksimalkan Diskon dan Manfaat",
@@ -141,6 +148,63 @@
         "eventSale": "Lihat flash sale",
         "customOrder": "Ajukan Pesanan Kustom",
         "customOrders": "Periksa Pesanan yang Sedang Berlangsung"
+      }
+    },
+    "search": {
+      "title": "Temukan partitur yang Anda inginkan",
+      "points": [
+        "Ketik judul lagu bersama nama artis agar hasilnya lebih akurat. Spasi dan tanda kurung tidak berpengaruh.",
+        "Saring berdasarkan genre, tingkat kesulitan, dan harga di halaman katalog.",
+        "Periksa gambar pratinjau dan video permainan di halaman partitur untuk memastikan itu versi yang Anda inginkan.",
+        "Tidak menemukan lagunya? Minta pesanan kustom. Jika Anda datang dari pencarian tanpa hasil, judulnya sudah terisi otomatis."
+      ],
+      "cta": {
+        "categories": "Katalog partitur",
+        "eventSale": "Flash Sale"
+      }
+    },
+    "payment": {
+      "title": "Pembayaran",
+      "points": [
+        "Anda dapat membayar dengan kartu kredit/debit atau PayPal, dan juga menggunakan saldo serta reward Anda.",
+        "Tambahkan beberapa lagu ke keranjang untuk membayar semuanya sekaligus.",
+        "Jika Anda membeli tanpa mendaftar, akun akan dibuatkan untuk Anda. Atur kata sandi dari email yang kami kirim agar bisa masuk lagi kapan saja."
+      ],
+      "cta": {
+        "cart": "Keranjang"
+      }
+    },
+    "benefits": {
+      "title": "Maksimalkan saldo dan reward Anda",
+      "points": [
+        "Isi saldo di muka dan dapatkan bonus saldo sesuai jumlahnya, hingga 25%.",
+        "Dapatkan 3–7% dari jumlah yang dibayar sebagai reward pada setiap pembelian, tergantung tingkat keanggotaan.",
+        "Gunakan reward saat pembayaran. Reward berlaku selama 1 tahun sejak hari Anda mendapatkannya.",
+        "Bagian Flash Sale menawarkan diskon dengan waktu terbatas. Harga kembali normal saat waktunya habis."
+      ],
+      "cta": {
+        "mypage": "Saldo & Reward Saya",
+        "eventSale": "Flash Sale"
+      }
+    },
+    "services": {
+      "title": "Layanan lainnya",
+      "items": {
+        "customOrder": {
+          "title": "Pesanan Kustom",
+          "detail": "Tim profesional kami mentranskripsi lagu yang belum ada di situs. Kami mengirim penawaran setelah mendengarkan lagunya, dan biasanya butuh 1–3 hari setelah pembayaran.",
+          "cta": "Minta"
+        },
+        "myBook": {
+          "title": "Buku Drum Saya",
+          "detail": "Pilih lagu dan dapatkan satu buku PDF dengan sampul dan daftar isi. Makin banyak yang ditambahkan, makin besar diskonnya.",
+          "cta": "Buat"
+        },
+        "freeLessons": {
+          "title": "Pelajaran Gratis",
+          "detail": "Tonton gratis video pelajaran dan lihat partitur groove dan fill yang bisa langsung Anda latih.",
+          "cta": "Tonton"
+        }
       }
     }
   },
@@ -203,5 +267,40 @@
       "Kami mengumpulkan informasi pribadi minimal seperti email, nama, dan informasi pembayaran untuk pendaftaran akun, pemrosesan pesanan, dan dukungan pelanggan. Informasi ini disimpan dengan aman di lingkungan keamanan berbasis Supabase. Kami tidak menggunakan informasi pribadi untuk tujuan selain menyediakan layanan, dan kami secara ketat mematuhi prosedur persetujuan sebelumnya saat berbagi dengan pihak ketiga.",
       "Pelanggan dapat meminta untuk melihat, memodifikasi, atau menghapus informasi pribadi mereka melalui Halaman Saya atau Dukungan Pelanggan, dan permintaan tersebut akan diproses tanpa penundaan. Untuk pertanyaan mengenai perlindungan informasi pribadi, silakan hubungi kami melalui pertanyaan 1:1 Dukungan Pelanggan atau email."
     ]
+  },
+  "title": "Panduan Penggunaan",
+  "subtitle": "Semua hal tentang mencari, membeli, dan mengunduh partitur, serta keuntungan yang perlu Anda ketahui.",
+  "jump": {
+    "start": "Pembelian pertama",
+    "search": "Cari partitur",
+    "payment": "Pembayaran",
+    "download": "Unduhan",
+    "benefits": "Saldo & Reward",
+    "services": "Layanan lainnya"
+  },
+  "quickStart": {
+    "title": "Pembelian pertama Anda dalam 3 langkah",
+    "note": "Tidak perlu mendaftar. Anda bisa membeli cukup dengan email.",
+    "steps": {
+      "find": {
+        "title": "Cari partitur",
+        "detail": "Cari berdasarkan judul lagu atau artis, atau jelajahi per genre."
+      },
+      "pay": {
+        "title": "Bayar",
+        "detail": "Beli langsung, atau tambahkan beberapa lagu ke keranjang dan bayar sekaligus."
+      },
+      "download": {
+        "title": "Unduh PDF",
+        "detail": "Segera setelah pembayaran, unduh PDF dari Riwayat Pembelian."
+      }
+    },
+    "cta": "Jelajahi partitur"
+  },
+  "help": {
+    "title": "Masih ada pertanyaan?",
+    "description": "Lihat FAQ terlebih dahulu. Jika masih butuh bantuan, tanyakan kepada kami kapan saja lewat chat.",
+    "faq": "FAQ",
+    "chat": "Live chat"
   }
 }

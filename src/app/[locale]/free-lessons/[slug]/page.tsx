@@ -16,8 +16,7 @@ import {
 } from '@/lib/freeLessons';
 import { DRUM_LESSON_BOOKS_PUBLIC_ENABLED } from '@/config/featureFlags';
 import { fetchLessonBooks, type LessonBookSummary } from '@/lib/lessonBooks';
-import koFreeLessons from '@/i18n/locales/ko/freeLessons.json';
-import enFreeLessons from '@/i18n/locales/en/freeLessons.json';
+import { freeLessonStrings } from '@/lib/freeLessonStrings';
 
 export const revalidate = 60;
 
@@ -101,7 +100,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const lesson = await getLesson(decodeURIComponent(slug));
   if (!lesson) return { title: 'Not Found' };
 
-  const strings = locale === 'ko' ? koFreeLessons : enFreeLessons;
+  const strings = freeLessonStrings(locale);
   const title = localizedLessonText(lesson.title, lesson.title_en, locale);
   const pageTitle = `${title} | ${strings.hero.title} - COPYDRUM`;
   const description =
@@ -140,7 +139,7 @@ export default async function FreeLessonDetailPage({ params }: PageProps) {
     getLessonBooks(),
   ]);
 
-  const strings = locale === 'ko' ? koFreeLessons : enFreeLessons;
+  const strings = freeLessonStrings(locale);
   const pathSegment = localeToPath[locale] || 'en';
   const title = localizedLessonText(lesson.title, lesson.title_en, locale);
   const pageUrl = `${BASE_URL}/${pathSegment}/free-lessons/${encodeURIComponent(lesson.slug)}`;

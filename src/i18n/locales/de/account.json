@@ -1,0 +1,66 @@
+{
+  "loginGuest": {
+    "title": "Ohne Registrierung kaufen",
+    "desc": "Geben Sie einfach Ihre E-Mail-Adresse ein, bezahlen Sie und laden Sie sofort herunter. Wir senden Ihnen per E-Mail einen Link zum Festlegen eines Passworts.",
+    "placeholder": "E-Mail-Adresse",
+    "button": "Als Gast fortfahren",
+    "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "exists": "Zu dieser E-Mail-Adresse gibt es bereits ein Konto. Bitte melden Sie sich mit Ihrem Passwort an.",
+    "failed": "Beim Vorbereiten der Gastbestellung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
+  },
+  "passwordSetup": {
+    "hint": "Wenn Sie ohne Registrierung gekauft oder sich mit Google/Kakao registriert haben, haben Sie möglicherweise noch kein Passwort.",
+    "button": "Link zum Festlegen des Passworts senden",
+    "emailRequired": "Bitte geben Sie zuerst Ihre E-Mail-Adresse ein.",
+    "sent": "Wir haben Ihnen eine E-Mail zum Festlegen des Passworts gesendet. Bitte öffnen Sie den Link auf diesem Gerät (im selben Browser).",
+    "failed": "Die E-Mail konnte nicht gesendet werden. Bitte versuchen Sie es später erneut."
+  },
+  "guestCheckout": {
+    "title": "Ohne Registrierung kaufen",
+    "desc": "Geben Sie einfach Ihre E-Mail-Adresse ein, bezahlen Sie und laden Sie sofort herunter. Wir senden Ihnen per E-Mail einen Link zum Festlegen eines Passworts.",
+    "placeholder": "E-Mail-Adresse",
+    "button": "Weiter",
+    "loginInstead": "Bereits Mitglied? Anmelden",
+    "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "exists": "Zu dieser E-Mail-Adresse gibt es bereits ein Konto. Bitte melden Sie sich mit Ihrem Passwort an.",
+    "failed": "Beim Vorbereiten der Gastbestellung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+    "cancel": "Schließen",
+    "noPassword": "Schon einmal ohne Registrierung gekauft und kein Passwort?",
+    "sendSetupMail": "Link zum Festlegen des Passworts senden",
+    "setupMailSent": "Wir haben Ihnen eine E-Mail zum Festlegen des Passworts gesendet. Bitte öffnen Sie den Link auf diesem Gerät (im selben Browser)."
+  },
+  "password": {
+    "password": "Neues Passwort",
+    "passwordPlaceholder": "Mindestens 8 Zeichen",
+    "confirm": "Passwort bestätigen",
+    "confirmPlaceholder": "Passwort erneut eingeben",
+    "submit": "Passwort speichern",
+    "saving": "Wird gespeichert...",
+    "tooShort": "Das Passwort muss mindestens 8 Zeichen lang sein.",
+    "mismatch": "Die Passwörter stimmen nicht überein.",
+    "samePassword": "Bitte wählen Sie ein anderes Passwort als Ihr aktuelles.",
+    "weakPassword": "Bitte wählen Sie ein stärkeres Passwort (Buchstaben, Zahlen und Sonderzeichen gemischt).",
+    "reauth": "Bitte ändern Sie es aus Sicherheitsgründen über „Passwort vergessen?“ auf der Anmeldeseite.",
+    "failed": "Das Passwort konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+    "success": "Ihr Passwort wurde gespeichert. Sie können sich jetzt auf jedem Gerät mit E-Mail-Adresse und Passwort anmelden.",
+    "title": "Passwort festlegen oder ändern",
+    "guestTitle": "Passwort festlegen, um auf anderen Geräten herunterzuladen",
+    "desc": "Wenn Sie als Gast gekauft oder sich mit Google/Kakao registriert haben, legen Sie hier ein Passwort fest, um sich auch mit E-Mail-Adresse und Passwort anzumelden.",
+    "guestDesc": "Sie haben ohne Registrierung gekauft. Legen Sie jetzt ein Passwort fest, um sich auf anderen Geräten (z. B. am PC) mit {{email}} anzumelden und Ihre Noten herunterzuladen.",
+    "yourEmail": "Ihrer E-Mail-Adresse"
+  },
+  "downloadHelp": {
+    "title": "Probleme beim Speichern Ihrer Noten?",
+    "share": "Datei speichern",
+    "shareHint": "Wählen Sie im sich öffnenden Fenster „In Dateien sichern“.",
+    "inApp": "Diese Seite ist in einer anderen App geöffnet, die das Speichern möglicherweise blockiert. Bitte öffnen Sie sie in {{browser}}, melden Sie sich an und laden Sie erneut herunter.",
+    "normal": "Wenn es immer noch nicht klappt, melden Sie sich bitte in {{browser}} oder am Computer an und laden Sie erneut herunter.",
+    "openChrome": "In Chrome öffnen",
+    "copy": "Link zu Ihren Käufen kopieren",
+    "copied": "Kopiert. Fügen Sie den Link in die Adresszeile Ihres Browsers ein.",
+    "ask": "Klappt es immer noch nicht? Kontaktieren Sie den Kundensupport, wir senden Ihnen die Datei zu.",
+    "close": "Schließen",
+    "safari": "Safari",
+    "chrome": "Chrome"
+  }
+}

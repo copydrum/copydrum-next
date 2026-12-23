@@ -72,7 +72,10 @@
     "methodTitle": "Mode de paiement",
     "method": {
       "lemonsqueezy": "Carte",
-      "paypal": "PayPal"
+      "paypal": "PayPal",
+      "card": "Carte",
+      "kakaopay": "Kakao Pay",
+      "virtual_account": "Virement"
     },
     "agree": "[Obligatoire] J'accepte la politique de remboursement des crédits (les crédits bonus ne sont pas remboursables)",
     "viewPolicy": "Voir",
@@ -106,7 +109,18 @@
       "bonusUpTo": "Jusqu'à {{percent}}% de bonus à chaque recharge",
       "myBalance": "Mes crédits",
       "chargeNow": "Recharger"
-    }
+    },
+    "vaHint": "Un numéro de compte dédié vous sera attribué. Les crédits sont ajoutés automatiquement dès réception de votre virement, à effectuer sous 24 heures.",
+    "vaTitle": "Votre compte de dépôt est prêt",
+    "vaBank": "Banque",
+    "vaAccount": "Numéro de compte",
+    "vaHolder": "Titulaire du compte",
+    "vaAmount": "Montant",
+    "vaDue": "À virer avant le",
+    "vaNotice": "Les crédits sont ajoutés automatiquement dès que nous recevons le montant exact.",
+    "vaCopy": "Copier",
+    "vaCopied": "Copié",
+    "vaPending": "Chargement de votre compte de dépôt. Vous pourrez aussi le retrouver plus tard dans Ma Page."
   },
   "rewardPoints": {
     "balance": "{{points}} disponibles",
@@ -117,7 +131,10 @@
     "applyFailed": "Impossible d'appliquer vos récompenses",
     "insufficient": "Récompenses insuffisantes. Actualisez la page et réessayez.",
     "notice": "Les récompenses sont appliquées en premier, le reste est payé avec le mode de paiement ci-dessous.",
-    "apply": "Utiliser {{amount}} de récompenses"
+    "apply": "Utiliser {{amount}} de récompenses",
+    "title": "Utiliser mes récompenses",
+    "useAll": "Tout utiliser",
+    "placeholder": "Montant"
   },
   "membership": {
     "toNext": "Encore {{amount}} pour atteindre {{tier}} ({{rate}} % en récompenses)",
@@ -127,5 +144,6 @@
   "confirmRemoveItem": "Supprimer « {{title}} » du panier ?",
   "confirmClearAll": "Supprimer tous les articles du panier ?",
   "purchasedExcludedBanner": "{{count}} partition(s) déjà achetée(s) ont été exclues de cette commande.",
-  "removePurchasedFromCart": "Retirer du panier"
+  "removePurchasedFromCart": "Retirer du panier",
+  "removeItem": "Supprimer"
 }

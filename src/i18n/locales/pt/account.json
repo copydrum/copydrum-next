@@ -1,0 +1,66 @@
+{
+  "loginGuest": {
+    "title": "Comprar sem cadastro",
+    "desc": "Basta informar seu e-mail para pagar e baixar na hora. Enviaremos por e-mail um link para definir uma senha.",
+    "placeholder": "Endereço de e-mail",
+    "button": "Continuar sem cadastro",
+    "invalidEmail": "Digite um e-mail válido.",
+    "exists": "Já existe uma conta com este e-mail. Entre com sua senha.",
+    "failed": "Ocorreu um erro ao preparar a compra sem cadastro. Tente novamente."
+  },
+  "passwordSetup": {
+    "hint": "Se você comprou sem cadastro ou entrou com Google/Kakao, talvez ainda não tenha uma senha.",
+    "button": "Receber link para definir senha",
+    "emailRequired": "Digite primeiro seu e-mail.",
+    "sent": "Enviamos um e-mail para definir a senha. Abra o link neste mesmo dispositivo (navegador).",
+    "failed": "Não foi possível enviar o e-mail. Tente novamente mais tarde."
+  },
+  "guestCheckout": {
+    "title": "Comprar sem cadastro",
+    "desc": "Basta informar seu e-mail para pagar e baixar na hora. Enviaremos por e-mail um link para definir uma senha.",
+    "placeholder": "Endereço de e-mail",
+    "button": "Continuar",
+    "loginInstead": "Já é membro? Entrar",
+    "invalidEmail": "Digite um e-mail válido.",
+    "exists": "Já existe uma conta com este e-mail. Entre com sua senha.",
+    "failed": "Ocorreu um erro ao preparar a compra sem cadastro. Tente novamente.",
+    "cancel": "Fechar",
+    "noPassword": "Já comprou sem cadastro e não tem senha?",
+    "sendSetupMail": "Receber link para definir senha",
+    "setupMailSent": "Enviamos um e-mail para definir a senha. Abra o link neste mesmo dispositivo (navegador)."
+  },
+  "password": {
+    "password": "Nova senha",
+    "passwordPlaceholder": "Pelo menos 8 caracteres",
+    "confirm": "Confirmar senha",
+    "confirmPlaceholder": "Digite a senha novamente",
+    "submit": "Salvar senha",
+    "saving": "Salvando...",
+    "tooShort": "A senha deve ter pelo menos 8 caracteres.",
+    "mismatch": "As senhas não coincidem.",
+    "samePassword": "Escolha uma senha diferente da atual.",
+    "weakPassword": "Escolha uma senha mais forte (misture letras, números e símbolos).",
+    "reauth": "Por segurança, altere a senha em \"Esqueceu sua senha?\" na página de login.",
+    "failed": "Não foi possível salvar a senha. Tente novamente.",
+    "success": "Sua senha foi salva. Agora você pode entrar em qualquer dispositivo com seu e-mail e senha.",
+    "title": "Definir ou alterar senha",
+    "guestTitle": "Defina uma senha para baixar em outros dispositivos",
+    "desc": "Se você comprou sem cadastro ou se cadastrou com Google/Kakao, crie uma senha aqui para entrar também com e-mail e senha.",
+    "guestDesc": "Você comprou sem cadastro. Defina uma senha agora para entrar em outros dispositivos (como um PC) com {{email}} e baixar suas partituras.",
+    "yourEmail": "seu e-mail"
+  },
+  "downloadHelp": {
+    "title": "Problemas para salvar sua partitura?",
+    "share": "Salvar o arquivo",
+    "shareHint": "Escolha \"Salvar em Arquivos\" na janela que abrir.",
+    "inApp": "Esta página está aberta dentro de outro aplicativo, que pode bloquear o salvamento. Abra-a no {{browser}}, entre na sua conta e baixe novamente.",
+    "normal": "Se ainda não funcionar, entre pelo {{browser}} ou em um computador e baixe novamente.",
+    "openChrome": "Abrir no Chrome",
+    "copy": "Copiar link das compras",
+    "copied": "Copiado. Cole na barra de endereço do navegador.",
+    "ask": "Ainda não funciona? Fale com o suporte e enviaremos o arquivo a você.",
+    "close": "Fechar",
+    "safari": "Safari",
+    "chrome": "Chrome"
+  }
+}

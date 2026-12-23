@@ -49,7 +49,8 @@
     "characters": "caratteri",
     "submit": "Invia richiesta ordine personalizzato",
     "submitting": "Invio in corso...",
-    "note": "Dopo l'invio, puoi controllare lo stato di avanzamento nella Mia pagina \"Cronologia ordini personalizzati\" e scaricare lo spartito una volta completato."
+    "note": "Dopo l'invio, puoi controllare lo stato di avanzamento nella Mia pagina \"Cronologia ordini personalizzati\" e scaricare lo spartito una volta completato.",
+    "accountNotice": "La richiesta verrà inviata come {{email}}"
   },
   "process": {
     "title": "Processo ordine personalizzato",
@@ -85,7 +86,7 @@
       },
       "payment": {
         "question": "Quali metodi di pagamento sono disponibili?",
-        "answer": "Attualmente, è disponibile solo il bonifico bancario. Forniremo le informazioni del conto bancario insieme al preventivo."
+        "answer": "Quando il preventivo è pronto, puoi pagare in sicurezza con carta o PayPal direttamente dalla pagina del tuo ordine. Su richiesta è disponibile anche il bonifico bancario."
       }
     }
   },
@@ -98,5 +99,24 @@
   },
   "console": {
     "submitError": "Errore nell'invio dell'ordine:"
+  },
+  "guest": {
+    "emailLabel": "La tua email",
+    "emailPlaceholder": "Inserisci il tuo indirizzo email",
+    "emailHint": "Non serve registrarsi: creeremo un account per farti seguire la tua richiesta.",
+    "loginInstead": "Hai già un account? Accedi",
+    "invalidEmail": "Inserisci un'email valida.",
+    "exists": "Esiste già un account con questa email. Accedi prima di continuare."
+  },
+  "existing": {
+    "title": "Abbiamo già questo spartito",
+    "description": "Se è lo stesso brano, puoi acquistarlo subito. Ti serve una versione diversa? Invia pure la tua richiesta.",
+    "view": "Vedi spartito"
+  },
+  "success": {
+    "title": "Abbiamo ricevuto la tua richiesta",
+    "description": "Di solito inviamo il preventivo in La Mia Pagina entro 24 ore. La produzione inizia dopo il pagamento del preventivo.",
+    "viewOrders": "Vedi le mie richieste",
+    "newRequest": "Richiedi un altro brano"
   }
 }

@@ -56,7 +56,8 @@
     "viewDetails": "Voir les détails",
     "quote": "Devis",
     "checkQuote": "Vérifier le devis",
-    "workCompleted": "Travail terminé"
+    "workCompleted": "Travail terminé",
+    "proposedQuote": "Devis proposé"
   },
   "alerts": {
     "downloadLimitExceeded": "Vous avez utilisé toutes les tentatives de téléchargement. Veuillez contacter le service client.",
@@ -67,5 +68,48 @@
   "warnings": {
     "downloadLimitExceeded": "Limite de téléchargement dépassée. Veuillez contacter le service client si vous avez besoin de téléchargements supplémentaires.",
     "downloadPeriodExpired": "La période de téléchargement a expiré. Veuillez contacter le service client."
+  },
+  "detail": {
+    "orderNumber": "N° de commande",
+    "loginRequired": "Veuillez vous connecter pour voir votre commande personnalisée.",
+    "loadingOrder": "Chargement de la commande...",
+    "notFound": "Commande introuvable.",
+    "referenceLink": "Lien de référence",
+    "watchVideo": "Voir la vidéo",
+    "noLink": "Aucun lien fourni.",
+    "taxIncluded": "Taxes incluses",
+    "resultTitle": "Résultat",
+    "resultDesc": "Une fois le travail terminé, vous pourrez télécharger la partition PDF ci-dessous.",
+    "downloadableFiles": "Fichiers disponibles : {{count}}",
+    "noFilesYet": "Aucun fichier pour le moment. Nous vous préviendrons quand le travail sera terminé.",
+    "downloadPreparing": "Préparation du téléchargement...",
+    "downloadPdf": "Télécharger le PDF",
+    "downloadUsage": "Téléchargements utilisés : {{used}}/{{limit}}",
+    "downloadUsageUnlimited": "Téléchargements utilisés : {{used}} (illimités)",
+    "noFileAvailable": "Aucun fichier à télécharger pour le moment.",
+    "downloadUnavailable": "Le téléchargement n'est pas disponible pour le moment.",
+    "chatTitle": "Conversation",
+    "chatDesc": "Demandez où en est la commande et envoyez vos demandes complémentaires à notre équipe.",
+    "chatEmpty": "Aucun message pour le moment. N'hésitez pas à poser une question.",
+    "me": "Moi",
+    "admin": "Admin",
+    "messagePlaceholder": "Écrivez un message à notre équipe.",
+    "sending": "Envoi en cours...",
+    "sendMessage": "Envoyer",
+    "chatFooterNote": "Vos messages sont transmis à notre équipe en temps réel et les réponses s'affichent ici.",
+    "sendFailed": "Le message n'a pas pu être envoyé.",
+    "payTitle": "Payer votre devis",
+    "paySubtitle": "Payez en toute sécurité avec PayPal pour lancer la réalisation immédiatement.",
+    "payAmount": "Montant à payer",
+    "payLoading": "chargement...",
+    "payProcessing": "Traitement du paiement...",
+    "payDoNotClose": "Veuillez ne pas fermer cette fenêtre.",
+    "payRetry": "Réessayer",
+    "payFailed": "Le paiement n'a pas pu être effectué. Veuillez réessayer.",
+    "payPending": "Votre paiement est en cours de traitement. Veuillez actualiser cette page dans un instant.",
+    "payCard": "Payer par carte",
+    "payKakao": "Payer avec KakaoPay",
+    "paySubtitleKr": "Dès que vous avez payé par carte ou avec KakaoPay, la réalisation commence.",
+    "payNoCashNote": "Les commandes personnalisées ne peuvent pas être payées avec des crédits ou des crédits bonus. Veuillez payer par carte, avec KakaoPay ou par virement bancaire."
   }
 }

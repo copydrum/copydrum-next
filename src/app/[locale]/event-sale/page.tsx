@@ -5,13 +5,13 @@ import { getLocaleFromHeaders, canonicalFor, buildLanguageAlternates } from '@/l
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocaleFromHeaders();
   const canonical = canonicalFor(locale, '/event-sale');
+  const { title, subtitle: description } = (
+    await import(`@/i18n/locales/${locale}/eventSale.json`).catch(() => import('@/i18n/locales/en/eventSale.json'))
+  ).default.page as { title: string; subtitle: string };
 
   return {
-    title: locale === 'ko' ? '타임특가' : 'Flash Sale',
-    description:
-      locale === 'ko'
-        ? '신곡 드럼 악보를 정해진 시간 동안만 할인된 가격으로 만나보세요.'
-        : 'Limited-time discounts on new drum sheet music. Grab them before the timer runs out.',
+    title,
+    description,
     alternates: {
       canonical,
       languages: buildLanguageAlternates('/event-sale'),

@@ -49,7 +49,8 @@
     "characters": "caractères",
     "submit": "Soumettre la demande de commande personnalisée",
     "submitting": "Soumission en cours...",
-    "note": "Après la soumission, vous pouvez vérifier la progression dans Ma Page \"Historique des commandes personnalisées\" et télécharger la partition une fois terminée."
+    "note": "Après la soumission, vous pouvez vérifier la progression dans Ma Page \"Historique des commandes personnalisées\" et télécharger la partition une fois terminée.",
+    "accountNotice": "Votre demande sera envoyée avec le compte {{email}}"
   },
   "process": {
     "title": "Processus de commande personnalisée",
@@ -85,7 +86,7 @@
       },
       "payment": {
         "question": "Quels modes de paiement sont disponibles ?",
-        "answer": "Actuellement, seul le virement bancaire est disponible. Nous fournirons les informations de compte bancaire avec le devis."
+        "answer": "Dès que le devis est prêt, vous pouvez payer en toute sécurité par carte ou PayPal directement depuis la page de votre commande. Le virement bancaire est également possible sur demande."
       }
     }
   },
@@ -98,5 +99,24 @@
   },
   "console": {
     "submitError": "Erreur lors de la soumission de la commande :"
+  },
+  "guest": {
+    "emailLabel": "Votre e-mail",
+    "emailPlaceholder": "Entrez votre adresse e-mail",
+    "emailHint": "Aucune inscription nécessaire. Nous créerons un compte pour que vous puissiez suivre votre demande.",
+    "loginInstead": "Déjà membre ? Se connecter",
+    "invalidEmail": "Veuillez entrer une adresse e-mail valide.",
+    "exists": "Un compte existe déjà avec cet e-mail. Veuillez d'abord vous connecter."
+  },
+  "existing": {
+    "title": "Nous avons déjà cette partition",
+    "description": "S'il s'agit de la même chanson, vous pouvez l'acheter tout de suite. Besoin d'une autre version ? Envoyez simplement votre demande.",
+    "view": "Voir la partition"
+  },
+  "success": {
+    "title": "Votre demande a bien été reçue",
+    "description": "Nous envoyons généralement un devis dans Ma Page sous 24 heures. La réalisation commence une fois le devis payé.",
+    "viewOrders": "Voir mes demandes",
+    "newRequest": "Demander une autre chanson"
   }
 }

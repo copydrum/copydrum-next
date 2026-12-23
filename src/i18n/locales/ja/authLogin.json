@@ -11,12 +11,16 @@
     "rememberMe": "ログイン状態を保持",
     "forgotPassword": "パスワードをお忘れですか？",
     "submit": "ログイン",
-    "submitting": "ログイン中..."
+    "submitting": "ログイン中...",
+    "showPassword": "パスワードを表示",
+    "hidePassword": "パスワードを非表示"
   },
   "divider": "または",
   "social": {
     "google": "Google",
-    "kakao": "Kakao"
+    "kakao": "Kakao",
+    "kakaoContinue": "Kakaoで続ける",
+    "googleContinue": "Googleで続ける"
   },
   "errors": {
     "kakaoLoginFailed": "カカオログインに失敗しました。もう一度お試しください。",
@@ -41,5 +45,6 @@
     "migrationCheckError": "移行ユーザー確認エラー:",
     "loginError": "ログインエラー:"
   },
-  "defaultUserName": "ユーザー"
+  "defaultUserName": "ユーザー",
+  "subtitle": "購入した楽譜、キャッシュ、ポイントをまとめて確認できます。"
 }

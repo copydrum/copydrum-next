@@ -37,5 +37,13 @@
   "methodCard": "Pembayaran Kartu",
   "methodInicis": "Pembayaran KG Inicis",
   "methodPaypal": "Pembayaran PayPal",
-  "methodDodo": "Pembayaran Kartu"
+  "methodDodo": "Pembayaran Kartu",
+  "methodRewardPoints": "Reward",
+  "pendingTitle": "Memproses pembayaran Anda",
+  "pendingMessage": "Pembayaran Anda sedang diselesaikan. Mohon tunggu sebentar.",
+  "pendingNote": "Biasanya butuh 30 detik hingga 2 menit dan selesai otomatis. Mohon jangan tutup halaman ini.",
+  "pendingDoNotPayAgain": "Pembayaran Anda sudah terkirim. Mohon jangan membayar lagi.",
+  "pendingCheckingStatus": "Memeriksa status pembayaran...",
+  "pendingTakingTooLong": "Proses ini lebih lama dari biasanya.",
+  "pendingContactSupport": "Jika belum selesai dalam 10 menit, silakan hubungi dukungan pelanggan dengan menyertakan ID pembayaran."
 }

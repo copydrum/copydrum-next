@@ -4,7 +4,8 @@
     "noCollectionInfo": "リクエストされたコレクション情報が利用できません。",
     "collectionNotFound": "リクエストされたコレクションが見つかりませんでした。",
     "loadError": "コレクション情報の読み込み中にエラーが発生しました。",
-    "collectionNotAvailable": "リクエストされた楽譜コレクションが存在しないか、無効化されています。"
+    "collectionNotAvailable": "リクエストされた楽譜コレクションが存在しないか、無効化されています。",
+    "purchaseFailed": "注文を作成できませんでした。もう一度お試しください。"
   },
   "backToList": "コレクションに戻る",
   "free": "無料",

@@ -11,12 +11,16 @@
     "rememberMe": "Beni Hatırla",
     "forgotPassword": "Şifrenizi mi unuttunuz?",
     "submit": "Giriş Yap",
-    "submitting": "Giriş yapılıyor..."
+    "submitting": "Giriş yapılıyor...",
+    "showPassword": "Şifreyi göster",
+    "hidePassword": "Şifreyi gizle"
   },
   "divider": "veya",
   "social": {
     "google": "Google",
-    "kakao": "Kakao"
+    "kakao": "Kakao",
+    "kakaoContinue": "Kakao ile devam et",
+    "googleContinue": "Google ile devam et"
   },
   "errors": {
     "kakaoLoginFailed": "Kakao girişi başarısız oldu. Lütfen tekrar deneyin.",
@@ -41,5 +45,6 @@
     "migrationCheckError": "Geçiş kullanıcısı kontrol hatası:",
     "loginError": "Giriş hatası:"
   },
-  "defaultUserName": "Kullanıcı"
+  "defaultUserName": "Kullanıcı",
+  "subtitle": "Satın aldığınız notalara, bakiyenize ve ödüllerinize tek yerden ulaşın."
 }

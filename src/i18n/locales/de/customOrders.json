@@ -56,7 +56,8 @@
     "viewDetails": "Details anzeigen",
     "quote": "Angebot",
     "checkQuote": "Angebot überprüfen",
-    "workCompleted": "Arbeit abgeschlossen"
+    "workCompleted": "Arbeit abgeschlossen",
+    "proposedQuote": "Preisangebot"
   },
   "alerts": {
     "downloadLimitExceeded": "Sie haben alle Download-Versuche verwendet. Bitte kontaktieren Sie den Kundenservice.",
@@ -67,5 +68,48 @@
   "warnings": {
     "downloadLimitExceeded": "Download-Limit überschritten. Bitte kontaktieren Sie den Kundenservice, wenn Sie zusätzliche Downloads benötigen.",
     "downloadPeriodExpired": "Die Download-Periode ist abgelaufen. Bitte kontaktieren Sie den Kundenservice."
+  },
+  "detail": {
+    "orderNumber": "Bestellnr.",
+    "loginRequired": "Bitte melden Sie sich an, um Ihre individuelle Bestellung anzusehen.",
+    "loadingOrder": "Bestelldaten werden geladen...",
+    "notFound": "Bestelldaten nicht gefunden.",
+    "referenceLink": "Referenzlink",
+    "watchVideo": "Video ansehen",
+    "noLink": "Kein Link angegeben.",
+    "taxIncluded": "Inkl. Steuern",
+    "resultTitle": "Ergebnis",
+    "resultDesc": "Sobald die Arbeit abgeschlossen ist, können Sie das Noten-PDF unten herunterladen.",
+    "downloadableFiles": "Verfügbare Dateien: {{count}}",
+    "noFilesYet": "Noch keine Dateien hochgeladen. Wir benachrichtigen Sie, sobald die Arbeit abgeschlossen ist.",
+    "downloadPreparing": "Download wird vorbereitet...",
+    "downloadPdf": "PDF herunterladen",
+    "downloadUsage": "Downloads: {{used}}/{{limit}} genutzt",
+    "downloadUsageUnlimited": "Downloads: {{used}} genutzt (unbegrenzt)",
+    "noFileAvailable": "Noch keine Datei zum Herunterladen.",
+    "downloadUnavailable": "Der Download ist derzeit nicht verfügbar.",
+    "chatTitle": "Unterhaltung",
+    "chatDesc": "Fragen Sie nach dem Stand und senden Sie unserem Team weitere Wünsche.",
+    "chatEmpty": "Noch keine Nachrichten. Stellen Sie uns gern eine Frage.",
+    "me": "Ich",
+    "admin": "Admin",
+    "messagePlaceholder": "Nachricht an unser Team eingeben.",
+    "sending": "Wird gesendet...",
+    "sendMessage": "Nachricht senden",
+    "chatFooterNote": "Nachrichten erreichen unser Team in Echtzeit, die Antworten erscheinen hier.",
+    "sendFailed": "Die Nachricht konnte nicht gesendet werden.",
+    "payTitle": "Angebot bezahlen",
+    "paySubtitle": "Bezahlen Sie sicher mit PayPal, damit wir sofort mit der Erstellung beginnen können.",
+    "payAmount": "Zu zahlen",
+    "payLoading": "wird geladen...",
+    "payProcessing": "Zahlung wird verarbeitet...",
+    "payDoNotClose": "Bitte schließen Sie dieses Fenster nicht.",
+    "payRetry": "Erneut versuchen",
+    "payFailed": "Die Zahlung konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut.",
+    "payPending": "Ihre Zahlung wird verarbeitet. Bitte laden Sie diese Seite gleich noch einmal neu.",
+    "payCard": "Mit Karte bezahlen",
+    "payKakao": "Mit KakaoPay bezahlen",
+    "paySubtitleKr": "Sobald Sie per Karte oder KakaoPay bezahlt haben, beginnen wir sofort mit der Erstellung.",
+    "payNoCashNote": "Individuelle Bestellungen können nicht mit Guthaben oder Bonusguthaben bezahlt werden. Bitte bezahlen Sie per Karte, KakaoPay oder Banküberweisung."
   }
 }

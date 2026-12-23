@@ -72,7 +72,10 @@
     "methodTitle": "お支払い方法",
     "method": {
       "lemonsqueezy": "カード",
-      "paypal": "PayPal"
+      "paypal": "PayPal",
+      "card": "カード",
+      "kakaopay": "Kakao Pay",
+      "virtual_account": "銀行振込"
     },
     "agree": "[必須] チャージの返金ポリシーに同意します（ボーナス分は返金されません）",
     "viewPolicy": "確認する",
@@ -106,7 +109,18 @@
       "bonusUpTo": "チャージで最大{{percent}}%ボーナス",
       "myBalance": "マイキャッシュ",
       "chargeNow": "チャージする"
-    }
+    },
+    "vaHint": "お客様専用の口座番号が発行されます。24時間以内にお振り込みいただくと、入金確認後、自動でチャージされます。",
+    "vaTitle": "振込先口座が発行されました",
+    "vaBank": "銀行",
+    "vaAccount": "口座番号",
+    "vaHolder": "口座名義",
+    "vaAmount": "振込金額",
+    "vaDue": "振込期限",
+    "vaNotice": "表示された金額ちょうどの入金を確認すると、自動でチャージされます。",
+    "vaCopy": "コピー",
+    "vaCopied": "コピーしました",
+    "vaPending": "振込先口座を読み込んでいます。あとからマイページでも確認できます。"
   },
   "rewardPoints": {
     "balance": "{{points}}分利用可能",
@@ -117,7 +131,10 @@
     "applyFailed": "ポイントを適用できませんでした",
     "insufficient": "ポイントが不足しています。ページを再読み込みしてもう一度お試しください。",
     "notice": "ポイントが先に使われ、残りは下のお支払い方法で決済されます。",
-    "apply": "{{amount}}分のポイントを使う"
+    "apply": "{{amount}}分のポイントを使う",
+    "title": "ポイントを使う",
+    "useAll": "すべて使う",
+    "placeholder": "使用ポイント"
   },
   "membership": {
     "toNext": "あと{{amount}}のご利用で{{tier}}にランクアップ（{{rate}}%還元）",
@@ -127,5 +144,6 @@
   "confirmRemoveItem": "「{{title}}」をカートから削除しますか？",
   "confirmClearAll": "カート内のすべての商品を削除しますか？",
   "purchasedExcludedBanner": "購入済みの楽譜{{count}}件は決済から除外されました。",
-  "removePurchasedFromCart": "カートから削除"
+  "removePurchasedFromCart": "カートから削除",
+  "removeItem": "削除"
 }

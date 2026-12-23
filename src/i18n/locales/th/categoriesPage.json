@@ -94,5 +94,18 @@
   "addedToCart": "เพิ่มลงตะกร้าเรียบร้อยแล้ว!",
   "viewDetails": "ดูรายละเอียด",
   "customOrderCta": "หาเพลงที่ต้องการไม่เจอใช่ไหม?",
-  "customOrderCtaButton": "ขอจดโน้ตกลองตามสั่ง"
+  "customOrderCtaButton": "ขอจดโน้ตกลองตามสั่ง",
+  "resultsCount": "{{count}} โน้ต",
+  "resultsCountMore": "{{count}}+ โน้ต",
+  "inCart": "อยู่ในตะกร้า",
+  "applyFilters": "ดูผลลัพธ์",
+  "removeFilter": "ลบตัวกรอง",
+  "colSheet": "โน้ตเพลง",
+  "colPrice": "ราคา",
+  "colActions": "เพิ่ม",
+  "priceFrom": "ตั้งแต่ {{value}}",
+  "priceTo": "ไม่เกิน {{value}}",
+  "searchResultsTitle": "ผลการค้นหา \"{{query}}\"",
+  "cartShort": "ตะกร้า",
+  "purchaseSuccess": "ชำระเงินเรียบร้อยแล้ว! ดาวน์โหลดโน้ตเพลงได้จากหน้าของฉัน"
 }

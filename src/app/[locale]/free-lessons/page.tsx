@@ -10,8 +10,7 @@ import {
   localeToPath,
 } from '@/lib/seo/hreflang';
 import { FREE_LESSON_CARD_COLUMNS, localizedLessonText, type FreeLessonCardData } from '@/lib/freeLessons';
-import koFreeLessons from '@/i18n/locales/ko/freeLessons.json';
-import enFreeLessons from '@/i18n/locales/en/freeLessons.json';
+import { freeLessonStrings } from '@/lib/freeLessonStrings';
 
 export const revalidate = 60;
 
@@ -42,7 +41,7 @@ async function getPublishedLessons(): Promise<FreeLessonCardData[]> {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale: localePath } = await params;
   const locale = localeFromPathSegment(localePath);
-  const seo = (locale === 'ko' ? koFreeLessons : enFreeLessons).seo;
+  const seo = freeLessonStrings(locale).seo;
   const canonical = canonicalFor(locale, '/free-lessons');
 
   return {
@@ -63,7 +62,7 @@ export default async function FreeLessonsPage({ params }: PageProps) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: (locale === 'ko' ? koFreeLessons : enFreeLessons).hero.title,
+    name: freeLessonStrings(locale).hero.title,
     itemListElement: lessons.slice(0, 50).map((lesson, index) => ({
       '@type': 'ListItem',
       position: index + 1,

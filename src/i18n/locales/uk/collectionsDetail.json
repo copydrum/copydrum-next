@@ -4,7 +4,8 @@
     "noCollectionInfo": "Запитувана інформація про колекцію недоступна.",
     "collectionNotFound": "Запитувану колекцію не знайдено.",
     "loadError": "Під час завантаження інформації про колекцію сталася помилка.",
-    "collectionNotAvailable": "Запитувана колекція нот не існує або була деактивована."
+    "collectionNotAvailable": "Запитувана колекція нот не існує або була деактивована.",
+    "purchaseFailed": "Не вдалося створити замовлення. Спробуйте ще раз."
   },
   "backToList": "Повернутися до колекцій",
   "free": "Безкоштовно",
@@ -34,8 +35,8 @@
     "mobilePrice": "Ціна колекції",
     "mobileSave": "Збережіть {{amount}} порівняно з окремою покупкою",
     "mobileInactive": "Ця колекція наразі неактивна.",
-    "buyCollection": "Buy Collection",
-    "goToCart": "Go to Cart"
+    "buyCollection": "Купити колекцію",
+    "goToCart": "Перейти до кошика"
   },
   "alerts": {
     "noSheetInfo": "Інформацію про ноти, включені в колекцію, не знайдено.",
@@ -56,5 +57,17 @@
   },
   "purchaseDescription": "Покупка колекції нот: {{title}}",
   "sheetTitle": "Нота",
-  "viewSheet": "View Sheet"
+  "viewSheet": "View Sheet",
+  "difficulty": {
+    "beginner": "Початківець",
+    "intermediate": "Середній",
+    "advanced": "Просунутий"
+  },
+  "features": {
+    "title": "Що входить",
+    "allSheets": "Усі ноти за зниженою ціною",
+    "highQuality": "PDF високої якості",
+    "instantDownload": "Завантаження одразу",
+    "lifetimeAccess": "Безстроковий доступ"
+  }
 }

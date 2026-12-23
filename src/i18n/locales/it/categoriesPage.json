@@ -94,5 +94,18 @@
   "addedToCart": "Aggiunto al carrello con successo!",
   "viewDetails": "Visualizza Dettagli",
   "customOrderCta": "Non trovi la canzone che cerchi?",
-  "customOrderCtaButton": "Richiedi una trascrizione personalizzata"
+  "customOrderCtaButton": "Richiedi una trascrizione personalizzata",
+  "resultsCount": "Spartiti: {{count}}",
+  "resultsCountMore": "Spartiti: {{count}}+",
+  "inCart": "Nel carrello",
+  "applyFilters": "Mostra risultati",
+  "removeFilter": "Rimuovi filtro",
+  "colSheet": "Spartito",
+  "colPrice": "Prezzo",
+  "colActions": "Aggiungi",
+  "priceFrom": "Da {{value}}",
+  "priceTo": "Fino a {{value}}",
+  "searchResultsTitle": "Risultati per \"{{query}}\"",
+  "cartShort": "Carrello",
+  "purchaseSuccess": "Pagamento con i crediti completato! Puoi scaricare lo spartito da La Mia Pagina."
 }

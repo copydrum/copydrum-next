@@ -37,5 +37,13 @@
   "methodCard": "银行卡支付",
   "methodInicis": "KG Inicis支付",
   "methodPaypal": "PayPal支付",
-  "methodDodo": "银行卡支付"
+  "methodDodo": "银行卡支付",
+  "methodRewardPoints": "奖励金",
+  "pendingTitle": "正在处理您的支付",
+  "pendingMessage": "您的支付即将完成，请稍候。",
+  "pendingNote": "通常需要 30 秒至 2 分钟，会自动完成。请不要关闭此页面。",
+  "pendingDoNotPayAgain": "您的支付已提交，请不要重复支付。",
+  "pendingCheckingStatus": "正在查询支付状态...",
+  "pendingTakingTooLong": "处理时间比平时长。",
+  "pendingContactSupport": "如果 10 分钟内仍未完成，请联系客服并提供支付编号。"
 }

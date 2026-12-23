@@ -94,5 +94,18 @@
   "addedToCart": "Sepete başarıyla eklendi!",
   "viewDetails": "Detayları Gör",
   "customOrderCta": "Aradığınız şarkıyı bulamadınız mı?",
-  "customOrderCtaButton": "Özel transkripsiyon talep et"
+  "customOrderCtaButton": "Özel transkripsiyon talep et",
+  "resultsCount": "{{count}} nota",
+  "resultsCountMore": "{{count}}+ nota",
+  "inCart": "Sepette",
+  "applyFilters": "Sonuçları göster",
+  "removeFilter": "Filtreyi kaldır",
+  "colSheet": "Nota",
+  "colPrice": "Fiyat",
+  "colActions": "Ekle",
+  "priceFrom": "En az {{value}}",
+  "priceTo": "En çok {{value}}",
+  "searchResultsTitle": "\"{{query}}\" için sonuçlar",
+  "cartShort": "Sepet",
+  "purchaseSuccess": "Bakiye ile ödeme tamamlandı! Notayı Sayfam bölümünden indirebilirsiniz."
 }

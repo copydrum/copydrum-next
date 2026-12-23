@@ -94,5 +94,18 @@
   "addedToCart": "Успішно додано до кошика!",
   "viewDetails": "Переглянути Деталі",
   "customOrderCta": "Не знайшли потрібну пісню?",
-  "customOrderCtaButton": "Замовити індивідуальну транскрипцію"
+  "customOrderCtaButton": "Замовити індивідуальну транскрипцію",
+  "resultsCount": "Нот: {{count}}",
+  "resultsCountMore": "Нот: {{count}}+",
+  "inCart": "У кошику",
+  "applyFilters": "Показати",
+  "removeFilter": "Прибрати фільтр",
+  "colSheet": "Ноти",
+  "colPrice": "Ціна",
+  "colActions": "Додати",
+  "priceFrom": "Від {{value}}",
+  "priceTo": "До {{value}}",
+  "searchResultsTitle": "Результати за запитом «{{query}}»",
+  "cartShort": "Кошик",
+  "purchaseSuccess": "Оплата пройшла! Ноти можна завантажити в розділі «Моя сторінка»."
 }

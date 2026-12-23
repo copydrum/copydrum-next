@@ -2253,7 +2253,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
             </div>
             <button
               onClick={() => router.push('/custom-order')}
-              className="bg-ink text-white px-8 py-4 rounded-full hover:bg-ink-light font-semibold text-lg whitespace-nowrap cursor-pointer transition-colors shadow-lg"
+              className="bg-ink text-white px-8 py-4 rounded-full hover:bg-ink-light font-semibold text-lg whitespace-normal sm:whitespace-nowrap cursor-pointer transition-colors shadow-lg"
             >
               {t('home.customOrderCTAButton')}
             </button>

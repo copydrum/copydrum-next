@@ -11,12 +11,16 @@
     "rememberMe": "Запам'ятати мене",
     "forgotPassword": "Забули пароль?",
     "submit": "Увійти",
-    "submitting": "Вхід..."
+    "submitting": "Вхід...",
+    "showPassword": "Показати пароль",
+    "hidePassword": "Приховати пароль"
   },
   "divider": "або",
   "social": {
     "google": "Google",
-    "kakao": "Kakao"
+    "kakao": "Kakao",
+    "kakaoContinue": "Продовжити з Kakao",
+    "googleContinue": "Продовжити з Google"
   },
   "errors": {
     "kakaoLoginFailed": "Вхід через Kakao не вдався. Будь ласка, спробуйте ще раз.",
@@ -41,5 +45,6 @@
     "migrationCheckError": "Помилка перевірки користувача міграції:",
     "loginError": "Помилка входу:"
   },
-  "defaultUserName": "Користувач"
+  "defaultUserName": "Користувач",
+  "subtitle": "Придбані ноти, баланс і бонуси в одному місці."
 }

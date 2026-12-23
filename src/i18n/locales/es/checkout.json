@@ -72,7 +72,10 @@
     "methodTitle": "Método de pago",
     "method": {
       "lemonsqueezy": "Tarjeta",
-      "paypal": "PayPal"
+      "paypal": "PayPal",
+      "card": "Tarjeta",
+      "kakaopay": "Kakao Pay",
+      "virtual_account": "Transferencia"
     },
     "agree": "[Obligatorio] Acepto la política de reembolso de créditos (los créditos de bono no son reembolsables)",
     "viewPolicy": "Ver",
@@ -106,7 +109,18 @@
       "bonusUpTo": "Hasta un {{percent}}% de bonificación al recargar",
       "myBalance": "Mis créditos",
       "chargeNow": "Recargar"
-    }
+    },
+    "vaHint": "Se te asignará un número de cuenta exclusivo. Los créditos se añaden automáticamente cuando llegue tu depósito, dentro de un plazo de 24 horas.",
+    "vaTitle": "Tu cuenta para el depósito está lista",
+    "vaBank": "Banco",
+    "vaAccount": "Número de cuenta",
+    "vaHolder": "Titular de la cuenta",
+    "vaAmount": "Importe",
+    "vaDue": "Depositar antes del",
+    "vaNotice": "Los créditos se añaden automáticamente cuando recibimos el importe exacto.",
+    "vaCopy": "Copiar",
+    "vaCopied": "Copiado",
+    "vaPending": "Cargando tu cuenta para el depósito. También podrás encontrarla más tarde en Mi Página."
   },
   "rewardPoints": {
     "balance": "{{points}} disponibles",
@@ -117,7 +131,10 @@
     "applyFailed": "No pudimos aplicar tus recompensas",
     "insufficient": "No tienes suficientes recompensas. Actualiza la página e inténtalo de nuevo.",
     "notice": "Primero se aplican las recompensas y el resto se cobra con el método de pago de abajo.",
-    "apply": "Aplicar {{amount}} en recompensas"
+    "apply": "Aplicar {{amount}} en recompensas",
+    "title": "Usar recompensas",
+    "useAll": "Usar todas",
+    "placeholder": "Importe"
   },
   "membership": {
     "toNext": "Gasta {{amount}} más para llegar a {{tier}} ({{rate}} % de vuelta)",
@@ -127,5 +144,6 @@
   "confirmRemoveItem": "¿Eliminar '{{title}}' del carrito?",
   "confirmClearAll": "¿Eliminar todos los artículos del carrito?",
   "purchasedExcludedBanner": "Se excluyeron de este pedido {{count}} partitura(s) que ya compraste.",
-  "removePurchasedFromCart": "Eliminar del carrito"
+  "removePurchasedFromCart": "Eliminar del carrito",
+  "removeItem": "Eliminar"
 }

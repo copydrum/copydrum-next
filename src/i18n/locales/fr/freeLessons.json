@@ -1,0 +1,122 @@
+{
+  "nav": {
+    "label": "Cours gratuits"
+  },
+  "hero": {
+    "badge": "COURS DE BATTERIE GRATUITS",
+    "title": "Cours de batterie gratuits",
+    "subtitle": "Regardez la vidéo du cours, téléchargez gratuitement le PDF d'exercices correspondant et commencez à jouer.",
+    "stepWatch": "Apprendre avec la vidéo",
+    "stepDownload": "Obtenir le PDF gratuit",
+    "stepPractice": "Travailler avec la partition",
+    "lessonCount": "{{count}} cours",
+    "downloadCount": "Téléchargements : {{count}}"
+  },
+  "banner": {
+    "guestTitle": "Tous les PDF des cours sont gratuits pour les membres",
+    "guestDescription": "L'inscription prend une minute. Connectez-vous et téléchargez tout de suite n'importe quel PDF de cours.",
+    "signup": "Inscription gratuite",
+    "login": "Se connecter"
+  },
+  "filters": {
+    "all": "Tous",
+    "searchPlaceholder": "Rechercher un cours par titre ou thème",
+    "level": "Niveau",
+    "allLevels": "Tous les niveaux",
+    "sortLatest": "En vedette et récents",
+    "sortPopular": "Les plus populaires",
+    "myDownloads": "Mes téléchargements",
+    "reset": "Réinitialiser les filtres",
+    "category": "Thème"
+  },
+  "categories": {
+    "basics": "Bases",
+    "groove": "Grooves",
+    "fill": "Fills",
+    "rudiment": "Rudiments",
+    "technique": "Technique",
+    "song": "Chansons",
+    "reading": "Lecture"
+  },
+  "levels": {
+    "beginner": "Débutant",
+    "intermediate": "Intermédiaire",
+    "advanced": "Avancé"
+  },
+  "card": {
+    "pdf": "PDF",
+    "pages": "{{count}} p.",
+    "downloads": "Téléchargements : {{count}}",
+    "downloaded": "Téléchargé",
+    "new": "NOUVEAU",
+    "featured": "En vedette",
+    "watch": "Regarder"
+  },
+  "list": {
+    "count": "{{count}} cours",
+    "featuredTitle": "Cours en vedette",
+    "allTitle": "Tous les cours",
+    "empty": "Aucun cours pour le moment. De nouveaux cours arrivent bientôt !",
+    "emptyFiltered": "Aucun cours ne correspond à ces filtres. Essayez un autre thème ou un autre niveau."
+  },
+  "detail": {
+    "back": "Cours gratuits",
+    "downloadPdf": "Télécharger le PDF gratuit",
+    "downloadAgain": "Télécharger à nouveau le PDF",
+    "downloading": "Préparation du téléchargement...",
+    "downloadStarted": "Votre téléchargement a commencé. Bon travail à la batterie !",
+    "supportText": "Ce cours est gratuit. S'il vous a aidé, vous pouvez m'offrir un café.",
+    "supportButton": "M'offrir un café",
+    "memberOnly": "Réservé aux membres · Gratuit",
+    "loginToDownload": "Se connecter pour télécharger",
+    "noPdf": "PDF bientôt disponible",
+    "pdfPages": "PDF · {{count}} p.",
+    "bpm": "Tempo de travail",
+    "level": "Niveau",
+    "category": "Thème",
+    "downloads": "Téléchargements",
+    "downloadsValue": "{{count}}",
+    "watchOnYoutube": "Voir sur YouTube",
+    "aboutLesson": "À propos de ce cours",
+    "pdfPreview": "Aperçu du PDF",
+    "pdfPreviewLocked": "Inscrivez-vous pour télécharger gratuitement le PDF complet",
+    "howToPractice": "Comment travailler",
+    "practiceStep1": "Regardez d'abord toute la vidéo pour vous familiariser avec les gestes et le son.",
+    "practiceStep2": "Imprimez le PDF ou ouvrez-le sur une tablette.",
+    "practiceStep3": "Commencez avec le métronome à un tempo lent et jouez avec précision, sans erreur.",
+    "practiceStep4": "Quand cela devient facile, augmentez le tempo de 5–10 BPM à la fois jusqu'à atteindre l'objectif.",
+    "relatedSheets": "Partitions à travailler avec ce cours",
+    "relatedLessons": "Autres cours gratuits",
+    "moreLessons": "Voir plus de cours",
+    "share": "Copier le lien",
+    "linkCopied": "Lien copié.",
+    "ctaTitle": "Mettez en pratique ce que vous avez appris sur de vraies chansons",
+    "ctaDescription": "COPYDRUM propose des partitions de batterie pour la K-pop, la pop, le rock, la CCM et plus encore.",
+    "browseSheets": "Parcourir les partitions"
+  },
+  "gate": {
+    "title": "Inscrivez-vous gratuitement pour obtenir le PDF",
+    "description": "Les PDF des cours sont gratuits pour tous les membres COPYDRUM.",
+    "benefit1": "Téléchargez tous les PDF des cours gratuits",
+    "benefit2": "Retéléchargez vos cours à tout moment",
+    "benefit3": "Retéléchargement à vie des partitions achetées",
+    "signup": "Inscription gratuite",
+    "login": "J'ai déjà un compte · Se connecter",
+    "close": "Fermer"
+  },
+  "errors": {
+    "downloadFailed": "Échec du téléchargement. Veuillez réessayer dans un instant.",
+    "rateLimited": "Trop de téléchargements en peu de temps. Veuillez réessayer plus tard.",
+    "notFound": "Le PDF est introuvable. Veuillez contacter le service client."
+  },
+  "home": {
+    "title": "Cours de batterie gratuits",
+    "badge": "GRATUIT",
+    "description": "Regardez la vidéo, récupérez le PDF et commencez à travailler",
+    "viewAll": "Voir tout"
+  },
+  "seo": {
+    "title": "Cours de batterie gratuits | Regardez la vidéo, travaillez avec le PDF - COPYDRUM",
+    "description": "Vidéos de cours de batterie gratuites avec PDF d'exercices correspondants par COPYDRUM. Rythmes, fills, rudiments et grooves classés par niveau."
+  }
+}

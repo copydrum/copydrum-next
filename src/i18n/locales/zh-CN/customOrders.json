@@ -56,7 +56,8 @@
     "viewDetails": "查看详情",
     "quote": "报价",
     "checkQuote": "查看报价",
-    "workCompleted": "工作已完成"
+    "workCompleted": "工作已完成",
+    "proposedQuote": "报价金额"
   },
   "alerts": {
     "downloadLimitExceeded": "您已用完所有下载次数。请联系客户服务。",
@@ -67,5 +68,48 @@
   "warnings": {
     "downloadLimitExceeded": "下载次数已超限。如果您需要额外下载，请联系客户服务。",
     "downloadPeriodExpired": "下载期限已过期。请联系客户服务。"
+  },
+  "detail": {
+    "orderNumber": "订单号",
+    "loginRequired": "请登录以查看您的定制订单。",
+    "loadingOrder": "正在加载订单信息...",
+    "notFound": "未找到订单信息。",
+    "referenceLink": "参考链接",
+    "watchVideo": "观看视频",
+    "noLink": "未提供链接。",
+    "taxIncluded": "含税",
+    "resultTitle": "制作结果",
+    "resultDesc": "制作完成后，您可以在下方下载乐谱 PDF。",
+    "downloadableFiles": "{{count}} 个文件可下载",
+    "noFilesYet": "尚未上传文件。制作完成后我们会通知您。",
+    "downloadPreparing": "正在准备下载...",
+    "downloadPdf": "下载 PDF",
+    "downloadUsage": "已下载 {{used}}/{{limit}} 次",
+    "downloadUsageUnlimited": "已下载 {{used}} 次（不限次数）",
+    "noFileAvailable": "暂无可下载的文件。",
+    "downloadUnavailable": "目前无法下载。",
+    "chatTitle": "对话",
+    "chatDesc": "您可以向我们的团队询问进度或提出补充要求。",
+    "chatEmpty": "暂无消息。欢迎随时提问。",
+    "me": "我",
+    "admin": "管理员",
+    "messagePlaceholder": "请输入要发送给我们团队的消息。",
+    "sending": "正在发送...",
+    "sendMessage": "发送消息",
+    "chatFooterNote": "消息会实时送达我们的团队，回复将显示在这里。",
+    "sendFailed": "消息发送失败。",
+    "payTitle": "支付报价",
+    "paySubtitle": "使用 PayPal 安全付款，我们会立即开始制作。",
+    "payAmount": "应付金额",
+    "payLoading": "加载中...",
+    "payProcessing": "正在处理支付...",
+    "payDoNotClose": "请不要关闭此窗口。",
+    "payRetry": "重试",
+    "payFailed": "支付未能完成。请重试。",
+    "payPending": "您的支付正在处理中。请稍后刷新此页面。",
+    "payCard": "银行卡支付",
+    "payKakao": "使用 KakaoPay 支付",
+    "paySubtitleKr": "使用银行卡或 KakaoPay 付款后，我们会立即开始制作。",
+    "payNoCashNote": "定制订单不能使用余额或赠送余额支付。请使用银行卡、KakaoPay 或银行转账付款。"
   }
 }

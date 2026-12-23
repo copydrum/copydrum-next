@@ -11,12 +11,16 @@
     "rememberMe": "मुझे याद रखें",
     "forgotPassword": "पासवर्ड भूल गए?",
     "submit": "लॉगिन",
-    "submitting": "लॉगिन हो रहा है..."
+    "submitting": "लॉगिन हो रहा है...",
+    "showPassword": "पासवर्ड दिखाएं",
+    "hidePassword": "पासवर्ड छिपाएं"
   },
   "divider": "या",
   "social": {
     "google": "Google",
-    "kakao": "Kakao"
+    "kakao": "Kakao",
+    "kakaoContinue": "Kakao से जारी रखें",
+    "googleContinue": "Google से जारी रखें"
   },
   "errors": {
     "kakaoLoginFailed": "Kakao लॉगिन विफल। कृपया पुनः प्रयास करें।",
@@ -41,5 +45,6 @@
     "migrationCheckError": "माइग्रेशन उपयोगकर्ता जांच त्रुटि:",
     "loginError": "लॉगिन त्रुटि:"
   },
-  "defaultUserName": "उपयोगकर्ता"
+  "defaultUserName": "उपयोगकर्ता",
+  "subtitle": "अपनी खरीदी हुई शीट, क्रेडिट और रिवॉर्ड एक ही जगह देखें।"
 }

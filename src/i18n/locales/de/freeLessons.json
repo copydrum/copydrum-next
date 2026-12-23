@@ -1,0 +1,122 @@
+{
+  "nav": {
+    "label": "Kostenlose Lektionen"
+  },
+  "hero": {
+    "badge": "KOSTENLOSER SCHLAGZEUGUNTERRICHT",
+    "title": "Kostenlose Schlagzeug-Lektionen",
+    "subtitle": "Sehen Sie sich das Lektionsvideo an, laden Sie das passende Übungs-PDF kostenlos herunter und legen Sie los.",
+    "stepWatch": "Mit dem Video lernen",
+    "stepDownload": "Gratis-PDF holen",
+    "stepPractice": "Mit Noten üben",
+    "lessonCount": "Lektionen: {{count}}",
+    "downloadCount": "Downloads: {{count}}"
+  },
+  "banner": {
+    "guestTitle": "Alle Lektions-PDFs sind für Mitglieder kostenlos",
+    "guestDescription": "Die Registrierung dauert nur eine Minute. Melden Sie sich an und laden Sie jedes Lektions-PDF sofort herunter.",
+    "signup": "Kostenlos registrieren",
+    "login": "Anmelden"
+  },
+  "filters": {
+    "all": "Alle",
+    "searchPlaceholder": "Lektionen nach Titel oder Thema suchen",
+    "level": "Niveau",
+    "allLevels": "Alle Niveaus",
+    "sortLatest": "Empfohlen & neu",
+    "sortPopular": "Beliebteste",
+    "myDownloads": "Meine Downloads",
+    "reset": "Filter zurücksetzen",
+    "category": "Thema"
+  },
+  "categories": {
+    "basics": "Grundlagen",
+    "groove": "Grooves",
+    "fill": "Fills",
+    "rudiment": "Rudiments",
+    "technique": "Technik",
+    "song": "Songs",
+    "reading": "Notenlesen"
+  },
+  "levels": {
+    "beginner": "Anfänger",
+    "intermediate": "Mittelstufe",
+    "advanced": "Fortgeschritten"
+  },
+  "card": {
+    "pdf": "PDF",
+    "pages": "{{count}} S.",
+    "downloads": "Downloads: {{count}}",
+    "downloaded": "Heruntergeladen",
+    "new": "NEU",
+    "featured": "Empfohlen",
+    "watch": "Ansehen"
+  },
+  "list": {
+    "count": "Lektionen: {{count}}",
+    "featuredTitle": "Empfohlene Lektionen",
+    "allTitle": "Alle Lektionen",
+    "empty": "Noch keine Lektionen. Neue Lektionen folgen in Kürze!",
+    "emptyFiltered": "Keine Lektionen zu diesen Filtern. Versuchen Sie ein anderes Thema oder Niveau."
+  },
+  "detail": {
+    "back": "Kostenlose Lektionen",
+    "downloadPdf": "Gratis-PDF herunterladen",
+    "downloadAgain": "PDF erneut herunterladen",
+    "downloading": "Download wird vorbereitet...",
+    "downloadStarted": "Ihr Download wurde gestartet. Viel Spaß beim Üben!",
+    "supportText": "Diese Lektion ist kostenlos. Wenn sie Ihnen geholfen hat, können Sie mir einen Kaffee spendieren.",
+    "supportButton": "Einen Kaffee spendieren",
+    "memberOnly": "Nur für Mitglieder · Kostenlos",
+    "loginToDownload": "Zum Herunterladen anmelden",
+    "noPdf": "PDF folgt in Kürze",
+    "pdfPages": "PDF · {{count}} S.",
+    "bpm": "Übungstempo",
+    "level": "Niveau",
+    "category": "Thema",
+    "downloads": "Downloads",
+    "downloadsValue": "{{count}}",
+    "watchOnYoutube": "Auf YouTube ansehen",
+    "aboutLesson": "Über diese Lektion",
+    "pdfPreview": "PDF-Vorschau",
+    "pdfPreviewLocked": "Registrieren Sie sich, um das vollständige PDF kostenlos herunterzuladen",
+    "howToPractice": "So üben Sie",
+    "practiceStep1": "Sehen Sie sich zuerst das ganze Video an und machen Sie sich mit Bewegungen und Klang vertraut.",
+    "practiceStep2": "Drucken Sie das PDF aus oder öffnen Sie es auf einem Tablet.",
+    "practiceStep3": "Stellen Sie das Metronom langsam ein und spielen Sie sauber und ohne Fehler.",
+    "practiceStep4": "Wenn es Ihnen leichtfällt, erhöhen Sie das Tempo um jeweils 5–10 BPM, bis Sie das Zieltempo erreichen.",
+    "relatedSheets": "Noten zum Üben mit dieser Lektion",
+    "relatedLessons": "Weitere kostenlose Lektionen",
+    "moreLessons": "Mehr Lektionen ansehen",
+    "share": "Link kopieren",
+    "linkCopied": "Link kopiert.",
+    "ctaTitle": "Wenden Sie das Gelernte in echten Songs an",
+    "ctaDescription": "COPYDRUM bietet Schlagzeugnoten für K-Pop, Pop, Rock, CCM und mehr.",
+    "browseSheets": "Schlagzeugnoten durchsuchen"
+  },
+  "gate": {
+    "title": "Kostenlos registrieren und PDF erhalten",
+    "description": "Lektions-PDFs sind für alle COPYDRUM-Mitglieder kostenlos.",
+    "benefit1": "Alle kostenlosen Lektions-PDFs herunterladen",
+    "benefit2": "Lektionen jederzeit erneut herunterladen",
+    "benefit3": "Gekaufte Noten lebenslang erneut herunterladen",
+    "signup": "Kostenlos registrieren",
+    "login": "Ich habe bereits ein Konto · Anmelden",
+    "close": "Schließen"
+  },
+  "errors": {
+    "downloadFailed": "Download fehlgeschlagen. Bitte versuchen Sie es gleich noch einmal.",
+    "rateLimited": "Zu viele Downloads in kurzer Zeit. Bitte versuchen Sie es später erneut.",
+    "notFound": "Das PDF wurde nicht gefunden. Bitte wenden Sie sich an den Kundensupport."
+  },
+  "home": {
+    "title": "Kostenlose Schlagzeug-Lektionen",
+    "badge": "GRATIS",
+    "description": "Video ansehen, PDF holen und losüben",
+    "viewAll": "Alle ansehen"
+  },
+  "seo": {
+    "title": "Kostenlose Schlagzeug-Lektionen | Video ansehen, mit dem PDF üben - COPYDRUM",
+    "description": "Kostenlose Schlagzeug-Lektionsvideos mit passenden Übungs-PDFs von COPYDRUM. Beats, Fills, Rudiments und Grooves, nach Niveau geordnet."
+  }
+}

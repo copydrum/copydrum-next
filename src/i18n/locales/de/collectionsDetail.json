@@ -4,7 +4,8 @@
     "noCollectionInfo": "Die angeforderte Sammlungsinformation ist nicht verfügbar.",
     "collectionNotFound": "Die angeforderte Sammlung konnte nicht gefunden werden.",
     "loadError": "Beim Laden der Sammlungsinformationen ist ein Fehler aufgetreten.",
-    "collectionNotAvailable": "Die angeforderte Notenblatt-Sammlung existiert nicht oder wurde deaktiviert."
+    "collectionNotAvailable": "Die angeforderte Notenblatt-Sammlung existiert nicht oder wurde deaktiviert.",
+    "purchaseFailed": "Die Bestellung konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
   },
   "backToList": "Zurück zu den Sammlungen",
   "free": "Kostenlos",
@@ -34,8 +35,8 @@
     "mobilePrice": "Sammlungspreis",
     "mobileSave": "Sparen Sie {{amount}} im Vergleich zum Einzelkauf",
     "mobileInactive": "Diese Sammlung ist derzeit inaktiv.",
-    "buyCollection": "Buy Collection",
-    "goToCart": "Go to Cart"
+    "buyCollection": "Sammlung kaufen",
+    "goToCart": "Zum Warenkorb"
   },
   "alerts": {
     "noSheetInfo": "Die in der Sammlung enthaltenen Notenblatt-Informationen konnten nicht gefunden werden.",

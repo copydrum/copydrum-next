@@ -1,0 +1,122 @@
+{
+  "nav": {
+    "label": "Aulas Grátis"
+  },
+  "hero": {
+    "badge": "AULAS DE BATERIA GRÁTIS",
+    "title": "Aulas de Bateria Grátis",
+    "subtitle": "Assista à videoaula, baixe grátis o PDF de prática correspondente e comece a tocar.",
+    "stepWatch": "Aprenda com o vídeo",
+    "stepDownload": "Baixe o PDF grátis",
+    "stepPractice": "Pratique com a partitura",
+    "lessonCount": "Aulas: {{count}}",
+    "downloadCount": "Downloads: {{count}}"
+  },
+  "banner": {
+    "guestTitle": "Todos os PDFs das aulas são grátis para membros",
+    "guestDescription": "O cadastro leva um minuto. Entre e baixe na hora o PDF de qualquer aula.",
+    "signup": "Cadastre-se grátis",
+    "login": "Entrar"
+  },
+  "filters": {
+    "all": "Todas",
+    "searchPlaceholder": "Buscar aulas por título ou tema",
+    "level": "Nível",
+    "allLevels": "Todos os níveis",
+    "sortLatest": "Destaques e recentes",
+    "sortPopular": "Mais populares",
+    "myDownloads": "Meus downloads",
+    "reset": "Limpar filtros",
+    "category": "Tema"
+  },
+  "categories": {
+    "basics": "Básico",
+    "groove": "Grooves",
+    "fill": "Viradas",
+    "rudiment": "Rudimentos",
+    "technique": "Técnica",
+    "song": "Aulas de músicas",
+    "reading": "Leitura"
+  },
+  "levels": {
+    "beginner": "Iniciante",
+    "intermediate": "Intermediário",
+    "advanced": "Avançado"
+  },
+  "card": {
+    "pdf": "PDF",
+    "pages": "{{count}} pág.",
+    "downloads": "Downloads: {{count}}",
+    "downloaded": "Baixado",
+    "new": "NOVO",
+    "featured": "Destaque",
+    "watch": "Assistir"
+  },
+  "list": {
+    "count": "Aulas: {{count}}",
+    "featuredTitle": "Aulas em destaque",
+    "allTitle": "Todas as aulas",
+    "empty": "Ainda não há aulas. Novas aulas em breve!",
+    "emptyFiltered": "Nenhuma aula corresponde a esses filtros. Tente outro tema ou nível."
+  },
+  "detail": {
+    "back": "Aulas grátis",
+    "downloadPdf": "Baixar PDF grátis",
+    "downloadAgain": "Baixar PDF novamente",
+    "downloading": "Preparando download...",
+    "downloadStarted": "Seu download começou. Bons estudos!",
+    "supportText": "Esta aula é grátis. Se ela ajudou você, pode me pagar um café.",
+    "supportButton": "Me pague um café",
+    "memberOnly": "Só para membros · Grátis",
+    "loginToDownload": "Entre para baixar",
+    "noPdf": "PDF em breve",
+    "pdfPages": "PDF · {{count}} pág.",
+    "bpm": "Andamento de estudo",
+    "level": "Nível",
+    "category": "Tema",
+    "downloads": "Downloads",
+    "downloadsValue": "{{count}}",
+    "watchOnYoutube": "Ver no YouTube",
+    "aboutLesson": "Sobre esta aula",
+    "pdfPreview": "Prévia do PDF",
+    "pdfPreviewLocked": "Cadastre-se para baixar o PDF completo grátis",
+    "howToPractice": "Como praticar",
+    "practiceStep1": "Primeiro, assista ao vídeo inteiro e se familiarize com os movimentos e o som.",
+    "practiceStep2": "Imprima o PDF ou abra-o em um tablet.",
+    "practiceStep3": "Comece com o metrônomo lento e toque com precisão, sem erros.",
+    "practiceStep4": "Quando ficar fácil, aumente o andamento em 5–10 BPM até chegar ao objetivo.",
+    "relatedSheets": "Partituras para praticar com esta aula",
+    "relatedLessons": "Mais aulas grátis",
+    "moreLessons": "Ver mais aulas",
+    "share": "Copiar link",
+    "linkCopied": "Link copiado.",
+    "ctaTitle": "Leve o que aprendeu para músicas de verdade",
+    "ctaDescription": "O COPYDRUM tem partituras de bateria de K-pop, pop, rock, CCM e muito mais.",
+    "browseSheets": "Ver partituras de bateria"
+  },
+  "gate": {
+    "title": "Cadastre-se grátis para baixar o PDF",
+    "description": "Os PDFs das aulas são grátis para todos os membros do COPYDRUM.",
+    "benefit1": "Baixe todos os PDFs das aulas grátis",
+    "benefit2": "Baixe suas aulas de novo quando quiser",
+    "benefit3": "Novos downloads vitalícios das partituras compradas",
+    "signup": "Cadastre-se grátis",
+    "login": "Já tenho uma conta · Entrar",
+    "close": "Fechar"
+  },
+  "errors": {
+    "downloadFailed": "O download falhou. Tente novamente em instantes.",
+    "rateLimited": "Muitos downloads em pouco tempo. Tente novamente mais tarde.",
+    "notFound": "O PDF não foi encontrado. Entre em contato com o suporte."
+  },
+  "home": {
+    "title": "Aulas de Bateria Grátis",
+    "badge": "GRÁTIS",
+    "description": "Assista ao vídeo, baixe o PDF e comece a praticar",
+    "viewAll": "Ver todas"
+  },
+  "seo": {
+    "title": "Aulas de Bateria Grátis | Assista ao vídeo e pratique com o PDF - COPYDRUM",
+    "description": "Videoaulas de bateria grátis do COPYDRUM com PDFs de prática correspondentes. Ritmos, viradas, rudimentos e grooves organizados por nível."
+  }
+}

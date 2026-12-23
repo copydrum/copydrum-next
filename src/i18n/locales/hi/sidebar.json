@@ -80,6 +80,15 @@
   "migrationNotice1": "यदि आप एक मौजूदा सदस्य हैं, तो आपको अपना पासवर्ड रीसेट करना पड़ सकता है।",
   "migrationNotice2": "कृपया पासवर्ड खोजें के माध्यम से इसे रीसेट करें।",
   "nav": {
-    "sheetBooks": "शीट बुक्स"
+    "sheetBooks": "शीट बुक्स",
+    "customOrder": "कस्टम ऑर्डर",
+    "mypage": "माई पेज",
+    "purchaseHistory": "खरीद इतिहास",
+    "logout": "लॉग आउट",
+    "collections": "संग्रह",
+    "drumLesson": "ड्रम पाठ पुस्तकें"
+  },
+  "site": {
+    "name": "COPYDRUM"
   }
 }

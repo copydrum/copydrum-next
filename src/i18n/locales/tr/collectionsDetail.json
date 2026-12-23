@@ -4,7 +4,8 @@
     "noCollectionInfo": "İstenen koleksiyon bilgisi mevcut değil.",
     "collectionNotFound": "İstenen koleksiyon bulunamadı.",
     "loadError": "Koleksiyon bilgileri yüklenirken bir hata oluştu.",
-    "collectionNotAvailable": "İstenen nota koleksiyonu mevcut değil veya devre dışı bırakılmış."
+    "collectionNotAvailable": "İstenen nota koleksiyonu mevcut değil veya devre dışı bırakılmış.",
+    "purchaseFailed": "Sipariş oluşturulamadı. Lütfen tekrar deneyin."
   },
   "backToList": "Koleksiyonlara Dön",
   "free": "Ücretsiz",
@@ -34,8 +35,8 @@
     "mobilePrice": "Koleksiyon Fiyatı",
     "mobileSave": "Bireysel satın almaya kıyasla {{amount}} tasarruf edin",
     "mobileInactive": "Bu koleksiyon şu anda aktif değil.",
-    "buyCollection": "Buy Collection",
-    "goToCart": "Go to Cart"
+    "buyCollection": "Koleksiyonu satın al",
+    "goToCart": "Sepete git"
   },
   "alerts": {
     "noSheetInfo": "Koleksiyona dahil edilen nota bilgisi bulunamadı.",
@@ -56,5 +57,17 @@
   },
   "purchaseDescription": "Nota Koleksiyonu Satın Alma: {{title}}",
   "sheetTitle": "Nota",
-  "viewSheet": "View Sheet"
+  "viewSheet": "View Sheet",
+  "difficulty": {
+    "beginner": "Başlangıç",
+    "intermediate": "Orta",
+    "advanced": "İleri"
+  },
+  "features": {
+    "title": "Neler Dahil",
+    "allSheets": "Tüm notalar indirimli fiyata",
+    "highQuality": "Yüksek kaliteli PDF formatı",
+    "instantDownload": "Anında indirme",
+    "lifetimeAccess": "Ömür boyu erişim"
+  }
 }

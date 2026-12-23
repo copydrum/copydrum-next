@@ -11,12 +11,16 @@
     "rememberMe": "Ingat Saya",
     "forgotPassword": "Lupa kata sandi?",
     "submit": "Login",
-    "submitting": "Masuk..."
+    "submitting": "Masuk...",
+    "showPassword": "Tampilkan kata sandi",
+    "hidePassword": "Sembunyikan kata sandi"
   },
   "divider": "atau",
   "social": {
     "google": "Google",
-    "kakao": "Kakao"
+    "kakao": "Kakao",
+    "kakaoContinue": "Lanjutkan dengan Kakao",
+    "googleContinue": "Lanjutkan dengan Google"
   },
   "errors": {
     "kakaoLoginFailed": "Login Kakao gagal. Silakan coba lagi.",
@@ -41,5 +45,6 @@
     "migrationCheckError": "Kesalahan pemeriksaan pengguna migrasi:",
     "loginError": "Kesalahan login:"
   },
-  "defaultUserName": "Pengguna"
+  "defaultUserName": "Pengguna",
+  "subtitle": "Lihat partitur yang dibeli, saldo, dan reward Anda di satu tempat."
 }

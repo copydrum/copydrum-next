@@ -1,0 +1,122 @@
+{
+  "nav": {
+    "label": "無料レッスン"
+  },
+  "hero": {
+    "badge": "無料ドラムレッスン",
+    "title": "無料ドラムレッスン",
+    "subtitle": "レッスン動画を見て、対応する練習用PDFを無料でダウンロードし、さっそく叩いてみましょう。",
+    "stepWatch": "動画で学ぶ",
+    "stepDownload": "無料PDFを入手",
+    "stepPractice": "楽譜を見て練習",
+    "lessonCount": "レッスン {{count}}件",
+    "downloadCount": "ダウンロード {{count}}回"
+  },
+  "banner": {
+    "guestTitle": "会員ならレッスンPDFはすべて無料",
+    "guestDescription": "登録はすぐに終わります。ログインすれば、どのレッスンPDFもすぐにダウンロードできます。",
+    "signup": "無料会員登録",
+    "login": "ログイン"
+  },
+  "filters": {
+    "all": "すべて",
+    "searchPlaceholder": "レッスン名やテーマで検索",
+    "level": "レベル",
+    "allLevels": "すべてのレベル",
+    "sortLatest": "おすすめ・新着順",
+    "sortPopular": "人気順",
+    "myDownloads": "ダウンロード済み",
+    "reset": "フィルターをリセット",
+    "category": "テーマ"
+  },
+  "categories": {
+    "basics": "基礎",
+    "groove": "グルーヴ",
+    "fill": "フィル",
+    "rudiment": "ルーディメンツ",
+    "technique": "テクニック",
+    "song": "曲レッスン",
+    "reading": "譜読み"
+  },
+  "levels": {
+    "beginner": "初級",
+    "intermediate": "中級",
+    "advanced": "上級"
+  },
+  "card": {
+    "pdf": "PDF",
+    "pages": "{{count}}ページ",
+    "downloads": "ダウンロード {{count}}回",
+    "downloaded": "ダウンロード済み",
+    "new": "NEW",
+    "featured": "おすすめ",
+    "watch": "見る"
+  },
+  "list": {
+    "count": "レッスン {{count}}件",
+    "featuredTitle": "おすすめレッスン",
+    "allTitle": "すべてのレッスン",
+    "empty": "まだレッスンがありません。新しいレッスンをまもなく公開します。",
+    "emptyFiltered": "条件に合うレッスンがありません。別のテーマやレベルをお試しください。"
+  },
+  "detail": {
+    "back": "無料レッスン",
+    "downloadPdf": "無料PDFをダウンロード",
+    "downloadAgain": "PDFを再ダウンロード",
+    "downloading": "ダウンロード準備中...",
+    "downloadStarted": "ダウンロードを開始しました。練習を楽しんでください！",
+    "supportText": "このレッスンは無料です。お役に立ちましたら、コーヒー代のご支援をいただけるとうれしいです。",
+    "supportButton": "コーヒーで応援する",
+    "memberOnly": "会員限定 · 無料",
+    "loginToDownload": "ログインしてダウンロード",
+    "noPdf": "PDF準備中",
+    "pdfPages": "PDF · {{count}}ページ",
+    "bpm": "練習テンポ",
+    "level": "レベル",
+    "category": "テーマ",
+    "downloads": "ダウンロード数",
+    "downloadsValue": "{{count}}",
+    "watchOnYoutube": "YouTubeで見る",
+    "aboutLesson": "このレッスンについて",
+    "pdfPreview": "PDFプレビュー",
+    "pdfPreviewLocked": "会員登録すると、PDF全体を無料でダウンロードできます",
+    "howToPractice": "練習方法",
+    "practiceStep1": "まず動画を最後まで見て、動きと音をつかみましょう。",
+    "practiceStep2": "PDFを印刷するか、タブレットで開きます。",
+    "practiceStep3": "メトロノームをゆっくりのテンポに設定し、ミスなく正確に叩きます。",
+    "practiceStep4": "楽に叩けるようになったら、目標のテンポまで5～10 BPMずつ上げていきます。",
+    "relatedSheets": "このレッスンと一緒に練習したい楽譜",
+    "relatedLessons": "その他の無料レッスン",
+    "moreLessons": "レッスンをもっと見る",
+    "share": "リンクをコピー",
+    "linkCopied": "リンクをコピーしました。",
+    "ctaTitle": "学んだことを実際の曲で使ってみましょう",
+    "ctaDescription": "COPYDRUMには、K-POP、ポップス、ロック、CCMなどのドラム楽譜があります。",
+    "browseSheets": "ドラム楽譜を探す"
+  },
+  "gate": {
+    "title": "無料会員登録でPDFを入手",
+    "description": "レッスンPDFは、COPYDRUM会員ならどなたでも無料です。",
+    "benefit1": "すべての無料レッスンPDFをダウンロード",
+    "benefit2": "レッスンPDFはいつでも再ダウンロード可能",
+    "benefit3": "購入した楽譜は無期限で再ダウンロード可能",
+    "signup": "無料会員登録",
+    "login": "すでに会員の方 · ログイン",
+    "close": "閉じる"
+  },
+  "errors": {
+    "downloadFailed": "ダウンロードに失敗しました。しばらくしてからもう一度お試しください。",
+    "rateLimited": "短時間でのダウンロード回数が多すぎます。しばらくしてからもう一度お試しください。",
+    "notFound": "PDFが見つかりません。カスタマーサポートにお問い合わせください。"
+  },
+  "home": {
+    "title": "無料ドラムレッスン",
+    "badge": "無料",
+    "description": "動画を見て、PDFを入手して、練習を始めましょう",
+    "viewAll": "すべて見る"
+  },
+  "seo": {
+    "title": "無料ドラムレッスン | 動画を見てPDFで練習 - COPYDRUM",
+    "description": "COPYDRUMの無料ドラムレッスン動画と練習用PDF。ビート、フィル、ルーディメンツ、グルーヴをレベル別にまとめています。"
+  }
+}

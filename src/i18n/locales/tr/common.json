@@ -1,3 +1,6 @@
 {
-  "badge_preorder": "Satın alınca hazırlanır"
+  "badge_preorder": "Satın alınca hazırlanır",
+  "breadcrumb": {
+    "home": "Ana Sayfa"
+  }
 }

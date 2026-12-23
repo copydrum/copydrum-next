@@ -72,7 +72,10 @@
     "methodTitle": "Zahlungsmethode",
     "method": {
       "lemonsqueezy": "Karte",
-      "paypal": "PayPal"
+      "paypal": "PayPal",
+      "card": "Karte",
+      "kakaopay": "Kakao Pay",
+      "virtual_account": "Überweisung"
     },
     "agree": "[Erforderlich] Ich stimme den Erstattungsbedingungen für Guthaben zu (Bonusguthaben wird nicht erstattet)",
     "viewPolicy": "Anzeigen",
@@ -106,7 +109,18 @@
       "bonusUpTo": "Bis zu {{percent}}% Bonus beim Aufladen",
       "myBalance": "Mein Guthaben",
       "chargeNow": "Aufladen"
-    }
+    },
+    "vaHint": "Sie erhalten eine eigene Kontonummer. Das Guthaben wird automatisch gutgeschrieben, sobald Ihre Zahlung innerhalb von 24 Stunden eingeht.",
+    "vaTitle": "Ihr Einzahlungskonto ist bereit",
+    "vaBank": "Bank",
+    "vaAccount": "Kontonummer",
+    "vaHolder": "Kontoinhaber",
+    "vaAmount": "Betrag",
+    "vaDue": "Zahlbar bis",
+    "vaNotice": "Das Guthaben wird automatisch gutgeschrieben, sobald der genaue Betrag bei uns eingegangen ist.",
+    "vaCopy": "Kopieren",
+    "vaCopied": "Kopiert",
+    "vaPending": "Ihr Einzahlungskonto wird geladen. Sie finden es später auch unter „Meine Seite“."
   },
   "rewardPoints": {
     "balance": "{{points}} verfügbar",
@@ -117,7 +131,10 @@
     "applyFailed": "Prämien konnten nicht angewendet werden",
     "insufficient": "Nicht genügend Prämien. Bitte laden Sie die Seite neu und versuchen Sie es erneut.",
     "notice": "Prämien werden zuerst angerechnet, der Rest wird über die unten gewählte Zahlungsmethode bezahlt.",
-    "apply": "{{amount}} Prämien anwenden"
+    "apply": "{{amount}} Prämien anwenden",
+    "title": "Prämien einlösen",
+    "useAll": "Alle einlösen",
+    "placeholder": "Betrag"
   },
   "membership": {
     "toNext": "Noch {{amount}} bis {{tier}} ({{rate}} % zurück)",
@@ -127,5 +144,6 @@
   "confirmRemoveItem": "'{{title}}' aus dem Warenkorb entfernen?",
   "confirmClearAll": "Alle Artikel aus dem Warenkorb entfernen?",
   "purchasedExcludedBanner": "{{count}} bereits gekaufte Noten wurden aus dieser Bestellung ausgeschlossen.",
-  "removePurchasedFromCart": "Aus dem Warenkorb entfernen"
+  "removePurchasedFromCart": "Aus dem Warenkorb entfernen",
+  "removeItem": "Entfernen"
 }

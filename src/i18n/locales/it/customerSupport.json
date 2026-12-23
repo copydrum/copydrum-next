@@ -30,6 +30,14 @@
       "customOrder": "Richiesta ordine personalizzato",
       "technical": "Supporto tecnico",
       "other": "Altra richiesta"
+    },
+    "guestNotice": "Accedi per vedere la nostra risposta in La Mia Pagina. Se invii il messaggio senza accedere, risponderemo all'email che inserisci.",
+    "success": {
+      "title": "Abbiamo ricevuto il tuo messaggio",
+      "member": "Ti risponderemo entro 24 ore nei giorni lavorativi. Puoi vedere la risposta in La Mia Pagina > Richiesta 1:1.",
+      "guest": "Risponderemo all'email che hai inserito entro 24 ore nei giorni lavorativi.",
+      "viewHistory": "Vedi le mie richieste",
+      "again": "Invia un altro messaggio"
     }
   },
   "contactInfo": {
@@ -66,7 +74,16 @@
           },
           "refund": {
             "question": "Come posso ottenere un rimborso?",
-            "answer": "A causa della natura dei prodotti digitali, i rimborsi sono disponibili solo prima del download. I rimborsi sono difficili dopo il download, quindi acquista con attenzione."
+            "answer": "A causa della natura dei prodotti digitali, i rimborsi sono disponibili solo prima del download. I rimborsi sono difficili dopo il download, quindi acquista con attenzione.",
+            "link": "Vedi la politica di rimborso"
+          },
+          "bankTransfer": {
+            "question": "Quando posso scaricare dopo aver pagato con bonifico bancario?",
+            "answer": "Puoi scaricare appena il versamento viene confermato. Fino ad allora l'ordine appare come 'In attesa del versamento' nello Storico Acquisti, insieme ai dati del conto."
+          },
+          "guest": {
+            "question": "Posso acquistare senza creare un account?",
+            "answer": "Sì. Per acquistare basta inserire la tua email. Creiamo un account per te, così conservi i tuoi acquisti. Dall'email che ti inviamo puoi impostare una password per accedere e scaricare di nuovo quando vuoi."
           }
         }
       },
@@ -84,6 +101,19 @@
           "difficulty": {
             "question": "Come sono classificati i livelli di difficoltà?",
             "answer": "Sono classificati come Principiante (pattern di base), Intermedio (inclusi pattern di variazione) e Avanzato (inclusi tecniche complesse)."
+          },
+          "download": {
+            "question": "Dove scarico i miei spartiti?",
+            "answer": "Subito dopo il pagamento puoi scaricarli dallo Storico Acquisti, e puoi scaricarli di nuovo quando vuoi.",
+            "link": "Vai allo Storico Acquisti"
+          },
+          "notWorking": {
+            "question": "Il download non funziona.",
+            "answer": "Se hai aperto il sito dentro un'app (come Instagram o KakaoTalk), riaprilo in un normale browser come Chrome o Safari. Se ancora non funziona, esci e accedi di nuovo. Se il problema continua, inviaci in chat il numero dell'ordine e il titolo del brano."
+          },
+          "preorder": {
+            "question": "Quando ricevo uno spartito creato dopo l'acquisto?",
+            "answer": "Iniziamo a trascrivere lo spartito appena il pagamento è completato. Quando è pronto puoi scaricarlo dallo Storico Acquisti; fino ad allora viene mostrata la data di completamento prevista."
           }
         }
       },
@@ -92,7 +122,8 @@
         "items": {
           "what": {
             "question": "Cos'è il servizio di ordine personalizzato?",
-            "answer": "È un servizio personalizzato in cui i professionisti creano spartiti per batteria per la canzone che desideri."
+            "answer": "È un servizio personalizzato in cui i professionisti creano spartiti per batteria per la canzone che desideri.",
+            "link": "Richiedi un ordine personalizzato"
           },
           "duration": {
             "question": "Quanto tempo richiede la produzione?",
@@ -101,10 +132,66 @@
           "cost": {
             "question": "Come viene determinato il costo di produzione?",
             "answer": "Forniamo preventivi considerando complessivamente la lunghezza della canzone, la complessità e il livello di difficoltà."
+          },
+          "payment": {
+            "question": "Dove vedo il preventivo e come pago?",
+            "answer": "Quando il preventivo è pronto, puoi vederlo in La Mia Pagina > Ordini personalizzati e pagare direttamente dalla pagina dei dettagli dell'ordine."
+          }
+        }
+      },
+      "cashPoints": {
+        "name": "Crediti/Premi",
+        "items": {
+          "cash": {
+            "question": "Cosa sono i crediti?",
+            "answer": "I crediti sono un saldo che ricarichi in anticipo e usi per acquistare spartiti. Più ricarichi, più crediti bonus ricevi, fino al 25%. Puoi ricaricare dal pulsante Crediti in cima alla pagina."
+          },
+          "points": {
+            "question": "Come guadagno e uso i premi?",
+            "answer": "A ogni acquisto guadagni il 3–7% dell'importo pagato, in base al tuo livello, e puoi usare i premi al momento del pagamento."
+          },
+          "pointsExpire": {
+            "question": "I premi scadono?",
+            "answer": "I premi si possono usare per 1 anno dal giorno in cui li guadagni. La Mia Pagina mostra i premi che scadono entro 30 giorni."
+          }
+        }
+      },
+      "myBook": {
+        "name": "Il Mio Libro di Batteria",
+        "items": {
+          "what": {
+            "question": "Cos'è Il Mio Libro di Batteria?",
+            "answer": "Scegli i brani che vuoi e li riuniamo in un unico libro PDF con copertina e indice. Più brani aggiungi, maggiore è lo sconto, e quelli che possiedi già si aggiungono gratis.",
+            "link": "Crea Il Mio Libro di Batteria"
+          },
+          "download": {
+            "question": "Dove trovo il mio libro finito?",
+            "answer": "Quando il pagamento è confermato, il libro viene creato automaticamente, di solito entro un minuto. Puoi scaricarlo dalla sezione 'Il Mio Libro di Batteria' in cima allo Storico Acquisti."
+          }
+        }
+      },
+      "account": {
+        "name": "Account",
+        "items": {
+          "socialPassword": {
+            "question": "Ho creato l'account con Google. Posso accedere anche con l'email?",
+            "answer": "Sì. Imposta una password in La Mia Pagina > Gestione profilo > Imposta o cambia password e potrai accedere anche con email e password."
+          },
+          "forgotPassword": {
+            "question": "Ho dimenticato la password.",
+            "answer": "Usa 'Password dimenticata?' nella pagina di accesso e inserisci la tua email. Ti invieremo un link per impostare una nuova password."
+          },
+          "deleteAccount": {
+            "question": "Come elimino il mio account?",
+            "answer": "Vai in fondo a La Mia Pagina > Gestione profilo e scegli 'Elimina account'. Tutti i tuoi dati, compresi acquisti, crediti e premi, verranno eliminati definitivamente e non potranno essere recuperati."
           }
         }
       }
-    }
+    },
+    "searchPlaceholder": "Cerca nelle FAQ (es. rimborso, download)",
+    "all": "Tutte",
+    "noResults": "Non trovi la tua domanda? Scrivici in chat o con il modulo di contatto.",
+    "askButton": "Contattaci"
   },
   "errors": {
     "fillAllFields": "Compila tutti i campi.",
@@ -115,5 +202,23 @@
   },
   "console": {
     "inquiryError": "고객 문의 저장 실패:"
+  },
+  "channels": {
+    "chat": {
+      "title": "Chat dal vivo",
+      "badge": "Il più rapido",
+      "description": "Durante l'orario di lavoro rispondiamo subito. Puoi lasciare un messaggio in qualsiasi momento.",
+      "button": "Avvia chat"
+    },
+    "inquiry": {
+      "title": "Modulo di contatto",
+      "description": "Inviaci i dettagli e ti risponderemo entro 24 ore nei giorni lavorativi.",
+      "button": "Invia messaggio"
+    },
+    "email": {
+      "title": "Email",
+      "button": "Invia email"
+    },
+    "hours": "Orario: giorni feriali 10:00 - 17:00 (KST) · Chiuso nei fine settimana e nei giorni festivi"
   }
 }

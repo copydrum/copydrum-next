@@ -1,0 +1,66 @@
+{
+  "loginGuest": {
+    "title": "免注册购买",
+    "desc": "只需输入电子邮件，即可立即付款并下载。我们会通过邮件发送设置密码的链接。",
+    "placeholder": "电子邮件地址",
+    "button": "以访客身份继续",
+    "invalidEmail": "请输入有效的电子邮件。",
+    "exists": "该电子邮件已注册账户。请使用密码登录。",
+    "failed": "准备访客结账时出现问题。请重试。"
+  },
+  "passwordSetup": {
+    "hint": "如果您是免注册购买，或使用 Google/Kakao 注册，可能尚未设置密码。",
+    "button": "发送密码设置链接给我",
+    "emailRequired": "请先输入您的电子邮件。",
+    "sent": "密码设置邮件已发送。请在当前设备（浏览器）上打开邮件中的链接。",
+    "failed": "邮件发送失败。请稍后重试。"
+  },
+  "guestCheckout": {
+    "title": "免注册购买",
+    "desc": "只需输入电子邮件，即可立即付款并下载。我们会通过邮件发送设置密码的链接。",
+    "placeholder": "电子邮件地址",
+    "button": "继续",
+    "loginInstead": "已有账户？登录",
+    "invalidEmail": "请输入有效的电子邮件。",
+    "exists": "该电子邮件已注册账户。请使用密码登录。",
+    "failed": "准备访客结账时出现问题。请重试。",
+    "cancel": "关闭",
+    "noPassword": "之前免注册购买过，还没有密码？",
+    "sendSetupMail": "发送密码设置链接给我",
+    "setupMailSent": "密码设置邮件已发送。请在当前设备（浏览器）上打开邮件中的链接。"
+  },
+  "password": {
+    "password": "新密码",
+    "passwordPlaceholder": "至少 8 个字符",
+    "confirm": "确认密码",
+    "confirmPlaceholder": "请再次输入您的密码",
+    "submit": "保存密码",
+    "saving": "正在保存...",
+    "tooShort": "密码至少需要 8 个字符。",
+    "mismatch": "两次输入的密码不一致。",
+    "samePassword": "请设置与当前密码不同的密码。",
+    "weakPassword": "请设置更安全的密码（混合使用字母、数字和符号）。",
+    "reauth": "为了安全起见，请通过登录页面的“忘记密码？”进行更改。",
+    "failed": "密码保存失败。请重试。",
+    "success": "密码已保存。现在您可以在任何设备上使用电子邮件和密码登录。",
+    "title": "设置或更改密码",
+    "guestTitle": "设置密码，在其他设备上也能下载",
+    "desc": "如果您以访客身份购买，或使用 Google/Kakao 注册，在此创建密码后，也可以用电子邮件和密码登录。",
+    "guestDesc": "您是免注册购买的。现在设置密码，即可在其他设备（如电脑）上用 {{email}} 登录并下载乐谱。",
+    "yourEmail": "您的电子邮件"
+  },
+  "downloadHelp": {
+    "title": "乐谱无法保存？",
+    "share": "保存文件",
+    "shareHint": "请在打开的窗口中选择“存储到‘文件’”。",
+    "inApp": "此页面在其他应用内打开，可能无法保存文件。请用 {{browser}} 打开并登录，然后重新下载。",
+    "normal": "如果仍然无法保存，请用 {{browser}} 或在电脑上登录后重新下载。",
+    "openChrome": "用 Chrome 打开",
+    "copy": "复制购买历史链接",
+    "copied": "已复制。请粘贴到浏览器地址栏。",
+    "ask": "还是不行？请联系客服，我们会把文件发给您。",
+    "close": "关闭",
+    "safari": "Safari",
+    "chrome": "Chrome"
+  }
+}

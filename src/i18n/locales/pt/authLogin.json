@@ -11,12 +11,16 @@
     "rememberMe": "Lembrar-me",
     "forgotPassword": "Esqueceu sua senha?",
     "submit": "Entrar",
-    "submitting": "Entrando..."
+    "submitting": "Entrando...",
+    "showPassword": "Mostrar senha",
+    "hidePassword": "Ocultar senha"
   },
   "divider": "ou",
   "social": {
     "google": "Google",
-    "kakao": "Kakao"
+    "kakao": "Kakao",
+    "kakaoContinue": "Continuar com Kakao",
+    "googleContinue": "Continuar com Google"
   },
   "errors": {
     "kakaoLoginFailed": "Falha no login do Kakao. Por favor, tente novamente.",
@@ -41,5 +45,6 @@
     "migrationCheckError": "Erro na verificação do usuário de migração:",
     "loginError": "Erro no login:"
   },
-  "defaultUserName": "Usuário"
+  "defaultUserName": "Usuário",
+  "subtitle": "Acesse suas partituras compradas, créditos e recompensas em um só lugar."
 }

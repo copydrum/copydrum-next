@@ -1,3 +1,6 @@
 {
-  "badge_preorder": "खरीद के बाद तैयार"
+  "badge_preorder": "खरीद के बाद तैयार",
+  "breadcrumb": {
+    "home": "होम"
+  }
 }

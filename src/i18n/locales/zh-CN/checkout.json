@@ -72,7 +72,10 @@
     "methodTitle": "支付方式",
     "method": {
       "lemonsqueezy": "银行卡",
-      "paypal": "PayPal"
+      "paypal": "PayPal",
+      "card": "银行卡",
+      "kakaopay": "Kakao Pay",
+      "virtual_account": "银行转账"
     },
     "agree": "[必选] 我同意充值退款政策（赠送部分不予退款）",
     "viewPolicy": "查看",
@@ -106,7 +109,18 @@
       "bonusUpTo": "充值最高赠送{{percent}}%",
       "myBalance": "我的余额",
       "chargeNow": "立即充值"
-    }
+    },
+    "vaHint": "系统将为您生成专用账号。请在 24 小时内转账，到账后余额会自动充值。",
+    "vaTitle": "您的转账账户已生成",
+    "vaBank": "银行",
+    "vaAccount": "账户号码",
+    "vaHolder": "账户持有人",
+    "vaAmount": "转账金额",
+    "vaDue": "转账截止时间",
+    "vaNotice": "收到金额完全一致的转账后，余额会自动充值。",
+    "vaCopy": "复制",
+    "vaCopied": "已复制",
+    "vaPending": "正在加载转账账户。您稍后也可以在“我的页面”查看。"
   },
   "rewardPoints": {
     "balance": "可用 {{points}}",
@@ -117,7 +131,10 @@
     "applyFailed": "奖励金使用失败",
     "insufficient": "奖励金不足，请刷新页面后重试。",
     "notice": "优先抵扣奖励金，剩余金额通过下方支付方式支付。",
-    "apply": "使用 {{amount}} 奖励金"
+    "apply": "使用 {{amount}} 奖励金",
+    "title": "使用奖励金",
+    "useAll": "全部使用",
+    "placeholder": "使用金额"
   },
   "membership": {
     "toNext": "再消费 {{amount}} 即可升级为 {{tier}}（返 {{rate}}%）",
@@ -127,5 +144,6 @@
   "confirmRemoveItem": "确定要从购物车中删除“{{title}}”吗？",
   "confirmClearAll": "确定要删除购物车中的所有商品吗？",
   "purchasedExcludedBanner": "已购买的 {{count}} 份乐谱已从本次订单中排除。",
-  "removePurchasedFromCart": "从购物车中删除"
+  "removePurchasedFromCart": "从购物车中删除",
+  "removeItem": "删除"
 }

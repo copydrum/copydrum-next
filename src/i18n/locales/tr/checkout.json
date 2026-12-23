@@ -72,7 +72,10 @@
     "methodTitle": "Ödeme yöntemi",
     "method": {
       "lemonsqueezy": "Kart",
-      "paypal": "PayPal"
+      "paypal": "PayPal",
+      "card": "Kart",
+      "kakaopay": "Kakao Pay",
+      "virtual_account": "Banka havalesi"
     },
     "agree": "[Zorunlu] Bakiye iade politikasını kabul ediyorum (bonus bakiye iade edilmez)",
     "viewPolicy": "Görüntüle",
@@ -106,7 +109,18 @@
       "bonusUpTo": "Yüklemelerde en fazla %{{percent}} bonus",
       "myBalance": "Bakiyem",
       "chargeNow": "Bakiye yükle"
-    }
+    },
+    "vaHint": "Size özel bir hesap numarası verilir. 24 saat içinde yatırdığınız tutar hesaba ulaştığında bakiyeniz otomatik olarak yüklenir.",
+    "vaTitle": "Ödeme yapacağınız hesap hazır",
+    "vaBank": "Banka",
+    "vaAccount": "Hesap numarası",
+    "vaHolder": "Hesap sahibi",
+    "vaAmount": "Tutar",
+    "vaDue": "Son ödeme tarihi",
+    "vaNotice": "Tam tutar hesaba ulaştığında bakiyeniz otomatik olarak yüklenir.",
+    "vaCopy": "Kopyala",
+    "vaCopied": "Kopyalandı",
+    "vaPending": "Ödeme yapacağınız hesap yükleniyor. Daha sonra Sayfam bölümünde de bulabilirsiniz."
   },
   "rewardPoints": {
     "balance": "{{points}} kullanılabilir",
@@ -117,7 +131,10 @@
     "applyFailed": "Ödüller uygulanamadı",
     "insufficient": "Yetersiz ödül. Sayfayı yenileyip tekrar dene.",
     "notice": "Önce ödüller kullanılır, kalan tutar aşağıdaki ödeme yöntemiyle ödenir.",
-    "apply": "{{amount}} ödül kullan"
+    "apply": "{{amount}} ödül kullan",
+    "title": "Ödül kullan",
+    "useAll": "Tümünü kullan",
+    "placeholder": "Tutar"
   },
   "membership": {
     "toNext": "{{tier}} seviyesine ulaşmak için {{amount}} daha harca (%{{rate}} geri kazanım)",
@@ -127,5 +144,6 @@
   "confirmRemoveItem": "'{{title}}' sepetten kaldırılsın mı?",
   "confirmClearAll": "Sepetteki tüm ürünler kaldırılsın mı?",
   "purchasedExcludedBanner": "Zaten sahip olduğunuz {{count}} nota bu siparişten çıkarıldı.",
-  "removePurchasedFromCart": "Sepetten kaldır"
+  "removePurchasedFromCart": "Sepetten kaldır",
+  "removeItem": "Kaldır"
 }

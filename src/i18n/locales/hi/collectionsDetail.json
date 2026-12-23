@@ -4,7 +4,8 @@
     "noCollectionInfo": "अनुरोधित संग्रह जानकारी उपलब्ध नहीं है।",
     "collectionNotFound": "अनुरोधित संग्रह नहीं मिला।",
     "loadError": "संग्रह जानकारी लोड करने के दौरान एक त्रुटि हुई।",
-    "collectionNotAvailable": "अनुरोधित शीट म्यूजिक संग्रह मौजूद नहीं है या निष्क्रिय कर दिया गया है।"
+    "collectionNotAvailable": "अनुरोधित शीट म्यूजिक संग्रह मौजूद नहीं है या निष्क्रिय कर दिया गया है।",
+    "purchaseFailed": "ऑर्डर नहीं बन सका। कृपया फिर से कोशिश करें।"
   },
   "backToList": "संग्रह पर वापस जाएं",
   "free": "मुफ्त",
@@ -34,8 +35,8 @@
     "mobilePrice": "संग्रह मूल्य",
     "mobileSave": "व्यक्तिगत खरीदारी की तुलना में {{amount}} बचाएं",
     "mobileInactive": "यह संग्रह वर्तमान में निष्क्रिय है।",
-    "buyCollection": "Buy Collection",
-    "goToCart": "Go to Cart"
+    "buyCollection": "संग्रह खरीदें",
+    "goToCart": "कार्ट पर जाएं"
   },
   "alerts": {
     "noSheetInfo": "संग्रह में शामिल शीट जानकारी नहीं मिली।",
@@ -56,5 +57,17 @@
   },
   "purchaseDescription": "शीट म्यूजिक संग्रह खरीदारी: {{title}}",
   "sheetTitle": "शीट",
-  "viewSheet": "View Sheet"
+  "viewSheet": "View Sheet",
+  "difficulty": {
+    "beginner": "शुरुआती",
+    "intermediate": "मध्यम",
+    "advanced": "उन्नत"
+  },
+  "features": {
+    "title": "इसमें क्या शामिल है",
+    "allSheets": "सभी शीट रियायती कीमत पर",
+    "highQuality": "उच्च गुणवत्ता वाला PDF",
+    "instantDownload": "तुरंत डाउनलोड",
+    "lifetimeAccess": "आजीवन एक्सेस"
+  }
 }

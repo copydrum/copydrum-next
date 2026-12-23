@@ -4,7 +4,8 @@
     "noCollectionInfo": "请求的合集信息不可用。",
     "collectionNotFound": "未找到请求的合集。",
     "loadError": "加载合集信息时发生错误。",
-    "collectionNotAvailable": "请求的乐谱合集不存在或已被停用。"
+    "collectionNotAvailable": "请求的乐谱合集不存在或已被停用。",
+    "purchaseFailed": "创建订单失败。请重试。"
   },
   "backToList": "返回合集列表",
   "free": "免费",

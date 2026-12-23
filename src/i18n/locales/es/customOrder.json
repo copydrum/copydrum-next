@@ -49,7 +49,8 @@
     "characters": "caracteres",
     "submit": "Enviar solicitud de pedido personalizado",
     "submitting": "Enviando...",
-    "note": "Después del envío, puede verificar el progreso en Mi Página \"Historial de pedidos personalizados\" y descargar la partitura una vez completada."
+    "note": "Después del envío, puede verificar el progreso en Mi Página \"Historial de pedidos personalizados\" y descargar la partitura una vez completada.",
+    "accountNotice": "Tu solicitud se enviará como {{email}}"
   },
   "process": {
     "title": "Proceso de pedido personalizado",
@@ -85,7 +86,7 @@
       },
       "payment": {
         "question": "¿Qué métodos de pago están disponibles?",
-        "answer": "Actualmente, solo está disponible la transferencia bancaria. Proporcionaremos información de la cuenta bancaria junto con la cotización."
+        "answer": "Cuando el presupuesto esté listo, puedes pagar de forma segura con tarjeta o PayPal directamente desde la página de tu pedido. También es posible pagar por transferencia bancaria si lo solicitas."
       }
     }
   },
@@ -98,5 +99,24 @@
   },
   "console": {
     "submitError": "Error al enviar el pedido:"
+  },
+  "guest": {
+    "emailLabel": "Tu correo electrónico",
+    "emailPlaceholder": "Ingresa tu correo electrónico",
+    "emailHint": "No hace falta registrarse. Crearemos una cuenta para que puedas seguir tu solicitud.",
+    "loginInstead": "¿Ya tienes cuenta? Inicia sesión",
+    "invalidEmail": "Ingresa un correo electrónico válido.",
+    "exists": "Ya existe una cuenta con este correo. Inicia sesión primero."
+  },
+  "existing": {
+    "title": "Ya tenemos esta partitura",
+    "description": "Si es la misma canción, puedes comprarla ahora mismo. ¿Necesitas otra versión? Envía tu solicitud sin problema.",
+    "view": "Ver partitura"
+  },
+  "success": {
+    "title": "Hemos recibido tu solicitud",
+    "description": "Normalmente enviamos la cotización a Mi Página en un plazo de 24 horas. Empezamos a trabajar en la partitura cuando pagas la cotización.",
+    "viewOrders": "Ver mis solicitudes",
+    "newRequest": "Solicitar otra canción"
   }
 }

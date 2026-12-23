@@ -1,0 +1,66 @@
+{
+  "loginGuest": {
+    "title": "Acquista senza registrarti",
+    "desc": "Inserisci la tua email per pagare e scaricare subito. Ti invieremo via email un link per impostare una password.",
+    "placeholder": "Indirizzo email",
+    "button": "Continua come ospite",
+    "invalidEmail": "Inserisci un'email valida.",
+    "exists": "Esiste già un account con questa email. Accedi con la tua password.",
+    "failed": "Si è verificato un errore nella preparazione dell'acquisto come ospite. Riprova."
+  },
+  "passwordSetup": {
+    "hint": "Se hai acquistato senza registrarti o hai creato l'account con Google/Kakao, potresti non avere ancora una password.",
+    "button": "Inviami il link per impostare la password",
+    "emailRequired": "Inserisci prima la tua email.",
+    "sent": "Ti abbiamo inviato un'email per impostare la password. Apri il link su questo stesso dispositivo (browser).",
+    "failed": "Impossibile inviare l'email. Riprova più tardi."
+  },
+  "guestCheckout": {
+    "title": "Acquista senza registrarti",
+    "desc": "Inserisci la tua email per pagare e scaricare subito. Ti invieremo via email un link per impostare una password.",
+    "placeholder": "Indirizzo email",
+    "button": "Continua",
+    "loginInstead": "Hai già un account? Accedi",
+    "invalidEmail": "Inserisci un'email valida.",
+    "exists": "Esiste già un account con questa email. Accedi con la tua password.",
+    "failed": "Si è verificato un errore nella preparazione dell'acquisto come ospite. Riprova.",
+    "cancel": "Chiudi",
+    "noPassword": "Hai già acquistato senza registrarti e non hai una password?",
+    "sendSetupMail": "Inviami il link per impostare la password",
+    "setupMailSent": "Ti abbiamo inviato un'email per impostare la password. Apri il link su questo stesso dispositivo (browser)."
+  },
+  "password": {
+    "password": "Nuova password",
+    "passwordPlaceholder": "Almeno 8 caratteri",
+    "confirm": "Conferma password",
+    "confirmPlaceholder": "Inserisci di nuovo la password",
+    "submit": "Salva password",
+    "saving": "Salvataggio...",
+    "tooShort": "La password deve avere almeno 8 caratteri.",
+    "mismatch": "Le password non coincidono.",
+    "samePassword": "Scegli una password diversa da quella attuale.",
+    "weakPassword": "Scegli una password più sicura (combina lettere, numeri e simboli).",
+    "reauth": "Per sicurezza, cambiala da \"Password dimenticata?\" nella pagina di accesso.",
+    "failed": "Impossibile salvare la password. Riprova.",
+    "success": "La password è stata salvata. Ora puoi accedere da qualsiasi dispositivo con email e password.",
+    "title": "Imposta o cambia password",
+    "guestTitle": "Imposta una password per scaricare su altri dispositivi",
+    "desc": "Se hai acquistato come ospite o hai creato l'account con Google/Kakao, crea qui una password per accedere anche con email e password.",
+    "guestDesc": "Hai acquistato senza registrarti. Imposta ora una password per accedere da altri dispositivi (ad esempio un PC) con {{email}} e scaricare i tuoi spartiti.",
+    "yourEmail": "la tua email"
+  },
+  "downloadHelp": {
+    "title": "Problemi a salvare lo spartito?",
+    "share": "Salva il file",
+    "shareHint": "Scegli \"Salva su File\" nella finestra che si apre.",
+    "inApp": "Questa pagina è aperta dentro un'altra app, che potrebbe bloccare il salvataggio. Aprila in {{browser}}, accedi e scarica di nuovo.",
+    "normal": "Se ancora non funziona, accedi con {{browser}} o da un computer e scarica di nuovo.",
+    "openChrome": "Apri in Chrome",
+    "copy": "Copia link degli acquisti",
+    "copied": "Copiato. Incollalo nella barra degli indirizzi del browser.",
+    "ask": "Ancora non funziona? Contatta l'assistenza e ti invieremo il file.",
+    "close": "Chiudi",
+    "safari": "Safari",
+    "chrome": "Chrome"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "loginGuest": {
+    "title": "免註冊購買",
+    "desc": "只要輸入電子郵件，即可立即付款並下載。我們會以郵件寄送設定密碼的連結。",
+    "placeholder": "電子郵件地址",
+    "button": "以訪客身分繼續",
+    "invalidEmail": "請輸入有效的電子郵件。",
+    "exists": "此電子郵件已有帳號。請使用密碼登入。",
+    "failed": "準備訪客結帳時發生問題。請再試一次。"
+  },
+  "passwordSetup": {
+    "hint": "如果您是免註冊購買，或使用 Google/Kakao 註冊，可能尚未設定密碼。",
+    "button": "寄密碼設定連結給我",
+    "emailRequired": "請先輸入您的電子郵件。",
+    "sent": "密碼設定郵件已寄出。請在目前這台裝置（瀏覽器）上開啟郵件中的連結。",
+    "failed": "郵件傳送失敗。請稍後再試。"
+  },
+  "guestCheckout": {
+    "title": "免註冊購買",
+    "desc": "只要輸入電子郵件，即可立即付款並下載。我們會以郵件寄送設定密碼的連結。",
+    "placeholder": "電子郵件地址",
+    "button": "繼續",
+    "loginInstead": "已有帳號？登入",
+    "invalidEmail": "請輸入有效的電子郵件。",
+    "exists": "此電子郵件已有帳號。請使用密碼登入。",
+    "failed": "準備訪客結帳時發生問題。請再試一次。",
+    "cancel": "關閉",
+    "noPassword": "之前免註冊購買過，還沒有密碼嗎？",
+    "sendSetupMail": "寄密碼設定連結給我",
+    "setupMailSent": "密碼設定郵件已寄出。請在目前這台裝置（瀏覽器）上開啟郵件中的連結。"
+  },
+  "password": {
+    "password": "新密碼",
+    "passwordPlaceholder": "至少 8 個字元",
+    "confirm": "確認密碼",
+    "confirmPlaceholder": "再次輸入您的密碼",
+    "submit": "儲存密碼",
+    "saving": "正在儲存...",
+    "tooShort": "密碼至少需要 8 個字元。",
+    "mismatch": "兩次輸入的密碼不一致。",
+    "samePassword": "請設定與目前密碼不同的密碼。",
+    "weakPassword": "請設定更安全的密碼（混合使用字母、數字和符號）。",
+    "reauth": "基於安全考量，請透過登入頁面的「忘記密碼？」進行變更。",
+    "failed": "密碼儲存失敗。請再試一次。",
+    "success": "密碼已儲存。現在您可以在任何裝置上使用電子郵件和密碼登入。",
+    "title": "設定或變更密碼",
+    "guestTitle": "設定密碼，在其他裝置上也能下載",
+    "desc": "如果您以訪客身分購買，或使用 Google/Kakao 註冊，在此建立密碼後，也可以用電子郵件和密碼登入。",
+    "guestDesc": "您是免註冊購買的。現在設定密碼，即可在其他裝置（如電腦）上用 {{email}} 登入並下載樂譜。",
+    "yourEmail": "您的電子郵件"
+  },
+  "downloadHelp": {
+    "title": "樂譜無法儲存嗎？",
+    "share": "儲存檔案",
+    "shareHint": "請在開啟的視窗中選擇「儲存到檔案」。",
+    "inApp": "此頁面在其他應用程式內開啟，可能無法儲存檔案。請用 {{browser}} 開啟並登入，然後重新下載。",
+    "normal": "如果仍然無法儲存，請用 {{browser}} 或在電腦上登入後重新下載。",
+    "openChrome": "用 Chrome 開啟",
+    "copy": "複製購買記錄連結",
+    "copied": "已複製。請貼到瀏覽器網址列。",
+    "ask": "還是不行嗎？請聯絡客服，我們會把檔案傳給您。",
+    "close": "關閉",
+    "safari": "Safari",
+    "chrome": "Chrome"
+  }
+}

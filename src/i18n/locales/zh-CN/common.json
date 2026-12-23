@@ -1,3 +1,6 @@
 {
-  "badge_preorder": "购买后制作"
+  "badge_preorder": "购买后制作",
+  "breadcrumb": {
+    "home": "首页"
+  }
 }

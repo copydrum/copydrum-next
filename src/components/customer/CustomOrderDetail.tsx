@@ -74,7 +74,7 @@ export default function CustomOrderDetail({ orderId, onBookOrderChange }: Custom
   // 통화 결정 (locale 기반)
   const hostname = typeof window !== 'undefined' ? window.location.hostname : 'copydrum.com';
   const currency = useMemo(() => getSiteCurrency(hostname, i18n.language), [hostname, i18n.language]);
-  const localeTag = i18n.language === 'ko' ? 'ko-KR' : 'en-US';
+  const localeTag = { ko: 'ko-KR', en: 'en-US' }[i18n.language] ?? i18n.language;
   
   const formatCurrency = useCallback(
     (value: number) => {

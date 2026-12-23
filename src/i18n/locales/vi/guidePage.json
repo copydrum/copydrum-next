@@ -116,8 +116,15 @@
       },
       "cta": {
         "mypage": "Mở Trang của tôi",
-        "orders": "Kiểm tra Lịch sử mua hàng"
-      }
+        "orders": "Kiểm tra Lịch sử mua hàng",
+        "purchases": "Lịch sử mua hàng"
+      },
+      "points": [
+        "Bạn có thể tải lại bản nhạc bất cứ lúc nào trong Lịch sử mua hàng, mục này cũng là một tab trong Trang của tôi.",
+        "Tệp là PDF chất lượng cao, có thể xem trên điện thoại, máy tính bảng hoặc in ra. Vui lòng chỉ dùng để luyện tập cá nhân.",
+        "Bản nhạc có ghi \"Soạn sau khi mua\" được ký âm sau khi thanh toán và xuất hiện trong Lịch sử mua hàng khi hoàn thành. Trước đó, ngày dự kiến hoàn thành sẽ được hiển thị.",
+        "Nếu không tải được bên trong ứng dụng như Instagram, hãy mở trang bằng trình duyệt thông thường như Chrome hoặc Safari."
+      ]
     },
     "discounts": {
       "title": "Tối đa hóa giảm giá và lợi ích",
@@ -141,6 +148,63 @@
         "eventSale": "Xem flash sale",
         "customOrder": "Đăng ký đặt hàng tùy chỉnh",
         "customOrders": "Kiểm tra đơn hàng đang diễn ra"
+      }
+    },
+    "search": {
+      "title": "Tìm bản nhạc bạn muốn",
+      "points": [
+        "Nhập tên bài hát kèm tên nghệ sĩ để có kết quả chính xác hơn. Dấu cách và dấu ngoặc không ảnh hưởng.",
+        "Lọc theo thể loại, độ khó và giá trên trang danh mục.",
+        "Xem ảnh xem trước và video biểu diễn trên trang bản nhạc để chắc chắn đó là phiên bản bạn muốn.",
+        "Không tìm thấy bài hát? Hãy yêu cầu đặt hàng tùy chỉnh. Khi bạn chuyển sang từ một tìm kiếm không có kết quả, tên bài hát sẽ được điền sẵn."
+      ],
+      "cta": {
+        "categories": "Danh mục bản nhạc",
+        "eventSale": "Flash Sale"
+      }
+    },
+    "payment": {
+      "title": "Thanh toán",
+      "points": [
+        "Bạn có thể thanh toán bằng thẻ tín dụng/ghi nợ hoặc PayPal, và dùng cả số dư lẫn điểm thưởng.",
+        "Thêm nhiều bài vào giỏ hàng để thanh toán tất cả một lần.",
+        "Khi bạn mua mà không đăng ký, chúng tôi sẽ tạo tài khoản cho bạn. Hãy đặt mật khẩu từ email chúng tôi gửi để đăng nhập lại bất cứ lúc nào."
+      ],
+      "cta": {
+        "cart": "Giỏ hàng"
+      }
+    },
+    "benefits": {
+      "title": "Tận dụng số dư và điểm thưởng",
+      "points": [
+        "Nạp tiền trước và nhận thêm số dư thưởng tùy theo số tiền, tối đa 25%.",
+        "Mỗi lần mua, nhận 3–7% số tiền thanh toán dưới dạng điểm thưởng, tùy theo hạng thành viên.",
+        "Dùng điểm thưởng khi thanh toán. Điểm có hiệu lực trong 1 năm kể từ ngày nhận.",
+        "Mục Flash Sale có giảm giá trong thời gian giới hạn. Khi hết giờ, giá trở lại bình thường."
+      ],
+      "cta": {
+        "mypage": "Số dư & điểm thưởng của tôi",
+        "eventSale": "Flash Sale"
+      }
+    },
+    "services": {
+      "title": "Dịch vụ khác",
+      "items": {
+        "customOrder": {
+          "title": "Đặt hàng tùy chỉnh",
+          "detail": "Đội ngũ chuyên nghiệp của chúng tôi ký âm những bài chưa có trên trang. Chúng tôi nghe bài hát rồi gửi báo giá, và thường mất 1–3 ngày sau khi thanh toán.",
+          "cta": "Yêu cầu"
+        },
+        "myBook": {
+          "title": "Sách nhạc trống của tôi",
+          "detail": "Chọn bài hát và nhận một cuốn sách PDF có bìa và mục lục. Càng thêm nhiều bài, mức giảm giá càng lớn.",
+          "cta": "Tạo sách"
+        },
+        "freeLessons": {
+          "title": "Bài học miễn phí",
+          "detail": "Xem miễn phí video bài học và bản nhạc của các groove và fill bạn có thể luyện ngay.",
+          "cta": "Xem"
+        }
       }
     }
   },
@@ -203,5 +267,40 @@
       "Chúng tôi thu thập thông tin cá nhân tối thiểu như email, tên và thông tin thanh toán để đăng ký tài khoản, xử lý đơn hàng và hỗ trợ khách hàng. Thông tin này được lưu trữ an toàn trong môi trường bảo mật dựa trên Supabase. Chúng tôi không sử dụng thông tin cá nhân cho mục đích khác ngoài việc cung cấp dịch vụ, và chúng tôi tuân thủ nghiêm ngặt các thủ tục đồng ý trước khi chia sẻ với bên thứ ba.",
       "Khách hàng có thể yêu cầu xem, sửa đổi hoặc xóa thông tin cá nhân của họ thông qua Trang của tôi hoặc Hỗ trợ khách hàng, và các yêu cầu như vậy sẽ được xử lý không chậm trễ. Để biết thêm về bảo vệ thông tin cá nhân, vui lòng liên hệ với chúng tôi thông qua câu hỏi 1:1 Hỗ trợ khách hàng hoặc email."
     ]
+  },
+  "title": "Hướng dẫn sử dụng",
+  "subtitle": "Mọi điều cần biết về cách tìm, mua và tải bản nhạc, cùng những ưu đãi đáng chú ý.",
+  "jump": {
+    "start": "Mua lần đầu",
+    "search": "Tìm bản nhạc",
+    "payment": "Thanh toán",
+    "download": "Tải xuống",
+    "benefits": "Số dư & Điểm thưởng",
+    "services": "Dịch vụ khác"
+  },
+  "quickStart": {
+    "title": "Mua lần đầu qua 3 bước",
+    "note": "Không cần đăng ký. Bạn chỉ cần email để mua.",
+    "steps": {
+      "find": {
+        "title": "Tìm bản nhạc",
+        "detail": "Tìm theo tên bài hát hoặc nghệ sĩ, hoặc duyệt theo thể loại."
+      },
+      "pay": {
+        "title": "Thanh toán",
+        "detail": "Mua ngay, hoặc thêm nhiều bài vào giỏ hàng và thanh toán một lần."
+      },
+      "download": {
+        "title": "Tải PDF",
+        "detail": "Ngay sau khi thanh toán, tải PDF trong Lịch sử mua hàng."
+      }
+    },
+    "cta": "Duyệt bản nhạc"
+  },
+  "help": {
+    "title": "Bạn vẫn còn thắc mắc?",
+    "description": "Hãy xem câu hỏi thường gặp trước. Nếu vẫn cần trợ giúp, hãy hỏi chúng tôi bất cứ lúc nào qua trò chuyện.",
+    "faq": "Câu hỏi thường gặp",
+    "chat": "Trò chuyện trực tuyến"
   }
 }

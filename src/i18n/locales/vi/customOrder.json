@@ -49,7 +49,8 @@
     "characters": "ký tự",
     "submit": "Gửi yêu cầu đặt hàng tùy chỉnh",
     "submitting": "Đang gửi...",
-    "note": "Sau khi gửi, bạn có thể kiểm tra tiến trình trong Trang của tôi \"Lịch sử đặt hàng tùy chỉnh\" và tải xuống bản nhạc khi hoàn tất."
+    "note": "Sau khi gửi, bạn có thể kiểm tra tiến trình trong Trang của tôi \"Lịch sử đặt hàng tùy chỉnh\" và tải xuống bản nhạc khi hoàn tất.",
+    "accountNotice": "Yêu cầu của bạn sẽ được gửi bằng tài khoản {{email}}"
   },
   "process": {
     "title": "Quy trình đặt hàng tùy chỉnh",
@@ -85,7 +86,7 @@
       },
       "payment": {
         "question": "Các phương thức thanh toán nào có sẵn?",
-        "answer": "Hiện tại, chỉ có chuyển khoản ngân hàng có sẵn. Chúng tôi sẽ cung cấp thông tin tài khoản ngân hàng cùng với báo giá."
+        "answer": "Khi có báo giá, bạn có thể thanh toán an toàn bằng thẻ hoặc PayPal ngay trên trang đơn hàng. Bạn cũng có thể yêu cầu thanh toán bằng chuyển khoản ngân hàng."
       }
     }
   },
@@ -98,5 +99,24 @@
   },
   "console": {
     "submitError": "Lỗi gửi đơn hàng:"
+  },
+  "guest": {
+    "emailLabel": "Email của bạn",
+    "emailPlaceholder": "Nhập địa chỉ email của bạn",
+    "emailHint": "Không cần đăng ký. Chúng tôi sẽ tạo tài khoản để bạn theo dõi yêu cầu của mình.",
+    "loginInstead": "Đã là thành viên? Đăng nhập",
+    "invalidEmail": "Vui lòng nhập email hợp lệ.",
+    "exists": "Email này đã có tài khoản. Vui lòng đăng nhập trước."
+  },
+  "existing": {
+    "title": "Chúng tôi đã có bản nhạc này",
+    "description": "Nếu đúng là bài này, bạn có thể mua ngay. Cần phiên bản khác? Bạn cứ gửi yêu cầu nhé.",
+    "view": "Xem bản nhạc"
+  },
+  "success": {
+    "title": "Chúng tôi đã nhận được yêu cầu của bạn",
+    "description": "Chúng tôi thường gửi báo giá vào Trang của tôi trong vòng 24 giờ. Việc soạn bản nhạc bắt đầu sau khi bạn thanh toán báo giá.",
+    "viewOrders": "Xem yêu cầu của tôi",
+    "newRequest": "Yêu cầu bài khác"
   }
 }

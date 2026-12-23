@@ -116,8 +116,15 @@
       },
       "cta": {
         "mypage": "Apri Mia pagina",
-        "orders": "Controlla cronologia acquisti"
-      }
+        "orders": "Controlla cronologia acquisti",
+        "purchases": "Storico Acquisti"
+      },
+      "points": [
+        "Puoi scaricare di nuovo i tuoi spartiti quando vuoi dallo Storico Acquisti, presente anche come scheda in La Mia Pagina.",
+        "I file sono PDF di alta qualità che puoi vedere su telefono o tablet oppure stampare. Usali solo per lo studio personale.",
+        "Gli spartiti con l'etichetta \"Creato dopo l'acquisto\" vengono trascritti dopo il pagamento e compaiono nello Storico Acquisti quando sono pronti. Fino ad allora viene mostrata la data di completamento prevista.",
+        "Se il download non funziona dentro un'app come Instagram, apri il sito in un normale browser come Chrome o Safari."
+      ]
     },
     "discounts": {
       "title": "Massimizza sconti e vantaggi",
@@ -141,6 +148,63 @@
         "eventSale": "Vedi le offerte lampo",
         "customOrder": "Richiedi ordine personalizzato",
         "customOrders": "Controlla ordini in corso"
+      }
+    },
+    "search": {
+      "title": "Trova lo spartito che cerchi",
+      "points": [
+        "Scrivi il titolo del brano insieme all'artista per risultati più precisi. Spazi e parentesi non contano.",
+        "Filtra per genere, difficoltà e prezzo nella pagina del catalogo.",
+        "Controlla le immagini di anteprima e il video dell'esecuzione nella pagina dello spartito per assicurarti che sia la versione che vuoi.",
+        "Non trovi un brano? Richiedi un ordine personalizzato. Se arrivi da una ricerca senza risultati, il titolo è già inserito."
+      ],
+      "cta": {
+        "categories": "Catalogo spartiti",
+        "eventSale": "Offerte lampo"
+      }
+    },
+    "payment": {
+      "title": "Come pagare",
+      "points": [
+        "Puoi pagare con carta di credito/debito o PayPal, e anche usare i tuoi crediti e premi.",
+        "Aggiungi più brani al carrello per pagarli tutti insieme.",
+        "Se acquisti senza registrarti, creiamo un account per te. Imposta una password dall'email che ti inviamo per accedere di nuovo quando vuoi."
+      ],
+      "cta": {
+        "cart": "Carrello"
+      }
+    },
+    "benefits": {
+      "title": "Sfrutta al meglio crediti e premi",
+      "points": [
+        "Ricarica i crediti in anticipo e ricevi crediti bonus in base all'importo, fino al 25%.",
+        "A ogni acquisto guadagni in premi il 3–7% dell'importo pagato, in base al tuo livello.",
+        "Usa i premi al momento del pagamento. Restano validi per 1 anno dal giorno in cui li guadagni.",
+        "La sezione Offerte lampo propone sconti a tempo limitato. Allo scadere del timer i prezzi tornano normali."
+      ],
+      "cta": {
+        "mypage": "I miei crediti e premi",
+        "eventSale": "Offerte lampo"
+      }
+    },
+    "services": {
+      "title": "Altri servizi",
+      "items": {
+        "customOrder": {
+          "title": "Ordine Personalizzato",
+          "detail": "I nostri professionisti trascrivono i brani che non sono sul sito. Inviamo un preventivo dopo l'ascolto e di solito servono 1–3 giorni dopo il pagamento.",
+          "cta": "Richiedi"
+        },
+        "myBook": {
+          "title": "Il Mio Libro di Batteria",
+          "detail": "Scegli i brani e ricevi un unico libro PDF con copertina e indice. Più ne aggiungi, maggiore è lo sconto.",
+          "cta": "Crea"
+        },
+        "freeLessons": {
+          "title": "Lezioni Gratis",
+          "detail": "Guarda gratis videolezioni e spartiti di groove e fill da provare subito.",
+          "cta": "Guarda"
+        }
       }
     }
   },
@@ -203,5 +267,40 @@
       "Raccogliamo informazioni personali minime come email, nome e informazioni di pagamento per la registrazione dell'account, l'elaborazione degli ordini e l'assistenza clienti. Queste informazioni sono archiviate in modo sicuro in un ambiente di sicurezza basato su Supabase. Non utilizziamo informazioni personali per scopi diversi dalla fornitura di servizi, e rispettiamo rigorosamente le procedure di consenso preventivo quando condividiamo con terze parti.",
       "I clienti possono richiedere di visualizzare, modificare o eliminare le loro informazioni personali tramite la Mia pagina o l'Assistenza clienti, e tali richieste saranno elaborate senza ritardo. Per richieste relative alla protezione delle informazioni personali, contattaci tramite richiesta 1:1 Assistenza clienti o email."
     ]
+  },
+  "title": "Come funziona",
+  "subtitle": "Tutto su come trovare, acquistare e scaricare gli spartiti, più i vantaggi da conoscere.",
+  "jump": {
+    "start": "Primo acquisto",
+    "search": "Trova spartiti",
+    "payment": "Pagamento",
+    "download": "Download",
+    "benefits": "Crediti e premi",
+    "services": "Altri servizi"
+  },
+  "quickStart": {
+    "title": "Il tuo primo acquisto in 3 passaggi",
+    "note": "Non serve registrarsi: puoi acquistare con la sola email.",
+    "steps": {
+      "find": {
+        "title": "Trova uno spartito",
+        "detail": "Cerca per titolo del brano o artista, oppure sfoglia per genere."
+      },
+      "pay": {
+        "title": "Paga",
+        "detail": "Acquista subito, oppure aggiungi più brani al carrello e paga tutto insieme."
+      },
+      "download": {
+        "title": "Scarica il PDF",
+        "detail": "Subito dopo il pagamento, scarica il PDF dallo Storico Acquisti."
+      }
+    },
+    "cta": "Sfoglia spartiti"
+  },
+  "help": {
+    "title": "Hai ancora domande?",
+    "description": "Guarda prima le FAQ e, se ti serve ancora aiuto, scrivici in chat quando vuoi.",
+    "faq": "FAQ",
+    "chat": "Chat dal vivo"
   }
 }

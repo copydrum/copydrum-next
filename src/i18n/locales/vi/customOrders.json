@@ -56,7 +56,8 @@
     "viewDetails": "Xem chi tiết",
     "quote": "Báo giá",
     "checkQuote": "Kiểm tra báo giá",
-    "workCompleted": "Công việc hoàn thành"
+    "workCompleted": "Công việc hoàn thành",
+    "proposedQuote": "Báo giá đề xuất"
   },
   "alerts": {
     "downloadLimitExceeded": "Bạn đã sử dụng hết số lần tải xuống. Vui lòng liên hệ dịch vụ khách hàng.",
@@ -67,5 +68,48 @@
   "warnings": {
     "downloadLimitExceeded": "Đã vượt quá giới hạn tải xuống. Vui lòng liên hệ dịch vụ khách hàng nếu bạn cần tải xuống thêm.",
     "downloadPeriodExpired": "Thời gian tải xuống đã hết hạn. Vui lòng liên hệ dịch vụ khách hàng."
+  },
+  "detail": {
+    "orderNumber": "Mã đơn hàng",
+    "loginRequired": "Vui lòng đăng nhập để xem đơn đặt hàng tùy chỉnh của bạn.",
+    "loadingOrder": "Đang tải thông tin đơn hàng...",
+    "notFound": "Không tìm thấy thông tin đơn hàng.",
+    "referenceLink": "Liên kết tham khảo",
+    "watchVideo": "Xem video",
+    "noLink": "Chưa có liên kết.",
+    "taxIncluded": "Đã gồm thuế",
+    "resultTitle": "Kết quả",
+    "resultDesc": "Khi hoàn thành, bạn có thể tải PDF bản nhạc ở bên dưới.",
+    "downloadableFiles": "Có {{count}} tệp để tải",
+    "noFilesYet": "Chưa có tệp nào. Chúng tôi sẽ báo cho bạn khi hoàn thành.",
+    "downloadPreparing": "Đang chuẩn bị tải xuống...",
+    "downloadPdf": "Tải PDF",
+    "downloadUsage": "Đã tải {{used}}/{{limit}} lần",
+    "downloadUsageUnlimited": "Đã tải {{used}} lần (không giới hạn)",
+    "noFileAvailable": "Chưa có tệp để tải.",
+    "downloadUnavailable": "Hiện không thể tải xuống.",
+    "chatTitle": "Trao đổi",
+    "chatDesc": "Hỏi về tiến độ và gửi thêm yêu cầu cho chúng tôi.",
+    "chatEmpty": "Chưa có tin nhắn. Bạn cứ thoải mái đặt câu hỏi.",
+    "me": "Tôi",
+    "admin": "Quản trị viên",
+    "messagePlaceholder": "Nhập tin nhắn gửi cho chúng tôi.",
+    "sending": "Đang gửi...",
+    "sendMessage": "Gửi tin nhắn",
+    "chatFooterNote": "Tin nhắn được gửi đến chúng tôi theo thời gian thực, câu trả lời sẽ hiển thị tại đây.",
+    "sendFailed": "Không gửi được tin nhắn.",
+    "payTitle": "Thanh toán báo giá",
+    "paySubtitle": "Thanh toán an toàn bằng PayPal để chúng tôi bắt đầu soạn ngay.",
+    "payAmount": "Số tiền cần thanh toán",
+    "payLoading": "đang tải...",
+    "payProcessing": "Đang xử lý thanh toán...",
+    "payDoNotClose": "Vui lòng không đóng cửa sổ này.",
+    "payRetry": "Thử lại",
+    "payFailed": "Không thể hoàn tất thanh toán. Vui lòng thử lại.",
+    "payPending": "Thanh toán của bạn đang được xử lý. Vui lòng tải lại trang này sau ít phút.",
+    "payCard": "Thanh toán bằng thẻ",
+    "payKakao": "Thanh toán bằng KakaoPay",
+    "paySubtitleKr": "Sau khi bạn thanh toán bằng thẻ hoặc KakaoPay, chúng tôi bắt đầu soạn ngay.",
+    "payNoCashNote": "Không thể dùng số dư hoặc số dư thưởng cho đặt hàng tùy chỉnh. Vui lòng thanh toán bằng thẻ, KakaoPay hoặc chuyển khoản."
   }
 }

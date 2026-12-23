@@ -116,8 +116,15 @@
       },
       "cta": {
         "mypage": "Ouvrir Ma Page",
-        "orders": "Vérifier l'historique d'achat"
-      }
+        "orders": "Vérifier l'historique d'achat",
+        "purchases": "Historique des Achats"
+      },
+      "points": [
+        "Vous pouvez retélécharger vos partitions à tout moment depuis l'Historique des Achats, également accessible sous forme d'onglet dans Ma Page.",
+        "Les fichiers sont des PDF de haute qualité à consulter sur téléphone ou tablette, ou à imprimer. Merci de les utiliser uniquement pour votre pratique personnelle.",
+        "Les partitions portant la mention « Réalisée après l'achat » sont transcrites après le paiement et apparaissent dans l'Historique des Achats une fois terminées. D'ici là, la date de fin prévue est affichée.",
+        "Si le téléchargement ne fonctionne pas dans une application comme Instagram, ouvrez le site dans un navigateur classique tel que Chrome ou Safari."
+      ]
     },
     "discounts": {
       "title": "Maximiser les réductions et les avantages",
@@ -141,6 +148,63 @@
         "eventSale": "Voir les ventes flash",
         "customOrder": "Postuler pour une commande personnalisée",
         "customOrders": "Vérifier les commandes en cours"
+      }
+    },
+    "search": {
+      "title": "Trouver la partition qu'il vous faut",
+      "points": [
+        "Saisissez le titre de la chanson avec le nom de l'artiste pour des résultats plus précis. Les espaces et les parenthèses n'ont pas d'importance.",
+        "Filtrez par genre, difficulté et prix sur la page du catalogue.",
+        "Consultez les images d'aperçu et la vidéo d'interprétation sur la page de la partition pour vérifier qu'il s'agit bien de la version souhaitée.",
+        "Vous ne trouvez pas une chanson ? Demandez une commande personnalisée. Si vous venez d'une recherche sans résultat, le titre est déjà rempli."
+      ],
+      "cta": {
+        "categories": "Catalogue de partitions",
+        "eventSale": "Ventes flash"
+      }
+    },
+    "payment": {
+      "title": "Payer",
+      "points": [
+        "Vous pouvez payer par carte de crédit/débit ou PayPal, et aussi utiliser vos crédits et vos récompenses.",
+        "Ajoutez plusieurs chansons à votre panier pour les payer en une seule fois.",
+        "Si vous achetez sans vous inscrire, un compte est créé pour vous. Définissez un mot de passe depuis l'e-mail que nous vous envoyons pour vous reconnecter à tout moment."
+      ],
+      "cta": {
+        "cart": "Panier"
+      }
+    },
+    "benefits": {
+      "title": "Profitez mieux de vos crédits et récompenses",
+      "points": [
+        "Rechargez vos crédits à l'avance et recevez des crédits bonus selon le montant, jusqu'à 25 %.",
+        "À chaque achat, gagnez 3–7 % du montant payé en récompenses, selon votre niveau de membre.",
+        "Utilisez vos récompenses au moment du paiement. Elles restent valables 1 an à compter du jour où vous les gagnez.",
+        "La rubrique Ventes flash propose des réductions à durée limitée. Les prix redeviennent normaux à la fin du compte à rebours."
+      ],
+      "cta": {
+        "mypage": "Mes crédits et récompenses",
+        "eventSale": "Ventes flash"
+      }
+    },
+    "services": {
+      "title": "Autres services",
+      "items": {
+        "customOrder": {
+          "title": "Commande personnalisée",
+          "detail": "Nos professionnels transcrivent les chansons qui ne sont pas sur le site. Nous vous envoyons un devis après écoute. Comptez généralement 1–3 jours après le paiement.",
+          "cta": "Demander"
+        },
+        "myBook": {
+          "title": "Mon recueil de batterie",
+          "detail": "Choisissez des chansons et obtenez un seul recueil PDF avec couverture et table des matières. Plus vous en ajoutez, plus la réduction est importante.",
+          "cta": "Créer"
+        },
+        "freeLessons": {
+          "title": "Cours gratuits",
+          "detail": "Accédez gratuitement à des vidéos de cours et à des partitions de grooves et de fills à travailler tout de suite.",
+          "cta": "Regarder"
+        }
       }
     }
   },
@@ -203,5 +267,40 @@
       "Nous collectons des informations personnelles minimales telles que l'e-mail, le nom et les informations de paiement pour l'enregistrement du compte, le traitement des commandes et le support client. Ces informations sont stockées en toute sécurité dans un environnement sécurisé basé sur Supabase. Nous n'utilisons pas les informations personnelles à d'autres fins que la fourniture de services, et nous respectons strictement les procédures de consentement préalable lors du partage avec des tiers.",
       "Les clients peuvent demander à consulter, modifier ou supprimer leurs informations personnelles via Ma Page ou le Service client, et ces demandes seront traitées sans délai. Pour les demandes concernant la protection des informations personnelles, veuillez nous contacter via la demande 1:1 du Service client ou par e-mail."
     ]
+  },
+  "title": "Guide d'utilisation",
+  "subtitle": "Tout pour trouver, acheter et télécharger des partitions, avec les avantages bons à connaître.",
+  "jump": {
+    "start": "Premier achat",
+    "search": "Trouver une partition",
+    "payment": "Paiement",
+    "download": "Téléchargement",
+    "benefits": "Crédits et récompenses",
+    "services": "Autres services"
+  },
+  "quickStart": {
+    "title": "Votre premier achat en 3 étapes",
+    "note": "Aucune inscription nécessaire. Votre e-mail suffit pour acheter.",
+    "steps": {
+      "find": {
+        "title": "Trouver une partition",
+        "detail": "Recherchez par titre de chanson ou artiste, ou parcourez par genre."
+      },
+      "pay": {
+        "title": "Payer",
+        "detail": "Achetez tout de suite, ou ajoutez plusieurs chansons au panier et payez en une fois."
+      },
+      "download": {
+        "title": "Télécharger le PDF",
+        "detail": "Juste après le paiement, téléchargez le PDF depuis l'Historique des Achats."
+      }
+    },
+    "cta": "Parcourir les partitions"
+  },
+  "help": {
+    "title": "Encore des questions ?",
+    "description": "Consultez d'abord la FAQ. Si vous avez encore besoin d'aide, écrivez-nous à tout moment par chat.",
+    "faq": "FAQ",
+    "chat": "Chat en direct"
   }
 }

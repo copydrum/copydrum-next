@@ -1,3 +1,6 @@
 {
-  "badge_preorder": "จัดทำหลังสั่งซื้อ"
+  "badge_preorder": "จัดทำหลังสั่งซื้อ",
+  "breadcrumb": {
+    "home": "หน้าแรก"
+  }
 }

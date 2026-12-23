@@ -116,8 +116,15 @@
       },
       "cta": {
         "mypage": "Abrir Minha Página",
-        "orders": "Verificar Histórico de Compras"
-      }
+        "orders": "Verificar Histórico de Compras",
+        "purchases": "Histórico de Compras"
+      },
+      "points": [
+        "Você pode baixar suas partituras de novo quando quiser no Histórico de Compras, que também aparece como aba na Minha Página.",
+        "Os arquivos são PDFs de alta qualidade que você pode ver no celular ou tablet ou imprimir. Use-os apenas para estudo pessoal.",
+        "Partituras marcadas como \"Feita após a compra\" são transcritas depois do pagamento e aparecem no Histórico de Compras quando ficam prontas. Até lá, a data prevista de conclusão fica visível.",
+        "Se o download não funcionar dentro de um aplicativo como o Instagram, abra o site em um navegador comum, como Chrome ou Safari."
+      ]
     },
     "discounts": {
       "title": "Maximizar Descontos e Benefícios",
@@ -141,6 +148,63 @@
         "eventSale": "Ver ofertas relâmpago",
         "customOrder": "Solicitar Pedido Personalizado",
         "customOrders": "Verificar Pedidos em Andamento"
+      }
+    },
+    "search": {
+      "title": "Encontre a partitura que você quer",
+      "points": [
+        "Digite o título da música junto com o artista para resultados mais precisos. Espaços e parênteses não fazem diferença.",
+        "Filtre por gênero, dificuldade e preço na página do catálogo.",
+        "Confira as imagens de prévia e o vídeo da execução na página da partitura para ter certeza de que é a versão que você quer.",
+        "Não encontrou uma música? Faça um pedido personalizado. Se você vier de uma busca sem resultados, o título já aparece preenchido."
+      ],
+      "cta": {
+        "categories": "Catálogo de partituras",
+        "eventSale": "Ofertas relâmpago"
+      }
+    },
+    "payment": {
+      "title": "Como pagar",
+      "points": [
+        "Você pode pagar com cartão de crédito/débito ou PayPal, e também usar seus créditos e recompensas.",
+        "Adicione várias músicas ao carrinho para pagar todas de uma vez.",
+        "Ao comprar sem cadastro, criamos uma conta para você. Defina uma senha pelo e-mail que enviamos para entrar de novo quando quiser."
+      ],
+      "cta": {
+        "cart": "Carrinho"
+      }
+    },
+    "benefits": {
+      "title": "Aproveite melhor os créditos e as recompensas",
+      "points": [
+        "Recarregue créditos com antecedência e ganhe créditos de bônus conforme o valor, até 25%.",
+        "Ganhe 3–7% do valor pago em recompensas a cada compra, conforme seu nível de membro.",
+        "Use as recompensas ao finalizar a compra. Elas valem por 1 ano a partir do dia em que você as ganha.",
+        "A seção Ofertas relâmpago traz descontos por tempo limitado. Quando o cronômetro termina, os preços voltam ao normal."
+      ],
+      "cta": {
+        "mypage": "Meus créditos e recompensas",
+        "eventSale": "Ofertas relâmpago"
+      }
+    },
+    "services": {
+      "title": "Mais serviços",
+      "items": {
+        "customOrder": {
+          "title": "Pedido Personalizado",
+          "detail": "Nossos profissionais transcrevem músicas que não estão no site. Enviamos um orçamento depois de ouvir a música, e normalmente leva 1–3 dias após o pagamento.",
+          "cta": "Solicitar"
+        },
+        "myBook": {
+          "title": "Meu Livro de Bateria",
+          "detail": "Escolha músicas e receba um único livro em PDF com capa e índice. Quanto mais você adicionar, maior o desconto.",
+          "cta": "Criar"
+        },
+        "freeLessons": {
+          "title": "Aulas Grátis",
+          "detail": "Veja grátis videoaulas e partituras de grooves e viradas para praticar agora mesmo.",
+          "cta": "Assistir"
+        }
       }
     }
   },
@@ -203,5 +267,40 @@
       "Coletamos informações pessoais mínimas, como e-mail, nome e informações de pagamento para registro de conta, processamento de pedidos e atendimento ao cliente. Essas informações são armazenadas com segurança em um ambiente de segurança baseado em Supabase. Não usamos informações pessoais para outros fins além de fornecer serviços, e cumprimos estritamente os procedimentos de consentimento prévio ao compartilhar com terceiros.",
       "Os clientes podem solicitar visualizar, modificar ou excluir suas informações pessoais através da Minha Página ou Atendimento ao Cliente, e tais solicitações serão processadas sem demora. Para consultas sobre proteção de informações pessoais, entre em contato conosco através da solicitação 1:1 do Atendimento ao Cliente ou e-mail."
     ]
+  },
+  "title": "Como usar",
+  "subtitle": "Tudo sobre como encontrar, comprar e baixar partituras, além das vantagens que vale a pena conhecer.",
+  "jump": {
+    "start": "Primeira compra",
+    "search": "Achar partituras",
+    "payment": "Pagamento",
+    "download": "Download",
+    "benefits": "Créditos e recompensas",
+    "services": "Mais serviços"
+  },
+  "quickStart": {
+    "title": "Sua primeira compra em 3 passos",
+    "note": "Não precisa se cadastrar: você pode comprar só com seu e-mail.",
+    "steps": {
+      "find": {
+        "title": "Encontre uma partitura",
+        "detail": "Busque por título da música ou artista, ou navegue por gênero."
+      },
+      "pay": {
+        "title": "Pague",
+        "detail": "Compre na hora ou adicione várias músicas ao carrinho e pague tudo de uma vez."
+      },
+      "download": {
+        "title": "Baixe o PDF",
+        "detail": "Logo após o pagamento, baixe o PDF no Histórico de Compras."
+      }
+    },
+    "cta": "Ver partituras"
+  },
+  "help": {
+    "title": "Ainda tem dúvidas?",
+    "description": "Confira primeiro o FAQ e, se ainda precisar de ajuda, fale com a gente pelo chat quando quiser.",
+    "faq": "FAQ",
+    "chat": "Chat ao vivo"
   }
 }

@@ -116,8 +116,15 @@
       },
       "cta": {
         "mypage": "Meine Seite öffnen",
-        "orders": "Kaufhistorie überprüfen"
-      }
+        "orders": "Kaufhistorie überprüfen",
+        "purchases": "Kaufhistorie"
+      },
+      "points": [
+        "In der Kaufhistorie können Sie Ihre Noten jederzeit erneut herunterladen. Sie finden sie auch als Tab unter „Meine Seite“.",
+        "Die Dateien sind hochwertige PDFs, die Sie auf Smartphone oder Tablet ansehen oder ausdrucken können. Bitte verwenden Sie sie nur zum persönlichen Üben.",
+        "Noten mit dem Hinweis „Nach Kauf erstellt“ werden nach der Zahlung transkribiert und erscheinen nach Fertigstellung in der Kaufhistorie. Bis dahin wird das voraussichtliche Fertigstellungsdatum angezeigt.",
+        "Wenn der Download innerhalb einer App wie Instagram nicht funktioniert, öffnen Sie die Website in einem normalen Browser wie Chrome oder Safari."
+      ]
     },
     "discounts": {
       "title": "Rabatte und Vorteile maximieren",
@@ -141,6 +148,63 @@
         "eventSale": "Flash Sales ansehen",
         "customOrder": "Individuelle Bestellung beantragen",
         "customOrders": "Laufende Bestellungen überprüfen"
+      }
+    },
+    "search": {
+      "title": "Die passenden Noten finden",
+      "points": [
+        "Geben Sie Songtitel und Künstler zusammen ein, um genauere Ergebnisse zu erhalten. Leerzeichen und Klammern spielen keine Rolle.",
+        "Filtern Sie auf der Katalogseite nach Genre, Schwierigkeit und Preis.",
+        "Prüfen Sie anhand der Vorschaubilder und des Spielvideos auf der Notenseite, ob es die gewünschte Version ist.",
+        "Song nicht gefunden? Fragen Sie eine individuelle Bestellung an. Wenn Sie von einer Suche ohne Treffer kommen, ist der Titel bereits für Sie eingetragen."
+      ],
+      "cta": {
+        "categories": "Notenkatalog",
+        "eventSale": "Flash Sale"
+      }
+    },
+    "payment": {
+      "title": "Bezahlen",
+      "points": [
+        "Sie können per Kredit-/Debitkarte oder PayPal bezahlen und auch Ihr Guthaben und Ihre Prämien einsetzen.",
+        "Legen Sie mehrere Songs in den Warenkorb, um sie auf einmal zu bezahlen.",
+        "Wenn Sie ohne Registrierung kaufen, wird ein Konto für Sie angelegt. Legen Sie über die E-Mail, die wir Ihnen senden, ein Passwort fest, um sich jederzeit wieder anmelden zu können."
+      ],
+      "cta": {
+        "cart": "Warenkorb"
+      }
+    },
+    "benefits": {
+      "title": "Mehr aus Guthaben und Prämien machen",
+      "points": [
+        "Laden Sie Guthaben im Voraus auf und erhalten Sie je nach Betrag bis zu 25 % Bonusguthaben.",
+        "Bei jedem Kauf erhalten Sie je nach Mitgliedsstufe 3–7 % des bezahlten Betrags als Prämien.",
+        "Lösen Sie Prämien an der Kasse ein. Sie sind ab dem Tag der Gutschrift 1 Jahr lang gültig.",
+        "Im Flash Sale finden Sie zeitlich begrenzte Rabatte. Wenn der Timer abläuft, gilt wieder der normale Preis."
+      ],
+      "cta": {
+        "mypage": "Mein Guthaben & meine Prämien",
+        "eventSale": "Flash Sale"
+      }
+    },
+    "services": {
+      "title": "Weitere Services",
+      "items": {
+        "customOrder": {
+          "title": "Individuelle Bestellung",
+          "detail": "Unsere Profis transkribieren Songs, die es auf der Website noch nicht gibt. Nach dem Anhören senden wir Ihnen ein Angebot. Nach der Zahlung dauert es in der Regel 1–3 Tage.",
+          "cta": "Anfragen"
+        },
+        "myBook": {
+          "title": "Mein Drum-Notenheft",
+          "detail": "Wählen Sie Songs aus und erhalten Sie ein einziges PDF-Heft mit Deckblatt und Inhaltsverzeichnis. Je mehr Songs, desto höher der Rabatt.",
+          "cta": "Erstellen"
+        },
+        "freeLessons": {
+          "title": "Kostenlose Lektionen",
+          "detail": "Lektionsvideos und Noten zu Grooves und Fills, die Sie sofort üben können, ganz kostenlos.",
+          "cta": "Ansehen"
+        }
       }
     }
   },
@@ -203,5 +267,40 @@
       "Wir sammeln minimale persönliche Informationen wie E-Mail, Name und Zahlungsinformationen für Kontoregistrierung, Bestellabwicklung und Kundensupport. Diese Informationen werden sicher in einer auf Supabase basierenden Sicherheitsumgebung gespeichert. Wir verwenden persönliche Informationen nicht für andere Zwecke als die Bereitstellung von Diensten, und wir halten uns strikt an vorherige Einwilligungsverfahren, wenn wir mit Dritten teilen.",
       "Kunden können über Meine Seite oder Kundensupport anfordern, ihre persönlichen Informationen anzuzeigen, zu ändern oder zu löschen, und solche Anfragen werden ohne Verzögerung bearbeitet. Für Anfragen bezüglich des Schutzes persönlicher Informationen kontaktieren Sie uns bitte über Kundensupport 1:1-Anfrage oder E-Mail."
     ]
+  },
+  "title": "So funktioniert’s",
+  "subtitle": "Alles über das Finden, Kaufen und Herunterladen von Noten sowie nützliche Vorteile.",
+  "jump": {
+    "start": "Erster Kauf",
+    "search": "Noten finden",
+    "payment": "Bezahlung",
+    "download": "Download",
+    "benefits": "Guthaben & Prämien",
+    "services": "Weitere Services"
+  },
+  "quickStart": {
+    "title": "Ihr erster Kauf in 3 Schritten",
+    "note": "Keine Registrierung nötig. Zum Kaufen genügt Ihre E-Mail-Adresse.",
+    "steps": {
+      "find": {
+        "title": "Noten finden",
+        "detail": "Suchen Sie nach Songtitel oder Künstler oder stöbern Sie nach Genre."
+      },
+      "pay": {
+        "title": "Bezahlen",
+        "detail": "Kaufen Sie sofort oder legen Sie mehrere Songs in den Warenkorb und bezahlen Sie alles auf einmal."
+      },
+      "download": {
+        "title": "PDF herunterladen",
+        "detail": "Laden Sie das PDF direkt nach der Zahlung in der Kaufhistorie herunter."
+      }
+    },
+    "cta": "Noten durchsuchen"
+  },
+  "help": {
+    "title": "Noch Fragen?",
+    "description": "Schauen Sie zuerst in die FAQ. Wenn Sie dann noch Hilfe brauchen, fragen Sie uns jederzeit im Chat.",
+    "faq": "FAQ",
+    "chat": "Live-Chat"
   }
 }

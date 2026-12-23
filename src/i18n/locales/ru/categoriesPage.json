@@ -94,5 +94,18 @@
   "addedToCart": "Успешно добавлено в корзину!",
   "viewDetails": "Просмотреть Детали",
   "customOrderCta": "Не нашли нужную песню?",
-  "customOrderCtaButton": "Заказать индивидуальную транскрипцию"
+  "customOrderCtaButton": "Заказать индивидуальную транскрипцию",
+  "resultsCount": "Нот: {{count}}",
+  "resultsCountMore": "Нот: {{count}}+",
+  "inCart": "В корзине",
+  "applyFilters": "Показать",
+  "removeFilter": "Убрать фильтр",
+  "colSheet": "Ноты",
+  "colPrice": "Цена",
+  "colActions": "Добавить",
+  "priceFrom": "От {{value}}",
+  "priceTo": "До {{value}}",
+  "searchResultsTitle": "Результаты по запросу «{{query}}»",
+  "cartShort": "Корзина",
+  "purchaseSuccess": "Оплата прошла! Ноты можно скачать в разделе «Моя страница»."
 }

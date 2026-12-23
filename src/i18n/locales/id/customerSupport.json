@@ -30,6 +30,14 @@
       "customOrder": "Pertanyaan Pesanan Kustom",
       "technical": "Dukungan Teknis",
       "other": "Pertanyaan Lainnya"
+    },
+    "guestNotice": "Masuk untuk melihat balasan kami di Halaman Saya. Jika Anda mengirim tanpa masuk, kami akan membalas ke email yang Anda masukkan.",
+    "success": {
+      "title": "Pesan Anda sudah kami terima",
+      "member": "Kami akan membalas dalam 24 jam pada hari kerja. Anda dapat melihat balasannya di Halaman Saya > Pertanyaan 1:1.",
+      "guest": "Kami akan membalas ke email yang Anda masukkan dalam 24 jam pada hari kerja.",
+      "viewHistory": "Lihat pertanyaan saya",
+      "again": "Kirim pesan lain"
     }
   },
   "contactInfo": {
@@ -66,7 +74,16 @@
           },
           "refund": {
             "question": "Bagaimana saya bisa mendapatkan pengembalian dana?",
-            "answer": "Karena sifat produk digital, pengembalian dana hanya tersedia sebelum unduhan. Pengembalian dana sulit setelah unduhan, jadi silakan beli dengan hati-hati."
+            "answer": "Karena sifat produk digital, pengembalian dana hanya tersedia sebelum unduhan. Pengembalian dana sulit setelah unduhan, jadi silakan beli dengan hati-hati.",
+            "link": "Lihat kebijakan pengembalian dana"
+          },
+          "bankTransfer": {
+            "question": "Kapan saya bisa mengunduh setelah membayar lewat transfer bank?",
+            "answer": "Anda dapat mengunduh segera setelah transfer dikonfirmasi. Sebelum itu, pesanan berstatus 'Menunggu transfer' di Riwayat Pembelian beserta detail rekeningnya."
+          },
+          "guest": {
+            "question": "Bisakah saya membeli tanpa membuat akun?",
+            "answer": "Bisa. Cukup masukkan email Anda untuk membeli. Kami membuatkan akun agar pembelian Anda tersimpan, dan Anda dapat mengatur kata sandi dari email yang kami kirim untuk masuk dan mengunduh lagi kapan saja."
           }
         }
       },
@@ -84,6 +101,19 @@
           "difficulty": {
             "question": "Bagaimana tingkat kesulitan diklasifikasikan?",
             "answer": "Mereka diklasifikasikan sebagai Pemula (pola dasar), Menengah (termasuk pola variasi), dan Lanjutan (termasuk teknik kompleks)."
+          },
+          "download": {
+            "question": "Di mana saya mengunduh partitur saya?",
+            "answer": "Segera setelah pembayaran, Anda dapat mengunduhnya dari Riwayat Pembelian, dan mengunduhnya lagi kapan saja.",
+            "link": "Buka Riwayat Pembelian"
+          },
+          "notWorking": {
+            "question": "Unduhan tidak berfungsi.",
+            "answer": "Jika Anda membuka situs di dalam aplikasi (seperti Instagram atau KakaoTalk), silakan buka lagi di browser biasa seperti Chrome atau Safari. Jika masih tidak berhasil, keluar lalu masuk kembali. Jika masalah berlanjut, kirimkan nomor pesanan dan judul lagu Anda lewat chat."
+          },
+          "preorder": {
+            "question": "Kapan saya menerima partitur yang dibuat setelah dibeli?",
+            "answer": "Kami mulai mentranskripsi partitur segera setelah pembayaran selesai. Setelah jadi, Anda dapat mengunduhnya dari Riwayat Pembelian. Selama menunggu, perkiraan tanggal selesai ditampilkan di sana."
           }
         }
       },
@@ -92,7 +122,8 @@
         "items": {
           "what": {
             "question": "Apa itu layanan pesanan kustom?",
-            "answer": "Ini adalah layanan yang disesuaikan di mana profesional membuat lembaran musik drum untuk lagu yang Anda inginkan."
+            "answer": "Ini adalah layanan yang disesuaikan di mana profesional membuat lembaran musik drum untuk lagu yang Anda inginkan.",
+            "link": "Minta pesanan kustom"
           },
           "duration": {
             "question": "Berapa lama produksi berlangsung?",
@@ -101,10 +132,66 @@
           "cost": {
             "question": "Bagaimana biaya produksi ditentukan?",
             "answer": "Kami memberikan penawaran dengan mempertimbangkan panjang lagu, kompleksitas, dan tingkat kesulitan secara komprehensif."
+          },
+          "payment": {
+            "question": "Di mana saya melihat penawaran dan membayar?",
+            "answer": "Setelah penawaran siap, Anda dapat melihatnya di Halaman Saya > Pesanan Kustom dan membayar langsung dari halaman detail pesanan."
+          }
+        }
+      },
+      "cashPoints": {
+        "name": "Saldo/Reward",
+        "items": {
+          "cash": {
+            "question": "Apa itu saldo?",
+            "answer": "Saldo adalah dana yang Anda isi terlebih dahulu untuk membeli partitur. Makin banyak Anda mengisi, makin besar bonus saldonya, hingga 25%. Anda dapat mengisi saldo lewat tombol Saldo di bagian atas halaman."
+          },
+          "points": {
+            "question": "Bagaimana cara mendapatkan dan menggunakan reward?",
+            "answer": "Anda mendapat 3–7% dari jumlah yang dibayar pada setiap pembelian, tergantung tingkat keanggotaan, dan reward dapat digunakan saat pembayaran."
+          },
+          "pointsExpire": {
+            "question": "Apakah reward bisa kedaluwarsa?",
+            "answer": "Reward dapat digunakan selama 1 tahun sejak hari Anda mendapatkannya. Halaman Saya menampilkan reward yang akan kedaluwarsa dalam 30 hari."
+          }
+        }
+      },
+      "myBook": {
+        "name": "Buku Drum Saya",
+        "items": {
+          "what": {
+            "question": "Apa itu Buku Drum Saya?",
+            "answer": "Pilih lagu yang Anda inginkan dan kami akan menyusunnya menjadi satu buku PDF dengan sampul dan daftar isi. Makin banyak lagu yang ditambahkan, makin besar diskonnya, dan lagu yang sudah Anda miliki gratis ditambahkan.",
+            "link": "Buat Buku Drum Saya"
+          },
+          "download": {
+            "question": "Di mana saya mendapatkan buku yang sudah jadi?",
+            "answer": "Setelah pembayaran dikonfirmasi, buku dibuat otomatis, biasanya dalam satu menit. Anda dapat mengunduhnya dari bagian 'Buku Drum Saya' di atas Riwayat Pembelian."
+          }
+        }
+      },
+      "account": {
+        "name": "Akun",
+        "items": {
+          "socialPassword": {
+            "question": "Saya mendaftar dengan Google. Bisakah saya juga masuk dengan email?",
+            "answer": "Bisa. Atur kata sandi di Halaman Saya > Manajemen Profil > Pengaturan kata sandi, lalu Anda juga dapat masuk dengan email dan kata sandi."
+          },
+          "forgotPassword": {
+            "question": "Saya lupa kata sandi.",
+            "answer": "Gunakan 'Lupa kata sandi' di halaman masuk dan masukkan email Anda. Kami akan mengirim tautan untuk mengatur kata sandi baru."
+          },
+          "deleteAccount": {
+            "question": "Bagaimana cara menghapus akun saya?",
+            "answer": "Buka bagian bawah Halaman Saya > Manajemen Profil dan pilih 'Hapus akun'. Semua data Anda, termasuk pembelian, saldo, dan reward, akan dihapus permanen dan tidak dapat dipulihkan."
           }
         }
       }
-    }
+    },
+    "searchPlaceholder": "Cari di FAQ (mis. pengembalian dana, unduhan)",
+    "all": "Semua",
+    "noResults": "Tidak menemukan pertanyaan Anda? Beri tahu kami lewat chat atau formulir kontak.",
+    "askButton": "Hubungi kami"
   },
   "errors": {
     "fillAllFields": "Silakan isi semua bidang.",
@@ -115,5 +202,23 @@
   },
   "console": {
     "inquiryError": "고객 문의 저장 실패:"
+  },
+  "channels": {
+    "chat": {
+      "title": "Live Chat",
+      "badge": "Tercepat",
+      "description": "Kami langsung membalas pada jam operasional. Anda bisa meninggalkan pesan kapan saja.",
+      "button": "Mulai chat"
+    },
+    "inquiry": {
+      "title": "Formulir Kontak",
+      "description": "Kirimkan detailnya, dan kami akan membalas dalam 24 jam pada hari kerja.",
+      "button": "Kirim pesan"
+    },
+    "email": {
+      "title": "Email",
+      "button": "Kirim email"
+    },
+    "hours": "Jam operasional: Hari kerja 10:00 - 17:00 (KST) · Tutup pada akhir pekan dan hari libur"
   }
 }

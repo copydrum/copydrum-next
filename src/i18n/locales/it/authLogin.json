@@ -11,12 +11,16 @@
     "rememberMe": "Ricordami",
     "forgotPassword": "Password dimenticata?",
     "submit": "Accedi",
-    "submitting": "Accesso in corso..."
+    "submitting": "Accesso in corso...",
+    "showPassword": "Mostra password",
+    "hidePassword": "Nascondi password"
   },
   "divider": "oppure",
   "social": {
     "google": "Google",
-    "kakao": "Kakao"
+    "kakao": "Kakao",
+    "kakaoContinue": "Continua con Kakao",
+    "googleContinue": "Continua con Google"
   },
   "errors": {
     "kakaoLoginFailed": "Accesso Kakao fallito. Riprova.",
@@ -41,5 +45,6 @@
     "migrationCheckError": "Errore nel controllo dell'utente di migrazione:",
     "loginError": "Errore di accesso:"
   },
-  "defaultUserName": "Utente"
+  "defaultUserName": "Utente",
+  "subtitle": "Spartiti acquistati, crediti e premi, tutto in un unico posto."
 }

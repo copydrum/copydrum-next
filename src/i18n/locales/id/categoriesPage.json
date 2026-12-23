@@ -94,5 +94,18 @@
   "addedToCart": "Berhasil ditambahkan ke keranjang!",
   "viewDetails": "Lihat Detail",
   "customOrderCta": "Tidak menemukan lagu yang Anda inginkan?",
-  "customOrderCtaButton": "Minta transkripsi khusus"
+  "customOrderCtaButton": "Minta transkripsi khusus",
+  "resultsCount": "{{count}} partitur",
+  "resultsCountMore": "{{count}}+ partitur",
+  "inCart": "Di keranjang",
+  "applyFilters": "Lihat hasil",
+  "removeFilter": "Hapus filter",
+  "colSheet": "Partitur",
+  "colPrice": "Harga",
+  "colActions": "Tambah",
+  "priceFrom": "Dari {{value}}",
+  "priceTo": "Hingga {{value}}",
+  "searchResultsTitle": "Hasil untuk \"{{query}}\"",
+  "cartShort": "Keranjang",
+  "purchaseSuccess": "Pembayaran berhasil! Anda dapat mengunduh partitur dari Halaman Saya."
 }

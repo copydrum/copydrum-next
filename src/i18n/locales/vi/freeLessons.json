@@ -1,0 +1,122 @@
+{
+  "nav": {
+    "label": "Bài học miễn phí"
+  },
+  "hero": {
+    "badge": "BÀI HỌC TRỐNG MIỄN PHÍ",
+    "title": "Bài học trống miễn phí",
+    "subtitle": "Xem video bài học, tải miễn phí PDF luyện tập đi kèm rồi bắt đầu chơi.",
+    "stepWatch": "Học qua video",
+    "stepDownload": "Tải PDF miễn phí",
+    "stepPractice": "Luyện tập với bản nhạc",
+    "lessonCount": "{{count}} bài học",
+    "downloadCount": "{{count}} lượt tải"
+  },
+  "banner": {
+    "guestTitle": "Mọi PDF bài học đều miễn phí cho thành viên",
+    "guestDescription": "Đăng ký chỉ mất một phút. Đăng nhập và tải ngay bất kỳ PDF bài học nào.",
+    "signup": "Đăng ký miễn phí",
+    "login": "Đăng nhập"
+  },
+  "filters": {
+    "all": "Tất cả",
+    "searchPlaceholder": "Tìm bài học theo tên hoặc chủ đề",
+    "level": "Trình độ",
+    "allLevels": "Mọi trình độ",
+    "sortLatest": "Nổi bật & mới nhất",
+    "sortPopular": "Phổ biến nhất",
+    "myDownloads": "Bài tôi đã tải",
+    "reset": "Đặt lại bộ lọc",
+    "category": "Chủ đề"
+  },
+  "categories": {
+    "basics": "Cơ bản",
+    "groove": "Groove",
+    "fill": "Fill",
+    "rudiment": "Rudiment",
+    "technique": "Kỹ thuật",
+    "song": "Học theo bài hát",
+    "reading": "Đọc bản nhạc"
+  },
+  "levels": {
+    "beginner": "Sơ cấp",
+    "intermediate": "Trung cấp",
+    "advanced": "Nâng cao"
+  },
+  "card": {
+    "pdf": "PDF",
+    "pages": "{{count}} trang",
+    "downloads": "{{count}} lượt tải",
+    "downloaded": "Đã tải",
+    "new": "MỚI",
+    "featured": "Nổi bật",
+    "watch": "Xem video"
+  },
+  "list": {
+    "count": "{{count}} bài học",
+    "featuredTitle": "Bài học nổi bật",
+    "allTitle": "Tất cả bài học",
+    "empty": "Chưa có bài học nào. Bài học mới sắp ra mắt!",
+    "emptyFiltered": "Không có bài học phù hợp với bộ lọc. Hãy thử chủ đề hoặc trình độ khác."
+  },
+  "detail": {
+    "back": "Bài học miễn phí",
+    "downloadPdf": "Tải PDF miễn phí",
+    "downloadAgain": "Tải lại PDF",
+    "downloading": "Đang chuẩn bị tải xuống...",
+    "downloadStarted": "Đã bắt đầu tải xuống. Chúc bạn luyện tập vui vẻ!",
+    "supportText": "Bài học này miễn phí. Nếu thấy hữu ích, bạn có thể mời tôi một ly cà phê.",
+    "supportButton": "Mời tôi ly cà phê",
+    "memberOnly": "Dành cho thành viên · Miễn phí",
+    "loginToDownload": "Đăng nhập để tải",
+    "noPdf": "PDF sắp có",
+    "pdfPages": "PDF · {{count}} trang",
+    "bpm": "Tempo luyện tập",
+    "level": "Trình độ",
+    "category": "Chủ đề",
+    "downloads": "Lượt tải",
+    "downloadsValue": "{{count}}",
+    "watchOnYoutube": "Xem trên YouTube",
+    "aboutLesson": "Giới thiệu bài học",
+    "pdfPreview": "Xem trước PDF",
+    "pdfPreviewLocked": "Đăng ký để tải miễn phí toàn bộ PDF",
+    "howToPractice": "Cách luyện tập",
+    "practiceStep1": "Xem hết video trước để làm quen với động tác và âm thanh.",
+    "practiceStep2": "In PDF ra hoặc mở trên máy tính bảng.",
+    "practiceStep3": "Bắt đầu với metronome ở tốc độ chậm và chơi chính xác, không mắc lỗi.",
+    "practiceStep4": "Khi đã thấy dễ, tăng tempo thêm 5–10 BPM cho đến khi đạt mục tiêu.",
+    "relatedSheets": "Bản nhạc để luyện cùng bài học này",
+    "relatedLessons": "Bài học miễn phí khác",
+    "moreLessons": "Xem thêm bài học",
+    "share": "Sao chép liên kết",
+    "linkCopied": "Đã sao chép liên kết.",
+    "ctaTitle": "Áp dụng những gì đã học vào bài hát thật",
+    "ctaDescription": "COPYDRUM có bản nhạc trống K-pop, pop, rock, CCM và nhiều thể loại khác.",
+    "browseSheets": "Duyệt bản nhạc trống"
+  },
+  "gate": {
+    "title": "Đăng ký miễn phí để nhận PDF",
+    "description": "PDF bài học miễn phí cho mọi thành viên COPYDRUM.",
+    "benefit1": "Tải mọi PDF bài học miễn phí",
+    "benefit2": "Tải lại bài học bất cứ lúc nào",
+    "benefit3": "Tải lại trọn đời các bản nhạc đã mua",
+    "signup": "Đăng ký miễn phí",
+    "login": "Tôi đã có tài khoản · Đăng nhập",
+    "close": "Đóng"
+  },
+  "errors": {
+    "downloadFailed": "Tải xuống thất bại. Vui lòng thử lại sau ít phút.",
+    "rateLimited": "Bạn đã tải quá nhiều trong thời gian ngắn. Vui lòng thử lại sau.",
+    "notFound": "Không tìm thấy PDF. Vui lòng liên hệ bộ phận hỗ trợ."
+  },
+  "home": {
+    "title": "Bài học trống miễn phí",
+    "badge": "MIỄN PHÍ",
+    "description": "Xem video, tải PDF và bắt đầu luyện tập",
+    "viewAll": "Xem tất cả"
+  },
+  "seo": {
+    "title": "Bài học trống miễn phí | Xem video, luyện tập với PDF - COPYDRUM",
+    "description": "Video bài học trống miễn phí kèm PDF luyện tập từ COPYDRUM. Beat, fill, rudiment và groove được sắp xếp theo trình độ."
+  }
+}

@@ -1,3 +1,6 @@
 {
-  "badge_preorder": "Creato dopo l'acquisto"
+  "badge_preorder": "Creato dopo l'acquisto",
+  "breadcrumb": {
+    "home": "Home"
+  }
 }

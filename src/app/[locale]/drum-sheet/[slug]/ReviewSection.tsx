@@ -509,7 +509,7 @@ export default function ReviewSection({ sheetId, user }: ReviewSectionProps) {
   };
 
   const formatDate = (iso: string) =>
-    new Date(iso).toLocaleDateString(i18n.language === 'ko' ? 'ko-KR' : 'en-US', {
+    new Date(iso).toLocaleDateString({ ko: 'ko-KR', en: 'en-US' }[i18n.language] ?? i18n.language, {
       year: 'numeric',
       month: 'short',
       day: 'numeric',

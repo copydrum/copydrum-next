@@ -1,3 +1,6 @@
 {
-  "badge_preorder": "Feita após a compra"
+  "badge_preorder": "Feita após a compra",
+  "breadcrumb": {
+    "home": "Início"
+  }
 }

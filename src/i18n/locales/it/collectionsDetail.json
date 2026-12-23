@@ -4,7 +4,8 @@
     "noCollectionInfo": "Le informazioni sulla collezione richiesta non sono disponibili.",
     "collectionNotFound": "La collezione richiesta non è stata trovata.",
     "loadError": "Si è verificato un errore durante il caricamento delle informazioni sulla collezione.",
-    "collectionNotAvailable": "La collezione di spartiti richiesta non esiste o è stata disattivata."
+    "collectionNotAvailable": "La collezione di spartiti richiesta non esiste o è stata disattivata.",
+    "purchaseFailed": "Impossibile creare l'ordine. Riprova."
   },
   "backToList": "Torna alle collezioni",
   "free": "Gratuito",
@@ -34,8 +35,8 @@
     "mobilePrice": "Prezzo collezione",
     "mobileSave": "Risparmia {{amount}} rispetto all'acquisto individuale",
     "mobileInactive": "Questa collezione è attualmente inattiva.",
-    "buyCollection": "Buy Collection",
-    "goToCart": "Go to Cart"
+    "buyCollection": "Acquista collezione",
+    "goToCart": "Vai al carrello"
   },
   "alerts": {
     "noSheetInfo": "Impossibile trovare le informazioni sugli spartiti inclusi nella collezione.",

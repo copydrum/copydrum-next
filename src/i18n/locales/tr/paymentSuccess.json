@@ -37,5 +37,13 @@
   "methodCard": "Kart ile Ödeme",
   "methodInicis": "KG Inicis Ödemesi",
   "methodPaypal": "PayPal Ödemesi",
-  "methodDodo": "Kart ile Ödeme"
+  "methodDodo": "Kart ile Ödeme",
+  "methodRewardPoints": "Ödüller",
+  "pendingTitle": "Ödemeniz işleniyor",
+  "pendingMessage": "Ödemeniz tamamlanıyor. Lütfen biraz bekleyin.",
+  "pendingNote": "Bu işlem genellikle 30 saniye ile 2 dakika arasında sürer ve otomatik olarak tamamlanır. Lütfen bu sayfayı kapatmayın.",
+  "pendingDoNotPayAgain": "Ödemeniz zaten gönderildi. Lütfen tekrar ödeme yapmayın.",
+  "pendingCheckingStatus": "Ödeme durumu kontrol ediliyor...",
+  "pendingTakingTooLong": "Bu işlem normalden uzun sürüyor.",
+  "pendingContactSupport": "10 dakika içinde tamamlanmazsa lütfen ödeme numarasıyla (ID) müşteri desteğine başvurun."
 }
