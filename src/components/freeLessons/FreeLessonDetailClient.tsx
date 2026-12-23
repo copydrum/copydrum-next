@@ -24,6 +24,7 @@ import {
   type FreeLessonDetailData,
   type FreeLessonRelatedSheet,
 } from '@/lib/freeLessons';
+import type { LessonBookSummary } from '@/lib/lessonBooks';
 import { getLessonSupportUrl } from '@/config/featureFlags';
 import FreeLessonCard from './FreeLessonCard';
 import SignupGateModal from './SignupGateModal';
@@ -33,6 +34,7 @@ interface FreeLessonDetailClientProps {
   lesson: FreeLessonDetailData;
   relatedLessons: FreeLessonCardData[];
   relatedSheets: FreeLessonRelatedSheet[];
+  lessonBooks: LessonBookSummary[];
 }
 
 function LessonDescription({ raw }: { raw: string }) {
@@ -89,7 +91,7 @@ function LessonVideo({ videoId, title, poster }: { videoId: string; title: strin
   );
 }
 
-export default function FreeLessonDetailClient({ lesson, relatedLessons, relatedSheets }: FreeLessonDetailClientProps) {
+export default function FreeLessonDetailClient({ lesson, relatedLessons, relatedSheets, lessonBooks }: FreeLessonDetailClientProps) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
   const searchParams = useSearchParams();
@@ -356,6 +358,45 @@ export default function FreeLessonDetailClient({ lesson, relatedLessons, related
                 ))}
               </ol>
             </section>
+
+            {lessonBooks.length > 0 && (
+              <section>
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <h2 className="text-lg font-bold text-gray-900">{t('home.freeLessonTitle')}</h2>
+                  <Link
+                    href={getLocalizedUrl('/free-sheets?tab=books', locale)}
+                    className="flex-shrink-0 text-sm font-medium text-gray-500 hover:text-gray-800"
+                  >
+                    {t('home.freeLessonViewAll')} <i className="ri-arrow-right-s-line" />
+                  </Link>
+                </div>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {lessonBooks.map((book) => {
+                    const bookTitle = locale === 'ko' ? book.title : book.title_translations?.en?.trim() || book.title;
+                    return (
+                      <Link
+                        key={book.id}
+                        href={getLocalizedUrl(`/drum-sheet/${book.slug || book.id}`, locale)}
+                        className="group overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition-shadow hover:shadow-md"
+                      >
+                        <div className="aspect-[3/4] overflow-hidden bg-gray-100">
+                          <img
+                            src={book.thumbnail_url || generateDefaultThumbnail(600, 800)}
+                            alt={bookTitle}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                        </div>
+                        <div className="p-2.5">
+                          <p className="line-clamp-3 min-h-[3.75rem] text-sm font-bold leading-5 text-gray-900">{bookTitle}</p>
+                          <p className="mt-1 text-sm font-extrabold text-blue-600">{formatSheetPrice(book.price)}</p>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
 
             {relatedSheets.length > 0 && (
               <section>

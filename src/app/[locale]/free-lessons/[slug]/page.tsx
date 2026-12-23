@@ -14,6 +14,8 @@ import {
   type FreeLessonDetailData,
   type FreeLessonRelatedSheet,
 } from '@/lib/freeLessons';
+import { DRUM_LESSON_BOOKS_PUBLIC_ENABLED } from '@/config/featureFlags';
+import { fetchLessonBooks, type LessonBookSummary } from '@/lib/lessonBooks';
 import koFreeLessons from '@/i18n/locales/ko/freeLessons.json';
 import enFreeLessons from '@/i18n/locales/en/freeLessons.json';
 
@@ -78,6 +80,17 @@ async function getRelatedSheets(ids: string[] | null): Promise<FreeLessonRelated
   }
 }
 
+// 레슨을 보는 사람에게 권할 교재: 부담 없는 가격부터 4권, 같은 가격이면 먼저 나온 책(VOL.1)부터
+async function getLessonBooks(): Promise<LessonBookSummary[]> {
+  if (!DRUM_LESSON_BOOKS_PUBLIC_ENABLED) return [];
+  try {
+    const books = await fetchLessonBooks(createPublicServerClient());
+    return books.reverse().sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).slice(0, 4);
+  } catch {
+    return [];
+  }
+}
+
 function stripHtml(html: string | null | undefined): string {
   return (html ?? '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 }
@@ -121,9 +134,10 @@ export default async function FreeLessonDetailPage({ params }: PageProps) {
   const lesson = await getLesson(decodeURIComponent(slug));
   if (!lesson) notFound();
 
-  const [relatedLessons, relatedSheets] = await Promise.all([
+  const [relatedLessons, relatedSheets, lessonBooks] = await Promise.all([
     getRelatedLessons(lesson),
     getRelatedSheets(lesson.related_sheet_ids),
+    getLessonBooks(),
   ]);
 
   const strings = locale === 'ko' ? koFreeLessons : enFreeLessons;
@@ -163,7 +177,12 @@ export default async function FreeLessonDetailPage({ params }: PageProps) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <Suspense fallback={null}>
-        <FreeLessonDetailClient lesson={lesson} relatedLessons={relatedLessons} relatedSheets={relatedSheets} />
+        <FreeLessonDetailClient
+          lesson={lesson}
+          relatedLessons={relatedLessons}
+          relatedSheets={relatedSheets}
+          lessonBooks={lessonBooks}
+        />
       </Suspense>
     </>
   );

@@ -25,6 +25,7 @@ import { generateDefaultThumbnail } from '@/lib/defaultThumbnail';
 import { useEventSales } from '@/hooks/useEventSales';
 import EventSaleDetailBanner from '@/components/event-sale/EventSaleDetailBanner';
 import SalePrice from '@/components/event-sale/SalePrice';
+import { getLessonBookHighlight } from '@/config/lessonBookHighlights';
 import AddToMyBookButton from '@/components/myBook/AddToMyBookButton';
 
 interface DrumSheet {
@@ -77,9 +78,11 @@ function LessonBookDetailBody({ raw }: { raw: string }) {
 export default function SheetDetailClient({
   sheet,
   relatedSheets = null,
+  taggedLessonBook = false,
 }: {
   sheet: DrumSheet;
   relatedSheets?: RelatedSheet[] | null;
+  taggedLessonBook?: boolean;
 }) {
   const supabase = createClient();
   const [user, setUser] = useState<User | null>(null);
@@ -127,10 +130,12 @@ export default function SheetDetailClient({
 
   const isYouTubeCategory = sheet.categories?.name === '드럼솔로' || sheet.categories?.name === '드럼커버';
 
-  const isSheetBook = sheet.categories?.name === '악보집';
+  // 기본 카테고리가 '악보집'이어도 '드럼레슨'이 붙은 책은 교재로 안내한다
+  const isSheetBook = sheet.categories?.name === '악보집' && !taggedLessonBook;
 
   // 드럼레슨 교재(=드럼레슨 카테고리) 여부 판정 (목차 표시 등 UI 분기용)
   const isLessonBook =
+    taggedLessonBook ||
     sheet.categories?.name === '드럼레슨' ||
     (!isSheetBook &&
       typeof sheet.table_of_contents === 'string' &&
@@ -140,6 +145,7 @@ export default function SheetDetailClient({
       sheet.table_of_contents_translations.en.trim().length > 0);
 
   const isBookProduct = isLessonBook || isSheetBook;
+  const highlight = getLessonBookHighlight(sheet.id, i18n.language);
 
   const displaySheetTitle =
     isBookProduct && i18n.language !== 'ko'
@@ -465,7 +471,7 @@ export default function SheetDetailClient({
   const categoryHref = isSheetBook
     ? '/sheet-books'
     : isLessonBook
-      ? '/free-sheets'
+      ? '/free-sheets?tab=books'
       : `/categories${sheet.category_id ? `?category=${sheet.category_id}` : ''}`;
   const categoryLabel = isSheetBook
     ? t('sheetBooks.title')
@@ -487,12 +493,13 @@ export default function SheetDetailClient({
       : t('categoriesPage.buyNow');
 
   const includes = [
-    t('sheetDetail.highQualityPdf'),
+    // 교재에는 곡 악보용 문구(드럼 악보·가사 없음)를 쓰지 않는다
+    isLessonBook ? t('freeSheets.badge') : t('sheetDetail.highQualityPdf'),
     t('sheetDetail.printableFormat'),
     // 선주문은 제작 후에 받으므로 즉시 다운로드라고 안내하지 않는다
     ...(isPreorder ? [] : [t('sheetDetail.instantDownloadFeature')]),
     t('sheetDetail.lifetimeAccess'),
-    t('sheetDetail.noLyrics'),
+    ...(isLessonBook ? [] : [t('sheetDetail.noLyrics')]),
   ];
 
   const includesCard = (
@@ -634,6 +641,26 @@ export default function SheetDetailClient({
                   <p className="mt-0.5 break-keep text-xs leading-relaxed text-gray-600">{t('sheetDetail.preorderFastNote')}</p>
                 </div>
                 <p className="mt-1 break-keep text-xs leading-relaxed text-amber-900/80">{t('sheetDetail.preorderNotice.description')}</p>
+              </div>
+            )}
+
+            {highlight && (
+              <div className="rounded-2xl border border-blue-100 bg-blue-50/60 p-4 lg:p-5">
+                <p className="break-keep text-sm font-bold text-gray-900 lg:text-base">{highlight.tagline}</p>
+                <ul className="mt-2 space-y-1.5">
+                  {highlight.points.map((point) => (
+                    <li key={point} className="flex items-start gap-1.5 break-keep text-sm leading-relaxed text-gray-700">
+                      <i className="ri-check-line text-base text-blue-600" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                {lessonDetailToShow && (
+                  <a href="#book-intro" className="mt-2.5 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 hover:underline">
+                    {t('sheetDetail.bookIntro')}
+                    <i className="ri-arrow-down-s-line" />
+                  </a>
+                )}
               </div>
             )}
 
@@ -811,10 +838,10 @@ export default function SheetDetailClient({
           )}
 
           {isBookProduct && lessonDetailToShow.length > 0 && (
-            <section className="rounded-2xl border border-gray-100 p-5 lg:p-6">
+            <section id="book-intro" className="scroll-mt-[180px] rounded-2xl border border-gray-100 p-5 lg:scroll-mt-[140px] lg:p-6">
               <h2 className="mb-3 flex items-center gap-1.5 text-base font-bold text-gray-900 lg:text-lg">
-                <i className="ri-list-ordered-2 text-blue-600" />
-                {t('sheetDetail.tableOfContents')}
+                <i className={`${isLessonBook ? 'ri-book-open-line' : 'ri-list-ordered-2'} text-blue-600`} />
+                {isLessonBook ? t('sheetDetail.bookIntro') : t('sheetDetail.tableOfContents')}
               </h2>
               <div className="rounded-xl bg-gray-50 p-4 sm:p-5">
                 <LessonBookDetailBody raw={lessonDetailToShow} />

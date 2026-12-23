@@ -2,6 +2,7 @@ import { preorderSeoDescription } from '@/lib/preorder/description';
 import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import { cache } from 'react';
 import SheetDetailClient from './SheetDetailClient';
+import { LESSON_BOOK_CATEGORY_NAME } from '@/lib/lessonBooks';
 import type { Metadata } from 'next';
 import { languages } from '@/i18n/languages';
 import { getServerDetailSeo } from '@/lib/seo/serverSeo';
@@ -42,6 +43,17 @@ const getSheetBySlugOrId = cache(async (slugOrId: string) => {
   const sheet = data ? { ...data, pdf_url: undefined } : null;
 
   return { sheet, error, isUUID: isUUID(slugOrId) };
+});
+
+/** 기본 카테고리가 '악보집'이어도 '드럼레슨'이 붙어 있으면 교재로 안내한다 */
+const isTaggedLessonBook = cache(async (sheetId: string) => {
+  const { data } = await createPublicServerClient()
+    .from('drum_sheet_categories')
+    .select('categories!inner(name)')
+    .eq('sheet_id', sheetId)
+    .eq('categories.name', LESSON_BOOK_CATEGORY_NAME)
+    .limit(1);
+  return (data?.length ?? 0) > 0;
 });
 
 const getReviewStats = cache(async (sheetId: string) => {
@@ -293,7 +305,11 @@ export default async function SheetDetailPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <SheetDetailClient sheet={sheet} relatedSheets={relatedSheets} />
+      <SheetDetailClient
+        sheet={sheet}
+        relatedSheets={relatedSheets}
+        taggedLessonBook={sheet.categories?.name === '악보집' && (await isTaggedLessonBook(sheet.id))}
+      />
     </>
   );
 }

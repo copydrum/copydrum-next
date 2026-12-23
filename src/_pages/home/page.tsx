@@ -26,6 +26,7 @@ import {
   FREE_LESSONS_PUBLIC_ENABLED,
   SHEET_BOOKS_PUBLIC_ENABLED,
 } from '@/config/featureFlags';
+import { fetchLessonBooks } from '@/lib/lessonBooks';
 import FreeLessonsHomeSection from '@/components/freeLessons/FreeLessonsHomeSection';
 import MyBookPromoBanner from '@/components/myBook/MyBookPromoBanner';
 import {
@@ -486,32 +487,9 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
 
   const loadFreeLessonSheets = useCallback(async () => {
     try {
-      // 1. '드럼레슨' 카테고리 ID 찾기
-      const { data: lessonCategory, error: catError } = await supabase
-        .from('categories')
-        .select('id')
-        .eq('name', '드럼레슨')
-        .maybeSingle();
-
-      if (catError || !lessonCategory) return;
-
-      // 2. 해당 카테고리의 활성 교재 6권 가져오기
-      const { data: sheets, error: sheetsError } = await supabase
-        .from('drum_sheets')
-        .select('id, title, title_translations, artist, difficulty, thumbnail_url, youtube_url, slug, created_at, price, page_count, categories ( name )')
-        .eq('category_id', lessonCategory.id)
-        .eq('is_active', true)
-        .order('created_at', { ascending: false })
-        .limit(12);
-
-      if (sheetsError) throw sheetsError;
-      // 무료 자료를 먼저 노출(free-first), 같은 그룹 내에서는 최신순
-      const sorted = (sheets || []).slice().sort((a: any, b: any) => {
-        const aFree = (a.price ?? 0) <= 0 ? 0 : 1;
-        const bFree = (b.price ?? 0) <= 0 ? 0 : 1;
-        if (aFree !== bFree) return aFree - bFree;
-        return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
-      });
+      const sheets = await fetchLessonBooks(supabase);
+      // 무료 자료를 먼저 노출(free-first), 같은 그룹 내에서는 많이 팔린 순서
+      const sorted = sheets.sort((a, b) => Number((a.price ?? 0) > 0) - Number((b.price ?? 0) > 0)).slice(0, 12);
       setFreeLessonSheets(sorted);
     } catch (error) {
       console.error('Free lesson sheets load error:', error);

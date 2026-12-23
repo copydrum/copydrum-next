@@ -17,8 +17,9 @@ import { languageDomainMap } from '../../config/languageDomainMap';
 import { useCart } from '../../hooks/useCart';
 import { hasPurchasedSheet } from '../../lib/purchaseCheck';
 import { getSiteCurrency, convertFromKrw, formatCurrency as formatCurrencyUtil } from '../../lib/currency';
+import { compareLessonBooks } from '../../lib/lessonBooks';
+import { getLessonBookHighlight } from '../../config/lessonBookHighlights';
 import { logFreeSheetDownload } from '../../lib/logFreeSheetDownload';
-import { SHEET_BOOK_MAIN_CATEGORY_NAME } from '../../lib/sheetBookCategories';
 
 interface SupabaseLessonBookRow {
   id: string;
@@ -31,6 +32,7 @@ interface SupabaseLessonBookRow {
   slug: string;
   price: number | null;
   sales_type?: string | null;
+  sales_count?: number | null;
   youtube_url?: string | null;
   title_translations?: Record<string, string> | null;
 }
@@ -47,6 +49,7 @@ interface LessonBook {
   slug: string;
   price: number;
   salesType: string | null;
+  salesCount: number;
   youtubeUrl: string | null;
   types: string[];
 }
@@ -72,6 +75,7 @@ const SHEET_SELECT_FIELDS = `
   slug,
   price,
   sales_type,
+  sales_count,
   youtube_url
 `;
 
@@ -124,7 +128,7 @@ const LessonBooksPage = () => {
   const [activeTab, setActiveTab] = useState<'materials' | 'books'>('books');
   const tabResolvedRef = useRef(false);
   const [searchTerm, setSearchTerm] = useState('');
-  const [sortOption, setSortOption] = useState<'latest' | 'title' | 'difficulty' | 'priceLow' | 'priceHigh'>('latest');
+  const [sortOption, setSortOption] = useState<'popular' | 'latest' | 'title' | 'difficulty' | 'priceLow' | 'priceHigh'>('popular');
   const [freeOnly, setFreeOnly] = useState(false);
   const [selectedType, setSelectedType] = useState<string>('');
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
@@ -216,7 +220,7 @@ const LessonBooksPage = () => {
         .select(`
           drum_sheets!inner (
             id, title, title_translations, artist, difficulty, created_at, thumbnail_url,
-            page_count, slug, price, sales_type, youtube_url,
+            page_count, slug, price, sales_type, sales_count, youtube_url,
             categories ( name )
           )
         `)
@@ -227,9 +231,8 @@ const LessonBooksPage = () => {
         console.error(t('freeSheets.console.relationsError'), relationsError);
       }
 
-      // 악보집의 '드럼레슨' 장르 태그는 같은 카테고리를 쓰므로 교재 목록에서 제외
+      // 판매 중인 교재는 기본 카테고리가 '악보집'이라 추가 카테고리로 붙은 것도 함께 보여 준다
       const additionalList = (junctionRows ?? [])
-        .filter((row: any) => row.drum_sheets?.categories?.name !== SHEET_BOOK_MAIN_CATEGORY_NAME)
         .map((row: any) => row.drum_sheets as SupabaseLessonBookRow)
         .filter((s): s is SupabaseLessonBookRow => Boolean(s) && !primaryIdSet.has(s.id));
 
@@ -248,6 +251,7 @@ const LessonBooksPage = () => {
         slug: sheet.slug,
         price: Math.max(0, sheet.price ?? 0),
         salesType: sheet.sales_type ?? 'INSTANT',
+        salesCount: sheet.sales_count ?? 0,
         youtubeUrl: sheet.youtube_url ?? null,
         types: [],
       }));
@@ -328,6 +332,7 @@ const LessonBooksPage = () => {
         slug: sheet.slug,
         price: Math.max(0, sheet.price ?? 0),
         salesType: sheet.sales_type ?? 'INSTANT',
+        salesCount: sheet.sales_count ?? 0,
         youtubeUrl: sheet.youtube_url ?? null,
         // 자료는 자신이 속한 유형 카테고리명을 type으로 부여 → 유형 필터 탭과 호환
         types: idToName.has(sheet.category_id) ? [idToName.get(sheet.category_id) as string] : [],
@@ -448,6 +453,9 @@ const LessonBooksPage = () => {
   // 현재 탭에 해당하는 목록 (자료 또는 교재)
   const activeList = activeTab === 'materials' ? materials : books;
   const showTabs = materials.length > 0 && books.length > 0;
+  // 한 페이지에 다 보이면 검색창을, 무료 상품이 없으면 무료 버튼을 숨긴다
+  const showSearch = activeList.length > ITEMS_PER_PAGE;
+  const hasFreeItems = activeList.some((book) => book.price <= 0);
 
   // 명시적 tab 파라미터가 없을 때, 로드 결과에 따라 기본 탭 1회 자동 결정
   useEffect(() => {
@@ -464,6 +472,8 @@ const LessonBooksPage = () => {
   // 탭 전환 시 유형 하위필터/페이지 초기화
   useEffect(() => {
     setSelectedType('');
+    setSearchTerm('');
+    setFreeOnly(false);
     setCurrentPage(1);
   }, [activeTab]);
 
@@ -490,6 +500,9 @@ const LessonBooksPage = () => {
     }
 
     switch (sortOption) {
+      case 'popular':
+        result = [...result].sort(compareLessonBooks);
+        break;
       case 'title':
         result = [...result].sort((a, b) => a.title.localeCompare(b.title, 'ko'));
         break;
@@ -522,6 +535,8 @@ const LessonBooksPage = () => {
   useEffect(() => {
     setCurrentPage(1);
   }, [searchTerm, sortOption, freeOnly, selectedType]);
+
+  const resultCount = `${filteredBooks.length}${i18n.language === 'ko' ? (activeTab === 'books' ? '권' : '개') : ' results'}`;
 
   const totalPages = Math.max(1, Math.ceil(filteredBooks.length / ITEMS_PER_PAGE));
   const paginatedBooks = useMemo(() => {
@@ -561,30 +576,24 @@ const LessonBooksPage = () => {
           <div className="absolute top-1/2 left-1/3 w-20 h-20 border-2 border-white rounded-2xl rotate-45"></div>
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-          <div className="flex flex-col gap-5 max-w-3xl">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/20 backdrop-blur-sm px-4 py-1.5 text-sm font-semibold tracking-wide text-white border border-white/30">
-                <i className="ri-book-2-line text-yellow-200"></i>
-                {t('freeSheets.badge')}
-              </span>
-            </div>
-            <h1 className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+        <div className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+          <div className="flex flex-col gap-2.5 sm:gap-3 max-w-3xl">
+            <h1 className="text-2xl font-bold leading-tight sm:text-3xl">
               {t('freeSheets.title')}
             </h1>
-            <p className="text-sm text-orange-50 sm:text-base md:text-lg leading-relaxed max-w-2xl">
+            <p className="text-sm text-orange-50 sm:text-base leading-relaxed break-keep">
               {t('freeSheets.description')}
             </p>
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-sm">
-              <span className="rounded-full border border-white/40 bg-white/10 backdrop-blur-sm px-3 py-1.5 flex items-center gap-1.5">
+            <div className="hidden flex-wrap items-center gap-2 text-xs sm:flex">
+              <span className="rounded-full border border-white/40 bg-white/10 backdrop-blur-sm px-3 py-1 flex items-center gap-1.5">
                 <i className="ri-download-cloud-line text-yellow-200"></i>
                 {t('freeSheets.features.freeDownload')}
               </span>
-              <span className="rounded-full border border-white/40 bg-white/10 backdrop-blur-sm px-3 py-1.5 flex items-center gap-1.5">
+              <span className="rounded-full border border-white/40 bg-white/10 backdrop-blur-sm px-3 py-1 flex items-center gap-1.5">
                 <i className="ri-graduation-cap-line text-yellow-200"></i>
                 {t('freeSheets.features.categoryLearning')}
               </span>
-              <span className="rounded-full border border-white/40 bg-white/10 backdrop-blur-sm px-3 py-1.5 flex items-center gap-1.5">
+              <span className="rounded-full border border-white/40 bg-white/10 backdrop-blur-sm px-3 py-1 flex items-center gap-1.5">
                 <i className="ri-medal-line text-yellow-200"></i>
                 {t('freeSheets.features.youtubeLesson')}
               </span>
@@ -627,7 +636,8 @@ const LessonBooksPage = () => {
           )}
 
           {/* Search & Sort */}
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className={`flex gap-4 ${showSearch ? 'flex-col md:flex-row md:items-center md:justify-between' : 'items-center justify-between'}`}>
+            {showSearch ? (
             <div className="relative w-full md:w-96">
               <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
               <input
@@ -637,7 +647,11 @@ const LessonBooksPage = () => {
                 className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-11 pr-4 text-sm text-gray-700 placeholder:text-gray-400 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-100"
               />
             </div>
+            ) : (
+              <span className="whitespace-nowrap text-sm text-gray-500">{loading ? '' : resultCount}</span>
+            )}
             <div className="flex items-center gap-3">
+              {hasFreeItems && (
               <button
                 type="button"
                 onClick={() => setFreeOnly((prev) => !prev)}
@@ -651,7 +665,8 @@ const LessonBooksPage = () => {
                 <i className={`ri-price-tag-3-${freeOnly ? 'fill' : 'line'} text-base`} />
                 {t('freeSheets.price.free')}
               </button>
-              <label className="text-sm font-medium text-gray-500" htmlFor="sort">
+              )}
+              <label className="sr-only text-sm font-medium text-gray-500 sm:not-sr-only" htmlFor="sort">
                 {t('freeSheets.sort.label')}
               </label>
               <select
@@ -660,6 +675,7 @@ const LessonBooksPage = () => {
                 onChange={(e) => setSortOption(e.target.value as typeof sortOption)}
                 className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-100"
               >
+                <option value="popular">{t('categoriesPage.sortPopular')}</option>
                 <option value="latest">{t('freeSheets.sort.latest')}</option>
                 <option value="title">{t('freeSheets.sort.title')}</option>
                 <option value="difficulty">{t('freeSheets.sort.difficulty')}</option>
@@ -702,12 +718,7 @@ const LessonBooksPage = () => {
             </div>
           )}
 
-          {/* Results Info */}
-          {!loading && (
-            <div className="text-sm text-gray-500">
-              {filteredBooks.length}{i18n.language === 'ko' ? (activeTab === 'books' ? '권' : '개') : ' results'}
-            </div>
-          )}
+          {!loading && showSearch && <div className="text-sm text-gray-500">{resultCount}</div>}
 
           {errorMessage && (
             <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
@@ -766,47 +777,43 @@ const LessonBooksPage = () => {
                         </span>
                       ) : null}
 
-                      {/* PDF Badge */}
-                      <span className="absolute left-3 top-3 z-10 rounded-md bg-white/95 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-orange-700 shadow-sm">
-                        PDF
-                      </span>
-
                       {/* FREE Badge */}
                       {isFree && (
-                        <span className="absolute left-3 top-9 z-10 rounded-md bg-emerald-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
+                        <span className="absolute bottom-10 left-3 z-10 rounded-md bg-emerald-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
                           {t('freeSheets.price.free')}
                         </span>
                       )}
                     </button>
 
-                    {/* Favorite Button */}
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleToggleFavorite(book.id);
-                      }}
-                      className={`absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full shadow transition-colors ${
-                        isFav
-                          ? 'bg-red-50 text-red-500 border border-red-200'
-                          : 'bg-white/95 text-gray-500 hover:text-red-500'
-                      }`}
-                      disabled={isFavLoading}
-                      aria-label={isFav ? t('freeSheets.mobile.unfavorite') : t('freeSheets.mobile.favorite')}
-                    >
-                      {isFavLoading ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                      ) : (
-                        <i className={`ri-heart-${isFav ? 'fill' : 'line'} text-lg`} />
-                      )}
-                    </button>
-
                     {/* Card Body */}
                     <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-start gap-1.5">
+                        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 pt-1">
                         <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${getDifficultyColor(book.difficulty)}`}>
                           {getDifficultyLabel(book.difficulty, t)}
                         </span>
+                        <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-semibold text-gray-600">PDF</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleToggleFavorite(book.id);
+                          }}
+                          className={`-mb-1 -mr-1 -mt-1 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full transition-colors ${
+                            isFav
+                              ? 'bg-red-50 text-red-500'
+                              : 'text-gray-400 hover:text-red-500'
+                          }`}
+                          disabled={isFavLoading}
+                          aria-label={isFav ? t('freeSheets.mobile.unfavorite') : t('freeSheets.mobile.favorite')}
+                        >
+                          {isFavLoading ? (
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                          ) : (
+                            <i className={`ri-heart-${isFav ? 'fill' : 'line'} text-lg`} />
+                          )}
+                        </button>
                       </div>
 
                       <button
@@ -817,7 +824,9 @@ const LessonBooksPage = () => {
                         <h3 className="text-sm font-bold text-gray-900 leading-snug break-words hover:text-orange-600 transition-colors">
                           {getLessonBookListTitle(book)}
                         </h3>
-                        <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">{book.artist}</p>
+                        <p className="mt-1 text-xs leading-snug text-gray-600 break-keep">
+                          {getLessonBookHighlight(book.id, i18n.language)?.tagline ?? book.artist}
+                        </p>
                       </button>
 
                       {/* Price */}

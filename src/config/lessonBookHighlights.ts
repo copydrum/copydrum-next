@@ -1,0 +1,151 @@
+/**
+ * 드럼레슨 교재의 한 줄 설명과 핵심 내용 3줄.
+ * 상품 소개 글(table_of_contents)에서 뽑은 내용이라, 소개 글을 바꾸면 여기도 함께 고친다.
+ * 교재 제목·소개 글과 같이 한국어가 아닌 언어에서는 영어를 보여 준다.
+ */
+interface HighlightText {
+  tagline: string;
+  points: string[];
+}
+
+const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightText }> = {
+  // 바로 써먹는 필수 컴비네이션 50 VOL.1
+  '4a402c5a-c029-4db9-a549-5148c8a3a01c': {
+    ko: {
+      tagline: '실전 필인 50개를 기초부터 차근차근',
+      points: [
+        '실제 연주에 쓰는 손발 컴비네이션 50개',
+        '헷갈리기 쉬운 스티킹(R·L·K)을 명확하게 표기',
+        '8비트는 되는데 필인에서 흔들리는 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '50 practical fills, step by step',
+      points: [
+        '50 hand-and-foot combinations for real playing',
+        'Clear sticking (R, L, K) in the notation',
+        'For drummers whose timing slips when a fill comes in',
+      ],
+    },
+  },
+  // 바로 써먹는 필수 컴비네이션 50 VOL.2
+  'fd19593c-5811-4e23-bb6d-4d4a40e8c5f2': {
+    ko: {
+      tagline: 'VOL.1 다음 단계, 새로운 필인 50개',
+      points: [
+        '한 단계 높은 새 컴비네이션 패턴 50개',
+        '헷갈리기 쉬운 스티킹(R·L·K)을 명확하게 표기',
+        '탐 이동과 킥 연결을 매끄럽게 만들고 싶은 분께 추천',
+      ],
+    },
+    en: {
+      tagline: 'The next step after VOL.1: 50 new fills',
+      points: [
+        '50 new, more advanced combination patterns',
+        'Clear sticking (R, L, K) in the notation',
+        'For drummers who want smoother tom moves and kick links',
+      ],
+    },
+  },
+  // 40 필수 루디먼트 : 실전 응용 연습 포함
+  '14bb7715-270f-4a7b-a762-94ca146c8f57': {
+    ko: {
+      tagline: '국제 표준 루디먼트 40개와 응용 연습',
+      points: [
+        '싱글 스트로크 롤부터 트리플 라타마큐까지 40개 수록',
+        '루디먼트마다 실전 응용 예제 악보 포함',
+        '기초를 다지는 입문자부터 고급 연주자까지 추천',
+      ],
+    },
+    en: {
+      tagline: 'All 40 standard rudiments with exercises',
+      points: [
+        'All 40, from Single Stroke Roll to Triple Ratamacue',
+        'Application exercises for every rudiment',
+        'For beginners building a foundation and advanced players alike',
+      ],
+    },
+  },
+  // 바로 써먹는 실용음악과 합격 드럼 솔로 VOL.1
+  'df2049a3-ae20-4e9e-844b-7daebf270541': {
+    ko: {
+      tagline: '입시 무대용 드럼 솔로 15곡',
+      points: [
+        '처음부터 끝까지 완성된 솔로 15곡',
+        '리니어 패턴과 6연음 컴비네이션 수록',
+        '실용음악과 입시를 준비하는 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '15 complete drum solos for auditions',
+      points: [
+        '15 full solos, arranged from start to finish',
+        'Linear patterns and sextuplet combinations',
+        'For drummers preparing a college audition',
+      ],
+    },
+  },
+  // 바로 써먹는 실용음악과 합격 드럼 솔로 VOL.2
+  'b823d746-ff22-49c4-a9ff-a5d56841d714': {
+    ko: {
+      tagline: '입시 무대용 새로운 드럼 솔로 15곡',
+      points: [
+        '처음부터 끝까지 완성된 새 솔로 15곡',
+        'VOL.1보다 다채로운 리니어 패턴과 컴비네이션',
+        '실용음악과 입시와 오디션을 준비하는 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '15 new drum solos for auditions',
+      points: [
+        '15 brand-new solos, complete from start to finish',
+        'More varied linear patterns and combinations than VOL.1',
+        'For drummers preparing a college audition or showcase',
+      ],
+    },
+  },
+  // 입시 전공생을 위한 드럼명곡집 VOL.1
+  'cec1735b-cbfd-496d-aae7-b192a76ebe41': {
+    ko: {
+      tagline: '퓨전 재즈와 펑크 입시 명곡 21곡',
+      points: [
+        '데이브 웨클, 데니스 체임버스, 히로미 등 21곡',
+        'What is Hip, Chameleon, Cantaloupe Island 수록',
+        '실용음악과 입시와 오디션을 준비하는 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '21 fusion and funk audition classics',
+      points: [
+        '21 tracks: Dave Weckl, Dennis Chambers, Hiromi and more',
+        'Includes What is Hip, Chameleon and Cantaloupe Island',
+        'For drum majors preparing auditions',
+      ],
+    },
+  },
+  // 입시 전공생을 위한 드럼명곡집 vol.2
+  'aef0cd8c-dfac-4305-869f-5a8d5ce25ed0': {
+    ko: {
+      tagline: '가스펠 촙과 드럼 솔로 등 입시곡 31곡',
+      points: [
+        '아론 스피어스, 에릭 무어, 토니 로이스터 주니어 등 31곡',
+        '영화 위플래쉬 연주곡과 유명 드럼 솔로 수록',
+        '난도 높은 입시곡을 준비하는 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '31 audition pieces: gospel chops and solos',
+      points: [
+        '31 tracks: Aaron Spears, Eric Moore, Tony Royster Jr. and more',
+        'Includes Whiplash and well-known drum solos',
+        'For drum majors preparing high-level auditions',
+      ],
+    },
+  },
+};
+
+export function getLessonBookHighlight(sheetId: string, language: string): HighlightText | null {
+  const entry = LESSON_BOOK_HIGHLIGHTS[sheetId];
+  if (!entry) return null;
+  return language === 'ko' ? entry.ko : entry.en;
+}
