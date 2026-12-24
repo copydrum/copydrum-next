@@ -114,7 +114,7 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       tagline: '퓨전 재즈와 펑크 입시 명곡 21곡',
       points: [
         '데이브 웨클, 데니스 체임버스, 히로미 등 21곡',
-        'What is Hip, Chameleon, Cantaloupe Island 수록',
+        '곡마다 원곡 QR과 연습할 곳 3군데 정리',
         '실용음악과 입시와 오디션을 준비하는 분께 추천',
       ],
     },
@@ -122,7 +122,7 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       tagline: '21 fusion and funk audition classics',
       points: [
         '21 tracks: Dave Weckl, Dennis Chambers, Hiromi and more',
-        'Includes What is Hip, Chameleon and Cantaloupe Island',
+        'A QR code for the recording and 3 practice spots for each piece (notes in Korean)',
         'For drum majors preparing auditions',
       ],
     },
@@ -133,7 +133,7 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       tagline: '가스펠 촙과 드럼 솔로 등 입시곡 31곡',
       points: [
         '아론 스피어스, 에릭 무어, 토니 로이스터 주니어 등 31곡',
-        '영화 위플래쉬 연주곡과 유명 드럼 솔로 수록',
+        '29곡에 영상·음원 QR, 곡마다 연습할 곳 3군데 정리',
         '난도 높은 입시곡을 준비하는 분께 추천',
       ],
     },
@@ -141,7 +141,7 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       tagline: '31 audition pieces: gospel chops and solos',
       points: [
         '31 tracks: Aaron Spears, Eric Moore, Tony Royster Jr. and more',
-        'Includes Whiplash and well-known drum solos',
+        'Video or audio QR codes for 29 pieces, and 3 practice spots for every piece (notes in Korean)',
         'For drum majors preparing high-level auditions',
       ],
     },
