@@ -2,15 +2,25 @@
 
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { isDrumSolo } from '@/lib/preorder/schedule';
 
 interface PreorderConsentDialogProps {
+  /** 주문에 든 선주문 곡 */
+  items: { category_id?: string | null }[];
   onAgree: () => void;
   onCancel: () => void;
 }
 
 /** 선주문 곡이 있을 때 결제 버튼을 누르면 한 번 뜨는 확인창 */
-export default function PreorderConsentDialog({ onAgree, onCancel }: PreorderConsentDialogProps) {
+export default function PreorderConsentDialog({ items, onAgree, onCancel }: PreorderConsentDialogProps) {
   const { t } = useTranslation();
+  // 드럼솔로는 제작 기간이 길어 안내가 다르다
+  const hasSolo = items.some(isDrumSolo);
+  const descriptionKey = !hasSolo
+    ? 'preorderConsentDescription'
+    : items.every(isDrumSolo)
+      ? 'preorderConsentDescriptionSolo'
+      : 'preorderConsentDescriptionMixed';
   const agreeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -34,12 +44,14 @@ export default function PreorderConsentDialog({ onAgree, onCancel }: PreorderCon
         <h2 id="preorder-consent-title" className="break-keep text-lg font-bold text-gray-900">
           {t('checkout.preorderConsentTitle')}
         </h2>
-        <div className="mt-3 rounded-xl bg-blue-50 p-3">
-          <p className="break-keep text-sm font-bold text-blue-700">{t('checkout.preorderFastTitle')}</p>
-          <p className="mt-1 break-keep text-xs leading-relaxed text-gray-600">{t('checkout.preorderFastNote')}</p>
-        </div>
+        {!hasSolo && (
+          <div className="mt-3 rounded-xl bg-blue-50 p-3">
+            <p className="break-keep text-sm font-bold text-blue-700">{t('checkout.preorderFastTitle')}</p>
+            <p className="mt-1 break-keep text-xs leading-relaxed text-gray-600">{t('checkout.preorderFastNote')}</p>
+          </div>
+        )}
         <p className="mt-3 break-keep text-sm leading-relaxed text-gray-700">
-          {t('checkout.preorderConsentDescription')}
+          {t(`checkout.${descriptionKey}`)}
         </p>
         <div className="mt-6 flex gap-2">
           <button

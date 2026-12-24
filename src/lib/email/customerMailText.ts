@@ -14,6 +14,8 @@ export interface CustomerMailText {
     tooLarge: string;
     making: string;
     makingNoDate: string;
+    /** 드럼솔로 (제작 기간이 길다) */
+    makingNoDateSolo: string;
     again: string;
   };
   ready: { subject: string; heading: string; body: string; attached: string; useButton: string };
@@ -35,6 +37,7 @@ export const CUSTOMER_MAIL_TEXT = {
       tooLarge: '용량이 커서 첨부하지 못한 악보는 구매내역에서 받으실 수 있습니다.',
       making: '아래 악보는 구매 후 제작하는 악보로 지금 제작 중이며, {date}까지 완성해 이메일로 보내드리겠습니다.',
       makingNoDate: '아래 악보는 구매 후 제작하는 악보로 지금 제작 중이며, 영업일 기준 2~3일 안에 완성해 이메일로 보내드리겠습니다.',
+      makingNoDateSolo: '아래 악보는 구매 후 제작하는 악보로 지금 제작 중이며, 영업일 기준 7~10일 안에 완성해 이메일로 보내드리겠습니다.',
       again: '구매하신 악보는 구매내역에서 언제든지 다시 다운로드하실 수 있습니다.',
     },
     ready: {
@@ -61,6 +64,8 @@ export const CUSTOMER_MAIL_TEXT = {
       making: 'The sheet music below is being transcribed. We will email it to you by {date} (Korea time).',
       makingNoDate:
         'The sheet music below is being transcribed. We will email it to you within 2–3 business days (Korea time).',
+      makingNoDateSolo:
+        'The sheet music below is being transcribed. We will email it to you within 7–10 business days (Korea time).',
       again: 'You can download your purchases again anytime from your purchase history.',
     },
     ready: {
@@ -86,6 +91,7 @@ export const CUSTOMER_MAIL_TEXT = {
       tooLarge: '容量が大きく添付できなかった楽譜は、購入履歴からダウンロードできます。',
       making: '以下の楽譜は現在制作中です。{date}（韓国時間）までに完成し、メールでお送りします。',
       makingNoDate: '以下の楽譜は現在制作中です。2〜3営業日以内（韓国時間）に完成し、メールでお送りします。',
+      makingNoDateSolo: '以下の楽譜は現在制作中です。7〜10営業日以内（韓国時間）に完成し、メールでお送りします。',
       again: 'ご購入の楽譜は、購入履歴からいつでも再ダウンロードできます。',
     },
     ready: {
@@ -112,6 +118,8 @@ export const CUSTOMER_MAIL_TEXT = {
       making: 'Die folgenden Noten werden gerade erstellt. Wir senden sie dir bis zum {date} (koreanische Zeit) per E-Mail.',
       makingNoDate:
         'Die folgenden Noten werden gerade erstellt. Wir senden sie dir innerhalb von 2–3 Werktagen (koreanische Zeit) per E-Mail.',
+      makingNoDateSolo:
+        'Die folgenden Noten werden gerade erstellt. Wir senden sie dir innerhalb von 7–10 Werktagen (koreanische Zeit) per E-Mail.',
       again: 'Du kannst deine Noten jederzeit in deiner Kaufhistorie erneut herunterladen.',
     },
     ready: {
@@ -138,6 +146,8 @@ export const CUSTOMER_MAIL_TEXT = {
       making: 'Estamos elaborando las siguientes partituras. Te las enviaremos por correo a más tardar el {date} (hora de Corea).',
       makingNoDate:
         'Estamos elaborando las siguientes partituras. Te las enviaremos por correo en 2–3 días hábiles (hora de Corea).',
+      makingNoDateSolo:
+        'Estamos elaborando las siguientes partituras. Te las enviaremos por correo en 7–10 días hábiles (hora de Corea).',
       again: 'Puedes volver a descargar tus compras cuando quieras desde tu historial de compras.',
     },
     ready: {
@@ -164,6 +174,8 @@ export const CUSTOMER_MAIL_TEXT = {
       making: 'Les partitions ci-dessous sont en cours de réalisation. Nous vous les enverrons par e-mail au plus tard le {date} (heure de Corée).',
       makingNoDate:
         'Les partitions ci-dessous sont en cours de réalisation. Nous vous les enverrons par e-mail sous 2 à 3 jours ouvrés (heure de Corée).',
+      makingNoDateSolo:
+        'Les partitions ci-dessous sont en cours de réalisation. Nous vous les enverrons par e-mail sous 7 à 10 jours ouvrés (heure de Corée).',
       again: "Vous pouvez retélécharger vos achats à tout moment depuis votre historique d'achats.",
     },
     ready: {
@@ -189,6 +201,7 @@ export const CUSTOMER_MAIL_TEXT = {
       tooLarge: 'कुछ फ़ाइलें संलग्न करने के लिए बहुत बड़ी थीं। आप उन्हें खरीद इतिहास से डाउनलोड कर सकते हैं।',
       making: 'नीचे दी गई शीट तैयार की जा रही है। हम इसे {date} (कोरिया समय) तक ईमेल से भेज देंगे।',
       makingNoDate: 'नीचे दी गई शीट तैयार की जा रही है। हम इसे 2–3 कार्य दिवसों (कोरिया समय) में ईमेल से भेज देंगे।',
+      makingNoDateSolo: 'नीचे दी गई शीट तैयार की जा रही है। हम इसे 7–10 कार्य दिवसों (कोरिया समय) में ईमेल से भेज देंगे।',
       again: 'आप अपनी खरीदी हुई शीट कभी भी खरीद इतिहास से दोबारा डाउनलोड कर सकते हैं।',
     },
     ready: {
@@ -215,6 +228,8 @@ export const CUSTOMER_MAIL_TEXT = {
       making: 'Partitur di bawah ini sedang dikerjakan. Kami akan mengirimkannya lewat email paling lambat {date} (waktu Korea).',
       makingNoDate:
         'Partitur di bawah ini sedang dikerjakan. Kami akan mengirimkannya lewat email dalam 2–3 hari kerja (waktu Korea).',
+      makingNoDateSolo:
+        'Partitur di bawah ini sedang dikerjakan. Kami akan mengirimkannya lewat email dalam 7–10 hari kerja (waktu Korea).',
       again: 'Anda dapat mengunduh ulang pembelian Anda kapan saja dari riwayat pembelian.',
     },
     ready: {
@@ -241,6 +256,8 @@ export const CUSTOMER_MAIL_TEXT = {
       making: 'Gli spartiti qui sotto sono in lavorazione. Te li invieremo via e-mail entro il {date} (ora coreana).',
       makingNoDate:
         'Gli spartiti qui sotto sono in lavorazione. Te li invieremo via e-mail entro 2–3 giorni lavorativi (ora coreana).',
+      makingNoDateSolo:
+        'Gli spartiti qui sotto sono in lavorazione. Te li invieremo via e-mail entro 7–10 giorni lavorativi (ora coreana).',
       again: 'Puoi scaricare di nuovo i tuoi acquisti in qualsiasi momento dalla cronologia acquisti.',
     },
     ready: {
@@ -267,6 +284,8 @@ export const CUSTOMER_MAIL_TEXT = {
       making: 'As partituras abaixo estão sendo feitas. Enviaremos por e-mail até {date} (horário da Coreia).',
       makingNoDate:
         'As partituras abaixo estão sendo feitas. Enviaremos por e-mail em 2–3 dias úteis (horário da Coreia).',
+      makingNoDateSolo:
+        'As partituras abaixo estão sendo feitas. Enviaremos por e-mail em 7–10 dias úteis (horário da Coreia).',
       again: 'Você pode baixar suas compras novamente a qualquer momento no histórico de compras.',
     },
     ready: {
@@ -293,6 +312,8 @@ export const CUSTOMER_MAIL_TEXT = {
       making: 'Ноты, указанные ниже, сейчас готовятся. Мы отправим их по электронной почте не позднее {date} (по корейскому времени).',
       makingNoDate:
         'Ноты, указанные ниже, сейчас готовятся. Мы отправим их по электронной почте в течение 2–3 рабочих дней (по корейскому времени).',
+      makingNoDateSolo:
+        'Ноты, указанные ниже, сейчас готовятся. Мы отправим их по электронной почте в течение 7–10 рабочих дней (по корейскому времени).',
       again: 'Вы можете в любое время снова скачать свои покупки в истории покупок.',
     },
     ready: {
@@ -318,6 +339,7 @@ export const CUSTOMER_MAIL_TEXT = {
       tooLarge: 'บางไฟล์มีขนาดใหญ่เกินกว่าจะแนบได้ คุณดาวน์โหลดได้จากประวัติการซื้อ',
       making: 'โน้ตด้านล่างกำลังจัดทำอยู่ เราจะส่งให้ทางอีเมลภายในวันที่ {date} (เวลาเกาหลี)',
       makingNoDate: 'โน้ตด้านล่างกำลังจัดทำอยู่ เราจะส่งให้ทางอีเมลภายใน 2–3 วันทำการ (เวลาเกาหลี)',
+      makingNoDateSolo: 'โน้ตด้านล่างกำลังจัดทำอยู่ เราจะส่งให้ทางอีเมลภายใน 7–10 วันทำการ (เวลาเกาหลี)',
       again: 'คุณดาวน์โหลดโน้ตที่ซื้อซ้ำได้ทุกเมื่อจากประวัติการซื้อ',
     },
     ready: {
@@ -343,6 +365,7 @@ export const CUSTOMER_MAIL_TEXT = {
       tooLarge: 'Bazı dosyalar eklenemeyecek kadar büyüktü. Bunları satın alma geçmişinizden indirebilirsiniz.',
       making: 'Aşağıdaki notalar hazırlanıyor. En geç {date} tarihinde (Kore saati) e-posta ile göndereceğiz.',
       makingNoDate: 'Aşağıdaki notalar hazırlanıyor. 2–3 iş günü içinde (Kore saati) e-posta ile göndereceğiz.',
+      makingNoDateSolo: 'Aşağıdaki notalar hazırlanıyor. 7–10 iş günü içinde (Kore saati) e-posta ile göndereceğiz.',
       again: 'Satın aldığınız notaları istediğiniz zaman satın alma geçmişinizden yeniden indirebilirsiniz.',
     },
     ready: {
@@ -369,6 +392,8 @@ export const CUSTOMER_MAIL_TEXT = {
       making: 'Наведені нижче ноти зараз готуються. Ми надішлемо їх електронною поштою не пізніше {date} (за корейським часом).',
       makingNoDate:
         'Наведені нижче ноти зараз готуються. Ми надішлемо їх електронною поштою протягом 2–3 робочих днів (за корейським часом).',
+      makingNoDateSolo:
+        'Наведені нижче ноти зараз готуються. Ми надішлемо їх електронною поштою протягом 7–10 робочих днів (за корейським часом).',
       again: 'Ви можете будь-коли знову завантажити свої покупки в історії покупок.',
     },
     ready: {
@@ -395,6 +420,8 @@ export const CUSTOMER_MAIL_TEXT = {
       making: 'Bản nhạc dưới đây đang được soạn. Chúng tôi sẽ gửi qua email chậm nhất vào {date} (giờ Hàn Quốc).',
       makingNoDate:
         'Bản nhạc dưới đây đang được soạn. Chúng tôi sẽ gửi qua email trong 2–3 ngày làm việc (giờ Hàn Quốc).',
+      makingNoDateSolo:
+        'Bản nhạc dưới đây đang được soạn. Chúng tôi sẽ gửi qua email trong 7–10 ngày làm việc (giờ Hàn Quốc).',
       again: 'Bạn có thể tải lại các bản nhạc đã mua bất cứ lúc nào từ lịch sử mua hàng.',
     },
     ready: {
@@ -420,6 +447,7 @@ export const CUSTOMER_MAIL_TEXT = {
       tooLarge: '部分文件过大，无法作为附件发送，您可以在购买记录中下载。',
       making: '以下乐谱正在制作中，我们会在 {date}（韩国时间）前通过邮件发送给您。',
       makingNoDate: '以下乐谱正在制作中，我们会在 2–3 个工作日内（韩国时间）通过邮件发送给您。',
+      makingNoDateSolo: '以下乐谱正在制作中，我们会在 7–10 个工作日内（韩国时间）通过邮件发送给您。',
       again: '您可以随时在购买记录中再次下载已购买的乐谱。',
     },
     ready: {
@@ -445,6 +473,7 @@ export const CUSTOMER_MAIL_TEXT = {
       tooLarge: '部分檔案過大，無法附加，您可以在購買紀錄中下載。',
       making: '以下樂譜正在製作中，我們會在 {date}（韓國時間）前以電子郵件寄給您。',
       makingNoDate: '以下樂譜正在製作中，我們會在 2–3 個工作天內（韓國時間）以電子郵件寄給您。',
+      makingNoDateSolo: '以下樂譜正在製作中，我們會在 7–10 個工作天內（韓國時間）以電子郵件寄給您。',
       again: '您可以隨時在購買紀錄中再次下載已購買的樂譜。',
     },
     ready: {

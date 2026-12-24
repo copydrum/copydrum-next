@@ -1,4 +1,5 @@
 import { createServiceRoleClient } from '@/lib/supabase/admin';
+import { isDrumSolo, itemCompletionDate } from '@/lib/preorder/schedule';
 import { sendSystemEmail } from './sendSystemEmail';
 import {
   buildAttachments,
@@ -27,8 +28,9 @@ interface ReceiptOrder {
   order_number: string | null;
   payment_method: string | null;
   expected_completion_date: string | null;
+  payment_confirmed_at?: string | null;
   metadata?: unknown;
-  sheets: (MailSheet & { sales_type: string | null })[];
+  sheets: (MailSheet & { sales_type: string | null; category_id?: string | null })[];
 }
 
 /** 결제 완료 메일 한 통을 만든다: 받을 수 있는 곡은 PDF 첨부, 선주문 곡은 완료 예정일 안내 */
@@ -39,9 +41,14 @@ export async function composeOrderReceipt(order: ReceiptOrder) {
   const locales = mailLocales(order);
   const list = (sheets: MailSheet[]) => `<ul>${sheets.map((sheet) => `<li><b>${songHtml(sheet)}</b></li>`).join('')}</ul>`;
   const attached = attachments.length > 0;
-  // DB 에서는 '2026-12-28T00:00:00+00:00' 처럼 시각까지 붙어 오므로 날짜 부분만 쓴다. 읽을 수 없으면 날짜 없는 안내로 보낸다.
-  const parsedDueDate = new Date(`${String(order.expected_completion_date ?? '').slice(0, 10)}T00:00:00Z`);
-  const dueDate = Number.isNaN(parsedDueDate.getTime()) ? null : parsedDueDate;
+  // 드럼솔로는 제작 기간이 길어 예정일이 다르므로 나눠서 안내한다 (먼저 받는 곡부터)
+  const makingGroups = [making.filter((sheet) => !isDrumSolo(sheet)), making.filter(isDrumSolo)]
+    .filter((sheets) => sheets.length > 0)
+    .map((sheets) => {
+      // 날짜를 읽을 수 없으면 날짜 없는 안내로 보낸다
+      const parsed = new Date(`${itemCompletionDate(order, sheets[0], order.sheets) ?? ''}T00:00:00Z`);
+      return { sheets, solo: isDrumSolo(sheets[0]), dueDate: Number.isNaN(parsed.getTime()) ? null : parsed };
+    });
 
   const body = composeBody(locales, (text, locale) => {
     const { receipt } = text;
@@ -50,9 +57,9 @@ export async function composeOrderReceipt(order: ReceiptOrder) {
       html += `<p>${attached ? receipt.attached : receipt.useButton}</p>${list(ready)}`;
       if (attached && skipped > 0) html += `<p>${receipt.tooLarge}</p>`;
     }
-    if (making.length > 0) {
+    for (const { sheets, solo, dueDate } of makingGroups) {
       const date = dueDate?.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-      html += `<p>${date ? fill(receipt.making, { date: `<b>${date}</b>` }) : receipt.makingNoDate}</p>${list(making)}`;
+      html += `<p>${date ? fill(receipt.making, { date: `<b>${date}</b>` }) : solo ? receipt.makingNoDateSolo : receipt.makingNoDate}</p>${list(sheets)}`;
     }
     return `${html}<p>${receipt.again}</p>${button(purchasesUrl(locale), text.viewPurchases)}<p style="color:#6b7280;">${text.orderNumber}: ${order.order_number ?? order.id}</p>`;
   });
@@ -79,7 +86,7 @@ export async function sendPendingOrderReceipts() {
   const { data, error } = await supabase
     .from('orders')
     .select(
-      'id, order_number, user_id, payment_method, expected_completion_date, metadata, order_items (sheet_title, drum_sheets (title, artist, pdf_url, sales_type))',
+      'id, order_number, user_id, payment_method, expected_completion_date, payment_confirmed_at, metadata, order_items (sheet_title, drum_sheets (title, artist, pdf_url, sales_type, category_id))',
     )
     .eq('status', 'completed')
     .eq('payment_status', 'paid')

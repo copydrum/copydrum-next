@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse, after } from 'next/server';
-import { calculateExpectedCompletionDate, formatDateToYMD } from '@/utils/businessDays';
+import { orderCompletionDate } from '@/lib/preorder/schedule';
 import { notifyAdminOfPreorder } from '@/lib/preorder/notifications.server';
 import { getAuthenticatedUser } from '@/lib/auth/requireUser';
 import { createServiceRoleClient } from '@/lib/supabase/admin';
@@ -132,14 +132,13 @@ export async function POST(request: NextRequest) {
       if (sheetIds.length > 0) {
         const { data: sheets, error: sheetsError } = await supabase
           .from('drum_sheets')
-          .select('id, sales_type')
+          .select('id, sales_type, category_id')
           .in('id', sheetIds);
 
         if (!sheetsError && sheets) {
           const hasPreorderItems = sheets.some((sheet) => sheet.sales_type === 'PREORDER');
           if (hasPreorderItems) {
-            const expectedCompletionDate = calculateExpectedCompletionDate(paymentConfirmedAt);
-            expectedCompletionDateStr = formatDateToYMD(expectedCompletionDate);
+            expectedCompletionDateStr = orderCompletionDate(paymentConfirmedAt, sheets);
             console.log('[Points Payment] ✅ 선주문 예상 완료일 계산 완료:', {
               orderId,
               expectedCompletionDate: expectedCompletionDateStr,

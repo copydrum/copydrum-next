@@ -17,6 +17,7 @@ export interface CartItem {
   price: number;
   image?: string;
   category: string;
+  category_id?: string | null;
   sales_type?: 'INSTANT' | 'PREORDER';
   /** 특가 적용 시 정가 */
   original_price?: number;
@@ -68,6 +69,7 @@ export const useCart = () => {
           artist,
           price,
           thumbnail_url,
+          category_id,
           sales_type,
           categories (
             name
@@ -90,6 +92,7 @@ export const useCart = () => {
           price: row.price,
           image: row.thumbnail_url,
           category: row.categories?.name || '기타',
+          category_id: row.category_id,
           sales_type: row.sales_type || 'INSTANT',
         }));
 
@@ -182,6 +185,7 @@ export const useCart = () => {
         price: item.drum_sheets.price,
         image: item.drum_sheets.thumbnail_url,
         category: item.drum_sheets.categories?.name || '기타',
+        category_id: item.drum_sheets.category_id,
         sales_type: item.drum_sheets.sales_type || 'INSTANT'
       })) || [];
 

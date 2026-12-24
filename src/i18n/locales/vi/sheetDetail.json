@@ -76,7 +76,8 @@
   "preorderFastNote": "Không tính cuối tuần và ngày lễ Hàn Quốc. Ngày dự kiến là thời hạn muộn nhất.",
   "preorderNotice": {
     "title": "📦 Bản nhạc này được soạn sau khi mua",
-    "description": "Bản nhạc này được soạn sau khi bạn đặt hàng. Chúng tôi hoàn thành trong 2–3 ngày làm việc (giờ Hàn Quốc), báo qua email và bạn có thể tải về từ lịch sử mua hàng. Nếu chưa xong vào ngày dự kiến, bạn được hoàn tiền toàn bộ. Vì chúng tôi bắt đầu ngay nên không thể hủy hoặc hoàn tiền do đổi ý."
+    "description": "Bản nhạc này được soạn sau khi bạn đặt hàng. Chúng tôi hoàn thành trong 2–3 ngày làm việc (giờ Hàn Quốc), báo qua email và bạn có thể tải về từ lịch sử mua hàng. Nếu chưa xong vào ngày dự kiến, bạn được hoàn tiền toàn bộ. Vì chúng tôi bắt đầu ngay nên không thể hủy hoặc hoàn tiền do đổi ý.",
+    "descriptionSolo": "Bản nhạc này được soạn sau khi bạn đặt hàng. Solo trống rất khó ký âm. Chúng tôi hoàn thành trong 7–10 ngày làm việc (giờ Hàn Quốc), báo qua email và bạn có thể tải về từ lịch sử mua hàng. Nếu chưa xong vào ngày dự kiến, bạn được hoàn tiền toàn bộ. Vì chúng tôi bắt đầu ngay nên không thể hủy hoặc hoàn tiền do đổi ý."
   },
   "customOrderCta": "Bạn muốn bài hát hoặc phiên bản khác?",
   "customOrderCtaDesc": "Đội ngũ của chúng tôi có thể tạo bản ký âm trống tùy chỉnh cho bất kỳ bài hát nào bạn muốn.",

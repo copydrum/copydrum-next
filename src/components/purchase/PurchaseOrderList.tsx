@@ -10,6 +10,7 @@ import { generateDefaultThumbnail } from '@/lib/defaultThumbnail';
 import { getSiteCurrency, convertFromKrw, formatCurrency } from '@/lib/currency';
 import { formatWalletAmount } from '@/lib/wallet/display';
 import { formatDueDate } from '@/utils/businessDays';
+import { itemCompletionDate } from '@/lib/preorder/schedule';
 import { buildDownloadKey, downloadFile, getDownloadFileName, requestSignedDownloadUrl } from '@/utils/downloadHelpers';
 import {
   isAwaitingDeposit,
@@ -89,8 +90,13 @@ export default function PurchaseOrderList({ user, title }: PurchaseOrderListProp
   };
 
   const getPreorderLabel = (order: PurchaseOrder, item: PurchaseOrderItem) => {
-    if (order.expected_completion_date) {
-      const date = formatDueDate(order.expected_completion_date);
+    const dueDate = itemCompletionDate(
+      order,
+      item.drum_sheets,
+      order.order_items.map((orderItem) => orderItem.drum_sheets),
+    );
+    if (dueDate) {
+      const date = formatDueDate(dueDate);
       if (date) return t('mypage.downloads.expectedCompletionDate', { date });
     }
     const deadline = item.drum_sheets?.preorder_deadline;

@@ -51,6 +51,8 @@
   "preorderFastTitle": "⚡ Plus de 90 % des partitions sont prêtes en 24 heures",
   "preorderFastNote": "Hors week-ends et jours fériés coréens. La date prévue est la date de livraison la plus tardive.",
   "preorderConsentDescription": "Ces partitions sont transcrites après le paiement et livrées sous 2 à 3 jours ouvrés (heure de Corée). Le travail commençant aussitôt, aucune annulation ni aucun remboursement n'est possible en cas de changement d'avis. Si la partition n'est pas prête à la date prévue, vous pouvez demander un remboursement intégral.",
+  "preorderConsentDescriptionSolo": "Ces partitions sont transcrites après le paiement et livrées sous 7 à 10 jours ouvrés (heure de Corée). Le travail commençant aussitôt, aucune annulation ni aucun remboursement n'est possible en cas de changement d'avis. Si la partition n'est pas prête à la date prévue, vous pouvez demander un remboursement intégral.",
+  "preorderConsentDescriptionMixed": "Ces partitions sont transcrites après le paiement. Les solos de batterie sont livrés sous 7 à 10 jours ouvrés et les autres morceaux sous 2 à 3 jours ouvrés (heure de Corée). Le travail commençant aussitôt, aucune annulation ni aucun remboursement n'est possible en cas de changement d'avis. Si une partition n'est pas prête à la date prévue, vous pouvez demander le remboursement intégral de cette partition.",
   "cashShortBy": "Il vous manque {{amount}}",
   "cashRemaining": "Crédits après paiement",
   "cashPay": {

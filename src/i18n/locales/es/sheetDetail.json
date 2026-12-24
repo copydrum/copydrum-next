@@ -76,7 +76,8 @@
   "preorderFastNote": "Sin contar fines de semana ni festivos en Corea. La fecha prevista es la fecha límite de entrega.",
   "preorderNotice": {
     "title": "📦 Esta partitura se hace después de la compra",
-    "description": "Esta partitura se elabora después del pedido. La terminamos en 2–3 días hábiles (hora de Corea), te avisamos por correo y podrás descargarla desde tu historial de compras. Si no está lista en la fecha prevista, te devolvemos el importe completo. Como empezamos de inmediato, no es posible cancelar ni reembolsar por cambio de opinión."
+    "description": "Esta partitura se elabora después del pedido. La terminamos en 2–3 días hábiles (hora de Corea), te avisamos por correo y podrás descargarla desde tu historial de compras. Si no está lista en la fecha prevista, te devolvemos el importe completo. Como empezamos de inmediato, no es posible cancelar ni reembolsar por cambio de opinión.",
+    "descriptionSolo": "Esta partitura se elabora después del pedido. Los solos de batería son difíciles de transcribir. La terminamos en 7–10 días hábiles (hora de Corea), te avisamos por correo y podrás descargarla desde tu historial de compras. Si no está lista en la fecha prevista, te devolvemos el importe completo. Como empezamos de inmediato, no es posible cancelar ni reembolsar por cambio de opinión."
   },
   "customOrderCta": "¿Buscas otra canción o versión?",
   "customOrderCtaDesc": "Nuestro equipo puede crear una transcripción de batería personalizada para cualquier canción que desees.",

@@ -51,6 +51,8 @@
   "preorderFastTitle": "⚡ Über 90 % der Noten sind innerhalb von 24 Stunden fertig",
   "preorderFastNote": "Ausgenommen Wochenenden und koreanische Feiertage. Der angegebene Termin ist der späteste Liefertermin.",
   "preorderConsentDescription": "Diese Noten werden nach der Zahlung transkribiert und innerhalb von 2–3 Werktagen (koreanische Zeit) geliefert. Da wir sofort beginnen, ist eine Stornierung oder Erstattung wegen Meinungsänderung nicht möglich. Ist die Transkription zum angegebenen Termin nicht fertig, erhalten Sie auf Anfrage den vollen Betrag zurück.",
+  "preorderConsentDescriptionSolo": "Diese Noten werden nach der Zahlung transkribiert und innerhalb von 7–10 Werktagen (koreanische Zeit) geliefert. Da wir sofort beginnen, ist eine Stornierung oder Erstattung wegen Meinungsänderung nicht möglich. Ist die Transkription zum angegebenen Termin nicht fertig, erhalten Sie auf Anfrage den vollen Betrag zurück.",
+  "preorderConsentDescriptionMixed": "Diese Noten werden nach der Zahlung transkribiert. Drum-Soli liefern wir innerhalb von 7–10 Werktagen, andere Titel innerhalb von 2–3 Werktagen (koreanische Zeit). Da wir sofort beginnen, ist eine Stornierung oder Erstattung wegen Meinungsänderung nicht möglich. Sind Noten zum angegebenen Termin nicht fertig, erhalten Sie auf Anfrage den vollen Betrag für diese Noten zurück.",
   "cashShortBy": "Es fehlen noch {{amount}}",
   "cashRemaining": "Guthaben nach der Zahlung",
   "cashPay": {

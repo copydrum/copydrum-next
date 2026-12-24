@@ -1,5 +1,6 @@
 'use client';
 
+import { isDrumSolo } from '@/lib/preorder/schedule';
 import { useState, useEffect } from 'react';
 import { downloadFreeSheet } from '@/lib/downloadFreeSheet';
 import { createClient } from '@/lib/supabase/client';
@@ -639,11 +640,13 @@ export default function SheetDetailClient({
             {isPreorder && (
               <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
                 <p className="text-sm font-bold text-amber-900">{t('sheetDetail.preorderNotice.title')}</p>
-                <div className="my-2 rounded-xl bg-white p-3">
-                  <p className="break-keep text-sm font-bold text-blue-700">{t('sheetDetail.preorderFastTitle')}</p>
-                  <p className="mt-0.5 break-keep text-xs leading-relaxed text-gray-600">{t('sheetDetail.preorderFastNote')}</p>
-                </div>
-                <p className="mt-1 break-keep text-xs leading-relaxed text-amber-900/80">{t('sheetDetail.preorderNotice.description')}</p>
+                {!isDrumSolo(sheet) && (
+                  <div className="my-2 rounded-xl bg-white p-3">
+                    <p className="break-keep text-sm font-bold text-blue-700">{t('sheetDetail.preorderFastTitle')}</p>
+                    <p className="mt-0.5 break-keep text-xs leading-relaxed text-gray-600">{t('sheetDetail.preorderFastNote')}</p>
+                  </div>
+                )}
+                <p className="mt-1 break-keep text-xs leading-relaxed text-amber-900/80">{t(isDrumSolo(sheet) ? 'sheetDetail.preorderNotice.descriptionSolo' : 'sheetDetail.preorderNotice.description')}</p>
               </div>
             )}
 

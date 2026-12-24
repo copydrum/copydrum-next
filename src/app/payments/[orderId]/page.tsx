@@ -88,6 +88,7 @@ export default function PaymentPage() {
               title,
               artist,
               thumbnail_url,
+              category_id,
               sales_type
             )
           `)
@@ -102,6 +103,7 @@ export default function PaymentPage() {
             price: item.price,
             thumbnail_url: item.drum_sheets?.thumbnail_url || null,
             quantity: 1,
+            category_id: item.drum_sheets?.category_id || null,
             sales_type: item.drum_sheets?.sales_type || 'INSTANT',
           }));
           setCheckoutItems(formattedItems);

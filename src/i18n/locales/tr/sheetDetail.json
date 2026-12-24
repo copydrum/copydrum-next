@@ -74,7 +74,8 @@
   "preorderFastNote": "Hafta sonları ve Kore resmî tatilleri hariçtir. Belirtilen tarih en geç teslim tarihidir.",
   "preorderNotice": {
     "title": "📦 Bu nota satın alındıktan sonra hazırlanır",
-    "description": "Bu nota siparişinizden sonra hazırlanır. 2–3 iş günü içinde (Kore saati) tamamlar, e-posta ile haber veririz ve satın alma geçmişinizden indirebilirsiniz. Belirtilen tarihe kadar hazır olmazsa ücretin tamamı iade edilir. Çalışma hemen başladığı için fikir değişikliği nedeniyle iptal veya iade yapılamaz."
+    "description": "Bu nota siparişinizden sonra hazırlanır. 2–3 iş günü içinde (Kore saati) tamamlar, e-posta ile haber veririz ve satın alma geçmişinizden indirebilirsiniz. Belirtilen tarihe kadar hazır olmazsa ücretin tamamı iade edilir. Çalışma hemen başladığı için fikir değişikliği nedeniyle iptal veya iade yapılamaz.",
+    "descriptionSolo": "Bu nota siparişinizden sonra hazırlanır. Davul sololarını notaya dökmek zordur. 7–10 iş günü içinde (Kore saati) tamamlar, e-posta ile haber veririz ve satın alma geçmişinizden indirebilirsiniz. Belirtilen tarihe kadar hazır olmazsa ücretin tamamı iade edilir. Çalışma hemen başladığı için fikir değişikliği nedeniyle iptal veya iade yapılamaz."
   },
   "tableOfContents": "İçindekiler",
   "bookIntro": "Bu kitap hakkında",

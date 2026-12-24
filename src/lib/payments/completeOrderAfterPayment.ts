@@ -11,7 +11,7 @@
 import { supabase as defaultSupabase } from '../supabase';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { PaymentMethod } from './types';
-import { calculateExpectedCompletionDate, formatDateToYMD } from '@/utils/businessDays';
+import { isDrumSolo, orderCompletionDate, sheetCompletionDate } from '@/lib/preorder/schedule';
 import { getSiteUrl } from '@/lib/siteUrl';
 import { isCashChargeOrder } from './cashPackages';
 import { completeCashChargeOrder } from './wallet';
@@ -125,7 +125,7 @@ export const completeOrderAfterPayment = async (
       if (uniqueSheetIds.length > 0) {
         const { data: sheets, error: sheetsError } = await supabase
           .from('drum_sheets')
-          .select('id, sales_type')
+          .select('id, sales_type, category_id')
           .in('id', uniqueSheetIds);
 
         if (!sheetsError && sheets) {
@@ -134,8 +134,7 @@ export const completeOrderAfterPayment = async (
           if (hasPreorderItems) {
             // 결제 확인일 기준으로 예상 완료일 계산
             const paymentConfirmedAtForCalc = order.payment_confirmed_at || paymentConfirmedAt;
-            const expectedCompletionDate = calculateExpectedCompletionDate(paymentConfirmedAtForCalc);
-            const expectedCompletionDateStr = formatDateToYMD(expectedCompletionDate);
+            const expectedCompletionDateStr = orderCompletionDate(paymentConfirmedAtForCalc, sheets);
 
             console.log('[completeOrderAfterPayment] ✅ 이미 완료된 주문의 예상 완료일 계산 및 업데이트:', {
               orderId,
@@ -244,7 +243,7 @@ export const completeOrderAfterPayment = async (
       // 각 상품의 sales_type과 preorder_deadline 조회
       const { data: sheets, error: sheetsError } = await supabase
         .from('drum_sheets')
-        .select('id, sales_type, preorder_deadline')
+        .select('id, sales_type, preorder_deadline, category_id')
         .in('id', uniqueSheetIds);
 
       if (!sheetsError && sheets) {
@@ -263,11 +262,15 @@ export const completeOrderAfterPayment = async (
           (sheet) => sheet.sales_type === 'PREORDER' && !sheet.preorder_deadline
         );
 
-        if (preorderSheetsWithoutDeadline.length > 0) {
-          // 주문의 예상 완료일과 같은 날
-          const deadlineISO = calculateExpectedCompletionDate(paymentConfirmedAt).toISOString();
+        // 드럼솔로는 제작 기간이 길어 날짜가 다르므로 나눠서 저장한다
+        for (const group of [
+          preorderSheetsWithoutDeadline.filter(isDrumSolo),
+          preorderSheetsWithoutDeadline.filter((sheet) => !isDrumSolo(sheet)),
+        ]) {
+          if (group.length === 0) continue;
+          const deadlineISO = sheetCompletionDate(paymentConfirmedAt, group[0]).toISOString();
 
-          const sheetIdsToUpdate = preorderSheetsWithoutDeadline.map((sheet) => sheet.id);
+          const sheetIdsToUpdate = group.map((sheet) => sheet.id);
 
           const { error: updateDeadlineError } = await supabase
             .from('drum_sheets')
@@ -300,8 +303,7 @@ export const completeOrderAfterPayment = async (
         
         if (hasPreorderItems) {
           // 결제 확인일 기준으로 예상 완료일 계산 (한국 시간 기준, 마감 시간 규칙 적용)
-          const expectedCompletionDate = calculateExpectedCompletionDate(paymentConfirmedAt);
-          expectedCompletionDateStr = formatDateToYMD(expectedCompletionDate);
+          expectedCompletionDateStr = orderCompletionDate(paymentConfirmedAt, sheets);
 
           console.log('[completeOrderAfterPayment] ✅ 선주문 예상 완료일 계산 완료', {
             orderId,

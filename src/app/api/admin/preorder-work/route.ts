@@ -18,7 +18,7 @@ export async function GET() {
     const { data, error } = await supabase
       .from('order_items')
       .select(
-        'id, drum_sheets!inner (id, title, artist, youtube_url, thumbnail_url, sales_type, pdf_url), orders!inner (id, order_number, created_at, payment_confirmed_at, expected_completion_date, status, payment_status)',
+        'id, drum_sheets!inner (id, title, artist, youtube_url, thumbnail_url, sales_type, pdf_url, category_id), orders!inner (id, order_number, created_at, payment_confirmed_at, expected_completion_date, status, payment_status, order_items (drum_sheets (category_id)))',
       )
       .eq('drum_sheets.sales_type', 'PREORDER')
       .or('pdf_url.is.null,pdf_url.eq.', { referencedTable: 'drum_sheets' })

@@ -1,4 +1,5 @@
-import { addBusinessHours, calculateExpectedCompletionDate, formatDateToYMD } from '@/utils/businessDays';
+import { addBusinessHours, formatDateToYMD } from '@/utils/businessDays';
+import { isDrumSolo, itemCompletionDate, sheetCompletionDate } from './schedule';
 
 /** 결제됐지만 아직 악보가 완성되지 않은 선주문 곡 하나 */
 export interface PreorderWorkItem {
@@ -11,7 +12,7 @@ export interface PreorderWorkItem {
   dueDate: string;
   /** 오늘부터 예정일까지 남은 날 (음수면 지남) */
   daysLeft: number;
-  /** 주말·공휴일을 뺀 24시간이 지났는지 */
+  /** 주말·공휴일을 뺀 24시간이 지났는지 (24시간 안내를 하지 않는 드럼솔로는 항상 false) */
   over24h: boolean;
   firstPaidAt: string;
   orders: { orderNumber: string; paidAt: string }[];
@@ -38,9 +39,12 @@ export function buildPreorderWork(rows: any[], now: Date = new Date()): Preorder
           return {
             orderNumber: order.order_number ?? order.id.slice(0, 8),
             paidAt,
-            due: order.expected_completion_date
-              ? String(order.expected_completion_date).slice(0, 10)
-              : formatDateToYMD(calculateExpectedCompletionDate(paidAt)),
+            due:
+              itemCompletionDate(
+                order,
+                sheet,
+                (order.order_items ?? []).map((item: any) => item.drum_sheets),
+              ) ?? formatDateToYMD(sheetCompletionDate(paidAt, sheet)),
           };
         })
         .sort((a, b) => Date.parse(a.paidAt) - Date.parse(b.paidAt));
@@ -53,7 +57,7 @@ export function buildPreorderWork(rows: any[], now: Date = new Date()): Preorder
         thumbnailUrl: sheet.thumbnail_url || null,
         dueDate,
         daysLeft: Math.round((Date.parse(dueDate) - Date.parse(today)) / DAY_MS),
-        over24h: now.getTime() > addBusinessHours(list[0].paidAt, 24).getTime(),
+        over24h: !isDrumSolo(sheet) && now.getTime() > addBusinessHours(list[0].paidAt, 24).getTime(),
         firstPaidAt: list[0].paidAt,
         orders: list.map(({ orderNumber, paidAt }) => ({ orderNumber, paidAt })),
       };

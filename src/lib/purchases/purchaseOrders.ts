@@ -13,6 +13,7 @@ export interface PurchaseSheet {
   pdf_url: string | null;
   sales_type: string | null;
   preorder_deadline: string | null;
+  category_id: string | null;
 }
 
 export interface PurchaseOrderItem {
@@ -32,6 +33,7 @@ export interface PurchaseOrder {
   total_amount: number;
   depositor_name: string | null;
   expected_completion_date: string | null;
+  payment_confirmed_at: string | null;
   is_legacy: boolean;
   order_items: PurchaseOrderItem[];
 }
@@ -44,7 +46,8 @@ const SHEET_COLUMNS = `
   thumbnail_url,
   pdf_url,
   sales_type,
-  preorder_deadline
+  preorder_deadline,
+  category_id
 `;
 
 export const isAwaitingDeposit = (order: Pick<PurchaseOrder, 'payment_status'>) =>
@@ -75,6 +78,7 @@ const normalizeSheet = (sheet: any): PurchaseSheet | null =>
         pdf_url: sheet.pdf_url ?? null,
         sales_type: sheet.sales_type ?? null,
         preorder_deadline: sheet.preorder_deadline ?? null,
+        category_id: sheet.category_id ?? null,
       }
     : null;
 
@@ -91,6 +95,7 @@ const normalizeOrder = (order: any): PurchaseOrder => ({
     typeof order.expected_completion_date === 'string' && order.expected_completion_date.trim()
       ? order.expected_completion_date
       : null,
+  payment_confirmed_at: order.payment_confirmed_at ?? null,
   is_legacy: String(order.id).startsWith('legacy:'),
   order_items: (order.order_items ?? []).map((item: any) => ({
     id: item.id,
@@ -115,6 +120,7 @@ async function fetchPurchaseOrders(userId: string): Promise<PurchaseOrder[]> {
       depositor_name,
       order_type,
       expected_completion_date,
+      payment_confirmed_at,
       order_items (
         id,
         drum_sheet_id,

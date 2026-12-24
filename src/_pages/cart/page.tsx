@@ -27,6 +27,7 @@ const toCheckoutItem = (item: CartItem): CheckoutItem => ({
   original_price: item.original_price,
   thumbnail_url: item.image,
   quantity: 1,
+  category_id: item.category_id,
   sales_type: item.sales_type || 'INSTANT',
 });
 

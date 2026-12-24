@@ -51,6 +51,8 @@
   "preorderFastTitle": "⚡ Oltre il 90% degli spartiti è pronto entro 24 ore",
   "preorderFastNote": "Esclusi i fine settimana e i giorni festivi coreani. La data prevista è il termine massimo di consegna.",
   "preorderConsentDescription": "Questi spartiti vengono trascritti dopo il pagamento e consegnati entro 2–3 giorni lavorativi (ora coreana). Poiché iniziamo subito, non sono possibili annullamenti o rimborsi per ripensamento. Se lo spartito non è pronto entro la data prevista, puoi chiedere il rimborso completo.",
+  "preorderConsentDescriptionSolo": "Questi spartiti vengono trascritti dopo il pagamento e consegnati entro 7–10 giorni lavorativi (ora coreana). Poiché iniziamo subito, non sono possibili annullamenti o rimborsi per ripensamento. Se lo spartito non è pronto entro la data prevista, puoi chiedere il rimborso completo.",
+  "preorderConsentDescriptionMixed": "Questi spartiti vengono trascritti dopo il pagamento. Gli assoli di batteria vengono consegnati entro 7–10 giorni lavorativi e gli altri brani entro 2–3 giorni lavorativi (ora coreana). Poiché iniziamo subito, non sono possibili annullamenti o rimborsi per ripensamento. Se uno spartito non è pronto entro la data prevista, puoi chiedere il rimborso completo di quello spartito.",
   "cashShortBy": "Mancano {{amount}}",
   "cashRemaining": "Crediti dopo il pagamento",
   "cashPay": {

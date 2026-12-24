@@ -85,7 +85,8 @@
   "preorderFastNote": "Weekends and Korean holidays excluded. The expected date is the latest you would receive it.",
   "preorderNotice": {
     "title": "📦 This sheet is made after purchase",
-    "description": "This sheet is made after you order. We finish it within 2–3 business days (Korea time), email you when it's ready, and you can download it from your purchase history. If it isn't ready by the expected date, you can get a full refund. Because work starts right after payment, we can't cancel or refund for a change of mind."
+    "description": "This sheet is made after you order. We finish it within 2–3 business days (Korea time), email you when it's ready, and you can download it from your purchase history. If it isn't ready by the expected date, you can get a full refund. Because work starts right after payment, we can't cancel or refund for a change of mind.",
+    "descriptionSolo": "This sheet is made after you order. Drum solos are demanding to transcribe. We finish it within 7–10 business days (Korea time), email you when it's ready, and you can download it from your purchase history. If it isn't ready by the expected date, you can get a full refund. Because work starts right after payment, we can't cancel or refund for a change of mind."
   },
   "saleEndedTitle": "This sheet is no longer for sale",
   "saleEndedDesc": "If you already bought it, you can download it again from Purchase History.",

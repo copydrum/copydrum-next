@@ -141,6 +141,8 @@
   "preorderFastTitle": "⚡ Over 90% of sheets are ready within 24 hours",
   "preorderFastNote": "Weekends and Korean holidays excluded. The expected date is the latest you would receive it.",
   "preorderConsentDescription": "These sheets are transcribed after payment and delivered within 2–3 business days (Korea time). Because work starts right after payment, we can't cancel or refund for a change of mind. If your sheet isn't ready by the expected date, you can request a full refund.",
+  "preorderConsentDescriptionSolo": "These sheets are transcribed after payment and delivered within 7–10 business days (Korea time). Because work starts right after payment, we can't cancel or refund for a change of mind. If your sheet isn't ready by the expected date, you can request a full refund.",
+  "preorderConsentDescriptionMixed": "These sheets are transcribed after payment. Drum solos are delivered within 7–10 business days and other songs within 2–3 business days (Korea time). Because work starts right after payment, we can't cancel or refund for a change of mind. If a sheet isn't ready by its expected date, you can request a full refund for that sheet.",
   "clearAll": "Remove all",
   "confirmRemoveItem": "Remove '{{title}}' from your cart?",
   "confirmClearAll": "Remove all items from your cart?",

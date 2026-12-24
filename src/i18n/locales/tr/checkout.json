@@ -51,6 +51,8 @@
   "preorderFastTitle": "⚡ Notaların %90'ından fazlası 24 saat içinde hazır olur",
   "preorderFastNote": "Hafta sonları ve Kore resmî tatilleri hariçtir. Belirtilen tarih en geç teslim tarihidir.",
   "preorderConsentDescription": "Bu notalar ödemeden sonra hazırlanır ve 2–3 iş günü içinde (Kore saati) teslim edilir. Çalışma hemen başladığı için fikir değişikliği nedeniyle iptal veya iade yapılamaz. Nota belirtilen tarihe kadar hazır olmazsa tam iade isteyebilirsiniz.",
+  "preorderConsentDescriptionSolo": "Bu notalar ödemeden sonra hazırlanır ve 7–10 iş günü içinde (Kore saati) teslim edilir. Çalışma hemen başladığı için fikir değişikliği nedeniyle iptal veya iade yapılamaz. Nota belirtilen tarihe kadar hazır olmazsa tam iade isteyebilirsiniz.",
+  "preorderConsentDescriptionMixed": "Bu notalar ödemeden sonra hazırlanır. Davul soloları 7–10 iş günü, diğer şarkılar 2–3 iş günü içinde (Kore saati) teslim edilir. Çalışma hemen başladığı için fikir değişikliği nedeniyle iptal veya iade yapılamaz. Bir nota belirtilen tarihe kadar hazır olmazsa o notanın ücretinin tamamını geri isteyebilirsiniz.",
   "cashShortBy": "{{amount}} eksik",
   "cashRemaining": "Ödeme sonrası bakiye",
   "cashPay": {

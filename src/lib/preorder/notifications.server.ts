@@ -1,5 +1,6 @@
 import { createServiceRoleClient } from '@/lib/supabase/admin';
 import { escapeHtml, sendSystemEmail } from '@/lib/email/sendSystemEmail';
+import { itemCompletionDate } from './schedule';
 import {
   SITE,
   buildAttachments,
@@ -24,7 +25,7 @@ export async function notifyAdminOfPreorder(orderId: string): Promise<'sent' | '
   const { data: order } = await supabase
     .from('orders')
     .select(
-      'id, order_number, user_id, payment_status, payment_method, total_amount, payment_confirmed_at, expected_completion_date, metadata, order_items (sheet_title, price, drum_sheets (title, artist, sales_type))',
+      'id, order_number, user_id, payment_status, payment_method, total_amount, payment_confirmed_at, expected_completion_date, metadata, order_items (sheet_title, price, drum_sheets (title, artist, sales_type, category_id))',
     )
     .eq('id', orderId)
     .maybeSingle();
@@ -35,6 +36,7 @@ export async function notifyAdminOfPreorder(orderId: string): Promise<'sent' | '
 
   const items = ((order.order_items ?? []) as any[]).filter((item) => item.drum_sheets?.sales_type === 'PREORDER');
   if (items.length === 0) return 'skipped';
+  const orderSheets = ((order.order_items ?? []) as any[]).map((item) => item.drum_sheets);
 
   const { data: profile } = await supabase.from('profiles').select('email').eq('id', order.user_id).maybeSingle();
   const names = items.map((item) => `${item.drum_sheets.artist ?? ''} - ${item.drum_sheets.title ?? item.sheet_title}`);
@@ -48,10 +50,9 @@ export async function notifyAdminOfPreorder(orderId: string): Promise<'sent' | '
     html: layout(
       '선주문이 들어왔습니다',
       `<ul>${items
-        .map((item, i) => `<li><b>${escapeHtml(names[i])}</b> · ${Number(item.price ?? 0).toLocaleString('ko-KR')}원</li>`)
+        .map((item, i) => `<li><b>${escapeHtml(names[i])}</b> · ${Number(item.price ?? 0).toLocaleString('ko-KR')}원 · 완료 예정일 ${escapeHtml(itemCompletionDate(order, item.drum_sheets, orderSheets) ?? '-')}</li>`)
         .join('')}</ul>
-       <p>완료 예정일: <b>${escapeHtml(order.expected_completion_date?.slice(0, 10) ?? '-')}</b><br/>
-       주문번호: ${escapeHtml(order.order_number ?? order.id)}<br/>
+       <p>주문번호: ${escapeHtml(order.order_number ?? order.id)}<br/>
        고객: ${escapeHtml(profile?.email ?? '-')}<br/>
        결제: ${escapeHtml(order.payment_method ?? '-')} · ${Number(order.total_amount ?? 0).toLocaleString('ko-KR')}원 · ${escapeHtml(paidAt)}</p>
        ${button(`${SITE}/admin`, '관리자 페이지 열기')}

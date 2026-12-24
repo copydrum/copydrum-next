@@ -74,7 +74,8 @@
   "preorderFastNote": "Esclusi i fine settimana e i giorni festivi coreani. La data prevista è il termine massimo di consegna.",
   "preorderNotice": {
     "title": "📦 Questo spartito viene creato dopo l'acquisto",
-    "description": "Questo spartito viene realizzato dopo l'ordine. Lo completiamo entro 2–3 giorni lavorativi (ora coreana), ti avvisiamo via e-mail e potrai scaricarlo dalla cronologia acquisti. Se non è pronto entro la data prevista, ricevi il rimborso completo. Poiché iniziamo subito, non sono possibili annullamenti o rimborsi per ripensamento."
+    "description": "Questo spartito viene realizzato dopo l'ordine. Lo completiamo entro 2–3 giorni lavorativi (ora coreana), ti avvisiamo via e-mail e potrai scaricarlo dalla cronologia acquisti. Se non è pronto entro la data prevista, ricevi il rimborso completo. Poiché iniziamo subito, non sono possibili annullamenti o rimborsi per ripensamento.",
+    "descriptionSolo": "Questo spartito viene realizzato dopo l'ordine. Gli assoli di batteria sono impegnativi da trascrivere. Lo completiamo entro 7–10 giorni lavorativi (ora coreana), ti avvisiamo via e-mail e potrai scaricarlo dalla cronologia acquisti. Se non è pronto entro la data prevista, ricevi il rimborso completo. Poiché iniziamo subito, non sono possibili annullamenti o rimborsi per ripensamento."
   },
   "tableOfContents": "Indice",
   "bookIntro": "Informazioni sul libro",

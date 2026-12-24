@@ -76,7 +76,8 @@
   "preorderFastNote": "Hors week-ends et jours fériés coréens. La date prévue est la date de livraison la plus tardive.",
   "preorderNotice": {
     "title": "📦 Cette partition est réalisée après l'achat",
-    "description": "Cette partition est réalisée après votre commande. Nous la terminons sous 2 à 3 jours ouvrés (heure de Corée), vous prévenons par e-mail, et vous pourrez la télécharger depuis votre historique d'achats. Si elle n'est pas prête à la date prévue, vous êtes intégralement remboursé. Le travail commençant aussitôt, aucune annulation ni aucun remboursement n'est possible en cas de changement d'avis."
+    "description": "Cette partition est réalisée après votre commande. Nous la terminons sous 2 à 3 jours ouvrés (heure de Corée), vous prévenons par e-mail, et vous pourrez la télécharger depuis votre historique d'achats. Si elle n'est pas prête à la date prévue, vous êtes intégralement remboursé. Le travail commençant aussitôt, aucune annulation ni aucun remboursement n'est possible en cas de changement d'avis.",
+    "descriptionSolo": "Cette partition est réalisée après votre commande. Les solos de batterie sont exigeants à transcrire. Nous la terminons sous 7 à 10 jours ouvrés (heure de Corée), vous prévenons par e-mail, et vous pourrez la télécharger depuis votre historique d'achats. Si elle n'est pas prête à la date prévue, vous êtes intégralement remboursé. Le travail commençant aussitôt, aucune annulation ni aucun remboursement n'est possible en cas de changement d'avis."
   },
   "customOrderCta": "Vous cherchez une autre chanson ou version ?",
   "customOrderCtaDesc": "Notre équipe peut créer une transcription de batterie sur mesure pour n'importe quelle chanson.",

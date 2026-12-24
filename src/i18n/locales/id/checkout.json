@@ -51,6 +51,8 @@
   "preorderFastTitle": "⚡ Lebih dari 90% partitur selesai dalam 24 jam",
   "preorderFastNote": "Tidak termasuk akhir pekan dan hari libur Korea. Tanggal perkiraan adalah batas paling lambat.",
   "preorderConsentDescription": "Partitur ini mulai ditranskripsi setelah pembayaran dan dikirim dalam 2–3 hari kerja (waktu Korea). Karena pengerjaan langsung dimulai, pembatalan atau pengembalian dana karena berubah pikiran tidak dapat dilakukan. Jika belum selesai pada tanggal yang dijanjikan, Anda dapat meminta pengembalian dana penuh.",
+  "preorderConsentDescriptionSolo": "Partitur ini mulai ditranskripsi setelah pembayaran dan dikirim dalam 7–10 hari kerja (waktu Korea). Karena pengerjaan langsung dimulai, pembatalan atau pengembalian dana karena berubah pikiran tidak dapat dilakukan. Jika belum selesai pada tanggal yang dijanjikan, Anda dapat meminta pengembalian dana penuh.",
+  "preorderConsentDescriptionMixed": "Partitur ini mulai ditranskripsi setelah pembayaran. Solo drum dikirim dalam 7–10 hari kerja dan lagu lainnya dalam 2–3 hari kerja (waktu Korea). Karena pengerjaan langsung dimulai, pembatalan atau pengembalian dana karena berubah pikiran tidak dapat dilakukan. Jika ada partitur yang belum selesai pada tanggal yang dijanjikan, Anda dapat meminta pengembalian dana penuh untuk partitur tersebut.",
   "cashShortBy": "Kurang {{amount}}",
   "cashRemaining": "Saldo setelah pembayaran",
   "cashPay": {

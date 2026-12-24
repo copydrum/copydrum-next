@@ -50,21 +50,6 @@ export function addBusinessHours(from: Date | string, hours: number): Date {
   }
 }
 
-/** 선주문 안내 문구의 "영업일 2~3일" 중 늦은 쪽 */
-export const PREORDER_BUSINESS_DAYS = 3;
-
-/**
- * 선주문 상품의 예상 완료일: 결제한 다음 날부터 세어 영업일 3일째 (주말·공휴일 제외)
- *
- * @param paymentDate - 결제일 (Date 객체 또는 ISO 문자열)
- * @returns 예상 완료일 (그날 0시, 한국 시간)
- */
-export function calculateExpectedCompletionDate(
-  paymentDate: Date | string
-): Date {
-  return calculateNextBusinessDay(paymentDate, PREORDER_BUSINESS_DAYS);
-}
-
 /**
  * 결제일 기준으로 다음 영업일을 계산
  * @param paymentDate - 결제일 (Date 객체 또는 ISO 문자열)

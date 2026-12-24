@@ -51,6 +51,8 @@
   "preorderFastTitle": "⚡ Mais de 90% das partituras ficam prontas em 24 horas",
   "preorderFastNote": "Exceto fins de semana e feriados coreanos. A data prevista é o prazo máximo de entrega.",
   "preorderConsentDescription": "Estas partituras são transcritas após o pagamento e entregues em 2–3 dias úteis (horário da Coreia). Como o trabalho começa imediatamente, não é possível cancelar nem reembolsar por desistência. Se a partitura não estiver pronta na data prevista, você pode pedir o reembolso total.",
+  "preorderConsentDescriptionSolo": "Estas partituras são transcritas após o pagamento e entregues em 7–10 dias úteis (horário da Coreia). Como o trabalho começa imediatamente, não é possível cancelar nem reembolsar por desistência. Se a partitura não estiver pronta na data prevista, você pode pedir o reembolso total.",
+  "preorderConsentDescriptionMixed": "Estas partituras são transcritas após o pagamento. Solos de bateria são entregues em 7–10 dias úteis e as demais músicas em 2–3 dias úteis (horário da Coreia). Como o trabalho começa imediatamente, não é possível cancelar nem reembolsar por desistência. Se alguma partitura não estiver pronta na data prevista, você pode pedir o reembolso total dessa partitura.",
   "cashShortBy": "Faltam {{amount}}",
   "cashRemaining": "Créditos após o pagamento",
   "cashPay": {

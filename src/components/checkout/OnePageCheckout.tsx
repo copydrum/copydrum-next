@@ -29,6 +29,7 @@ export interface CheckoutItem {
   original_price?: number;
   thumbnail_url?: string | null;
   quantity?: number;
+  category_id?: string | null;
   sales_type?: 'INSTANT' | 'PREORDER';
 }
 
@@ -66,7 +67,8 @@ export default function OnePageCheckout({
 }: OnePageCheckoutProps) {
   const { t, i18n } = useTranslation();
   const [processing, setProcessing] = useState(false);
-  const hasPreorder = items.some((item) => item.sales_type === 'PREORDER');
+  const preorderItems = items.filter((item) => item.sales_type === 'PREORDER');
+  const hasPreorder = preorderItems.length > 0;
   const [preorderAgreed, setPreorderAgreed] = useState(false);
   const [consentOpen, setConsentOpen] = useState(false);
   const needsPreorderConsent = hasPreorder && !preorderAgreed;
@@ -786,7 +788,9 @@ export default function OnePageCheckout({
           </div>
         </div>
       </div>
-      {consentOpen && <PreorderConsentDialog onAgree={agreePreorder} onCancel={closePreorderConsent} />}
+      {consentOpen && (
+        <PreorderConsentDialog items={preorderItems} onAgree={agreePreorder} onCancel={closePreorderConsent} />
+      )}
     </div>
   );
 }

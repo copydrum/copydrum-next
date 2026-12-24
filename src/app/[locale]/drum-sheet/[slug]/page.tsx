@@ -1,5 +1,6 @@
 import { pickTranslation } from '@/lib/bookTranslations';
 import { preorderSeoDescription } from '@/lib/preorder/description';
+import { isDrumSolo } from '@/lib/preorder/schedule';
 import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import { cache } from 'react';
 import SheetDetailClient from './SheetDetailClient';
@@ -149,7 +150,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const ogImage = sheet.preview_image_url || sheet.thumbnail_url;
   const seoDescription = isPreorder
-    ? preorderSeoDescription(locale, metaTitle, sheetRow.artist)
+    ? preorderSeoDescription(locale, metaTitle, sheetRow.artist, isDrumSolo(sheet))
     : seoStrings.description;
 
   return {
