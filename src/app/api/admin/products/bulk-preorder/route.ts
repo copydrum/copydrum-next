@@ -1,4 +1,6 @@
 import { parsePreorderSongInfo } from '@/lib/preorder/songInfo';
+import { drumSoloDescriptions } from '@/lib/preorder/drumSoloDescriptions';
+import { isDrumSolo } from '@/lib/preorder/schedule';
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { denyUnlessAdmin } from '@/lib/auth/requireAdmin';
@@ -78,6 +80,10 @@ function generateSeoDescriptions(artist: string, title: string): Record<string, 
     uk: `CopyDrum створює ці ноти для ударних ${title} (${artist}) після покупки. Ці ноти ще не були виготовлені у форматі PDF, але коли ви завершите оплату, майстри CopyDrum негайно почнуть роботу з транскрипції з пріоритетом 1:1. Станьте першим, хто отримає найшвидші та найточніші високоякісні ноти для ударних для ${artist} - ${title}. Після завершення роботи ми негайно повідомимо вас електронною поштою.`,
   };
 }
+
+/** 자동 설명: 드럼솔로는 제작 기간이 길어 문장이 다르다 */
+const autoDescriptions = (item: { category_id: string | null }, artist: string, title: string) =>
+  isDrumSolo(item) ? drumSoloDescriptions(artist, title) : generateSeoDescriptions(artist, title);
 
 /**
  * slug 생성 함수 (기존 admin 페이지 로직과 동일한 방식)
@@ -589,7 +595,7 @@ export async function POST(request: NextRequest) {
             // description이 없으면 자동 생성
             const artist = item.artist?.trim() || '알 수 없음';
             const title = item.title?.trim() || '알 수 없음';
-            updateData.description = JSON.stringify(generateSeoDescriptions(artist, title));
+            updateData.description = JSON.stringify(autoDescriptions(item, artist, title));
           }
 
           // 썸네일이 없으면 유튜브에서 추출 시도
@@ -696,7 +702,7 @@ export async function POST(request: NextRequest) {
       const title = item.title?.trim() || '알 수 없음';
       
       // 17개 언어 모두 자동 생성
-      const finalDescription = generateSeoDescriptions(artist, title);
+      const finalDescription = autoDescriptions(item, artist, title);
       console.log(`[bulk-preorder] 📝 [${i + 1}/${newItems.length}] SEO description 자동 생성 (17개 언어): ${artist} - ${title}`);
 
       // ============================================================
