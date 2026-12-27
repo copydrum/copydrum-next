@@ -67,6 +67,8 @@
     "noPurchases": "Chưa có sheet music nào được mua.",
     "orderNumber": "Số đơn hàng",
     "total": "Tổng",
+    "koreanEdition": "Bản tiếng Hàn",
+    "englishEdition": "Bản tiếng Anh",
     "downloadAllInOrder": "Tải xuống tất cả trong đơn hàng này",
     "downloading": "Đang tải xuống...",
     "selectAll": "Chọn tất cả",

@@ -69,7 +69,7 @@ async function getRelatedSheets(ids: string[] | null): Promise<FreeLessonRelated
     const supabase = createPublicServerClient();
     const { data } = await supabase
       .from('drum_sheets')
-      .select('id, title, artist, slug, thumbnail_url, price')
+      .select('id, title, artist, slug, thumbnail_url, thumbnail_url_en, price')
       .in('id', ids)
       .eq('is_active', true);
     const rows = (data ?? []) as FreeLessonRelatedSheet[];

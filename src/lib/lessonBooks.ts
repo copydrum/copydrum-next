@@ -9,6 +9,7 @@ export interface LessonBookSummary {
   artist: string;
   difficulty: string | null;
   thumbnail_url: string | null;
+  thumbnail_url_en?: string | null;
   youtube_url: string | null;
   slug: string;
   created_at: string;
@@ -19,7 +20,7 @@ export interface LessonBookSummary {
 }
 
 const LESSON_BOOK_COLUMNS =
-  'id, title, title_translations, artist, difficulty, thumbnail_url, youtube_url, slug, created_at, price, page_count, sales_count, categories ( name )';
+  'id, title, title_translations, artist, difficulty, thumbnail_url, thumbnail_url_en, youtube_url, slug, created_at, price, page_count, sales_count, categories ( name )';
 
 /** 많이 팔린 순서. 판매 수가 같으면 낮은 가격, 그다음 먼저 나온 책(VOL.1)이 앞 */
 export function compareLessonBooks(

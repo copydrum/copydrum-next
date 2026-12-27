@@ -9,10 +9,12 @@ export interface RelatedSheet {
   price: number | null;
   thumbnail_url: string | null;
   preview_image_url: string | null;
+  thumbnail_url_en?: string | null;
+  preview_image_url_en?: string | null;
 }
 
 const MAX_ITEMS = 8;
-const SELECT = 'id, slug, title, title_translations, artist, price, thumbnail_url, preview_image_url';
+const SELECT = 'id, slug, title, title_translations, artist, price, thumbnail_url, preview_image_url, thumbnail_url_en, preview_image_url_en';
 
 /** 곡 상세의 추천 악보: 같은 아티스트 먼저, 부족하면 같은 카테고리로 채운다. (서버·브라우저 공용) */
 export async function fetchRelatedSheets(

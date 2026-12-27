@@ -47,8 +47,10 @@ const LEGACY_SHEET_COLUMNS = `
   price,
   slug,
   thumbnail_url,
+  thumbnail_url_en,
   preview_image_url,
   pdf_url,
+  pdf_url_en,
   sales_type,
   preorder_deadline,
   categories (

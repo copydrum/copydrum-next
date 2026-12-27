@@ -1,5 +1,6 @@
 import { CUSTOMER_MAIL_TEXT, isMailLocale, type CustomerMailText, type MailLocale } from './customerMailText';
 import { signSheetPdf } from '@/lib/sheetPdf.server';
+import { englishEditionTitle } from '@/lib/sheetPdf';
 import { escapeHtml } from './sendSystemEmail';
 
 /** 고객·관리자 메일이 함께 쓰는 틀과 언어·첨부 규칙 */
@@ -44,6 +45,8 @@ export interface MailSheet {
   title: string;
   artist: string | null;
   pdf_url: string | null;
+  /** 교재·악보집의 영어판 */
+  pdf_url_en?: string | null;
 }
 
 export const songName = (sheet: { title: string; artist: string | null }) =>
@@ -60,7 +63,15 @@ export interface MailAttachment {
 const MAX_ATTACH_BYTES = 15 * 1024 * 1024;
 
 /** 한도 안에서 담을 수 있는 PDF 만 첨부로 만든다. 못 담은 곡은 구매내역 버튼으로 받는다. */
-export async function buildAttachments(sheets: MailSheet[]): Promise<{ attachments: MailAttachment[]; skipped: number }> {
+export async function buildAttachments(
+  products: MailSheet[],
+): Promise<{ attachments: MailAttachment[]; skipped: number }> {
+  // 영어판이 있는 책은 두 파일을 모두 첨부한다
+  const sheets = products.flatMap((sheet) =>
+    sheet.pdf_url_en
+      ? [sheet, { title: englishEditionTitle(sheet.title), artist: sheet.artist, pdf_url: sheet.pdf_url_en }]
+      : [sheet],
+  );
   const files = await Promise.all(
     sheets.map(async (sheet) => {
       try {

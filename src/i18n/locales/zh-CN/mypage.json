@@ -67,6 +67,8 @@
     "noPurchases": "尚未购买任何乐谱。",
     "orderNumber": "订单号",
     "total": "总计",
+    "koreanEdition": "韩文版",
+    "englishEdition": "英文版",
     "downloadAllInOrder": "下载此订单中的所有内容",
     "downloading": "正在下载...",
     "selectAll": "全选",

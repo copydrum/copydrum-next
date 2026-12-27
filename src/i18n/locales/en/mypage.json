@@ -102,6 +102,8 @@
     "noPurchases": "No purchased sheet music yet.",
     "orderNumber": "Order Number",
     "total": "Total",
+    "koreanEdition": "Korean edition",
+    "englishEdition": "English edition",
     "downloadAllInOrder": "Download All in This Order",
     "downloading": "Downloading...",
     "selectAll": "Select All",

@@ -1,5 +1,6 @@
 'use client';
 
+import { pickCover } from '@/lib/bookImages';
 import { pickTranslation } from '@/lib/bookTranslations';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from '@supabase/supabase-js';
@@ -27,7 +28,7 @@ import {
 
 const SHEET_SELECT_FIELDS = `
   id, title, title_translations, artist, difficulty, created_at,
-  thumbnail_url, page_count, slug, price, sales_type, sales_count, youtube_url
+  thumbnail_url, thumbnail_url_en, page_count, slug, price, sales_type, sales_count, youtube_url
 `;
 
 const ITEMS_PER_PAGE = 12;
@@ -39,6 +40,7 @@ interface SheetBookRow {
   artist: string;
   created_at: string;
   thumbnail_url: string | null;
+  thumbnail_url_en?: string | null;
   page_count: number | null;
   slug: string;
   price: number | null;
@@ -51,7 +53,8 @@ interface SheetBookItem {
   titleTranslations?: Record<string, string> | null;
   artist: string;
   createdAt: string;
-  thumbnailUrl: string;
+  thumbnail_url: string | null;
+  thumbnail_url_en?: string | null;
   pageCount: number | null;
   slug: string;
   price: number;
@@ -170,7 +173,8 @@ export default function SheetBooksPage() {
           titleTranslations: sheet.title_translations ?? null,
           artist: sheet.artist,
           createdAt: sheet.created_at,
-          thumbnailUrl: sheet.thumbnail_url || generateDefaultThumbnail(800, 1067),
+          thumbnail_url: sheet.thumbnail_url,
+          thumbnail_url_en: sheet.thumbnail_url_en,
           pageCount: sheet.page_count,
           slug: sheet.slug,
           price: Math.max(0, sheet.price ?? 0),
@@ -413,7 +417,7 @@ export default function SheetBooksPage() {
                       className="relative aspect-[3/4] w-full overflow-hidden bg-indigo-50"
                     >
                       <img
-                        src={book.thumbnailUrl}
+                        src={pickCover(book, i18n.language) || generateDefaultThumbnail(800, 1067)}
                         alt={getDisplayTitle(book)}
                         loading="lazy"
                         className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"

@@ -121,7 +121,7 @@ export default async function CollectionDetailPage({ params }: PageProps) {
   // 곡 목록도 서버에서 읽어 첫 HTML 에 넣는다 (예전엔 "불러오는 중..." 만 있어 구글이 Soft 404 로 판정)
   const { data: collectionSheets, error: sheetsError } = await supabase
     .from('collection_sheets')
-    .select('drum_sheet_id, drum_sheets (id, title, artist, price, thumbnail_url, preview_image_url, difficulty, slug, sales_type)')
+    .select('drum_sheet_id, drum_sheets (id, title, artist, price, thumbnail_url, thumbnail_url_en, preview_image_url, difficulty, slug, sales_type)')
     .eq('collection_id', found.id);
   if (sheetsError) return <CollectionDetailClient slug={slug} />;
   const initialSheets = (collectionSheets || []).map((cs: any) => cs.drum_sheets).filter(Boolean);

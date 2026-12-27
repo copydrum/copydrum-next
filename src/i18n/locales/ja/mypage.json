@@ -67,6 +67,8 @@
     "noPurchases": "購入した楽譜がまだありません。",
     "orderNumber": "注文番号",
     "total": "合計",
+    "koreanEdition": "韓国語版",
+    "englishEdition": "英語版",
     "downloadAllInOrder": "この注文の全ファイルをダウンロード",
     "downloading": "ダウンロード中...",
     "selectAll": "全選択",

@@ -1,4 +1,5 @@
 'use client';
+import { pickCover } from '@/lib/bookImages';
 import { pickTranslation } from '@/lib/bookTranslations';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 
@@ -76,6 +77,7 @@ interface FreeLessonSheet {
   artist: string;
   difficulty: string | null;
   thumbnail_url: string | null;
+  thumbnail_url_en?: string | null;
   youtube_url: string | null;
   slug: string;
   created_at: string;
@@ -90,6 +92,7 @@ interface HomeSheetBook {
   title_translations?: Record<string, string> | null;
   artist: string;
   thumbnail_url: string | null;
+  thumbnail_url_en?: string | null;
   slug: string;
   price: number | null;
   page_count: number | null;
@@ -512,7 +515,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
       const typeIds = typeCats.map((c: any) => c.id);
       const { data: sheets, error: sheetsError } = await supabase
         .from('drum_sheets')
-        .select('id, title, title_translations, artist, difficulty, thumbnail_url, youtube_url, slug, created_at, price, page_count, categories ( name )')
+        .select('id, title, title_translations, artist, difficulty, thumbnail_url, thumbnail_url_en, youtube_url, slug, created_at, price, page_count, categories ( name )')
         .in('category_id', typeIds)
         .eq('is_active', true)
         .order('created_at', { ascending: false })
@@ -548,7 +551,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
 
       const { data: sheets, error: sheetsError } = await supabase
         .from('drum_sheets')
-        .select('id, title, title_translations, artist, thumbnail_url, slug, created_at, price, page_count')
+        .select('id, title, title_translations, artist, thumbnail_url, thumbnail_url_en, slug, created_at, price, page_count')
         .eq('category_id', mainCategory.id)
         .eq('is_active', true)
         .order('sales_count', { ascending: false })
@@ -584,6 +587,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
           title_translations: sheet.title_translations ?? null,
           artist: sheet.artist,
           thumbnail_url: sheet.thumbnail_url,
+          thumbnail_url_en: sheet.thumbnail_url_en,
           slug: sheet.slug,
           price: sheet.price,
           page_count: sheet.page_count,
@@ -1604,7 +1608,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
                           {/* Book Cover (3:4 portrait) */}
                           <div className="relative aspect-[3/4] bg-gradient-to-br from-amber-50 to-orange-50 overflow-hidden">
                             <img
-                              src={toSafeYouTubeThumb(sheet.thumbnail_url) || generateDefaultThumbnail(600, 800)}
+                              src={toSafeYouTubeThumb(pickCover(sheet, i18n.language)) || generateDefaultThumbnail(600, 800)}
                               alt={getFreeLessonSheetTitle(sheet)}
                               className="w-full h-full object-cover"
                               onError={(e) => {
@@ -1673,7 +1677,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
                         {/* Book Cover (3:4 portrait) */}
                         <div className="relative aspect-[3/4] bg-gradient-to-br from-amber-50 to-orange-50 overflow-hidden">
                           <img
-                            src={toSafeYouTubeThumb(sheet.thumbnail_url) || generateDefaultThumbnail(600, 800)}
+                            src={toSafeYouTubeThumb(pickCover(sheet, i18n.language)) || generateDefaultThumbnail(600, 800)}
                             alt={getFreeLessonSheetTitle(sheet)}
                             className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                             onError={(e) => {
@@ -1914,7 +1918,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
                         >
                           <div className="relative aspect-[3/4] bg-gradient-to-br from-emerald-50 to-teal-50 overflow-hidden">
                             <img
-                              src={toSafeYouTubeThumb(sheet.thumbnail_url) || generateDefaultThumbnail(600, 800)}
+                              src={toSafeYouTubeThumb(pickCover(sheet, i18n.language)) || generateDefaultThumbnail(600, 800)}
                               alt={getFreeLessonSheetTitle(sheet)}
                               className="w-full h-full object-cover"
                               onError={(e) => {
@@ -1972,7 +1976,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
                       >
                         <div className="relative aspect-[3/4] bg-gradient-to-br from-emerald-50 to-teal-50 overflow-hidden">
                           <img
-                            src={toSafeYouTubeThumb(sheet.thumbnail_url) || generateDefaultThumbnail(600, 800)}
+                            src={toSafeYouTubeThumb(pickCover(sheet, i18n.language)) || generateDefaultThumbnail(600, 800)}
                             alt={getFreeLessonSheetTitle(sheet)}
                             className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                             onError={(e) => {
@@ -2064,7 +2068,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
                         >
                           <div className="relative aspect-[3/4] bg-gradient-to-br from-indigo-50 to-violet-50 overflow-hidden">
                             <img
-                              src={toSafeYouTubeThumb(book.thumbnail_url) || generateDefaultThumbnail(600, 800)}
+                              src={toSafeYouTubeThumb(pickCover(book, i18n.language)) || generateDefaultThumbnail(600, 800)}
                               alt={getSheetBookTitle(book)}
                               className="w-full h-full object-cover"
                               onError={(e) => {
@@ -2127,7 +2131,7 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
                       >
                         <div className="relative aspect-[3/4] bg-gradient-to-br from-indigo-50 to-violet-50 overflow-hidden">
                           <img
-                            src={toSafeYouTubeThumb(book.thumbnail_url) || generateDefaultThumbnail(600, 800)}
+                            src={toSafeYouTubeThumb(pickCover(book, i18n.language)) || generateDefaultThumbnail(600, 800)}
                             alt={getSheetBookTitle(book)}
                             className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                             onError={(e) => {

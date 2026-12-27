@@ -6,6 +6,7 @@ import { useAuthStore } from '../../stores/authStore';
 import { useUserCredits } from '../../hooks/useUserCredits';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 import { useTranslation } from 'react-i18next';
+import { pickCover } from '@/lib/bookImages';
 import { splitPurchasedSheetIds } from '../../lib/purchaseCheck';
 import OnePageCheckout from '@/components/checkout/OnePageCheckout';
 import type { CheckoutItem } from '@/components/checkout/OnePageCheckout';
@@ -18,14 +19,17 @@ import { useMyBookStore } from '@/stores/myBookStore';
 import { calculateMyBookPrice, MY_BOOK_MAX_DISCOUNT_PERCENT, MY_BOOK_MIN_SONGS } from '@/lib/myBook/pricing';
 const MY_BOOK_CART_CTA_MIN_ITEMS = 5;
 
-const toCheckoutItem = (item: CartItem): CheckoutItem => ({
+const cartCover = (item: CartItem, language: string) =>
+  pickCover({ thumbnail_url: item.image, thumbnail_url_en: item.image_en }, language);
+
+const toCheckoutItem = (item: CartItem, language: string): CheckoutItem => ({
   id: item.id,
   sheet_id: item.sheet_id, // 실제 악보 ID (drum_sheets.id)
   title: item.title,
   artist: item.artist,
   price: item.price,
   original_price: item.original_price,
-  thumbnail_url: item.image,
+  thumbnail_url: cartCover(item, language),
   quantity: 1,
   category_id: item.category_id,
   sales_type: item.sales_type || 'INSTANT',
@@ -86,7 +90,7 @@ export default function CartPageWithCheckout() {
     }
 
     setExcludedOwnedItems(owned);
-    setCheckoutItems(toBuy.map(toCheckoutItem));
+    setCheckoutItems(toBuy.map((item) => toCheckoutItem(item, i18n.language)));
     setOrderId(crypto.randomUUID());
     setSelectedItems(toBuy.map((item) => item.id));
     setShowCheckout(true);
@@ -410,9 +414,9 @@ export default function CartPageWithCheckout() {
                       />
 
                       <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center overflow-hidden">
-                        {item.image ? (
+                        {cartCover(item, i18n.language) ? (
                           <img
-                            src={item.image}
+                            src={cartCover(item, i18n.language) ?? undefined}
                             alt={item.title}
                             className="w-full h-full object-cover"
                           />

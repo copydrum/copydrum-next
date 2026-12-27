@@ -86,7 +86,7 @@ export async function sendPendingOrderReceipts() {
   const { data, error } = await supabase
     .from('orders')
     .select(
-      'id, order_number, user_id, payment_method, expected_completion_date, payment_confirmed_at, metadata, order_items (sheet_title, drum_sheets (title, artist, pdf_url, sales_type, category_id))',
+      'id, order_number, user_id, payment_method, expected_completion_date, payment_confirmed_at, metadata, order_items (sheet_title, drum_sheets (title, artist, pdf_url, pdf_url_en, sales_type, category_id))',
     )
     .eq('status', 'completed')
     .eq('payment_status', 'paid')

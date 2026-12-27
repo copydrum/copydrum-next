@@ -10,6 +10,7 @@ export interface FavoriteSheet {
     artist: string;
     price: number;
     thumbnail_url: string | null;
+    thumbnail_url_en?: string | null;
     category_id?: string | null;
     slug: string | null;
   } | null;
@@ -58,6 +59,7 @@ export async function fetchUserFavorites(userId?: string): Promise<FavoriteSheet
          artist,
          price,
          thumbnail_url,
+         thumbnail_url_en,
          category_id,
          slug
        )`

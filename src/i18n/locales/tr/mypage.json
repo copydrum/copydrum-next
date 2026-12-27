@@ -67,6 +67,8 @@
     "noPurchases": "Henüz satın alınmış nota yok.",
     "orderNumber": "Sipariş Numarası",
     "total": "Toplam",
+    "koreanEdition": "Korece sürüm",
+    "englishEdition": "İngilizce sürüm",
     "downloadAllInOrder": "Bu Siparişteki Tümünü İndir",
     "downloading": "İndiriliyor...",
     "selectAll": "Tümünü Seç",

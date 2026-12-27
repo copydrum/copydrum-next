@@ -67,6 +67,8 @@
     "noPurchases": "Пока нет купленных партитур.",
     "orderNumber": "Номер Заказа",
     "total": "Итого",
+    "koreanEdition": "Корейская версия",
+    "englishEdition": "Английская версия",
     "downloadAllInOrder": "Скачать Все в Этом Заказе",
     "downloading": "Скачивание...",
     "selectAll": "Выбрать Все",

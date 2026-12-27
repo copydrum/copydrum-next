@@ -10,7 +10,10 @@ export interface PurchaseSheet {
   artist: string;
   slug: string | null;
   thumbnail_url: string | null;
+  thumbnail_url_en?: string | null;
   pdf_url: string | null;
+  /** 교재·악보집의 영어판. 있으면 한국어판과 함께 받는다 */
+  pdf_url_en: string | null;
   sales_type: string | null;
   preorder_deadline: string | null;
   category_id: string | null;
@@ -44,7 +47,9 @@ const SHEET_COLUMNS = `
   artist,
   slug,
   thumbnail_url,
+  thumbnail_url_en,
   pdf_url,
+  pdf_url_en,
   sales_type,
   preorder_deadline,
   category_id
@@ -75,7 +80,9 @@ const normalizeSheet = (sheet: any): PurchaseSheet | null =>
         artist: sheet.artist,
         slug: sheet.slug ?? null,
         thumbnail_url: sheet.thumbnail_url ?? null,
+        thumbnail_url_en: sheet.thumbnail_url_en ?? null,
         pdf_url: sheet.pdf_url ?? null,
+        pdf_url_en: sheet.pdf_url_en ?? null,
         sales_type: sheet.sales_type ?? null,
         preorder_deadline: sheet.preorder_deadline ?? null,
         category_id: sheet.category_id ?? null,

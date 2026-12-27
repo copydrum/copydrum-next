@@ -5,7 +5,7 @@ import { SHEET_BOOK_MAIN_CATEGORY_NAME } from '../sheetBookCategories';
 // 장르 목록 조회. 서버(serverInitial.ts)와 브라우저(_pages/categories/page.tsx, 서버가 실패했을 때)가 같이 쓴다.
 // 한 번에 한 쪽만 읽는다. 정렬·필터도 DB 에서 하므로 장르의 모든 곡이 대상이고, 곡이 늘어도 받는 양은 같다.
 const SHEET_COLUMNS =
-  'id, title, artist, difficulty, price, category_id, tempo, preview_image_url, youtube_url, is_featured, created_at, thumbnail_url, album_name, page_count, slug, sales_type, sales_count, view_count_7d, view_count_total, categories (name)';
+  'id, title, artist, difficulty, price, category_id, tempo, preview_image_url, youtube_url, is_featured, created_at, thumbnail_url, thumbnail_url_en, album_name, page_count, slug, sales_type, sales_count, view_count_7d, view_count_total, categories (name)';
 export const SHEET_SELECT = `${SHEET_COLUMNS}, drum_sheet_categories (category_id)`;
 
 /** 영상 카드로 보여 주는 장르 */

@@ -85,6 +85,7 @@ export interface FreeLessonRelatedSheet {
   artist: string;
   slug: string | null;
   thumbnail_url: string | null;
+  thumbnail_url_en?: string | null;
   price: number | null;
 }
 

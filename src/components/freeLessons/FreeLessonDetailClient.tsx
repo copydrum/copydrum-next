@@ -1,5 +1,6 @@
 'use client';
 
+import { pickCover } from '@/lib/bookImages';
 import { pickTranslation } from '@/lib/bookTranslations';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -382,7 +383,7 @@ export default function FreeLessonDetailClient({ lesson, relatedLessons, related
                       >
                         <div className="aspect-[3/4] overflow-hidden bg-gray-100">
                           <img
-                            src={book.thumbnail_url || generateDefaultThumbnail(600, 800)}
+                            src={pickCover(book, locale) || generateDefaultThumbnail(600, 800)}
                             alt={bookTitle}
                             loading="lazy"
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -411,7 +412,7 @@ export default function FreeLessonDetailClient({ lesson, relatedLessons, related
                     >
                       <div className="aspect-square overflow-hidden bg-gray-100">
                         <img
-                          src={sheet.thumbnail_url || generateDefaultThumbnail(400, 400)}
+                          src={pickCover(sheet, locale) || generateDefaultThumbnail(400, 400)}
                           alt={`${sheet.title} - ${sheet.artist}`}
                           loading="lazy"
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

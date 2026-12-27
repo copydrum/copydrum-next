@@ -1,4 +1,5 @@
 'use client';
+import { pickCover } from '@/lib/bookImages';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 import Footer from '@/components/common/Footer';
 import PurchaseOrderList from '@/components/purchase/PurchaseOrderList';
@@ -817,7 +818,7 @@ export default function MyPage() {
                               <div className="flex items-center gap-3">
                                 <img
                                   src={
-                                    favorite.sheet?.thumbnail_url ||
+                                    pickCover(favorite.sheet, i18n.language) ||
                                     generateDefaultThumbnail(96, 96)
                                   }
                                   alt={favorite.sheet?.title ?? '악보 썸네일'}

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { useTranslation } from 'react-i18next';
+import { pickCover } from '@/lib/bookImages';
 import { supabase } from '@/lib/supabase';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 import LocaleLink from '@/components/common/LocaleLink';
@@ -11,7 +12,14 @@ import { getSiteCurrency, convertFromKrw, formatCurrency } from '@/lib/currency'
 import { formatWalletAmount } from '@/lib/wallet/display';
 import { formatDueDate } from '@/utils/businessDays';
 import { itemCompletionDate } from '@/lib/preorder/schedule';
-import { buildDownloadKey, downloadFile, getDownloadFileName, requestSignedDownloadUrl } from '@/utils/downloadHelpers';
+import {
+  buildDownloadKey,
+  downloadEditions,
+  downloadFile,
+  getDownloadFileName,
+  requestSignedDownloadUrl,
+  type DownloadEdition,
+} from '@/utils/downloadHelpers';
 import {
   isAwaitingDeposit,
   isDownloadableItem,
@@ -138,12 +146,17 @@ export default function PurchaseOrderList({ user, title }: PurchaseOrderListProp
   const setDownloading = (key: string, on: boolean) =>
     setDownloadingKeys((prev) => (on ? (prev.includes(key) ? prev : [...prev, key]) : prev.filter((value) => value !== key)));
 
-  const downloadItem = async (order: PurchaseOrder, item: PurchaseOrderItem, accessToken: string) => {
+  const downloadItem = async (
+    order: PurchaseOrder,
+    item: PurchaseOrderItem,
+    accessToken: string,
+    edition: DownloadEdition,
+  ) => {
     if (!item.drum_sheets) throw new Error(t('mypage.errors.downloadLinkNotFound'));
-    const signedUrl = await requestSignedDownloadUrl({ orderId: order.id, orderItemId: item.id, accessToken });
+    const signedUrl = await requestSignedDownloadUrl({ orderId: order.id, orderItemId: item.id, accessToken, edition });
     await downloadFile(
       signedUrl,
-      getDownloadFileName({ title: item.drum_sheets.title, artist: item.drum_sheets.artist, orderId: order.id }),
+      getDownloadFileName({ title: item.drum_sheets.title, artist: item.drum_sheets.artist, orderId: order.id, edition }),
     );
   };
 
@@ -154,13 +167,13 @@ export default function PurchaseOrderList({ user, title }: PurchaseOrderListProp
     return session?.access_token ?? null;
   };
 
-  const handleDownload = async (order: PurchaseOrder, item: PurchaseOrderItem) => {
+  const handleDownload = async (order: PurchaseOrder, item: PurchaseOrderItem, edition: DownloadEdition) => {
     const key = buildDownloadKey(order.id, item.id);
     setDownloading(key, true);
     try {
       const token = await getAccessToken();
       if (!token) throw new Error(t('mypage.errors.loginRequiredForDownload'));
-      await downloadItem(order, item, token);
+      await downloadItem(order, item, token, edition);
     } catch (error) {
       alert(error instanceof Error ? error.message : t('mypage.errors.downloadFailedSingle'));
     } finally {
@@ -185,7 +198,9 @@ export default function PurchaseOrderList({ user, title }: PurchaseOrderListProp
         const key = buildDownloadKey(order.id, item.id);
         setDownloading(key, true);
         try {
-          await downloadItem(order, item, token);
+          for (const edition of downloadEditions(item.drum_sheets, i18n.language)) {
+            await downloadItem(order, item, token, edition);
+          }
         } catch {
           failed += 1;
         } finally {
@@ -416,7 +431,7 @@ export default function PurchaseOrderList({ user, title }: PurchaseOrderListProp
                         return (
                           <li
                             key={item.id}
-                            className={`flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors ${isSelected ? 'bg-blue-50/80' : ''}`}
+                            className={`flex flex-wrap items-center gap-3 rounded-xl px-2 py-2.5 transition-colors md:flex-nowrap ${isSelected ? 'bg-blue-50/80' : ''}`}
                           >
                             {showCheckboxes && (
                               <input
@@ -435,7 +450,7 @@ export default function PurchaseOrderList({ user, title }: PurchaseOrderListProp
                               className="group flex min-w-0 flex-1 items-center gap-3 text-left"
                             >
                               <img
-                                src={item.drum_sheets?.thumbnail_url || generateDefaultThumbnail(80, 80)}
+                                src={pickCover(item.drum_sheets, i18n.language) || generateDefaultThumbnail(80, 80)}
                                 alt=""
                                 loading="lazy"
                                 className="h-12 w-12 flex-shrink-0 rounded-lg object-cover"
@@ -465,15 +480,24 @@ export default function PurchaseOrderList({ user, title }: PurchaseOrderListProp
                                 {getPreorderLabel(order, item)}
                               </span>
                             ) : (
-                              <button
-                                type="button"
-                                onClick={() => void handleDownload(order, item)}
-                                disabled={isDownloading || !canDownload}
-                                className="inline-flex flex-shrink-0 items-center gap-1 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300 md:text-sm"
-                              >
-                                <i className="ri-download-2-line text-base" />
-                                {isDownloading ? t('mypage.purchases.downloading') : t('mypage.purchases.download')}
-                              </button>
+                              <div className={item.drum_sheets?.pdf_url_en ? 'grid w-full grid-cols-2 gap-1.5 md:flex md:w-auto md:flex-shrink-0' : 'flex-shrink-0'}>
+                                {downloadEditions(item.drum_sheets, i18n.language).map((edition, _index, editions) => (
+                                  <button
+                                    key={edition}
+                                    type="button"
+                                    onClick={() => void handleDownload(order, item, edition)}
+                                    disabled={isDownloading || !canDownload}
+                                    className="inline-flex flex-shrink-0 items-center justify-center gap-1 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300 md:text-sm"
+                                  >
+                                    <i className="ri-download-2-line text-base" />
+                                    {isDownloading
+                                      ? t('mypage.purchases.downloading')
+                                      : editions.length === 1
+                                        ? t('mypage.purchases.download')
+                                        : t(edition === 'en' ? 'mypage.purchases.englishEdition' : 'mypage.purchases.koreanEdition')}
+                                  </button>
+                                ))}
+                              </div>
                             )}
                           </li>
                         );

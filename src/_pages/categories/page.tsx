@@ -1,4 +1,5 @@
 'use client';
+import { pickCover } from '@/lib/bookImages';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 
 import { useState, useEffect, useCallback, useMemo, useRef, useTransition } from 'react';
@@ -70,6 +71,7 @@ interface DrumSheet {
   created_at: string;
   categories?: { name: string } | null;
   thumbnail_url?: string;
+  thumbnail_url_en?: string | null;
   album_name?: string;
   page_count?: number;
   sales_type?: 'INSTANT' | 'PREORDER';
@@ -877,13 +879,14 @@ const CategoriesPage: React.FC<{ initialData?: CategoriesInitialData | null }> =
   // (미리보기 악보는 작게 줄이면 흰 종이로만 보여 쓰지 않는다)
   // (Spotify에서 썸네일을 못 가져온 곡이 회색 기본 그림으로만 보이지 않게)
   const getThumbnailUrl = (sheet: DrumSheet): string => {
-    if (sheet.thumbnail_url) {
+    const cover = pickCover(sheet, i18n.language);
+    if (cover) {
       // 유튜브 maxresdefault 는 고화질 원본이 없는 영상이면 회색 '…' 그림(120px)이나 빈칸이 된다.
       // 목록 썸네일은 작게 보이므로 항상 있는 hqdefault 로 바꿔 쓴다.
-      if (/(ytimg\.com|img\.youtube\.com)\/vi\//.test(sheet.thumbnail_url)) {
-        return sheet.thumbnail_url.replace(/\/(maxresdefault|sddefault)\.(jpg|webp)/, '/hqdefault.jpg').replace('/vi_webp/', '/vi/');
+      if (/(ytimg\.com|img\.youtube\.com)\/vi\//.test(cover)) {
+        return cover.replace(/\/(maxresdefault|sddefault)\.(jpg|webp)/, '/hqdefault.jpg').replace('/vi_webp/', '/vi/');
       }
-      return sheet.thumbnail_url;
+      return cover;
     }
     const videoId = extractYouTubeVideoId(sheet.youtube_url);
     if (videoId) return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;

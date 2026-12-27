@@ -11,6 +11,7 @@ import { buildDownloadKey, downloadFile, getDownloadFileName, requestSignedDownl
 import type { VirtualAccountInfo } from '@/lib/payments';
 import { fetchLegacyPurchaseOrders } from '@/lib/legacyPurchases';
 import { useTranslation } from 'react-i18next';
+import { pickCover } from '@/lib/bookImages';
 
 interface CategoryInfo {
   name: string | null;
@@ -22,6 +23,7 @@ interface DrumSheetInfo {
   artist: string | null;
   price: number | null;
   thumbnail_url: string | null;
+  thumbnail_url_en?: string | null;
   pdf_url: string | null;
   preview_image_url: string | null;
   slug: string | null;
@@ -155,7 +157,7 @@ const MyOrdersPage = () => {
   const [downloadingKeys, setDownloadingKeys] = useState<string[]>([]);
   // 결제 상태 필터: 'paid' (결제 완료) 또는 'pending' (결제 대기)
   const [paymentStatusFilter, setPaymentStatusFilter] = useState<'paid' | 'pending'>('paid');
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   // 일반 유저용: 본인 주문만 조회 (필터 필수)
   // RLS 정책과 함께 이중으로 보안 적용
@@ -188,6 +190,7 @@ const MyOrdersPage = () => {
             artist,
             price,
             thumbnail_url,
+            thumbnail_url_en,
             pdf_url,
             preview_image_url,
             slug,
@@ -252,6 +255,7 @@ const MyOrdersPage = () => {
               artist: item.drum_sheets.artist ?? null,
               price: item.drum_sheets.price ?? null,
               thumbnail_url: item.drum_sheets.thumbnail_url ?? null,
+              thumbnail_url_en: item.drum_sheets.thumbnail_url_en ?? null,
               pdf_url: item.drum_sheets.pdf_url ?? null,
               preview_image_url: item.drum_sheets.preview_image_url ?? null,
               categories: item.drum_sheets.categories ?? null,
@@ -847,7 +851,7 @@ const MyOrdersPage = () => {
                     {order.order_items.map((item) => {
                       const sheet = item.drum_sheets;
                       const thumbnailSrc =
-                        sheet?.thumbnail_url ||
+                        pickCover(sheet, i18n.language) ||
                         generateDefaultThumbnail(
                           96,
                           96,

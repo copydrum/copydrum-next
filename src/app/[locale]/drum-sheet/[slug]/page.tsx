@@ -1,3 +1,4 @@
+import { pickCover, pickPreview } from '@/lib/bookImages';
 import { pickTranslation } from '@/lib/bookTranslations';
 import { preorderSeoDescription } from '@/lib/preorder/description';
 import { isDrumSolo } from '@/lib/preorder/schedule';
@@ -42,7 +43,7 @@ const getSheetBySlugOrId = cache(async (slugOrId: string) => {
 
   const { data, error } = await query;
   // PDF 주소는 화면(HTML)으로 내보내지 않는다
-  const sheet = data ? { ...data, pdf_url: undefined } : null;
+  const sheet = data ? { ...data, pdf_url: undefined, pdf_url_en: undefined, has_english_pdf: Boolean(data.pdf_url_en) } : null;
 
   return { sheet, error, isUUID: isUUID(slugOrId) };
 });
@@ -148,7 +149,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // x-default → 영어
   languageAlternates['x-default'] = `${BASE_URL}/en/drum-sheet/${canonicalSlug}`;
 
-  const ogImage = sheet.preview_image_url || sheet.thumbnail_url;
+  const ogImage = pickPreview(sheet, locale) || pickCover(sheet, locale);
   const seoDescription = isPreorder
     ? preorderSeoDescription(locale, metaTitle, sheetRow.artist, isDrumSolo(sheet))
     : seoStrings.description;
@@ -224,7 +225,7 @@ export default async function SheetDetailPage({ params }: PageProps) {
   const canonicalSlug = sheet.slug || decodedSlug;
   const pageUrl = `${BASE_URL}/${localePathSegment}/drum-sheet/${canonicalSlug}`;
   const displayTitle = bookDisplayTitle(sheet, locale);
-  const productImage = sheet.preview_image_url || sheet.thumbnail_url || undefined;
+  const productImage = pickPreview(sheet, locale) || pickCover(sheet, locale) || undefined;
   const isPreorder = sheet.sales_type === 'PREORDER';
   const price = Math.max(0, Math.round(Number(sheet.price) || 0));
 

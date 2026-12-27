@@ -1,4 +1,5 @@
 'use client';
+import { pickCover } from '@/lib/bookImages';
 import { pickTranslation } from '@/lib/bookTranslations';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 import { downloadFreeSheet } from '@/lib/downloadFreeSheet';
@@ -29,6 +30,7 @@ interface SupabaseLessonBookRow {
   difficulty: string | null;
   created_at: string;
   thumbnail_url: string | null;
+  thumbnail_url_en?: string | null;
   page_count: number | null;
   slug: string;
   price: number | null;
@@ -45,7 +47,8 @@ interface LessonBook {
   artist: string;
   difficulty: string | null;
   createdAt: string;
-  thumbnailUrl: string;
+  thumbnail_url: string | null;
+  thumbnail_url_en?: string | null;
   pageCount: number | null;
   slug: string;
   price: number;
@@ -72,6 +75,7 @@ const SHEET_SELECT_FIELDS = `
   difficulty,
   created_at,
   thumbnail_url,
+  thumbnail_url_en,
   page_count,
   slug,
   price,
@@ -218,7 +222,7 @@ const LessonBooksPage = () => {
         .from('drum_sheet_categories')
         .select(`
           drum_sheets!inner (
-            id, title, title_translations, artist, difficulty, created_at, thumbnail_url,
+            id, title, title_translations, artist, difficulty, created_at, thumbnail_url, thumbnail_url_en,
             page_count, slug, price, sales_type, sales_count, youtube_url,
             categories ( name )
           )
@@ -245,7 +249,8 @@ const LessonBooksPage = () => {
         artist: sheet.artist,
         difficulty: sheet.difficulty,
         createdAt: sheet.created_at,
-        thumbnailUrl: sheet.thumbnail_url || generateDefaultThumbnail(800, 1067),
+        thumbnail_url: sheet.thumbnail_url,
+        thumbnail_url_en: sheet.thumbnail_url_en,
         pageCount: sheet.page_count,
         slug: sheet.slug,
         price: Math.max(0, sheet.price ?? 0),
@@ -326,7 +331,8 @@ const LessonBooksPage = () => {
         artist: sheet.artist,
         difficulty: sheet.difficulty,
         createdAt: sheet.created_at,
-        thumbnailUrl: sheet.thumbnail_url || generateDefaultThumbnail(800, 1067),
+        thumbnail_url: sheet.thumbnail_url,
+        thumbnail_url_en: sheet.thumbnail_url_en,
         pageCount: sheet.page_count,
         slug: sheet.slug,
         price: Math.max(0, sheet.price ?? 0),
@@ -764,7 +770,7 @@ const LessonBooksPage = () => {
                       aria-label={t('freeSheets.actions.goToDetail')}
                     >
                       <img
-                        src={book.thumbnailUrl}
+                        src={pickCover(book, i18n.language) || generateDefaultThumbnail(800, 1067)}
                         alt={getLessonBookListTitle(book)}
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

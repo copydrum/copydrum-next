@@ -1,5 +1,6 @@
 'use client';
 
+import { pickCover, pickPreview } from '@/lib/bookImages';
 import { pickTranslation } from '@/lib/bookTranslations';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -88,8 +89,8 @@ export default function RelatedSheets({
             <div className="aspect-square bg-gray-50 overflow-hidden">
               <img
                 src={
-                  s.thumbnail_url ||
-                  s.preview_image_url ||
+                  pickCover(s, i18n.language) ||
+                  pickPreview(s, i18n.language) ||
                   generateDefaultThumbnail(400, 400)
                 }
                 alt={`${displayTitle(s)} - ${s.artist}`}

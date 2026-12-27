@@ -67,6 +67,8 @@
     "noPurchases": "Nenhuma partitura comprada ainda.",
     "orderNumber": "Número do Pedido",
     "total": "Total",
+    "koreanEdition": "Edição em coreano",
+    "englishEdition": "Edição em inglês",
     "downloadAllInOrder": "Baixar Tudo Neste Pedido",
     "downloading": "Baixando...",
     "selectAll": "Selecionar Tudo",

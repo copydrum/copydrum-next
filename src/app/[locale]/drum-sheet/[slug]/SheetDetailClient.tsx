@@ -14,6 +14,7 @@ import { hasPurchasedSheet } from '@/lib/purchaseCheck';
 // 옛날 결제 시스템 import 제거 - 이제 /payments/[orderId] 페이지 사용
 import type { VirtualAccountInfo } from '@/lib/payments';
 import { useTranslation } from 'react-i18next';
+import { pickCover, pickPreview } from '@/lib/bookImages';
 import { getSiteCurrency, convertFromKrw, formatCurrency as formatCurrencyUtil } from '@/lib/currency';
 import { useSiteLanguage } from '@/hooks/useSiteLanguage';
 import { useBuyNow } from '@/hooks/useBuyNow';
@@ -39,6 +40,9 @@ interface DrumSheet {
   price: number;
   preview_image_url: string | null;
   thumbnail_url: string | null;
+  /** 한국어 외 사이트에 보이는 영어판 표지·미리보기 */
+  thumbnail_url_en?: string | null;
+  preview_image_url_en?: string | null;
   youtube_url: string | null;
   album_name?: string;
   page_count?: number;
@@ -49,6 +53,8 @@ interface DrumSheet {
   categories?: { name: string } | null;
   sales_type?: 'INSTANT' | 'PREORDER';
   is_active?: boolean | null;
+  /** 영어판 PDF 도 함께 주는 책인지 */
+  has_english_pdf?: boolean;
   description?: string | null;
   table_of_contents?: string | null;
   title_translations?: Record<string, string> | null;
@@ -420,8 +426,9 @@ export default function SheetDetailClient({
   };
 
   const getPreviewImageUrl = (sheet: DrumSheet) => {
-    if (sheet.preview_image_url) {
-      return sheet.preview_image_url;
+    const preview = pickPreview(sheet, i18n.language);
+    if (preview) {
+      return preview;
     }
     // 외부 서비스(readdy.ai) 의존 제거 → 로컬 SVG 플레이스홀더
     return generateDefaultThumbnail(600, 800);
@@ -482,9 +489,10 @@ export default function SheetDetailClient({
     : isLessonBook
       ? t('sidebar.nav.drumLesson')
       : getCategoryName(sheet.categories?.name);
+  const cover = pickCover(sheet, i18n.language);
   const imageSrc = isYouTubeCategory
-    ? sheet.thumbnail_url || (videoId ? `https://i.ytimg.com/vi/${videoId}/hq720.jpg` : generateDefaultThumbnail(1280, 720))
-    : sheet.thumbnail_url || generateDefaultThumbnail(600, isBookProduct ? 800 : 600);
+    ? cover || (videoId ? `https://i.ytimg.com/vi/${videoId}/hq720.jpg` : generateDefaultThumbnail(1280, 720))
+    : cover || generateDefaultThumbnail(600, isBookProduct ? 800 : 600);
   const imageFallback = (e: React.SyntheticEvent<HTMLImageElement>) => {
     (e.target as HTMLImageElement).src = isYouTubeCategory
       ? generateDefaultThumbnail(1280, 720)
@@ -618,6 +626,11 @@ export default function SheetDetailClient({
                       {t('sheetDetail.pages')}
                     </span>
                   ) : null}
+                  {sheet.has_english_pdf && (
+                    <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
+                      {t('sheetDetail.bothEditions')}
+                    </span>
+                  )}
                   {sheet.tempo ? (
                     <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-600">{sheet.tempo} BPM</span>
                   ) : null}
@@ -765,7 +778,7 @@ export default function SheetDetailClient({
               </div>
             </div>
 
-            {sheet.preview_image_url && (
+            {pickPreview(sheet, i18n.language) && (
               <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white">
                 <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
                   <h2 className="flex items-center gap-1.5 text-sm font-bold text-gray-900 lg:text-base">

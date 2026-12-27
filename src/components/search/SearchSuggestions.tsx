@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useEnglishCovers } from '@/hooks/useEnglishCovers';
 import { supabase } from '../../lib/supabase';
 
 export interface SheetSuggestion {
@@ -96,10 +98,12 @@ interface SuggestionListProps {
 }
 
 export function SuggestionList({ items, activeIndex, onSelect, onHover, listId, className, style }: SuggestionListProps) {
+  const { i18n } = useTranslation();
+  const englishCovers = useEnglishCovers(i18n.language, items.length > 0);
   return (
     <ul id={listId} role="listbox" className={className} style={style}>
       {items.map((item, index) => {
-        const thumb = suggestionThumbnail(item);
+        const thumb = englishCovers[item.id] || suggestionThumbnail(item);
         const active = index === activeIndex;
         return (
           <li key={item.id} role="option" aria-selected={active}>

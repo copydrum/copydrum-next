@@ -67,6 +67,8 @@
     "noPurchases": "ยังไม่มีแผ่นเพลงที่ซื้อ",
     "orderNumber": "หมายเลขคำสั่งซื้อ",
     "total": "รวม",
+    "koreanEdition": "ฉบับภาษาเกาหลี",
+    "englishEdition": "ฉบับภาษาอังกฤษ",
     "downloadAllInOrder": "ดาวน์โหลดทั้งหมดในคำสั่งซื้อนี้",
     "downloading": "กำลังดาวน์โหลด...",
     "selectAll": "เลือกทั้งหมด",

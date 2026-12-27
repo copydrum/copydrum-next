@@ -24,6 +24,9 @@ export function getSheetPdfPath(raw: string | null | undefined): string | null {
   }
 }
 
+/** 영어판 PDF 의 파일 이름과 첨부 이름에 쓰는 제목 */
+export const englishEditionTitle = (title: string | null | undefined) => `${title?.trim() ?? ''} (English)`.trim();
+
 /** 관리자 화면에서 PDF 를 열거나 읽을 주소. 주문제작 완성본도 열리며, 우리 버킷 파일이 아니면 원래 주소를 쓴다. */
 export const adminSheetPdfHref = (raw: string): string => {
   const path = getSheetPdfPath(raw);

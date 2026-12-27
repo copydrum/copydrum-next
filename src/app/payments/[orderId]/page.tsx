@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'next/navigation';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 import { useTranslation } from 'react-i18next';
+import { pickCover } from '@/lib/bookImages';
 import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/stores/authStore';
 import OnePageCheckout, { type CheckoutItem } from '@/components/checkout/OnePageCheckout';
@@ -35,7 +36,7 @@ export default function PaymentPage() {
   const params = useParams();
   const searchParams = useSearchParams();
   const router = useLocaleRouter();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user } = useAuthStore();
   const orderId = params.orderId as string;
 
@@ -88,6 +89,7 @@ export default function PaymentPage() {
               title,
               artist,
               thumbnail_url,
+              thumbnail_url_en,
               category_id,
               sales_type
             )
@@ -101,7 +103,7 @@ export default function PaymentPage() {
             title: item.drum_sheets?.title || '알 수 없음',
             artist: item.drum_sheets?.artist || '알 수 없음',
             price: item.price,
-            thumbnail_url: item.drum_sheets?.thumbnail_url || null,
+            thumbnail_url: pickCover(item.drum_sheets, i18n.language),
             quantity: 1,
             category_id: item.drum_sheets?.category_id || null,
             sales_type: item.drum_sheets?.sales_type || 'INSTANT',

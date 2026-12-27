@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { pickCover } from '@/lib/bookImages';
 import { supabase } from '@/lib/supabase';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 import { formatCurrency, getSiteCurrency, convertFromKrw } from '@/lib/currency';
@@ -50,6 +51,7 @@ interface DrumSheet {
   artist: string;
   price: number;
   thumbnail_url?: string;
+  thumbnail_url_en?: string | null;
   preview_image_url?: string;
   difficulty?: string;
   slug: string;
@@ -211,6 +213,7 @@ export default function CollectionDetailClient({ slug, initialCollection = null,
             artist,
             price,
             thumbnail_url,
+            thumbnail_url_en,
             preview_image_url,
             difficulty,
             slug,
@@ -566,7 +569,7 @@ export default function CollectionDetailClient({ slug, initialCollection = null,
                             <div className="flex-shrink-0 w-14 h-14 bg-gray-200 rounded overflow-hidden">
                               {(sheet.thumbnail_url || sheet.preview_image_url) ? (
                                 <img
-                                  src={sheet.thumbnail_url || sheet.preview_image_url}
+                                  src={pickCover(sheet, i18n.language) || sheet.preview_image_url}
                                   alt={sheet.title}
                                   className="w-full h-full object-cover"
                                 />
@@ -609,7 +612,7 @@ export default function CollectionDetailClient({ slug, initialCollection = null,
                           <div className="flex-shrink-0 w-20 h-20 bg-gray-200 rounded overflow-hidden">
                             {(sheet.thumbnail_url || sheet.preview_image_url) ? (
                               <img
-                                src={sheet.thumbnail_url || sheet.preview_image_url}
+                                src={pickCover(sheet, i18n.language) || sheet.preview_image_url}
                                 alt={sheet.title}
                                 className="w-full h-full object-cover"
                               />

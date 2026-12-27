@@ -67,6 +67,8 @@
     "noPurchases": "Noch keine gekauften Notenblätter.",
     "orderNumber": "Bestellnummer",
     "total": "Gesamt",
+    "koreanEdition": "Koreanische Ausgabe",
+    "englishEdition": "Englische Ausgabe",
     "downloadAllInOrder": "Alle in dieser Bestellung herunterladen",
     "downloading": "Wird heruntergeladen...",
     "selectAll": "Alle auswählen",

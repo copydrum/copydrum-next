@@ -1,5 +1,15 @@
 import { isLegacyOrderItemId, parseLegacyOrderItemId } from '@/lib/legacyPurchases';
+import { englishEditionTitle } from '@/lib/sheetPdf';
 import { useDownloadHelpStore } from '@/stores/downloadHelpStore';
+
+/** 책의 어느 판인지. 'en' 은 영어판, 'main' 은 원래 파일(한국어판이나 낱곡 악보) */
+export type DownloadEdition = 'main' | 'en';
+
+/** 살 때 함께 받는 파일들. 한국어 화면이 아니면 영어판을 앞에 둔다 */
+export const downloadEditions = (sheet: { pdf_url_en?: string | null } | null | undefined, language: string): DownloadEdition[] => {
+  if (!sheet?.pdf_url_en) return ['main'];
+  return language === 'ko' ? ['main', 'en'] : ['en', 'main'];
+};
 
 export const buildDownloadKey = (orderId: string | null | undefined, itemId: string) =>
   `${orderId ?? 'unknown-order'}-${itemId}`;
@@ -16,12 +26,14 @@ export const getDownloadFileName = ({
   title,
   artist,
   orderId,
+  edition = 'main',
 }: {
   title?: string | null;
   artist?: string | null;
   orderId?: string | null;
+  edition?: DownloadEdition;
 }) => {
-  const baseName = [artist?.trim(), title?.trim()].filter(Boolean).join(' - ');
+  const baseName = [artist?.trim(), edition === 'en' ? englishEditionTitle(title) : title?.trim()].filter(Boolean).join(' - ');
   const fallbackName = createFallbackName(orderId ?? undefined);
   const sanitized = sanitizeFileName(baseName || title?.trim() || fallbackName);
   return ensurePdfExtension(sanitized || fallbackName);
@@ -31,13 +43,19 @@ export const requestSignedDownloadUrl = async ({
   orderId,
   orderItemId,
   accessToken,
+  edition = 'main',
 }: {
   orderId: string;
   orderItemId: string;
   accessToken: string;
+  edition?: DownloadEdition;
 }): Promise<string> => {
   if (isLegacyOrderItemId(orderItemId)) {
-    return requestLegacySignedDownloadUrl(orderItemId);
+    const { legacyOrderId, sheetId } = parseLegacyOrderItemId(orderItemId);
+    return requestUrlFromSite('/api/legacy-purchases/download', { legacyOrderId, sheetId, edition });
+  }
+  if (edition === 'en') {
+    return requestUrlFromSite('/api/purchases/english-pdf', { orderId, orderItemId });
   }
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -85,12 +103,11 @@ export const requestSignedDownloadUrl = async ({
   return payload.url as string;
 };
 
-const requestLegacySignedDownloadUrl = async (orderItemId: string): Promise<string> => {
-  const { legacyOrderId, sheetId } = parseLegacyOrderItemId(orderItemId);
-  const response = await fetch('/api/legacy-purchases/download', {
+const requestUrlFromSite = async (endpoint: string, body: Record<string, unknown>): Promise<string> => {
+  const response = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ legacyOrderId, sheetId }),
+    body: JSON.stringify(body),
   });
 
   const payload = await response.json().catch(() => null);

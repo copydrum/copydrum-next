@@ -1,3 +1,4 @@
+import { pickCover, pickPreview } from '@/lib/bookImages';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
 export const dynamic = 'force-dynamic';
@@ -13,9 +14,9 @@ const BATCH_SIZE = 1000;
 
 /** title_en / title_translations 이 있으면 우선 사용 (없으면 프로브 후 최소 컬럼만 조회) */
 const FEED_SELECT_WITH_I18N =
-  'id, title, title_en, title_translations, price, slug, thumbnail_url, preview_image_url';
+  'id, title, title_en, title_translations, price, slug, thumbnail_url, preview_image_url, thumbnail_url_en, preview_image_url_en';
 const FEED_SELECT_MINIMAL =
-  'id, title, price, slug, thumbnail_url, preview_image_url';
+  'id, title, price, slug, thumbnail_url, preview_image_url, thumbnail_url_en, preview_image_url_en';
 
 const CSV_COLUMNS = [
   'id',
@@ -41,6 +42,8 @@ type SheetFeedRow = {
   slug: string | null;
   thumbnail_url: string | null;
   preview_image_url: string | null;
+  thumbnail_url_en?: string | null;
+  preview_image_url_en?: string | null;
 };
 
 function getSupabase(): SupabaseClient | null {
@@ -165,7 +168,7 @@ function rowToCsvLine(row: SheetFeedRow): string | null {
 
   const title = resolveFeedTitle(row);
   const description = `High-quality drum sheet music for ${title} by Copydrum.`;
-  const imageLink = resolveImageLink(row.preview_image_url, row.thumbnail_url);
+  const imageLink = resolveImageLink(pickPreview(row, FEED_LOCALE), pickCover(row, FEED_LOCALE));
   const price = formatUsdPrice(row.price);
 
   return buildCsvRow(

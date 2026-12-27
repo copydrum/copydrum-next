@@ -6,11 +6,14 @@ import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/stores/authStore';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 import { useTranslation } from 'react-i18next';
+import { pickCover } from '@/lib/bookImages';
 import {
   buildDownloadKey,
+  downloadEditions,
   getDownloadFileName,
   requestSignedDownloadUrl,
   downloadFile,
+  type DownloadEdition,
 } from '@/utils/downloadHelpers';
 import { formatDueDate } from '@/utils/businessDays';
 import { itemCompletionDate } from '@/lib/preorder/schedule';
@@ -50,7 +53,9 @@ interface OrderItem {
   title: string;
   artist: string;
   pdf_url: string | null;
+  pdf_url_en: string | null;
   thumbnail_url: string | null;
+  thumbnail_url_en?: string | null;
   preview_image_url: string | null;
   is_preorder: boolean;
   category_id: string | null;
@@ -274,7 +279,9 @@ export default function PaymentSuccessPage() {
               title,
               artist,
               pdf_url,
+              pdf_url_en,
               thumbnail_url,
+              thumbnail_url_en,
               preview_image_url,
               sales_type,
               category_id
@@ -289,7 +296,9 @@ export default function PaymentSuccessPage() {
             title: item.drum_sheets?.title || t('paymentSuccess.unknown', '알 수 없음'),
             artist: item.drum_sheets?.artist || t('paymentSuccess.unknown', '알 수 없음'),
             pdf_url: item.drum_sheets?.pdf_url || null,
+            pdf_url_en: item.drum_sheets?.pdf_url_en || null,
             thumbnail_url: item.drum_sheets?.thumbnail_url || null,
+            thumbnail_url_en: item.drum_sheets?.thumbnail_url_en || null,
             preview_image_url: item.drum_sheets?.preview_image_url || null,
             category_id: item.drum_sheets?.category_id ?? null,
             is_preorder: item.drum_sheets?.sales_type === 'PREORDER' && !item.drum_sheets?.pdf_url,
@@ -418,7 +427,7 @@ export default function PaymentSuccessPage() {
   const downloadableItems = orderItems.filter((item) => !!item.pdf_url);
   const preorderDate = (item: OrderItem) => formatDueDate(order && itemCompletionDate(order as any, item, orderItems));
 
-  const downloadSingleItem = async (item: OrderItem) => {
+  const downloadSingleItem = async (item: OrderItem, edition: DownloadEdition) => {
     if (!orderId) return;
     const key = buildDownloadKey(orderId, item.id);
     setDownloadingKeys((prev) => [...prev, key]);
@@ -434,12 +443,14 @@ export default function PaymentSuccessPage() {
         title: item.title,
         artist: item.artist,
         orderId,
+        edition,
       });
 
       const signedUrl = await requestSignedDownloadUrl({
         orderId,
         orderItemId: item.id,
         accessToken: session.access_token,
+        edition,
       });
 
       await downloadFile(signedUrl, fileName);
@@ -468,17 +479,21 @@ export default function PaymentSuccessPage() {
         const key = buildDownloadKey(orderId, item.id);
         setDownloadingKeys((prev) => [...prev, key]);
         try {
-          const fileName = getDownloadFileName({
-            title: item.title,
-            artist: item.artist,
-            orderId,
-          });
-          const signedUrl = await requestSignedDownloadUrl({
-            orderId,
-            orderItemId: item.id,
-            accessToken: session.access_token,
-          });
-          await downloadFile(signedUrl, fileName);
+          for (const edition of downloadEditions(item, i18n.language)) {
+            const fileName = getDownloadFileName({
+              title: item.title,
+              artist: item.artist,
+              orderId,
+              edition,
+            });
+            const signedUrl = await requestSignedDownloadUrl({
+              orderId,
+              orderItemId: item.id,
+              accessToken: session.access_token,
+              edition,
+            });
+            await downloadFile(signedUrl, fileName);
+          }
         } catch {
           failed.push(item);
         } finally {
@@ -797,7 +812,7 @@ export default function PaymentSuccessPage() {
               return (
                 <div
                   key={item.id}
-                  className={`flex items-center gap-3 p-4 border rounded-lg transition ${
+                  className={`flex flex-wrap items-center gap-3 p-4 border rounded-lg transition md:flex-nowrap ${
                     isSelected
                       ? 'border-blue-300 bg-blue-50/70 shadow-sm'
                       : 'border-gray-100 bg-white hover:border-blue-200'
@@ -813,7 +828,7 @@ export default function PaymentSuccessPage() {
                     />
                   )}
                   <img
-                    src={item.thumbnail_url || item.preview_image_url || generateDefaultThumbnail(80, 80)}
+                    src={pickCover(item, i18n.language) || item.preview_image_url || generateDefaultThumbnail(80, 80)}
                     alt={item.title}
                     className="w-16 h-16 rounded-lg object-cover flex-shrink-0"
                     onError={(e) => {
@@ -825,21 +840,28 @@ export default function PaymentSuccessPage() {
                     <p className="text-sm text-gray-600">{item.artist}</p>
                   </div>
                   {hasDownload ? (
-                    <button
-                      onClick={() => downloadSingleItem(item)}
-                      disabled={isDownloading}
-                      className={`flex items-center gap-2 py-2 px-4 rounded-lg font-semibold text-sm text-white transition ${
-                        isDownloading
-                          ? 'bg-blue-300 cursor-not-allowed'
-                          : 'bg-blue-600 hover:bg-blue-700'
-                      }`}
-                      suppressHydrationWarning
-                    >
-                      <i className={isDownloading ? 'ri-loader-4-line animate-spin' : 'ri-download-line'} />
-                      {isDownloading
-                        ? t('paymentSuccess.downloading', '다운로드 중...')
-                        : t('paymentSuccess.download', '다운로드')}
-                    </button>
+                    <div className={item.pdf_url_en ? 'grid w-full grid-cols-2 gap-1.5 md:flex md:w-auto md:flex-shrink-0' : 'flex-shrink-0'}>
+                      {downloadEditions(item, i18n.language).map((edition, _index, editions) => (
+                        <button
+                          key={edition}
+                          onClick={() => downloadSingleItem(item, edition)}
+                          disabled={isDownloading}
+                          className={`flex items-center justify-center gap-2 py-2 px-4 rounded-lg font-semibold text-sm text-white transition ${
+                            isDownloading
+                              ? 'bg-blue-300 cursor-not-allowed'
+                              : 'bg-blue-600 hover:bg-blue-700'
+                          }`}
+                          suppressHydrationWarning
+                        >
+                          <i className={isDownloading ? 'ri-loader-4-line animate-spin' : 'ri-download-line'} />
+                          {isDownloading
+                            ? t('paymentSuccess.downloading', '다운로드 중...')
+                            : editions.length === 1
+                              ? t('paymentSuccess.download', '다운로드')
+                              : t(edition === 'en' ? 'mypage.purchases.englishEdition' : 'mypage.purchases.koreanEdition')}
+                        </button>
+                      ))}
+                    </div>
                   ) : item.is_preorder ? (
                     <span className="flex-shrink-0 rounded-lg bg-amber-50 px-2.5 py-2 text-right text-xs font-semibold text-amber-800" suppressHydrationWarning>
                       {t('mypage.downloads.preorderInProgress')}

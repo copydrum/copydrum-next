@@ -102,6 +102,8 @@
     "noPurchases": "아직 구매한 악보가 없습니다.",
     "orderNumber": "주문 번호",
     "total": "총",
+    "koreanEdition": "한국어판",
+    "englishEdition": "영어판",
     "downloadAllInOrder": "이 주문 전체 다운로드",
     "downloading": "다운로드 중...",
     "selectAll": "전체 선택",

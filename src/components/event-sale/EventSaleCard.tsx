@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslation } from 'react-i18next';
+import { useEnglishCovers } from '@/hooks/useEnglishCovers';
 import { generateDefaultThumbnail } from '@/lib/defaultThumbnail';
 import {
   getEventDisplayTitle,
@@ -36,6 +37,7 @@ export default function EventSaleCard({
   compact = false,
 }: EventSaleCardProps) {
   const { t, i18n } = useTranslation();
+  const englishCovers = useEnglishCovers(i18n.language);
   const formatKrw = useFormatKrw();
   const title = getEventDisplayTitle(event, i18n.language);
   const price = Number(event.sheet_price) || 0;
@@ -55,7 +57,7 @@ export default function EventSaleCard({
         aria-label={title}
       >
         <img
-          src={getEventThumbnail(event) || generateDefaultThumbnail(400, 400)}
+          src={englishCovers[event.sheet_id] || getEventThumbnail(event) || generateDefaultThumbnail(400, 400)}
           alt={title}
           loading="lazy"
           className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
