@@ -122,7 +122,7 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       tagline: '21 fusion and funk audition classics',
       points: [
         '21 tracks: Dave Weckl, Dennis Chambers, Hiromi and more',
-        'A QR code for the recording and 3 practice spots for each piece (notes in Korean)',
+        'A QR code for the recording and 3 practice spots for each piece',
         'For drum majors preparing auditions',
       ],
     },
@@ -141,7 +141,7 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       tagline: '31 audition pieces: gospel chops and solos',
       points: [
         '31 tracks: Aaron Spears, Eric Moore, Tony Royster Jr. and more',
-        'Video or audio QR codes for 29 pieces, and 3 practice spots for every piece (notes in Korean)',
+        'Video or audio QR codes for 29 pieces, and 3 practice spots for every piece',
         'For drum majors preparing high-level auditions',
       ],
     },
@@ -160,7 +160,7 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       tagline: '29 audition pieces with video QR codes',
       points: [
         '29 tracks: Chris Coleman, Anika Nilles, Gavin Harrison and more',
-        'A video or audio QR code and 3 practice spots for each piece (notes in Korean)',
+        'A video or audio QR code and 3 practice spots for each piece',
         'For drummers who want to watch before choosing an audition piece',
       ],
     },
