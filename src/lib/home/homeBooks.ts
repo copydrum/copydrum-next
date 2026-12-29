@@ -36,12 +36,15 @@ export interface HomeBookRow {
   hasEnglish: boolean;
 }
 
-export const HOME_LESSON_BOOK_COUNT = 5;
-export const HOME_SHEET_BOOK_COUNT = 6;
+/** 한 줄에 5권씩 두 줄 */
+export const HOME_LESSON_BOOK_COUNT = 10;
+export const HOME_SHEET_BOOK_COUNT = 10;
 
 const SOLO_1 = 'df2049a3-ae20-4e9e-844b-7daebf270541';
 const SOLO_2 = 'b823d746-ff22-49c4-a9ff-a5d56841d714';
 const AUDITION_1 = 'cec1735b-cbfd-496d-aae7-b192a76ebe41';
+const AUDITION_2 = 'aef0cd8c-dfac-4305-869f-5a8d5ce25ed0';
+const AUDITION_3 = 'de7ee9f2-6105-4694-b675-862b4f0baa7f';
 const COMBINATION_1 = '4a402c5a-c029-4db9-a549-5148c8a3a01c';
 const COMBINATION_2 = 'fd19593c-5811-4e23-bb6d-4d4a40e8c5f2';
 const RUDIMENTS = '14bb7715-270f-4a7b-a762-94ca146c8f57';
@@ -53,20 +56,46 @@ const JAZZ_1 = '1c07b56f-6e3e-4e2c-b04c-68d6aa1469c8';
 const DAVE_GRUSIN = '8cc766e4-70ee-401b-9a71-a1cea4d65bcd';
 const LATEST_KPOP_1 = '557390d6-738c-4d21-971a-7f9fb7811445';
 const KPOP_7080_1 = '1aff1d1d-d931-4810-8861-8a881e295398';
-const IU = 'b9c4e1cb-8bc3-481b-bf7a-aa404528736e';
+const QUEEN = '86949c5e-6e76-4833-a245-92fd3eef2681';
+const JAZZ_2 = 'd19e62ec-ed2c-49e7-afec-fea4bd368908';
+const MASK_SINGER_1 = 'b983d2eb-0b8a-4bcb-908f-9a87229d390c';
+const TROT_1 = '98d6594a-0e1b-42b1-923d-1d10f3e0eb5d';
+const KPOP_2018 = '51c2be54-1aa4-4822-87d3-5d29d4f21ba2';
 
 /** 앞에 세울 책. 목록에 없는 책은 뒤에 많이 팔린 순서로 붙고, 판매를 멈춘 책은 저절로 빠진다. hero 는 가운데가 크게 보인다 */
 const PICKS = {
   korean: {
     hero: [AUDITION_1, SOLO_1, RUDIMENTS],
-    lesson: [SOLO_1, SOLO_2, AUDITION_1, COMBINATION_1, RUDIMENTS],
-    sheet: [GREEN_DAY, COLDPLAY, JAZZ_1, LATEST_KPOP_1, KPOP_7080_1, IU],
+    lesson: [SOLO_1, SOLO_2, AUDITION_1, COMBINATION_1, RUDIMENTS, AUDITION_2, AUDITION_3, COMBINATION_2],
+    sheet: [
+      QUEEN,
+      GREEN_DAY,
+      COLDPLAY,
+      LATEST_KPOP_1,
+      JAZZ_1,
+      MASK_SINGER_1,
+      MICHAEL_JACKSON,
+      KPOP_7080_1,
+      BRUNO_MARS,
+      TROT_1,
+    ],
   },
   // 외국어 사이트: 표지가 영어인 책을 앞에 둔다
   global: {
     hero: [COMBINATION_1, RUDIMENTS, GREEN_DAY],
-    lesson: [RUDIMENTS, COMBINATION_1, COMBINATION_2, SOLO_1, SOLO_2],
-    sheet: [GREEN_DAY, COLDPLAY, BRUNO_MARS, MICHAEL_JACKSON, JAZZ_1, DAVE_GRUSIN],
+    lesson: [RUDIMENTS, COMBINATION_1, COMBINATION_2, SOLO_1, SOLO_2, AUDITION_1, AUDITION_2, AUDITION_3],
+    sheet: [
+      QUEEN,
+      GREEN_DAY,
+      COLDPLAY,
+      BRUNO_MARS,
+      MICHAEL_JACKSON,
+      JAZZ_1,
+      JAZZ_2,
+      DAVE_GRUSIN,
+      LATEST_KPOP_1,
+      KPOP_2018,
+    ],
   },
 };
 

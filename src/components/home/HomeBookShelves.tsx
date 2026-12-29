@@ -27,7 +27,7 @@ function BookCard({ book, getEvent }: { book: HomeBook; getEvent: GetEvent }) {
       <div className="relative aspect-[210/297] overflow-hidden rounded-[10px] bg-gray-100 ring-1 ring-black/5 transition-shadow group-hover:shadow-lg">
         <HomeBookCover src={book.cover} alt="" sizes="(min-width: 1024px) 240px, (min-width: 640px) 30vw, 38vw" />
       </div>
-      <h4 className="mt-2.5 line-clamp-2 text-sm font-bold leading-snug text-gray-900 [word-break:keep-all] [overflow-wrap:anywhere] group-hover:text-blue-700 md:mt-3 md:text-base md:leading-snug">
+      <h4 className="mt-2.5 line-clamp-3 text-sm font-bold leading-snug text-gray-900 [word-break:keep-all] [overflow-wrap:anywhere] group-hover:text-blue-700 md:mt-3 md:text-base md:leading-snug">
         {book.title}
       </h4>
       {book.pageCount ? (
@@ -56,14 +56,12 @@ function Shelf({
   title,
   description,
   href,
-  columns,
   tabs,
   children,
 }: {
   title: string;
   description: string;
   href: string;
-  columns: string;
   tabs?: ReactNode;
   children: ReactNode;
 }) {
@@ -88,7 +86,7 @@ function Shelf({
         </div>
         {tabs}
         <div
-          className={`-mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:gap-x-[22px] md:gap-y-7 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden ${columns}`}
+          className="-mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:grid-cols-5 md:gap-x-4 lg:gap-x-[22px] md:gap-y-7 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"
         >
           {children}
         </div>
@@ -125,7 +123,6 @@ export default function HomeBookShelves({ books, getEvent }: { books: HomeBooks;
           title={t('home.freeLessonTitle')}
           description={t('home.books.lessonDescription')}
           href="/free-sheets?tab=books"
-          columns="md:grid-cols-3 lg:grid-cols-5"
         >
           {books.lessonBooks.map((book) => (
             <BookCard key={book.id} book={book} getEvent={getEvent} />
@@ -137,7 +134,6 @@ export default function HomeBookShelves({ books, getEvent }: { books: HomeBooks;
           title={t('sheetBooks.title')}
           description={t('home.books.sheetDescription')}
           href="/sheet-books"
-          columns="md:grid-cols-3 lg:grid-cols-6"
           tabs={
             <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:-mx-6 sm:px-6 md:mx-0 md:mb-5 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden">
               {[{ id: ALL, label: t('home.all') }, ...orderedGenres.map((name) => ({ id: name, label: genreLabel(name) }))].map(

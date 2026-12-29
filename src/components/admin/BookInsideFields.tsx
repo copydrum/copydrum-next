@@ -14,7 +14,7 @@ interface BookInsideFieldsProps {
 
 const INPUT_CLASS = 'mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm';
 
-/** 상세 화면에서 표지 뒤에 넘겨 보는 책속 그림(차례·본문 몇 쪽)을 PDF 에서 골라 만드는 칸 */
+/** 상세 화면에서 앞표지 뒤에 넘겨 보는 책속 그림(뒤표지·차례·레슨·악보)을 PDF 에서 골라 만드는 칸 */
 export default function BookInsideFields({ label, pdfPath, value, onChange, onUploadingChange }: BookInsideFieldsProps) {
   const [frontPages, setFrontPages] = useState('');
   const [bodyPages, setBodyPages] = useState('');
@@ -60,19 +60,19 @@ export default function BookInsideFields({ label, pdfPath, value, onChange, onUp
         {label} <span className="text-xs font-normal text-gray-500">(선택)</span>
       </h4>
       <p className="mt-1 text-xs text-gray-600">
-        상세 화면에서 표지 다음에 넘겨 보는 그림입니다. 비워 두면 예전처럼 미리보기 한 장만 보입니다. 영상 QR은 저절로
-        가려집니다.
+        상세 화면에서 앞표지 다음에 넘겨 보는 그림입니다. 적은 순서대로 나오니 뒤표지 → 차례 → 곡 레슨 → 악보 순서로
+        넣어 주세요. 비워 두면 예전처럼 미리보기 한 장만 보입니다. 영상 QR은 저절로 가려집니다.
       </p>
       {pdfPath ? (
         <>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <label className="text-xs font-medium text-gray-700">
-              차례·안내 쪽 번호
-              <input value={frontPages} onChange={(event) => setFrontPages(event.target.value)} placeholder="예: 2-4" className={INPUT_CLASS} />
+              뒤표지·차례 쪽 번호 (뒤표지 먼저)
+              <input value={frontPages} onChange={(event) => setFrontPages(event.target.value)} placeholder="예: 94, 3" className={INPUT_CLASS} />
             </label>
             <label className="text-xs font-medium text-gray-700">
-              본문 쪽 번호 (COPYDRUM 글자가 흐리게 들어갑니다)
-              <input value={bodyPages} onChange={(event) => setBodyPages(event.target.value)} placeholder="예: 5, 20, 38" className={INPUT_CLASS} />
+              레슨·악보 쪽 번호 (COPYDRUM 글자가 흐리게 들어갑니다)
+              <input value={bodyPages} onChange={(event) => setBodyPages(event.target.value)} placeholder="예: 4-5, 24-25, 90-91" className={INPUT_CLASS} />
             </label>
           </div>
           <button
