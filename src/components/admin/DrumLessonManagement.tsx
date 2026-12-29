@@ -7,6 +7,7 @@ import BookTranslationStatus from './BookTranslationStatus';
 import EnglishEditionFields from './EnglishEditionFields';
 import BookInsideFields from './BookInsideFields';
 import { withEnglish } from '@/lib/bookTranslations';
+import { refreshBookPages } from '@/lib/refreshBookPages';
 
 // 레슨 유형(서브카테고리) — 글로벌 /free-sheets 유형 필터 탭과 1:1 매칭
 const LESSON_TYPE_OPTIONS = ['루디먼트', '필인', '리듬패턴', '드럼테크닉', '기초/입문'];
@@ -14,6 +15,7 @@ const LESSON_TYPE_OPTIONS = ['루디먼트', '필인', '리듬패턴', '드럼�
 // ─── Types ───────────────────────────────────────────
 interface LessonBookSheet {
   id: string;
+  slug?: string | null;
   title: string;
   artist: string;
   difficulty: string;
@@ -528,6 +530,7 @@ export default function DrumLessonManagement() {
         }
       }
 
+      await refreshBookPages(slug);
       alert('드럼레슨 교재가 등록되었습니다!');
       setShowAddBook(false);
       setForm(createEmptyForm());
@@ -637,6 +640,7 @@ export default function DrumLessonManagement() {
         }
       }
 
+      await refreshBookPages(editingBook.slug);
       alert('수정 완료!');
       setEditingBook(null);
       loadData();
@@ -655,6 +659,7 @@ export default function DrumLessonManagement() {
       await supabase.from('drum_sheet_categories').delete().eq('sheet_id', bookId);
       const { error } = await supabase.from('drum_sheets').delete().eq('id', bookId);
       if (error) throw error;
+      await refreshBookPages(books.find((book) => book.id === bookId)?.slug);
       alert('삭제되었습니다.');
       loadData();
     } catch (error: any) {
@@ -670,6 +675,7 @@ export default function DrumLessonManagement() {
         .update({ is_active: !currentActive })
         .eq('id', bookId);
       if (error) throw error;
+      await refreshBookPages(books.find((book) => book.id === bookId)?.slug);
       loadData();
     } catch (error: any) {
       alert(`상태 변경 오류: ${error.message}`);

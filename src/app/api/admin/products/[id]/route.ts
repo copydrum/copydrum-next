@@ -2,7 +2,7 @@ import { isAutoPreorderDescription } from '@/lib/preorder/description';
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { denyUnlessAdmin } from '@/lib/auth/requireAdmin';
-import { revalidateDrumSheetPages } from '@/lib/revalidateSheetPage';
+import { revalidateDrumSheetPages, revalidateHomeBooks } from '@/lib/revalidateSheetPage';
 import { notifyPreorderCompleted } from '@/lib/preorder/notifications.server';
 import { tryGenerateNormalizedKey } from '@/lib/utils/normalizedKey';
 
@@ -154,6 +154,7 @@ export async function PATCH(
       }
     }
 
+    revalidateHomeBooks();
     if (updatedProduct.slug) {
       revalidateDrumSheetPages(updatedProduct.slug);
     }

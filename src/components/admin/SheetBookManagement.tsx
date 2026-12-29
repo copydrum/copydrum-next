@@ -7,6 +7,7 @@ import BookTranslationStatus from './BookTranslationStatus';
 import EnglishEditionFields from './EnglishEditionFields';
 import BookInsideFields from './BookInsideFields';
 import { withEnglish } from '@/lib/bookTranslations';
+import { refreshBookPages } from '@/lib/refreshBookPages';
 import {
   SHEET_BOOK_GENRE_NAMES,
   SHEET_BOOK_MAIN_CATEGORY_NAME,
@@ -19,6 +20,7 @@ const ITEMS_PER_PAGE = 10;
 // ─── Types ───────────────────────────────────────────
 interface SheetBookItem {
   id: string;
+  slug?: string | null;
   title: string;
   artist: string;
   difficulty: string;
@@ -536,6 +538,7 @@ export default function SheetBookManagement() {
         }
       }
 
+      await refreshBookPages(slug);
       alert('악보집이 등록되었습니다!');
       setShowAddBook(false);
       setForm(createEmptyForm());
@@ -645,6 +648,7 @@ export default function SheetBookManagement() {
         }
       }
 
+      await refreshBookPages(editingBook.slug);
       alert('수정 완료!');
       setEditingBook(null);
       loadData();
@@ -663,6 +667,7 @@ export default function SheetBookManagement() {
       await supabase.from('drum_sheet_categories').delete().eq('sheet_id', bookId);
       const { error } = await supabase.from('drum_sheets').delete().eq('id', bookId);
       if (error) throw error;
+      await refreshBookPages(books.find((book) => book.id === bookId)?.slug);
       alert('삭제되었습니다.');
       loadData();
     } catch (error: any) {
@@ -678,6 +683,7 @@ export default function SheetBookManagement() {
         .update({ is_active: !currentActive })
         .eq('id', bookId);
       if (error) throw error;
+      await refreshBookPages(books.find((book) => book.id === bookId)?.slug);
       loadData();
     } catch (error: any) {
       alert(`상태 변경 오류: ${error.message}`);

@@ -36,6 +36,9 @@ export interface HomeBookRow {
   hasEnglish: boolean;
 }
 
+/** 첫 화면 책 목록 캐시 이름. 책을 저장하면 이 이름으로 비운다 */
+export const HOME_BOOKS_CACHE_TAG = 'home-books';
+
 /** 한 줄에 5권씩 두 줄 */
 export const HOME_LESSON_BOOK_COUNT = 10;
 export const HOME_SHEET_BOOK_COUNT = 10;
