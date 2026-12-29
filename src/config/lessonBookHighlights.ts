@@ -165,6 +165,25 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       ],
     },
   },
+  // 바로 써먹는 예배 드럼 VOL.1
+  'a892cc6f-60fd-49f9-a5e0-8002a0713e2b': {
+    ko: {
+      tagline: '찬양팀 드러머를 위한 리듬 50개와 필인',
+      points: [
+        '50레슨, 10주 구성: 레슨마다 리듬 하나, 필인 세 개, 8마디로 이어 치기를 한 쪽에',
+        '헷갈리기 쉬운 오른손, 왼손, 킥 순서를 R, L, K로 표시',
+        '찬양팀에서 드럼을 맡은 지 얼마 안 된 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '50 grooves and fills for worship team drummers',
+      points: [
+        '50 lessons over 10 weeks: one groove, three fills and an 8-bar exercise on a single page',
+        'Right hand, left hand and kick marked as R, L and K',
+        'For drummers who are new to a worship team',
+      ],
+    },
+  },
 };
 
 export function getLessonBookHighlight(sheetId: string, language: string): HighlightText | null {
