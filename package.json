@@ -35,6 +35,7 @@
     "i18next": "^25.8.4",
     "isomorphic-dompurify": "^3.16.0",
     "jspdf": "^4.2.1",
+    "jsqr": "^1.4.0",
     "lucide-react": "^0.563.0",
     "next": "16.5.3",
     "nodemailer": "^10.6.10",

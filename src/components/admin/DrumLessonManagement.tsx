@@ -5,6 +5,7 @@ import { pdfjsLib } from '../../lib/pdfClient';
 import RichTextEditor from './RichTextEditor';
 import BookTranslationStatus from './BookTranslationStatus';
 import EnglishEditionFields from './EnglishEditionFields';
+import BookInsideFields from './BookInsideFields';
 import { withEnglish } from '@/lib/bookTranslations';
 
 // 레슨 유형(서브카테고리) — 글로벌 /free-sheets 유형 필터 탭과 1:1 매칭
@@ -24,6 +25,8 @@ interface LessonBookSheet {
   pdf_url_en?: string | null;
   thumbnail_url_en?: string | null;
   preview_image_url_en?: string | null;
+  inside_images?: string[] | null;
+  inside_images_en?: string[] | null;
   preview_image_url?: string | null;
   page_count?: number | null;
   tempo?: number | null;
@@ -50,6 +53,8 @@ interface BookFormData {
   pdf_url_en: string;        // 영어판 PDF (선택)
   thumbnail_url_en: string;  // 영어판 표지 (선택)
   preview_image_url_en: string; // 영어판 미리보기 (선택)
+  inside_images: string[]; // 넘겨 보는 책속 그림 (선택)
+  inside_images_en: string[]; // 영어판 책속 그림 (선택)
   preview_image_url: string;
   page_count: number;
   tempo: number;
@@ -73,6 +78,8 @@ const createEmptyForm = (): BookFormData => ({
   pdf_url_en: '',
   thumbnail_url_en: '',
   preview_image_url_en: '',
+  inside_images: [],
+  inside_images_en: [],
   preview_image_url: '',
   page_count: 0,
   tempo: 0,
@@ -463,6 +470,8 @@ export default function DrumLessonManagement() {
       };
       if (form.pdf_url_en) insertData.pdf_url_en = form.pdf_url_en;
       if (form.thumbnail_url_en) insertData.thumbnail_url_en = form.thumbnail_url_en;
+      if (form.inside_images.length > 0) insertData.inside_images = form.inside_images;
+      if (form.inside_images_en.length > 0) insertData.inside_images_en = form.inside_images_en;
       if (form.preview_image_url_en) insertData.preview_image_url_en = form.preview_image_url_en;
       if (form.youtube_url) insertData.youtube_url = form.youtube_url;
       if (form.page_count > 0) insertData.page_count = form.page_count;
@@ -547,6 +556,8 @@ export default function DrumLessonManagement() {
       pdf_url_en: book.pdf_url_en || '',
       thumbnail_url_en: book.thumbnail_url_en || '',
       preview_image_url_en: book.preview_image_url_en || '',
+      inside_images: book.inside_images || [],
+      inside_images_en: book.inside_images_en || [],
       preview_image_url: book.preview_image_url || '',
       page_count: book.page_count || 0,
       tempo: book.tempo || 0,
@@ -586,6 +597,8 @@ export default function DrumLessonManagement() {
         pdf_url_en: editForm.pdf_url_en || null,
         thumbnail_url_en: editForm.thumbnail_url_en || null,
         preview_image_url_en: editForm.preview_image_url_en || null,
+        inside_images: editForm.inside_images.length > 0 ? editForm.inside_images : null,
+        inside_images_en: editForm.inside_images_en.length > 0 ? editForm.inside_images_en : null,
         thumbnail_url: editForm.thumbnail_url || null,
         youtube_url: editForm.youtube_url || null,
         page_count: editForm.page_count > 0 ? editForm.page_count : null,
@@ -976,6 +989,7 @@ function BookFormModal({
 }: BookFormModalProps) {
   const isAdd = mode === 'add';
   const [isUploadingEnglish, setIsUploadingEnglish] = useState(false);
+  const [isMakingInside, setIsMakingInside] = useState(false);
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
@@ -1214,6 +1228,14 @@ function BookFormModal({
                 ) : null}
               </div>
 
+              <BookInsideFields
+                label="책속 그림"
+                pdfPath={form.pdf_url}
+                value={form.inside_images}
+                onChange={(images) => setForm((prev) => ({ ...prev, inside_images: images }))}
+                onUploadingChange={setIsMakingInside}
+              />
+
               <EnglishEditionFields
                 value={form}
                 onChange={(updates) => setForm((prev) => ({ ...prev, ...updates }))}
@@ -1312,7 +1334,7 @@ function BookFormModal({
           </button>
           <button
             onClick={onSubmit}
-            disabled={isSubmitting || isUploadingPdf || isUploadingEnglish}
+            disabled={isSubmitting || isUploadingPdf || isUploadingEnglish || isMakingInside}
             className="px-6 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors disabled:opacity-60 flex items-center gap-2"
           >
             {isSubmitting ? (

@@ -1,4 +1,5 @@
 'use client';
+import { pickTranslation } from '@/lib/bookTranslations';
 import { pickCover } from '@/lib/bookImages';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 import Footer from '@/components/common/Footer';
@@ -821,7 +822,7 @@ export default function MyPage() {
                                     pickCover(favorite.sheet, i18n.language) ||
                                     generateDefaultThumbnail(96, 96)
                                   }
-                                  alt={favorite.sheet?.title ?? '악보 썸네일'}
+                                  alt={pickTranslation(favorite.sheet?.title_translations, i18n.language, favorite.sheet?.title ?? '')}
                                   className="w-20 h-20 rounded-lg object-cover"
                                   onError={(event) => {
                                     (event.target as HTMLImageElement).src = generateDefaultThumbnail(96, 96);
@@ -829,7 +830,7 @@ export default function MyPage() {
                                 />
                                 <div className="min-w-0">
                                   <h4 className="font-semibold text-gray-900 truncate">
-                                    {favorite.sheet?.title ?? t('mypage.favorites.deletedSheet')}
+                                    {pickTranslation(favorite.sheet?.title_translations, i18n.language, favorite.sheet?.title ?? '') || t('mypage.favorites.deletedSheet')}
                                   </h4>
                                   <p className="text-sm text-gray-500 truncate">{favorite.sheet?.artist ?? '-'}</p>
                                   <p className="text-base font-bold text-blue-600 mt-1">

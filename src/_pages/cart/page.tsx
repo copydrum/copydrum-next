@@ -6,6 +6,7 @@ import { useAuthStore } from '../../stores/authStore';
 import { useUserCredits } from '../../hooks/useUserCredits';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 import { useTranslation } from 'react-i18next';
+import { pickTranslation } from '@/lib/bookTranslations';
 import { pickCover } from '@/lib/bookImages';
 import { splitPurchasedSheetIds } from '../../lib/purchaseCheck';
 import OnePageCheckout from '@/components/checkout/OnePageCheckout';
@@ -22,10 +23,15 @@ const MY_BOOK_CART_CTA_MIN_ITEMS = 5;
 const cartCover = (item: CartItem, language: string) =>
   pickCover({ thumbnail_url: item.image, thumbnail_url_en: item.image_en }, language);
 
+/** 화면에 보여 줄 제목. 결제사로 보내는 상품명(title)은 원래 제목을 그대로 쓴다 */
+const cartTitle = (item: CartItem, language: string) =>
+  pickTranslation(item.title_translations, language, item.title);
+
 const toCheckoutItem = (item: CartItem, language: string): CheckoutItem => ({
   id: item.id,
   sheet_id: item.sheet_id, // 실제 악보 ID (drum_sheets.id)
   title: item.title,
+  display_title: cartTitle(item, language),
   artist: item.artist,
   price: item.price,
   original_price: item.original_price,
@@ -83,7 +89,7 @@ export default function CartPageWithCheckout() {
       setSelectedItems([]);
       if (notifyIfAllOwned) {
         await showAlert(
-          [t('onlyPurchasedItems'), '', t('duplicateSheets'), ...owned.map((item) => `- ${item.title}`)].join('\n')
+          [t('onlyPurchasedItems'), '', t('duplicateSheets'), ...owned.map((item) => `- ${cartTitle(item, i18n.language)}`)].join('\n')
         );
       }
       return;
@@ -172,7 +178,7 @@ export default function CartPageWithCheckout() {
   };
 
   const handleDeleteListItem = async (item: CartItem) => {
-    if (!(await showConfirm(t('confirmDeleteItem', { title: item.title })))) return;
+    if (!(await showConfirm(t('confirmDeleteItem', { title: cartTitle(item, i18n.language) })))) return;
     await removeFromCart(item.id);
     setSelectedItems((prev) => prev.filter((id) => id !== item.id));
   };
@@ -180,7 +186,7 @@ export default function CartPageWithCheckout() {
   // 체크아웃 화면에서 개별 아이템 삭제
   const handleRemoveCheckoutItem = async (itemId: string) => {
     const target = checkoutItems.find((item) => item.id === itemId);
-    if (!(await showConfirm(_t('checkout.confirmRemoveItem', { title: target?.title ?? '' })))) return;
+    if (!(await showConfirm(_t('checkout.confirmRemoveItem', { title: target?.display_title ?? target?.title ?? '' })))) return;
 
     const removed = await removeFromCart(itemId);
     if (!removed) return;
@@ -238,7 +244,7 @@ export default function CartPageWithCheckout() {
                 {_t('checkout.purchasedExcludedBanner', { count: excludedOwnedItems.length })}
               </p>
               <p className="text-sm text-amber-800 mt-1">
-                {excludedOwnedItems.map((item) => item.title).join(', ')}
+                {excludedOwnedItems.map((item) => cartTitle(item, i18n.language)).join(', ')}
               </p>
             </div>
           </div>
@@ -417,7 +423,7 @@ export default function CartPageWithCheckout() {
                         {cartCover(item, i18n.language) ? (
                           <img
                             src={cartCover(item, i18n.language) ?? undefined}
-                            alt={item.title}
+                            alt={cartTitle(item, i18n.language)}
                             className="w-full h-full object-cover"
                           />
                         ) : (
@@ -426,7 +432,7 @@ export default function CartPageWithCheckout() {
                       </div>
 
                       <div className="flex-1 min-w-0">
-                        <h3 className="font-medium text-gray-900">{item.title}</h3>
+                        <h3 className="font-medium text-gray-900">{cartTitle(item, i18n.language)}</h3>
                         <p className="text-sm text-gray-600">{item.artist}</p>
                         <p className="text-xs text-gray-500 mt-1">{item.category}</p>
                         {item.event_end && !owned && (

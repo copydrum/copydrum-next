@@ -7,6 +7,8 @@ export const DOWNLOADABLE_STATUSES = ['completed', 'payment_confirmed', 'paid'];
 export interface PurchaseSheet {
   id: string;
   title: string;
+  /** 교재·악보집의 언어별 제목 */
+  title_translations?: Record<string, string> | null;
   artist: string;
   slug: string | null;
   thumbnail_url: string | null;
@@ -44,6 +46,7 @@ export interface PurchaseOrder {
 const SHEET_COLUMNS = `
   id,
   title,
+  title_translations,
   artist,
   slug,
   thumbnail_url,
@@ -77,6 +80,7 @@ const normalizeSheet = (sheet: any): PurchaseSheet | null =>
     ? {
         id: sheet.id,
         title: sheet.title,
+        title_translations: sheet.title_translations ?? null,
         artist: sheet.artist,
         slug: sheet.slug ?? null,
         thumbnail_url: sheet.thumbnail_url ?? null,

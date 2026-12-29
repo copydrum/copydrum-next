@@ -78,5 +78,16 @@
   "trust": {
     "securePayment": "安全支付",
     "instantDownload": "PDF 即时下载"
+  },
+  "books": {
+    "heroTitle": "从基础到考试\n架子鼓教材与乐谱集",
+    "heroDescription": "购买后即可下载PDF。\n可在平板上阅读，也可打印练习。",
+    "lessonButton": "查看架子鼓教材",
+    "sheetButton": "查看乐谱集",
+    "lessonDescription": "基本功、加花与考试独奏",
+    "sheetDescription": "喜欢的歌手和风格，一本收齐",
+    "viewAll": "查看全部",
+    "pages": "PDF {{pages}}页",
+    "bothEditions": "英文版+韩文版PDF"
   }
 }

@@ -43,6 +43,7 @@ const LEGACY_ID_PREFIX = 'legacy:';
 const LEGACY_SHEET_COLUMNS = `
   id,
   title,
+  title_translations,
   artist,
   price,
   slug,

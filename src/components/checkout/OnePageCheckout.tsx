@@ -23,6 +23,8 @@ export interface CheckoutItem {
   id: string;
   sheet_id: string;   // drum_sheets.id (실제 악보 ID)
   title: string;
+  /** 화면에만 쓰는 제목 (교재·악보집의 언어별 제목). 결제에는 title 을 쓴다 */
+  display_title?: string;
   artist?: string;
   price: number;
   /** 특가 적용 시 정가 (표시용) */
@@ -353,7 +355,7 @@ export default function OnePageCheckout({
                       {item.thumbnail_url ? (
                         <img
                           src={item.thumbnail_url}
-                          alt={item.title}
+                          alt={item.display_title ?? item.title}
                           className="w-full h-full object-cover"
                         />
                       ) : (
@@ -365,7 +367,7 @@ export default function OnePageCheckout({
 
                     {/* 상품 정보 */}
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-semibold text-gray-900 truncate">{item.title}</h3>
+                      <h3 className="font-semibold text-gray-900 truncate">{item.display_title ?? item.title}</h3>
                       {item.artist && (
                         <p className="text-sm text-gray-600 mt-1">{item.artist}</p>
                       )}

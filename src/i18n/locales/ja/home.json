@@ -78,5 +78,16 @@
   "trust": {
     "securePayment": "安全な決済",
     "instantDownload": "PDFをすぐにダウンロード"
+  },
+  "books": {
+    "heroTitle": "基礎からオーディションまで\nドラム教材と楽譜集",
+    "heroDescription": "購入後すぐにPDFをダウンロードできます。\nタブレットでも印刷でも練習できます。",
+    "lessonButton": "ドラム教材を見る",
+    "sheetButton": "楽譜集を見る",
+    "lessonDescription": "ルーディメンツ、フィル、オーディション用ソロ",
+    "sheetDescription": "好きなアーティストやジャンルを一冊で",
+    "viewAll": "すべて見る",
+    "pages": "PDF {{pages}}ページ",
+    "bothEditions": "英語版+韓国語版PDF"
   }
 }

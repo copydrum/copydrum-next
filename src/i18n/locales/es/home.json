@@ -78,5 +78,16 @@
   "trust": {
     "securePayment": "Pago seguro",
     "instantDownload": "Descarga inmediata del PDF"
+  },
+  "books": {
+    "heroTitle": "Libros de batería para practicar,\naudicionar y tocar en vivo",
+    "heroDescription": "Descarga el PDF justo después de comprarlo.\nLéelo en una tableta o imprímelo.",
+    "lessonButton": "Libros de lecciones",
+    "sheetButton": "Libros de partituras",
+    "lessonDescription": "Rudimentos, fills y solos para audiciones",
+    "sheetDescription": "Tus artistas y géneros favoritos en un solo libro",
+    "viewAll": "Ver todo",
+    "pages": "PDF, {{pages}} páginas",
+    "bothEditions": "PDF en inglés + coreano"
   }
 }

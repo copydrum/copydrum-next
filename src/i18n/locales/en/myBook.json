@@ -1,0 +1,21 @@
+{
+  "purchases": {
+    "title": "My Custom Songbooks",
+    "desc": "Download your finished songbook PDFs here anytime.",
+    "meta": "{{count}} songs · {{pages}} pages",
+    "metaNoPages": "{{count}} songs",
+    "purchasedAt": "Purchased {{date}}",
+    "orderedAt": "Requested {{date}}",
+    "unpaidDesc": "Not paid yet. Your book is ready within a minute after payment.",
+    "pay": "Go to Payment",
+    "backToPurchases": "Back to Purchase History",
+    "detailTitle": "Songbook Order Details",
+    "detailDescription": "Check the status of your songbook and download the finished PDF.",
+    "usage": "Downloads {{used}}/{{limit}} · until {{expires}}",
+    "download": "Download PDF",
+    "downloading": "Downloading...",
+    "building": "In Production",
+    "buildingDesc": "You can download it here as soon as it is ready.",
+    "detail": "Order Details"
+  }
+}

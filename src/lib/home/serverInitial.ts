@@ -1,4 +1,5 @@
 import { unstable_cache } from 'next/cache';
+import { fetchHomeBookRows, selectHomeBooks, type HomeBooks } from '@/lib/home/homeBooks';
 import { createPublicServerClient } from '@/lib/supabase/publicServer';
 
 // 홈 화면(src/_pages/home/page.tsx)과 같은 장르 순서·규칙을 쓴다. 한쪽을 바꾸면 같이 바꾼다.
@@ -71,6 +72,19 @@ const load = unstable_cache(
 export async function loadHomeInitialData(locale: string): Promise<HomeInitialData | null> {
   try {
     return await load(locale === 'ko');
+  } catch {
+    return null;
+  }
+}
+
+const loadBookRows = unstable_cache(() => fetchHomeBookRows(createPublicServerClient()), ['home-books-v1'], {
+  revalidate: 300,
+});
+
+/** 홈 첫 HTML 에 넣을 교재·악보집. 실패하면 null → 브라우저에서 읽는다 */
+export async function loadHomeBooks(locale: string): Promise<HomeBooks | null> {
+  try {
+    return selectHomeBooks(await loadBookRows(), locale);
   } catch {
     return null;
   }

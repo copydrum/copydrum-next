@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/stores/authStore';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 import { useTranslation } from 'react-i18next';
+import { pickTranslation } from '@/lib/bookTranslations';
 import { pickCover } from '@/lib/bookImages';
 import {
   buildDownloadKey,
@@ -51,6 +52,7 @@ interface OrderItem {
   id: string;
   drum_sheet_id: string;
   title: string;
+  title_translations: Record<string, string> | null;
   artist: string;
   pdf_url: string | null;
   pdf_url_en: string | null;
@@ -277,6 +279,7 @@ export default function PaymentSuccessPage() {
             drum_sheet_id,
             drum_sheets:drum_sheet_id (
               title,
+              title_translations,
               artist,
               pdf_url,
               pdf_url_en,
@@ -294,6 +297,7 @@ export default function PaymentSuccessPage() {
             id: item.id,
             drum_sheet_id: item.drum_sheet_id,
             title: item.drum_sheets?.title || t('paymentSuccess.unknown', '알 수 없음'),
+            title_translations: item.drum_sheets?.title_translations || null,
             artist: item.drum_sheets?.artist || t('paymentSuccess.unknown', '알 수 없음'),
             pdf_url: item.drum_sheets?.pdf_url || null,
             pdf_url_en: item.drum_sheets?.pdf_url_en || null,
@@ -829,14 +833,14 @@ export default function PaymentSuccessPage() {
                   )}
                   <img
                     src={pickCover(item, i18n.language) || item.preview_image_url || generateDefaultThumbnail(80, 80)}
-                    alt={item.title}
+                    alt={pickTranslation(item.title_translations, i18n.language, item.title)}
                     className="w-16 h-16 rounded-lg object-cover flex-shrink-0"
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = generateDefaultThumbnail(80, 80);
                     }}
                   />
                   <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-gray-900 truncate">{item.title}</p>
+                    <p className="font-semibold text-gray-900 truncate">{pickTranslation(item.title_translations, i18n.language, item.title)}</p>
                     <p className="text-sm text-gray-600">{item.artist}</p>
                   </div>
                   {hasDownload ? (

@@ -78,5 +78,16 @@
   "trust": {
     "securePayment": "सुरक्षित भुगतान",
     "instantDownload": "PDF तुरंत डाउनलोड"
+  },
+  "books": {
+    "heroTitle": "अभ्यास, ऑडिशन और मंच के लिए\nड्रम की किताबें",
+    "heroDescription": "खरीदते ही PDF डाउनलोड करें।\nटैबलेट पर पढ़ें या प्रिंट करके अभ्यास करें।",
+    "lessonButton": "ड्रम पाठ पुस्तकें",
+    "sheetButton": "शीट बुक्स",
+    "lessonDescription": "रूडिमेंट्स, फिल्स और ऑडिशन सोलो",
+    "sheetDescription": "पसंदीदा कलाकार और शैलियाँ एक ही किताब में",
+    "viewAll": "सभी देखें",
+    "pages": "PDF, {{pages}} पेज",
+    "bothEditions": "अंग्रेज़ी + कोरियाई PDF"
   }
 }

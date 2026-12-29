@@ -12,6 +12,8 @@ export interface CartItem {
   id: string;
   sheet_id: string;
   title: string;
+  /** 교재·악보집의 언어별 제목 (화면 표시용) */
+  title_translations?: Record<string, string> | null;
   artist: string;
   /** 결제할 가격 (특가 진행 중이면 할인가) */
   price: number;
@@ -68,6 +70,7 @@ export const useCart = () => {
         .select(`
           id,
           title,
+          title_translations,
           artist,
           price,
           thumbnail_url,
@@ -91,6 +94,7 @@ export const useCart = () => {
           id: row.id, // 비회원은 cart row 가 없으므로 sheet id 를 식별자로 사용
           sheet_id: row.id,
           title: row.title,
+          title_translations: row.title_translations,
           artist: row.artist,
           price: row.price,
           image: row.thumbnail_url,
@@ -167,6 +171,7 @@ export const useCart = () => {
           drum_sheets (
             id,
             title,
+            title_translations,
             artist,
             price,
             thumbnail_url,
@@ -186,6 +191,7 @@ export const useCart = () => {
         id: item.id,
         sheet_id: item.sheet_id,
         title: item.drum_sheets.title,
+        title_translations: item.drum_sheets.title_translations,
         artist: item.drum_sheets.artist,
         price: item.drum_sheets.price,
         image: item.drum_sheets.thumbnail_url,

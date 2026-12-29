@@ -78,5 +78,16 @@
   "trust": {
     "securePayment": "Güvenli ödeme",
     "instantDownload": "PDF hemen indirilir"
+  },
+  "books": {
+    "heroTitle": "Çalışma, seçmeler ve sahne için\ndavul kitapları",
+    "heroDescription": "PDF dosyasını satın alır almaz indirin.\nTablette okuyun veya yazdırıp çalışın.",
+    "lessonButton": "Davul ders kitapları",
+    "sheetButton": "Nota kitapları",
+    "lessonDescription": "Rudimentler, fill’ler ve seçme soloları",
+    "sheetDescription": "Sevdiğiniz sanatçılar ve türler tek kitapta",
+    "viewAll": "Tümünü gör",
+    "pages": "PDF, {{pages}} sayfa",
+    "bothEditions": "İngilizce + Korece PDF"
   }
 }

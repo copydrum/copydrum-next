@@ -11,6 +11,7 @@ import { buildDownloadKey, downloadFile, getDownloadFileName, requestSignedDownl
 import type { VirtualAccountInfo } from '@/lib/payments';
 import { fetchLegacyPurchaseOrders } from '@/lib/legacyPurchases';
 import { useTranslation } from 'react-i18next';
+import { pickTranslation } from '@/lib/bookTranslations';
 import { pickCover } from '@/lib/bookImages';
 
 interface CategoryInfo {
@@ -20,6 +21,7 @@ interface CategoryInfo {
 interface DrumSheetInfo {
   id: string;
   title: string | null;
+  title_translations?: Record<string, string> | null;
   artist: string | null;
   price: number | null;
   thumbnail_url: string | null;
@@ -187,6 +189,7 @@ const MyOrdersPage = () => {
           drum_sheets (
             id,
             title,
+            title_translations,
             artist,
             price,
             thumbnail_url,
@@ -252,6 +255,7 @@ const MyOrdersPage = () => {
           ? {
               id: item.drum_sheets.id,
               title: item.drum_sheets.title ?? null,
+              title_translations: item.drum_sheets.title_translations ?? null,
               artist: item.drum_sheets.artist ?? null,
               price: item.drum_sheets.price ?? null,
               thumbnail_url: item.drum_sheets.thumbnail_url ?? null,
@@ -850,12 +854,14 @@ const MyOrdersPage = () => {
                   <div className="space-y-4">
                     {order.order_items.map((item) => {
                       const sheet = item.drum_sheets;
+                      const sheetTitle =
+                        pickTranslation(sheet?.title_translations, i18n.language, sheet?.title ?? '') || t('myOrders.deletedSheet');
                       const thumbnailSrc =
                         pickCover(sheet, i18n.language) ||
                         generateDefaultThumbnail(
                           96,
                           96,
-                          sheet?.title ?? t('myOrders.deletedSheet')
+                          sheetTitle
                         );
 
                       const downloadKey = buildDownloadKey(order.id, item.id);
@@ -882,7 +888,7 @@ const MyOrdersPage = () => {
                             />
                             <img
                               src={thumbnailSrc}
-                              alt={sheet?.title ?? t('myOrders.deletedSheet')}
+                              alt={sheetTitle}
                               className="h-16 w-16 rounded-lg object-cover"
                               onError={(event) => {
                                 (event.target as HTMLImageElement).src =
@@ -894,7 +900,7 @@ const MyOrdersPage = () => {
                                 {getCategoryName(sheet?.categories, t)}
                               </p>
                               <h3 className="text-sm font-semibold text-gray-900 truncate">
-                                {sheet?.title ?? t('myOrders.deletedSheet')}
+                                {sheetTitle}
                               </h3>
                               <p className="text-xs text-gray-500">
                                 {sheet?.artist ?? '-'}

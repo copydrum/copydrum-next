@@ -7,6 +7,7 @@ export interface FavoriteSheet {
   sheet?: {
     id: string;
     title: string;
+    title_translations?: Record<string, string> | null;
     artist: string;
     price: number;
     thumbnail_url: string | null;
@@ -56,6 +57,7 @@ export async function fetchUserFavorites(userId?: string): Promise<FavoriteSheet
        drum_sheets (
          id,
          title,
+         title_translations,
          artist,
          price,
          thumbnail_url,

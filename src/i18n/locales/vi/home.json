@@ -78,5 +78,16 @@
   "trust": {
     "securePayment": "Thanh toán an toàn",
     "instantDownload": "Tải PDF ngay"
+  },
+  "books": {
+    "heroTitle": "Sách trống cho luyện tập,\nthi tuyển và biểu diễn",
+    "heroDescription": "Tải PDF ngay sau khi mua.\nXem trên máy tính bảng hoặc in ra để tập.",
+    "lessonButton": "Giáo trình trống",
+    "sheetButton": "Sách nhạc",
+    "lessonDescription": "Rudiment, fill và solo thi tuyển",
+    "sheetDescription": "Nghệ sĩ và thể loại yêu thích trong một cuốn",
+    "viewAll": "Xem tất cả",
+    "pages": "PDF, {{pages}} trang",
+    "bothEditions": "PDF tiếng Anh + tiếng Hàn"
   }
 }

@@ -78,5 +78,16 @@
   "trust": {
     "securePayment": "Pembayaran aman",
     "instantDownload": "Unduh PDF langsung"
+  },
+  "books": {
+    "heroTitle": "Buku drum untuk latihan,\naudisi, dan panggung",
+    "heroDescription": "Unduh PDF langsung setelah membeli.\nBaca di tablet atau cetak untuk latihan.",
+    "lessonButton": "Buku pelajaran drum",
+    "sheetButton": "Buku not balok",
+    "lessonDescription": "Rudiment, fill, dan solo audisi",
+    "sheetDescription": "Artis dan genre favorit dalam satu buku",
+    "viewAll": "Lihat semua",
+    "pages": "PDF, {{pages}} halaman",
+    "bothEditions": "PDF bahasa Inggris + Korea"
   }
 }

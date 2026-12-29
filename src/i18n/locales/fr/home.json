@@ -78,5 +78,16 @@
   "trust": {
     "securePayment": "Paiement sécurisé",
     "instantDownload": "PDF à télécharger immédiatement"
+  },
+  "books": {
+    "heroTitle": "Des livres de batterie pour\nl’étude, les auditions et la scène",
+    "heroDescription": "Téléchargez le PDF dès l’achat.\nLisez-le sur tablette ou imprimez-le.",
+    "lessonButton": "Manuels de batterie",
+    "sheetButton": "Recueils de partitions",
+    "lessonDescription": "Rudiments, breaks et solos d’audition",
+    "sheetDescription": "Vos artistes et genres préférés en un seul recueil",
+    "viewAll": "Tout voir",
+    "pages": "PDF, {{pages}} pages",
+    "bothEditions": "PDF en anglais + coréen"
   }
 }

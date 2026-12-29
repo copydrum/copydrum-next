@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'next/navigation';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 import { useTranslation } from 'react-i18next';
+import { pickTranslation } from '@/lib/bookTranslations';
 import { pickCover } from '@/lib/bookImages';
 import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/stores/authStore';
@@ -87,6 +88,7 @@ export default function PaymentPage() {
             price,
             drum_sheets:drum_sheet_id (
               title,
+              title_translations,
               artist,
               thumbnail_url,
               thumbnail_url_en,
@@ -101,6 +103,7 @@ export default function PaymentPage() {
             id: item.id,
             sheet_id: item.drum_sheet_id,  // 실제 악보 ID (drum_sheets.id)
             title: item.drum_sheets?.title || '알 수 없음',
+            display_title: pickTranslation(item.drum_sheets?.title_translations, i18n.language, item.drum_sheets?.title || '알 수 없음'),
             artist: item.drum_sheets?.artist || '알 수 없음',
             price: item.price,
             thumbnail_url: pickCover(item.drum_sheets, i18n.language),

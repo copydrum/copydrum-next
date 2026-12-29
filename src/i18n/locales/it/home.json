@@ -78,5 +78,16 @@
   "trust": {
     "securePayment": "Pagamento sicuro",
     "instantDownload": "Download immediato del PDF"
+  },
+  "books": {
+    "heroTitle": "Libri di batteria per studio,\naudizioni e palco",
+    "heroDescription": "Scarica il PDF subito dopo l’acquisto.\nLeggilo sul tablet o stampalo.",
+    "lessonButton": "Libri di lezioni",
+    "sheetButton": "Libri di spartiti",
+    "lessonDescription": "Rudimenti, fill e assoli per audizioni",
+    "sheetDescription": "I tuoi artisti e generi preferiti in un solo libro",
+    "viewAll": "Vedi tutti",
+    "pages": "PDF, {{pages}} pagine",
+    "bothEditions": "PDF in inglese + coreano"
   }
 }

@@ -78,5 +78,16 @@
   "trust": {
     "securePayment": "ชำระเงินปลอดภัย",
     "instantDownload": "ดาวน์โหลด PDF ได้ทันที"
+  },
+  "books": {
+    "heroTitle": "หนังสือกลองสำหรับฝึกซ้อม\nออดิชัน และขึ้นเวที",
+    "heroDescription": "ดาวน์โหลด PDF ได้ทันทีหลังซื้อ\nอ่านบนแท็บเล็ตหรือพิมพ์ออกมาฝึกได้",
+    "lessonButton": "ดูตำราเรียนกลอง",
+    "sheetButton": "ดูหนังสือโน้ต",
+    "lessonDescription": "รูดิเมนต์ ฟิล และโซโลสำหรับออดิชัน",
+    "sheetDescription": "ศิลปินและแนวเพลงที่ชอบในเล่มเดียว",
+    "viewAll": "ดูทั้งหมด",
+    "pages": "PDF {{pages}} หน้า",
+    "bothEditions": "PDF ภาษาอังกฤษ + ภาษาเกาหลี"
   }
 }

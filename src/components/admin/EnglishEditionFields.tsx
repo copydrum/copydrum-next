@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import BookInsideFields from './BookInsideFields';
 import { LEGACY_SHEET_BUCKET, SHEET_PDF_BUCKET, adminSheetPdfHref } from '@/lib/sheetPdf';
 
 export interface EnglishEdition {
@@ -9,6 +10,8 @@ export interface EnglishEdition {
   thumbnail_url_en: string;
   /** 영어판 미리보기 주소 */
   preview_image_url_en: string;
+  /** 영어판 책속 그림 주소 */
+  inside_images_en: string[];
 }
 
 interface EnglishEditionFieldsProps {
@@ -139,7 +142,12 @@ export default function EnglishEditionFields({
             <a href={adminSheetPdfHref(value.pdf_url_en)} target="_blank" rel="noreferrer" className="text-green-700 underline">
               영어판 PDF 확인
             </a>
-            {removeButton('영어판 모두 빼기', { pdf_url_en: '', thumbnail_url_en: '', preview_image_url_en: '' })}
+            {removeButton('영어판 모두 빼기', {
+              pdf_url_en: '',
+              thumbnail_url_en: '',
+              preview_image_url_en: '',
+              inside_images_en: [],
+            })}
           </p>
         )}
       </div>
@@ -192,6 +200,16 @@ export default function EnglishEditionFields({
               <p className="mt-1 text-xs text-gray-500">지금은 외국어 사이트에도 한국어판 미리보기가 보입니다.</p>
             )}
           </div>
+          <BookInsideFields
+            label="영어판 책속 그림"
+            pdfPath={value.pdf_url_en}
+            value={value.inside_images_en}
+            onChange={(images) => onChange({ inside_images_en: images })}
+            onUploadingChange={(uploading) => {
+              setWorking(uploading ? '영어판 책속 그림 만들기' : '');
+              onUploadingChange(uploading);
+            }}
+          />
           <p className="text-xs text-gray-500">저장을 눌러야 사이트에 반영됩니다.</p>
         </>
       ) : (

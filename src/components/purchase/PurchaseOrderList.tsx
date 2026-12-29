@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { useTranslation } from 'react-i18next';
+import { pickTranslation } from '@/lib/bookTranslations';
 import { pickCover } from '@/lib/bookImages';
 import { supabase } from '@/lib/supabase';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
@@ -115,6 +116,9 @@ export default function PurchaseOrderList({ user, title }: PurchaseOrderListProp
   };
 
   // 검색어가 있으면 곡명·아티스트가 맞는 곡만 남기고, 맞는 곡이 없는 주문은 숨긴다
+  const sheetTitle = (item: PurchaseOrderItem) =>
+    pickTranslation(item.drum_sheets?.title_translations, i18n.language, item.drum_sheets?.title ?? '');
+
   const filteredOrders = useMemo(() => {
     const keyword = query.trim().toLowerCase();
     if (!keyword) return orders;
@@ -122,11 +126,11 @@ export default function PurchaseOrderList({ user, title }: PurchaseOrderListProp
       .map((order) => ({
         ...order,
         order_items: order.order_items.filter((item) =>
-          `${item.drum_sheets?.title ?? ''} ${item.drum_sheets?.artist ?? ''}`.toLowerCase().includes(keyword),
+          `${item.drum_sheets?.title ?? ''} ${sheetTitle(item)} ${item.drum_sheets?.artist ?? ''}`.toLowerCase().includes(keyword),
         ),
       }))
       .filter((order) => order.order_items.length > 0);
-  }, [orders, query]);
+  }, [orders, query, i18n.language]);
 
   // 곡 수 기준으로 PAGE_SIZE 씩 보여 준다 (주문은 쪼개지 않는다)
   const visibleOrders = useMemo(() => {
@@ -425,7 +429,7 @@ export default function PurchaseOrderList({ user, title }: PurchaseOrderListProp
                         const isDownloading = bulkDownloading || downloadingKeys.includes(key);
                         const canDownload = isDownloadableItem(order, item);
                         const isSelected = orderSelected.includes(item.id);
-                        const title = item.drum_sheets?.title ?? t('mypage.purchases.deletedSheet');
+                        const title = sheetTitle(item) || t('mypage.purchases.deletedSheet');
                         const slug = item.drum_sheets?.slug || item.sheet_id;
 
                         return (

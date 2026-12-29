@@ -4,7 +4,6 @@ import { pickTranslation } from '@/lib/bookTranslations';
 import { useLocaleRouter } from '@/hooks/useLocaleRouter';
 
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { preload } from 'react-dom';
 import { supabase } from '../../lib/supabase';
 import type { User } from '@supabase/supabase-js';
 import { generateDefaultThumbnail } from '../../lib/defaultThumbnail';
@@ -26,17 +25,12 @@ import {
   COLLECTIONS_PUBLIC_ENABLED,
   DRUM_LESSON_BOOKS_PUBLIC_ENABLED,
   FREE_LESSONS_PUBLIC_ENABLED,
-  SHEET_BOOKS_PUBLIC_ENABLED,
 } from '@/config/featureFlags';
-import { fetchLessonBooks } from '@/lib/lessonBooks';
+import HomeBookHero from '@/components/home/HomeBookHero';
+import HomeBookShelves from '@/components/home/HomeBookShelves';
+import { fetchHomeBookRows, selectHomeBooks, type HomeBooks } from '@/lib/home/homeBooks';
 import FreeLessonsHomeSection from '@/components/freeLessons/FreeLessonsHomeSection';
 import MyBookPromoBanner from '@/components/myBook/MyBookPromoBanner';
-import {
-  SHEET_BOOK_GENRE_I18N_KEYS,
-  SHEET_BOOK_GENRE_NAMES,
-  SHEET_BOOK_MAIN_CATEGORY_NAME,
-  isSoldAsLessonBook,
-} from '@/lib/sheetBookCategories';
 interface DrumSheet {
   id: string;
   title: string;
@@ -86,19 +80,6 @@ interface FreeLessonSheet {
   categories?: { name: string } | null;
 }
 
-interface HomeSheetBook {
-  id: string;
-  title: string;
-  title_translations?: Record<string, string> | null;
-  artist: string;
-  thumbnail_url: string | null;
-  thumbnail_url_en?: string | null;
-  slug: string;
-  price: number | null;
-  page_count: number | null;
-  genres: string[];
-}
-
 // 글로벌 사이트(비한국어)에서 메인 레일에 노출하지 않을 한국 장르
 const GLOBAL_HIDDEN_GENRES = ['가요', '트로트/성인가요', 'CCM', 'OST'];
 const POPULAR_GENRE_LIST = ['가요', '팝', '락'];
@@ -137,10 +118,13 @@ function SheetCardLink({ sheet }: { sheet: DrumSheet }) {
   );
 }
 
-export default function Home({ initialData = null }: { initialData?: HomeInitialData | null }) {
-  // LCP 개선: 최상단 히어로 배너 이미지를 우선 프리로드
-  preload('/banner1.jpg', { as: 'image', fetchPriority: 'high' });
-
+export default function Home({
+  initialData = null,
+  initialBooks = null,
+}: {
+  initialData?: HomeInitialData | null;
+  initialBooks?: HomeBooks | null;
+}) {
   const eventSales = useEventSales();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(!initialData);
@@ -153,13 +137,10 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
   const [collections, setCollections] = useState<HomeCollection[]>([]);
   const [collectionSlideIndex, setCollectionSlideIndex] = useState(0);
   const youtubeSliderRef = useRef<HTMLDivElement>(null);
-  const [freeLessonSheets, setFreeLessonSheets] = useState<FreeLessonSheet[]>([]);
-  const freeLessonSliderRef = useRef<HTMLDivElement>(null);
+  const [books, setBooks] = useState<HomeBooks | null>(initialBooks);
   // 드럼레슨 "개별 자료"(루디먼트/필인/리듬패턴/드럼테크닉/기초입문 카테고리) — 교재와 분리 노출
   const [lessonMaterials, setLessonMaterials] = useState<FreeLessonSheet[]>([]);
   const lessonMaterialSliderRef = useRef<HTMLDivElement>(null);
-  const [sheetBooks, setSheetBooks] = useState<HomeSheetBook[]>([]);
-  const sheetBookSliderRef = useRef<HTMLDivElement>(null);
   const router = useLocaleRouter();
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set());
   const [favoriteLoadingIds, setFavoriteLoadingIds] = useState<Set<string>>(new Set());
@@ -490,17 +471,6 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
     }
   }, [t]);
 
-  const loadFreeLessonSheets = useCallback(async () => {
-    try {
-      const sheets = await fetchLessonBooks(supabase);
-      // 무료 자료를 먼저 노출(free-first), 같은 그룹 내에서는 많이 팔린 순서
-      const sorted = sheets.sort((a, b) => Number((a.price ?? 0) > 0) - Number((b.price ?? 0) > 0)).slice(0, 12);
-      setFreeLessonSheets(sorted);
-    } catch (error) {
-      console.error('Free lesson sheets load error:', error);
-    }
-  }, []);
-
   // 드럼레슨 개별 자료 로드: 유형 카테고리(루디먼트/필인/리듬패턴/드럼테크닉/기초입문)에 직접 속한 악보
   const loadLessonMaterials = useCallback(async () => {
     try {
@@ -535,69 +505,19 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
     }
   }, []);
 
-  const loadSheetBooks = useCallback(async () => {
-    if (!SHEET_BOOKS_PUBLIC_ENABLED) {
-      setSheetBooks([]);
-      return;
-    }
-    try {
-      const { data: mainCategory, error: catError } = await supabase
-        .from('categories')
-        .select('id')
-        .eq('name', SHEET_BOOK_MAIN_CATEGORY_NAME)
-        .maybeSingle();
-
-      if (catError || !mainCategory) return;
-
-      const { data: sheets, error: sheetsError } = await supabase
-        .from('drum_sheets')
-        .select('id, title, title_translations, artist, thumbnail_url, thumbnail_url_en, slug, created_at, price, page_count')
-        .eq('category_id', mainCategory.id)
-        .eq('is_active', true)
-        .order('sales_count', { ascending: false })
-        .order('created_at', { ascending: false })
-        .limit(30);
-
-      if (sheetsError) throw sheetsError;
-
-      const rows = sheets || [];
-      const ids = rows.map((s: { id: string }) => s.id);
-      const genreMap = new Map<string, string[]>();
-
-      if (ids.length > 0) {
-        const known = new Set<string>(SHEET_BOOK_GENRE_NAMES);
-        const { data: typeRows } = await supabase
-          .from('drum_sheet_categories')
-          .select('sheet_id, categories ( name )')
-          .in('sheet_id', ids);
-
-        for (const row of typeRows ?? []) {
-          const name = (row as { categories?: { name?: string } }).categories?.name;
-          if (!name || !known.has(name)) continue;
-          const arr = genreMap.get(row.sheet_id) ?? [];
-          arr.push(name);
-          genreMap.set(row.sheet_id, arr);
-        }
-      }
-
-      setSheetBooks(
-        rows.filter((s: { id: string }) => !isSoldAsLessonBook(genreMap.get(s.id) ?? [])).slice(0, 12).map((sheet: any) => ({
-          id: sheet.id,
-          title: sheet.title,
-          title_translations: sheet.title_translations ?? null,
-          artist: sheet.artist,
-          thumbnail_url: sheet.thumbnail_url,
-          thumbnail_url_en: sheet.thumbnail_url_en,
-          slug: sheet.slug,
-          price: sheet.price,
-          page_count: sheet.page_count,
-          genres: genreMap.get(sheet.id) ?? [],
-        })),
-      );
-    } catch (error) {
-      console.error('Sheet books load error:', error);
-    }
-  }, []);
+  // 책은 서버가 첫 HTML 에 넣어 준다. 서버에서 못 읽었을 때만 브라우저에서 읽는다
+  useEffect(() => {
+    if (books) return undefined;
+    let active = true;
+    fetchHomeBookRows(supabase)
+      .then((rows) => {
+        if (active) setBooks(selectHomeBooks(rows, i18n.language));
+      })
+      .catch((error) => console.error('Home books load error:', error));
+    return () => {
+      active = false;
+    };
+  }, [books, i18n.language]);
 
   useEffect(() => {
     loadFavorites();
@@ -608,16 +528,8 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
   }, [loadCollections]);
 
   useEffect(() => {
-    loadFreeLessonSheets();
-  }, [loadFreeLessonSheets]);
-
-  useEffect(() => {
     loadLessonMaterials();
   }, [loadLessonMaterials]);
-
-  useEffect(() => {
-    loadSheetBooks();
-  }, [loadSheetBooks]);
 
   // Collections slider helpers
   const getCollectionLocalizedTitle = (collection: HomeCollection) => {
@@ -631,16 +543,6 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
   /** 드럼레슨 교재: 한국어 사이트는 한글 제목, 그 외는 그 언어 제목(없으면 영어, 한글 순) */
   const getFreeLessonSheetTitle = (sheet: FreeLessonSheet) => {
     return pickTranslation(sheet.title_translations, i18n.language, sheet.title);
-  };
-
-  const getSheetBookTitle = (book: HomeSheetBook) => {
-    return pickTranslation(book.title_translations, i18n.language, book.title);
-  };
-
-  const getSheetBookGenreLabel = (genreName: string) => {
-    if (i18n.language === 'ko') return genreName;
-    const key = SHEET_BOOK_GENRE_I18N_KEYS[genreName as keyof typeof SHEET_BOOK_GENRE_I18N_KEYS];
-    return key ? t(`categoriesPage.categories.${key}`) : genreName;
   };
 
   const getCollectionLocalizedDescription = (collection: HomeCollection) => {
@@ -835,71 +737,15 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
         <MainHeader user={user} />
       </div>
 
-      {/* Hero Section - 최상단 (가치 제안) */}
-      <div>
-        <section
-          className="relative bg-cover bg-center bg-no-repeat h-[280px] sm:h-[320px] md:h-[380px] lg:h-[400px] bg-gray-900 overflow-hidden"
-          style={{
-            backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/banner1.jpg')`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat'
-          }}
-        >
-          <div className="absolute inset-0 flex items-center">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-              {/* Mobile Version */}
-              <div className="max-w-xl md:hidden text-center space-y-3">
-                <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
-                  {t('home.banner.title').split('\n').map((line, idx) => (
-                    <span key={idx}>
-                      {line}
-                      {idx < t('home.banner.title').split('\n').length - 1 && <br />}
-                    </span>
-                  ))}
-                </h2>
-                <div className="text-white text-sm sm:text-base leading-relaxed space-y-1">
-                  <p>{t('home.banner.subtitle1')}</p>
-                  <p>{t('home.banner.subtitle2')}</p>
-                  <p>{t('home.banner.subtitle3')}</p>
-                </div>
-                <button
-                  onClick={() => router.push('/categories')}
-                  className="inline-flex items-center justify-center bg-gradient-to-r from-blue-600 to-pink-500 text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-full hover:from-blue-700 hover:to-pink-600 font-semibold whitespace-nowrap cursor-pointer transition-all duration-300 shadow-lg text-sm sm:text-base"
-                >
-                  {t('home.banner.browseButton')}
-                </button>
-              </div>
-              {/* PC Version */}
-              <div className="hidden md:block max-w-2xl text-left space-y-4">
-                <h2 className="text-4xl font-bold text-white leading-tight">
-                  {t('home.banner.title').split('\n').map((line, idx) => (
-                    <span key={idx}>
-                      {line}
-                      {idx < t('home.banner.title').split('\n').length - 1 && <br />}
-                    </span>
-                  ))}
-                </h2>
-                <div className="text-white text-lg leading-relaxed space-y-1">
-                  <p>{t('home.banner.subtitle1')}</p>
-                  <p>{t('home.banner.subtitle2')}</p>
-                  <p>{t('home.banner.subtitle3')}</p>
-                </div>
-                <button
-                  onClick={() => router.push('/categories')}
-                  className="inline-flex items-center justify-center bg-gradient-to-r from-blue-600 to-pink-500 text-white px-6 py-2.5 rounded-full hover:from-blue-700 hover:to-pink-600 font-semibold whitespace-nowrap cursor-pointer transition-all duration-300 shadow-lg"
-                >
-                  {t('home.banner.browseButton')}
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
+      {/* 맨 위: 책 소개 */}
+      <HomeBookHero books={books?.hero ?? []} />
 
       {/* Main Content */}
-      <div className="px-4 pb-8 pt-6 sm:px-6 lg:px-8 ">
-        {/* Latest Sheets - 최상단에 배치 */}
+      <div className="px-4 pb-8 sm:px-6 lg:px-8">
+        {/* 드럼레슨 교재, 악보집 */}
+        {books && <HomeBookShelves books={books} getEvent={eventSales.getActiveEvent} />}
+
+        {/* Latest Sheets */}
         <section className="py-6 md:py-12">
           <div className="max-w-7xl mx-auto space-y-8">
             {/* 모바일 최신 악보 */}
@@ -1561,179 +1407,6 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
 
         {FREE_LESSONS_PUBLIC_ENABLED && <FreeLessonsHomeSection />}
 
-        {/* Drum Lesson Books Section (책표지형 카드) — 무료/레슨 상위 노출 */}
-        {DRUM_LESSON_BOOKS_PUBLIC_ENABLED && freeLessonSheets.length > 0 && (
-          <section className="py-8 md:py-16">
-            <div className="max-w-7xl mx-auto">
-              {/* Section Header */}
-              <div className="mb-5 md:mb-8 flex items-center justify-between">
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <h3 className="text-2xl md:text-3xl font-bold text-gray-900">{t('home.freeLessonTitle')}</h3>
-                    <span className="bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[11px] md:text-xs font-bold px-2 py-0.5 rounded-full">
-                      {t('home.freeLessonBadge')}
-                    </span>
-                  </div>
-                  <p className="hidden md:block text-gray-500 mt-1">{t('home.freeLessonDescription')}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => router.push('/free-sheets?tab=books')}
-                  className="text-sm text-gray-500 hover:text-gray-700 hidden md:inline-flex items-center gap-1 whitespace-nowrap"
-                >
-                  {t('home.freeLessonViewAll')} &gt;
-                </button>
-              </div>
-
-              {/* ===== Mobile: horizontal scroll book covers ===== */}
-              <div className="md:hidden">
-                <div
-                  ref={freeLessonSliderRef}
-                  className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4"
-                  style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-                >
-                  {freeLessonSheets.map((sheet) => {
-                    const price = Math.max(0, sheet.price ?? 0);
-                    const isFree = price === 0;
-                    return (
-                      <div
-                        key={sheet.id}
-                        className="flex-shrink-0 w-[44%] snap-start"
-                      >
-                        <LocaleLink
-                          href={`/drum-sheet/${sheet.slug}`}
-                          prefetch={false}
-                          className="block w-full text-left bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow"
-                        >
-                          {/* Book Cover (3:4 portrait) */}
-                          <div className="relative aspect-[3/4] bg-gradient-to-br from-amber-50 to-orange-50 overflow-hidden">
-                            <img
-                              src={toSafeYouTubeThumb(pickCover(sheet, i18n.language)) || generateDefaultThumbnail(600, 800)}
-                              alt={getFreeLessonSheetTitle(sheet)}
-                              className="w-full h-full object-cover"
-                              onError={(e) => {
-                                const img = e.target as HTMLImageElement;
-                                img.src = generateDefaultThumbnail(600, 800);
-                              }}
-                            />
-                            {/* PDF badge */}
-                            <span className="absolute top-2 left-2 bg-white/95 text-orange-700 text-[11px] font-bold tracking-wider px-2 py-0.5 rounded-md shadow-sm">
-                              PDF
-                            </span>
-                            {/* FREE badge */}
-                            {isFree && (
-                              <span className="absolute top-2 right-2 bg-emerald-500 text-white text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md shadow-sm">
-                                {t('freeSheets.price.free')}
-                              </span>
-                            )}
-                            {/* Page count */}
-                            {sheet.page_count ? (
-                              <span className="absolute bottom-2 left-2 bg-black/60 text-white text-[11px] font-semibold px-2 py-0.5 rounded-full backdrop-blur-sm">
-                                {sheet.page_count}p
-                              </span>
-                            ) : null}
-                          </div>
-                          {/* Content */}
-                          <div className="p-3">
-                            <h4 className="font-bold text-gray-900 text-sm line-clamp-2 leading-snug mb-1">
-                              {getFreeLessonSheetTitle(sheet)}
-                            </h4>
-                            <p className="text-[11px] text-gray-500 line-clamp-1 mb-2">{sheet.artist}</p>
-                            <div className="text-base font-extrabold text-gray-900">
-                              {isFree ? t('freeSheets.price.free') : formatCurrency(price)}
-                            </div>
-                          </div>
-                        </LocaleLink>
-                      </div>
-                    );
-                  })}
-                </div>
-                {/* Mobile: View All button */}
-                <div className="mt-3 flex justify-center">
-                  <button
-                    type="button"
-                    onClick={() => router.push('/free-sheets?tab=books')}
-                    className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-sm font-semibold shadow-sm hover:from-amber-600 hover:to-orange-600 transition-all"
-                  >
-                    <i className="ri-book-2-line text-sm"></i>
-                    {t('home.freeLessonViewAll')}
-                  </button>
-                </div>
-              </div>
-
-              {/* ===== PC: 4-column book grid ===== */}
-              <div className="hidden md:block">
-                <div className="grid grid-cols-4 gap-6">
-                  {freeLessonSheets.slice(0, 8).map((sheet) => {
-                    const price = Math.max(0, sheet.price ?? 0);
-                    const isFree = price === 0;
-                    return (
-                      <LocaleLink
-                        key={sheet.id}
-                        href={`/drum-sheet/${sheet.slug}`}
-                        prefetch={false}
-                        className="block text-left bg-white rounded-2xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
-                      >
-                        {/* Book Cover (3:4 portrait) */}
-                        <div className="relative aspect-[3/4] bg-gradient-to-br from-amber-50 to-orange-50 overflow-hidden">
-                          <img
-                            src={toSafeYouTubeThumb(pickCover(sheet, i18n.language)) || generateDefaultThumbnail(600, 800)}
-                            alt={getFreeLessonSheetTitle(sheet)}
-                            className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                            onError={(e) => {
-                              const img = e.target as HTMLImageElement;
-                              img.src = generateDefaultThumbnail(600, 800);
-                            }}
-                          />
-                          <span className="absolute top-3 left-3 bg-white/95 text-orange-700 text-[11px] font-bold tracking-wider px-2 py-0.5 rounded-md shadow-sm">
-                            PDF
-                          </span>
-                          {isFree && (
-                            <span className="absolute top-10 left-3 bg-emerald-500 text-white text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md shadow-sm">
-                              {t('freeSheets.price.free')}
-                            </span>
-                          )}
-                          {sheet.page_count ? (
-                            <span className="absolute bottom-3 left-3 bg-black/60 text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full backdrop-blur-sm">
-                              {sheet.page_count}p
-                            </span>
-                          ) : null}
-                          {sheet.difficulty && (
-                            <span className={`absolute top-3 right-3 text-[11px] font-semibold px-2 py-0.5 rounded-full ${getFreeLessonDifficultyColor(sheet.difficulty)}`}>
-                              {getFreeLessonDifficultyLabel(sheet.difficulty)}
-                            </span>
-                          )}
-                        </div>
-                        {/* Content */}
-                        <div className="p-4">
-                          <h4 className="font-bold text-gray-900 text-sm line-clamp-2 leading-snug mb-1 hover:text-orange-600 transition-colors">
-                            {getFreeLessonSheetTitle(sheet)}
-                          </h4>
-                          <p className="text-xs text-gray-500 line-clamp-1 mb-3">{sheet.artist}</p>
-                          <div className="text-lg font-extrabold text-gray-900">
-                            {isFree ? t('freeSheets.price.free') : formatCurrency(price)}
-                          </div>
-                        </div>
-                      </LocaleLink>
-                    );
-                  })}
-                </div>
-                {/* PC: View All Button */}
-                <div className="mt-8 flex justify-center">
-                  <button
-                    type="button"
-                    onClick={() => router.push('/free-sheets?tab=books')}
-                    className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold shadow-md hover:from-amber-600 hover:to-orange-600 transition-all cursor-pointer"
-                  >
-                    <i className="ri-book-2-line"></i>
-                    {t('home.freeLessonViewAll')}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
-
         {/* Latest YouTube Sheets - 최신 유튜브 영상악보 */}
         {youtubeLatestSheets.length > 0 && (
           <section className="py-6 md:py-12">
@@ -2019,161 +1692,6 @@ export default function Home({ initialData = null }: { initialData?: HomeInitial
                   >
                     <i className="ri-music-2-line"></i>
                     {t('home.lessonMaterialViewAll')}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Sheet Books Section — 드럼레슨 교재 바로 아래 */}
-        {SHEET_BOOKS_PUBLIC_ENABLED && sheetBooks.length > 0 && (
-          <section className="py-8 md:py-16">
-            <div className="max-w-7xl mx-auto">
-              <div className="mb-5 md:mb-8 flex items-center justify-between">
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <h3 className="text-2xl md:text-3xl font-bold text-gray-900">{t('sheetBooks.title')}</h3>
-                    <span className="bg-gradient-to-r from-indigo-500 to-violet-500 text-white text-[11px] md:text-xs font-bold px-2 py-0.5 rounded-full">
-                      {t('sheetBooks.badge')}
-                    </span>
-                  </div>
-                  <p className="hidden md:block text-gray-500 mt-1">{t('sheetBooks.description')}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => router.push('/sheet-books')}
-                  className="text-sm text-gray-500 hover:text-gray-700 hidden md:inline-flex items-center gap-1 whitespace-nowrap"
-                >
-                  {t('sheetBooks.actions.viewAll')} &gt;
-                </button>
-              </div>
-
-              <div className="md:hidden">
-                <div
-                  ref={sheetBookSliderRef}
-                  className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4"
-                  style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-                >
-                  {sheetBooks.map((book) => {
-                    const price = Math.max(0, book.price ?? 0);
-                    const isFree = price === 0;
-                    const primaryGenre = book.genres[0];
-                    return (
-                      <div key={book.id} className="flex-shrink-0 w-[44%] snap-start">
-                        <LocaleLink
-                          href={`/drum-sheet/${book.slug}`}
-                          prefetch={false}
-                          className="block w-full text-left bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow"
-                        >
-                          <div className="relative aspect-[3/4] bg-gradient-to-br from-indigo-50 to-violet-50 overflow-hidden">
-                            <img
-                              src={toSafeYouTubeThumb(pickCover(book, i18n.language)) || generateDefaultThumbnail(600, 800)}
-                              alt={getSheetBookTitle(book)}
-                              className="w-full h-full object-cover"
-                              onError={(e) => {
-                                const img = e.target as HTMLImageElement;
-                                img.src = generateDefaultThumbnail(600, 800);
-                              }}
-                            />
-                            {book.page_count ? (
-                              <span className="absolute bottom-2 left-2 bg-black/60 text-white text-[11px] font-semibold px-2 py-0.5 rounded-full backdrop-blur-sm">
-                                {book.page_count}p
-                              </span>
-                            ) : null}
-                          </div>
-                          <div className="p-3">
-                            <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-                              {primaryGenre && (
-                                <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
-                                  {getSheetBookGenreLabel(primaryGenre)}
-                                </span>
-                              )}
-                              <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-semibold text-gray-600">PDF</span>
-                            </div>
-                            <h4 className="font-bold text-gray-900 text-sm line-clamp-2 leading-snug mb-1">
-                              {getSheetBookTitle(book)}
-                            </h4>
-                            <p className="text-[11px] text-gray-500 line-clamp-1 mb-2">{book.artist}</p>
-                            <div className="text-base font-extrabold text-gray-900">
-                              {isFree ? t('sheetBooks.price.free') : formatCurrency(price)}
-                            </div>
-                          </div>
-                        </LocaleLink>
-                      </div>
-                    );
-                  })}
-                </div>
-                <div className="mt-3 flex justify-center">
-                  <button
-                    type="button"
-                    onClick={() => router.push('/sheet-books')}
-                    className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 text-white text-sm font-semibold shadow-sm hover:from-indigo-600 hover:to-violet-600 transition-all"
-                  >
-                    <i className="ri-book-marked-line text-sm"></i>
-                    {t('sheetBooks.actions.viewAll')}
-                  </button>
-                </div>
-              </div>
-
-              <div className="hidden md:block">
-                <div className="grid grid-cols-4 gap-6">
-                  {sheetBooks.slice(0, 8).map((book) => {
-                    const price = Math.max(0, book.price ?? 0);
-                    const isFree = price === 0;
-                    const primaryGenre = book.genres[0];
-                    return (
-                      <LocaleLink
-                        key={book.id}
-                        href={`/drum-sheet/${book.slug}`}
-                        prefetch={false}
-                        className="block text-left bg-white rounded-2xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
-                      >
-                        <div className="relative aspect-[3/4] bg-gradient-to-br from-indigo-50 to-violet-50 overflow-hidden">
-                          <img
-                            src={toSafeYouTubeThumb(pickCover(book, i18n.language)) || generateDefaultThumbnail(600, 800)}
-                            alt={getSheetBookTitle(book)}
-                            className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                            onError={(e) => {
-                              const img = e.target as HTMLImageElement;
-                              img.src = generateDefaultThumbnail(600, 800);
-                            }}
-                          />
-                          {book.page_count ? (
-                            <span className="absolute bottom-3 left-3 bg-black/60 text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full backdrop-blur-sm">
-                              {book.page_count}p
-                            </span>
-                          ) : null}
-                        </div>
-                        <div className="p-4">
-                          <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-                            {primaryGenre && (
-                              <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
-                                {getSheetBookGenreLabel(primaryGenre)}
-                              </span>
-                            )}
-                            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-semibold text-gray-600">PDF</span>
-                          </div>
-                          <h4 className="font-bold text-gray-900 text-sm line-clamp-2 leading-snug mb-1 hover:text-indigo-600 transition-colors">
-                            {getSheetBookTitle(book)}
-                          </h4>
-                          <p className="text-xs text-gray-500 line-clamp-1 mb-3">{book.artist}</p>
-                          <div className="text-lg font-extrabold text-gray-900">
-                            {isFree ? t('sheetBooks.price.free') : formatCurrency(price)}
-                          </div>
-                        </div>
-                      </LocaleLink>
-                    );
-                  })}
-                </div>
-                <div className="mt-8 flex justify-center">
-                  <button
-                    type="button"
-                    onClick={() => router.push('/sheet-books')}
-                    className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 text-white font-semibold shadow-md hover:from-indigo-600 hover:to-violet-600 transition-all cursor-pointer"
-                  >
-                    <i className="ri-book-marked-line"></i>
-                    {t('sheetBooks.actions.viewAll')}
                   </button>
                 </div>
               </div>

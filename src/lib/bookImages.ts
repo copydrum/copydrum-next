@@ -17,3 +17,14 @@ export function pickCover(sheet: EnglishBookImages | null | undefined, language:
 export function pickPreview(sheet: EnglishBookImages | null | undefined, language: string | null | undefined): string | null {
   return (!isKorean(language) && sheet?.preview_image_url_en) || sheet?.preview_image_url || null;
 }
+
+export interface BookInsideImages {
+  inside_images?: string[] | null;
+  inside_images_en?: string[] | null;
+}
+
+/** 그 언어 사이트에서 표지 뒤에 넘겨 볼 책속 그림(차례·본문 몇 쪽) */
+export function pickInsideImages(sheet: BookInsideImages | null | undefined, language: string | null | undefined): string[] {
+  const english = sheet?.inside_images_en ?? [];
+  return !isKorean(language) && english.length > 0 ? english : (sheet?.inside_images ?? []);
+}

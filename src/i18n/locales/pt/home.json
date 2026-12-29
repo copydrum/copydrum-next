@@ -78,5 +78,16 @@
   "trust": {
     "securePayment": "Pagamento seguro",
     "instantDownload": "Download imediato do PDF"
+  },
+  "books": {
+    "heroTitle": "Livros de bateria para estudo,\naudições e palco",
+    "heroDescription": "Baixe o PDF logo após a compra.\nLeia no tablet ou imprima para praticar.",
+    "lessonButton": "Livros de aulas",
+    "sheetButton": "Livros de partituras",
+    "lessonDescription": "Rudimentos, viradas e solos para audições",
+    "sheetDescription": "Seus artistas e gêneros favoritos em um só livro",
+    "viewAll": "Ver tudo",
+    "pages": "PDF, {{pages}} páginas",
+    "bothEditions": "PDF em inglês + coreano"
   }
 }

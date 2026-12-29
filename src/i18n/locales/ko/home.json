@@ -80,5 +80,16 @@
   "lessonMaterialTitle": "드럼레슨 자료",
   "lessonMaterialDescription": "루디먼트·필인·리듬패턴 등 한 장짜리 연습 자료를 무료로 받아보세요.",
   "lessonMaterialBadge": "FREE",
-  "lessonMaterialViewAll": "자료 전체 보기"
+  "lessonMaterialViewAll": "자료 전체 보기",
+  "books": {
+    "heroTitle": "입시부터 기초까지\n드럼 교재와 악보집",
+    "heroDescription": "구매하면 바로 PDF로 받습니다.\n태블릿으로 보거나 인쇄해서 연습하세요.",
+    "lessonButton": "드럼 교재 보기",
+    "sheetButton": "악보집 보기",
+    "lessonDescription": "입시, 솔로, 기초 연습에 맞춘 책",
+    "sheetDescription": "좋아하는 가수와 장르를 한 권으로",
+    "viewAll": "전체 보기",
+    "pages": "PDF {{pages}}쪽",
+    "bothEditions": "영어판+한국어판 PDF"
+  }
 }

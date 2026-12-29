@@ -14,7 +14,7 @@ import { hasPurchasedSheet } from '@/lib/purchaseCheck';
 // 옛날 결제 시스템 import 제거 - 이제 /payments/[orderId] 페이지 사용
 import type { VirtualAccountInfo } from '@/lib/payments';
 import { useTranslation } from 'react-i18next';
-import { pickCover, pickPreview } from '@/lib/bookImages';
+import { pickCover, pickInsideImages, pickPreview } from '@/lib/bookImages';
 import { getSiteCurrency, convertFromKrw, formatCurrency as formatCurrencyUtil } from '@/lib/currency';
 import { useSiteLanguage } from '@/hooks/useSiteLanguage';
 import { useBuyNow } from '@/hooks/useBuyNow';
@@ -23,6 +23,8 @@ import { sanitizeLessonDetailHtml } from '@/lib/sanitizeLessonDetailHtml';
 import RelatedSheets from './RelatedSheets';
 import type { RelatedSheet } from '@/lib/relatedSheets';
 import ReviewSection from './ReviewSection';
+import BookGallery from './BookGallery';
+import SheetPreview from './SheetPreview';
 import { generateDefaultThumbnail } from '@/lib/defaultThumbnail';
 import { useEventSales } from '@/hooks/useEventSales';
 import EventSaleDetailBanner from '@/components/event-sale/EventSaleDetailBanner';
@@ -43,6 +45,9 @@ interface DrumSheet {
   /** 한국어 외 사이트에 보이는 영어판 표지·미리보기 */
   thumbnail_url_en?: string | null;
   preview_image_url_en?: string | null;
+  /** 표지 뒤에 넘겨 보는 책속 그림 (차례·본문 몇 쪽) */
+  inside_images?: string[] | null;
+  inside_images_en?: string[] | null;
   youtube_url: string | null;
   album_name?: string;
   page_count?: number;
@@ -493,6 +498,10 @@ export default function SheetDetailClient({
   const imageSrc = isYouTubeCategory
     ? cover || (videoId ? `https://i.ytimg.com/vi/${videoId}/hq720.jpg` : generateDefaultThumbnail(1280, 720))
     : cover || generateDefaultThumbnail(600, isBookProduct ? 800 : 600);
+  const insideImages = isBookProduct && cover ? pickInsideImages(sheet, i18n.language) : [];
+  const hasGallery = insideImages.length > 0;
+  // 곡 악보는 미리보기가 있으면 앨범 사진 대신 악보를 크게 보여 준다(구매 후 제작 곡은 미리보기가 없어 앨범 사진 그대로)
+  const songPreview = isBookProduct ? '' : pickPreview(sheet, i18n.language) || '';
   const imageFallback = (e: React.SyntheticEvent<HTMLImageElement>) => {
     (e.target as HTMLImageElement).src = isYouTubeCategory
       ? generateDefaultThumbnail(1280, 720)
@@ -562,6 +571,33 @@ export default function SheetDetailClient({
     </div>
   );
 
+  /** 크게 보기 창 아래쪽: 구매 안내와 단추 */
+  const previewFooter = (close: () => void) => (
+    <div className="flex items-center justify-between gap-3 border-t border-gray-100 px-4 py-3">
+      <p className="break-keep text-xs text-gray-600 sm:text-sm">{t('sheetDetail.purchaseToViewFull')}</p>
+      {purchased ? (
+        <LocaleLink
+          href="/purchases"
+          className="flex-shrink-0 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+        >
+          {t('sheetDetail.purchasedCta')}
+        </LocaleLink>
+      ) : isSaleEnded ? null : (
+        <button
+          type="button"
+          onClick={() => {
+            close();
+            void handleBuyNow();
+          }}
+          disabled={buyingNow}
+          className="flex-shrink-0 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+        >
+          {isFreeSheet ? t('freeSheets.actions.viewFreeSheet') || '무료 다운로드' : buyLabel}
+        </button>
+      )}
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-white">
       <MainHeader user={user} />
@@ -588,15 +624,15 @@ export default function SheetDetailClient({
           </ol>
         </nav>
 
-        <div className="mt-4 grid grid-cols-1 gap-6 lg:mt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
-          {/* 정보·구매 (모바일에서는 맨 위, PC에서는 오른쪽) */}
-          <div className="flex flex-col gap-5 lg:order-2">
+        <div className={`mt-4 grid grid-cols-1 gap-6 lg:mt-6 ${hasGallery || songPreview ? 'lg:grid-cols-2 lg:gap-10' : 'lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12'}`}>
+          {/* 정보·구매 (모바일에서는 맨 위, PC에서는 오른쪽). 책속 그림이 있는 책은 모바일에서 그림 다음 */}
+          <div className={`flex flex-col gap-5 lg:order-2 ${hasGallery ? 'order-2' : ''}`}>
             <div className="flex items-start gap-4">
-              {!isYouTubeCategory && (
+              {!isYouTubeCategory && !hasGallery && (
                 <img
                   src={imageSrc}
                   alt=""
-                  className={`${isBookProduct ? 'w-20 aspect-[3/4]' : 'h-24 w-24'} flex-shrink-0 rounded-xl border border-gray-100 object-cover lg:hidden`}
+                  className={`${isBookProduct ? 'w-20 aspect-[3/4]' : 'h-24 w-24'} flex-shrink-0 rounded-xl border border-gray-100 object-cover ${songPreview ? 'lg:h-28 lg:w-28' : 'lg:hidden'}`}
                   onError={imageFallback}
                 />
               )}
@@ -760,7 +796,27 @@ export default function SheetDetailClient({
           </div>
 
           {/* 이미지·미리보기 (PC 왼쪽) */}
-          <div className="flex flex-col gap-5 lg:order-1">
+          <div className={`flex flex-col gap-5 lg:order-1 ${hasGallery ? 'order-1' : ''}`}>
+            {hasGallery && cover && (
+              <BookGallery
+                key={`${sheet.id}-${i18n.language}`}
+                title={displaySheetTitle}
+                cover={cover}
+                pages={insideImages}
+                renderFooter={previewFooter}
+              />
+            )}
+            {songPreview && (
+              <SheetPreview
+                key={sheet.id}
+                title={displaySheetTitle}
+                preview={songPreview}
+                videoId={videoId}
+                onEnlarge={() => setShowPreviewModal(true)}
+                onImageError={handlePreviewImageError}
+              />
+            )}
+            {!hasGallery && !songPreview && (
             <div className={`overflow-hidden rounded-2xl border border-gray-100 bg-gray-50 ${isYouTubeCategory ? '' : 'hidden lg:block'}`}>
               <div className={`relative ${isYouTubeCategory ? 'aspect-video' : isBookProduct ? 'aspect-[3/4]' : 'aspect-square'}`}>
                 <img src={imageSrc} alt={`${displaySheetTitle} - ${sheet.artist}`} className="h-full w-full object-cover" onError={imageFallback} />
@@ -777,8 +833,9 @@ export default function SheetDetailClient({
                 )}
               </div>
             </div>
+            )}
 
-            {pickPreview(sheet, i18n.language) && (
+            {!hasGallery && !songPreview && pickPreview(sheet, i18n.language) && (
               <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white">
                 <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
                   <h2 className="flex items-center gap-1.5 text-sm font-bold text-gray-900 lg:text-base">
@@ -812,7 +869,7 @@ export default function SheetDetailClient({
             {/* 연주 영상: 미리보기 악보 바로 아래 (전에는 페이지 맨 아래라 잘 안 보였음) */}
             {sheet.youtube_url && videoId && (
               <section id="video" className="scroll-mt-[180px] rounded-2xl border border-gray-100 p-4 lg:scroll-mt-[140px] lg:p-6">
-                <div className="mb-3 flex items-center justify-between gap-3">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <h2 className="flex items-center gap-1.5 text-base font-bold text-gray-900 lg:text-lg">
                     <i className="ri-youtube-fill text-xl text-rose-600" />
                     {isBookProduct ? t('freeSheets.actions.viewYoutubeLesson') : t('sheetDetail.performanceVideo')}
@@ -900,29 +957,7 @@ export default function SheetDetailClient({
                 onError={handlePreviewImageError}
               />
             </div>
-            <div className="flex items-center justify-between gap-3 border-t border-gray-100 px-4 py-3">
-              <p className="break-keep text-xs text-gray-600 sm:text-sm">{t('sheetDetail.purchaseToViewFull')}</p>
-              {purchased ? (
-                <LocaleLink
-                  href="/purchases"
-                  className="flex-shrink-0 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
-                >
-                  {t('sheetDetail.purchasedCta')}
-                </LocaleLink>
-              ) : isSaleEnded ? null : (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowPreviewModal(false);
-                    void handleBuyNow();
-                  }}
-                  disabled={buyingNow}
-                  className="flex-shrink-0 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
-                >
-                  {isFreeSheet ? t('freeSheets.actions.viewFreeSheet') || '무료 다운로드' : buyLabel}
-                </button>
-              )}
-            </div>
+            {previewFooter(() => setShowPreviewModal(false))}
           </div>
         </div>
       )}
