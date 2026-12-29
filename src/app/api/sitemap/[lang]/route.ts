@@ -6,10 +6,12 @@ import {
   FREE_LESSONS_PUBLIC_ENABLED,
   SHEET_BOOKS_PUBLIC_ENABLED,
 } from '@/config/featureFlags';
+import { PREORDER_SITEMAP_LANGS, PREORDER_SITEMAP_SIZE } from '@/lib/seo/preorderSitemap';
 
 /**
  * 언어별 Sitemap - /sitemap/{lang}.xml
  * 각 언어에 해당하는 모든 URL을 포함합니다.
+ * 구매 후 제작(PREORDER) 악보는 /sitemap/{ko|en}-preorder-{번호}.xml 에 나눠 담습니다.
  * 
  * next.config.ts의 beforeFiles rewrite로 /sitemap/:path* → /api/sitemap/:path* 매핑됨
  */
@@ -80,10 +82,13 @@ export async function GET(
   const { lang: rawLang } = await params;
 
   // .xml 확장자 제거 (rewrite에서 넘어올 수 있음)
-  const lang = rawLang.toLowerCase().replace(/\.xml$/i, '');
+  const name = rawLang.toLowerCase().replace(/\.xml$/i, '');
+  const preorderMatch = name.match(/^([a-z-]+)-preorder-([1-9]\d{0,2})$/);
+  const lang = preorderMatch ? preorderMatch[1] : name;
+  const preorderPart = preorderMatch ? Number(preorderMatch[2]) : 0;
 
   // 유효한 언어인지 검증
-  if (!VALID_LANGS[lang]) {
+  if (!VALID_LANGS[lang] || (preorderPart > 0 && !PREORDER_SITEMAP_LANGS.includes(lang))) {
     return new NextResponse('Not Found', { status: 404 });
   }
 
@@ -93,7 +98,7 @@ export async function GET(
   let urls = '';
 
   // ─── 1. 정적 페이지 ───
-  for (const page of STATIC_PAGES) {
+  for (const page of preorderPart > 0 ? [] : STATIC_PAGES) {
     if (!COLLECTIONS_PUBLIC_ENABLED && page.path === '/collections') continue;
     if (!SHEET_BOOKS_PUBLIC_ENABLED && page.path === '/sheet-books') continue;
     if (!DRUM_LESSON_BOOKS_PUBLIC_ENABLED && page.path === '/free-sheets') continue;
@@ -112,7 +117,8 @@ export async function GET(
   if (supabase) {
     // ─── 2. 드럼 악보 (Drum Sheets) ───
     const BATCH_SIZE = 1000;
-    let offset = 0;
+    const start = preorderPart > 0 ? (preorderPart - 1) * PREORDER_SITEMAP_SIZE : 0;
+    let offset = start;
     let hasMore = true;
 
     while (hasMore) {
@@ -121,15 +127,20 @@ export async function GET(
         .select('slug, updated_at')
         .eq('is_active', true)
         .not('slug', 'is', null);
-      // 선주문 곡은 한국어·영어 사이트맵에만 넣는다
-      if (lang !== 'ko' && lang !== 'en') {
-        sheetQuery = sheetQuery.or('sales_type.is.null,sales_type.neq.PREORDER');
-      }
+      sheetQuery = preorderPart > 0
+        ? sheetQuery.eq('sales_type', 'PREORDER')
+        : sheetQuery.or('sales_type.is.null,sales_type.neq.PREORDER');
+      // 한꺼번에 올린 곡은 created_at 이 같을 수 있어 id 로 순서를 고정한다 (빠짐·중복 방지)
       const { data: sheets, error } = await sheetQuery
         .order('created_at', { ascending: true })
+        .order('id', { ascending: true })
         .range(offset, offset + BATCH_SIZE - 1);
 
-      if (error || !sheets || sheets.length === 0) {
+      // 중간에 실패한 목록이 하루 동안 캐시되지 않게 한다
+      if (error) {
+        return new NextResponse('Temporarily unavailable', { status: 503, headers: { 'Cache-Control': 'no-store' } });
+      }
+      if (!sheets || sheets.length === 0) {
         hasMore = false;
         break;
       }
@@ -144,11 +155,12 @@ export async function GET(
       }
 
       offset += sheets.length;
-      hasMore = sheets.length === BATCH_SIZE;
+      hasMore = sheets.length === BATCH_SIZE
+        && (preorderPart === 0 || offset < start + PREORDER_SITEMAP_SIZE);
     }
 
     // ─── 2-1. 무료 드럼 레슨 ───
-    if (FREE_LESSONS_PUBLIC_ENABLED) {
+    if (preorderPart === 0 && FREE_LESSONS_PUBLIC_ENABLED) {
       const { data: lessons } = await supabase
         .from('free_lessons')
         .select('slug, updated_at')
@@ -170,7 +182,7 @@ export async function GET(
     // ─── 3. 카테고리: ?category= 주소는 canonical 이 /categories 라 사이트맵에 넣지 않는다 ───
 
     // ─── 4. 컬렉션 (Collections) ───
-    if (COLLECTIONS_PUBLIC_ENABLED) {
+    if (preorderPart === 0 && COLLECTIONS_PUBLIC_ENABLED) {
     offset = 0;
     hasMore = true;
 
@@ -202,6 +214,8 @@ export async function GET(
     }
     }
   }
+
+  if (!urls) return new NextResponse('Not Found', { status: 404 });
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
