@@ -84,10 +84,9 @@
     "heroDescription": "購入後すぐにPDFをダウンロードできます。\nタブレットでも印刷でも練習できます。",
     "lessonButton": "ドラム教材を見る",
     "sheetButton": "楽譜集を見る",
-    "lessonDescription": "ルーディメンツ、フィル、オーディション用ソロ",
-    "sheetDescription": "好きなアーティストやジャンルを一冊で",
+    "pdfNotice": "PDFデータ · 購入後すぐダウンロード · 配送なし",
     "viewAll": "すべて見る",
-    "pages": "PDF {{pages}}ページ",
+    "pages": "PDFデータ · {{pages}}ページ",
     "bothEditions": "英語版+韓国語版PDF"
   }
 }

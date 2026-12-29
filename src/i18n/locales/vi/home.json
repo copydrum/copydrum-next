@@ -84,10 +84,9 @@
     "heroDescription": "Tải PDF ngay sau khi mua.\nXem trên máy tính bảng hoặc in ra để tập.",
     "lessonButton": "Giáo trình trống",
     "sheetButton": "Sách nhạc",
-    "lessonDescription": "Rudiment, fill và solo thi tuyển",
-    "sheetDescription": "Nghệ sĩ và thể loại yêu thích trong một cuốn",
+    "pdfNotice": "PDF · Tải về ngay · Không cần giao hàng",
     "viewAll": "Xem tất cả",
-    "pages": "PDF, {{pages}} trang",
+    "pages": "Tải PDF · {{pages}} trang",
     "bothEditions": "PDF tiếng Anh + tiếng Hàn"
   }
 }

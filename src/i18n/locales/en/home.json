@@ -86,10 +86,9 @@
     "heroDescription": "Download your PDF right after purchase.\nRead it on a tablet or print it out.",
     "lessonButton": "Drum Lesson Books",
     "sheetButton": "Sheet Books",
-    "lessonDescription": "Rudiments, fills and audition solos",
-    "sheetDescription": "Your favorite artists and genres in one book",
+    "pdfNotice": "Digital PDF · Instant download · No shipping",
     "viewAll": "View all",
-    "pages": "PDF, {{pages}} pages",
+    "pages": "PDF file · {{pages}} pages",
     "bothEditions": "English + Korean PDF"
   }
 }

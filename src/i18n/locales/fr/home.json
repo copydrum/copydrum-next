@@ -84,10 +84,9 @@
     "heroDescription": "Téléchargez le PDF dès l’achat.\nLisez-le sur tablette ou imprimez-le.",
     "lessonButton": "Manuels de batterie",
     "sheetButton": "Recueils de partitions",
-    "lessonDescription": "Rudiments, breaks et solos d’audition",
-    "sheetDescription": "Vos artistes et genres préférés en un seul recueil",
+    "pdfNotice": "PDF · Téléchargement immédiat · Sans livraison",
     "viewAll": "Tout voir",
-    "pages": "PDF, {{pages}} pages",
+    "pages": "PDF · {{pages}} pages",
     "bothEditions": "PDF en anglais + coréen"
   }
 }

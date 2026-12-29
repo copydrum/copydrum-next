@@ -84,10 +84,9 @@
     "heroDescription": "購買後即可下載PDF。\n可在平板上閱讀，也可列印練習。",
     "lessonButton": "查看爵士鼓教材",
     "sheetButton": "查看樂譜集",
-    "lessonDescription": "基本功、過門與考試獨奏",
-    "sheetDescription": "喜歡的歌手和曲風，一本收齊",
+    "pdfNotice": "PDF電子版 · 付款後立即下載 · 無需寄送",
     "viewAll": "查看全部",
-    "pages": "PDF {{pages}}頁",
+    "pages": "PDF下載 · {{pages}}頁",
     "bothEditions": "英文版+韓文版PDF"
   }
 }

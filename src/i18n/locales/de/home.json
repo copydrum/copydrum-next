@@ -84,10 +84,9 @@
     "heroDescription": "PDF direkt nach dem Kauf herunterladen.\nAuf dem Tablet lesen oder ausdrucken.",
     "lessonButton": "Lehrbücher",
     "sheetButton": "Notenhefte",
-    "lessonDescription": "Rudiments, Fills und Soli fürs Vorspiel",
-    "sheetDescription": "Lieblingskünstler und Genres in einem Heft",
+    "pdfNotice": "Digitales PDF · Sofort-Download · Kein Versand",
     "viewAll": "Alle ansehen",
-    "pages": "PDF, {{pages}} Seiten",
+    "pages": "PDF-Datei · {{pages}} Seiten",
     "bothEditions": "PDF auf Englisch + Koreanisch"
   }
 }

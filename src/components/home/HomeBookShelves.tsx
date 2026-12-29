@@ -54,13 +54,11 @@ function BookCard({ book, getEvent }: { book: HomeBook; getEvent: GetEvent }) {
 
 function Shelf({
   title,
-  description,
   href,
   tabs,
   children,
 }: {
   title: string;
-  description: string;
   href: string;
   tabs?: ReactNode;
   children: ReactNode;
@@ -70,11 +68,8 @@ function Shelf({
   return (
     <section className="pb-2 pt-7 md:pb-4 md:pt-10">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-3.5 flex items-end justify-between gap-3 md:mb-5">
-          <div className="min-w-0">
-            <h3 className="text-2xl font-bold text-gray-900 md:text-3xl">{title}</h3>
-            <p className="mt-1 text-[13px] text-gray-500 [word-break:keep-all] md:text-[15px]">{description}</p>
-          </div>
+        <div className="flex items-end justify-between gap-3">
+          <h3 className="min-w-0 text-2xl font-bold text-gray-900 md:text-3xl">{title}</h3>
           <LocaleLink
             href={href}
             prefetch={false}
@@ -84,6 +79,22 @@ function Shelf({
             {t('home.books.viewAll')} <span aria-hidden="true">›</span>
           </LocaleLink>
         </div>
+        {/* 종이책으로 오해하지 않도록 PDF 다운로드 상품임을 알린다 */}
+        <p className="mb-3.5 mt-1.5 flex items-start gap-1.5 text-[13px] font-semibold leading-5 text-blue-700 [word-break:keep-all] md:mb-5 md:text-[15px]">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className="mt-0.5 h-4 w-4 flex-shrink-0"
+          >
+            <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" />
+          </svg>
+          <span>{t('home.books.pdfNotice')}</span>
+        </p>
         {tabs}
         <div
           className="-mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:grid-cols-5 md:gap-x-4 lg:gap-x-[22px] md:gap-y-7 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"
@@ -121,7 +132,6 @@ export default function HomeBookShelves({ books, getEvent }: { books: HomeBooks;
       {DRUM_LESSON_BOOKS_PUBLIC_ENABLED && books.lessonBooks.length > 0 && (
         <Shelf
           title={t('home.freeLessonTitle')}
-          description={t('home.books.lessonDescription')}
           href="/free-sheets?tab=books"
         >
           {books.lessonBooks.map((book) => (
@@ -132,7 +142,6 @@ export default function HomeBookShelves({ books, getEvent }: { books: HomeBooks;
       {SHEET_BOOKS_PUBLIC_ENABLED && books.sheetBooks.length > 0 && (
         <Shelf
           title={t('sheetBooks.title')}
-          description={t('home.books.sheetDescription')}
           href="/sheet-books"
           tabs={
             <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:-mx-6 sm:px-6 md:mx-0 md:mb-5 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden">

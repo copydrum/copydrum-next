@@ -84,10 +84,9 @@
     "heroDescription": "Scarica il PDF subito dopo l’acquisto.\nLeggilo sul tablet o stampalo.",
     "lessonButton": "Libri di lezioni",
     "sheetButton": "Libri di spartiti",
-    "lessonDescription": "Rudimenti, fill e assoli per audizioni",
-    "sheetDescription": "I tuoi artisti e generi preferiti in un solo libro",
+    "pdfNotice": "PDF · Download immediato · Nessuna spedizione",
     "viewAll": "Vedi tutti",
-    "pages": "PDF, {{pages}} pagine",
+    "pages": "File PDF · {{pages}} pagine",
     "bothEditions": "PDF in inglese + coreano"
   }
 }

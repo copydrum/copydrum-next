@@ -84,10 +84,9 @@
     "heroDescription": "Unduh PDF langsung setelah membeli.\nBaca di tablet atau cetak untuk latihan.",
     "lessonButton": "Buku pelajaran drum",
     "sheetButton": "Buku not balok",
-    "lessonDescription": "Rudiment, fill, dan solo audisi",
-    "sheetDescription": "Artis dan genre favorit dalam satu buku",
+    "pdfNotice": "PDF digital · Langsung unduh · Tanpa pengiriman",
     "viewAll": "Lihat semua",
-    "pages": "PDF, {{pages}} halaman",
+    "pages": "File PDF · {{pages}} hlm.",
     "bothEditions": "PDF bahasa Inggris + Korea"
   }
 }

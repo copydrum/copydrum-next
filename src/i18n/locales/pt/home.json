@@ -84,10 +84,9 @@
     "heroDescription": "Baixe o PDF logo após a compra.\nLeia no tablet ou imprima para praticar.",
     "lessonButton": "Livros de aulas",
     "sheetButton": "Livros de partituras",
-    "lessonDescription": "Rudimentos, viradas e solos para audições",
-    "sheetDescription": "Seus artistas e gêneros favoritos em um só livro",
+    "pdfNotice": "PDF digital · Download imediato · Sem envio",
     "viewAll": "Ver tudo",
-    "pages": "PDF, {{pages}} páginas",
+    "pages": "PDF · {{pages}} páginas",
     "bothEditions": "PDF em inglês + coreano"
   }
 }
