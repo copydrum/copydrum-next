@@ -135,29 +135,7 @@ export default function BookGallery({ title, cover, pages, renderFooter }: BookG
   return (
     <section aria-label={t('sheetDetail.lookInside')} className="rounded-2xl bg-gray-100 p-3 lg:p-4">
       <div className="flex flex-col gap-3 lg:flex-row lg:gap-4">
-        {/* 작은 그림 (PC 왼쪽 세로, 휴대폰 아래 가로) */}
-        <div className="relative order-2 lg:order-1 lg:w-16 lg:flex-shrink-0">
-          <div
-            ref={thumbsRef}
-            className="relative flex gap-2 overflow-x-auto p-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:absolute lg:inset-0 lg:flex-col lg:overflow-y-auto lg:overflow-x-hidden"
-          >
-            {slides.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                onClick={() => go(i)}
-                aria-label={`${altOf(i)} (${i + 1} / ${slides.length})`}
-                aria-current={i === index}
-                className={`relative aspect-[210/297] w-12 flex-shrink-0 overflow-hidden rounded-md bg-white ring-2 transition lg:w-[60px] ${
-                  i === index ? 'ring-blue-600' : 'opacity-75 ring-transparent hover:opacity-100'
-                }`}
-              >
-                <Image src={src} alt="" fill sizes="64px" unoptimized={i === 0 && coverFailed} className="object-cover" />
-              </button>
-            ))}
-          </div>
-        </div>
-
+        {/* 큰 그림을 HTML 에서 먼저 보낸다: 작은 그림이 먼저 떴다가 밀려 내려가지 않게 */}
         <div className="relative order-1 min-w-0 flex-1 lg:order-2">
           <div ref={trackRef} className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {slides.map((src, i) => (
@@ -183,6 +161,29 @@ export default function BookGallery({ title, cover, pages, renderFooter }: BookG
             ))}
           </div>
           {arrows}
+        </div>
+
+        {/* 작은 그림 (PC 왼쪽 세로, 휴대폰 아래 가로) */}
+        <div className="relative order-2 lg:order-1 lg:w-16 lg:flex-shrink-0">
+          <div
+            ref={thumbsRef}
+            className="relative flex gap-2 overflow-x-auto p-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:absolute lg:inset-0 lg:flex-col lg:overflow-y-auto lg:overflow-x-hidden"
+          >
+            {slides.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => go(i)}
+                aria-label={`${altOf(i)} (${i + 1} / ${slides.length})`}
+                aria-current={i === index}
+                className={`relative aspect-[210/297] w-12 flex-shrink-0 overflow-hidden rounded-md bg-white ring-2 transition lg:w-[60px] ${
+                  i === index ? 'ring-blue-600' : 'opacity-75 ring-transparent hover:opacity-100'
+                }`}
+              >
+                <Image src={src} alt="" fill sizes="64px" unoptimized={i === 0 && coverFailed} className="object-cover" />
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

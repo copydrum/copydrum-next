@@ -17,8 +17,7 @@ export default function Register() {
     password: '',
     confirmPassword: '',
     agreeTerms: false,
-    agreePrivacy: false,
-    agreeMarketing: false
+    agreePrivacy: false
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -301,20 +300,6 @@ export default function Register() {
                       <a href="/guide#privacy" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-500 underline">
                         {t('authRegister.form.viewPrivacy')}
                       </a>
-                    </label>
-                  </div>
-
-                  <div className="flex items-start">
-                    <input
-                      id="agreeMarketing"
-                      name="agreeMarketing"
-                      type="checkbox"
-                      checked={formData.agreeMarketing}
-                      onChange={handleChange}
-                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer mt-0.5"
-                    />
-                    <label htmlFor="agreeMarketing" className="ml-2 block text-sm text-gray-900 cursor-pointer">
-                      {t('authRegister.form.agreeMarketing')}
                     </label>
                   </div>
                 </div>

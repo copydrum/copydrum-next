@@ -10,7 +10,7 @@ import type { Metadata } from 'next';
 import { languages } from '@/i18n/languages';
 import { getServerDetailSeo } from '@/lib/seo/serverSeo';
 import { getSiteCurrency, convertFromKrw } from '@/lib/currency';
-import { buildDigitalOfferMerchantExtras } from '@/lib/seo/productOfferSchema';
+import { GOOGLE_SHEET_MUSIC_CATEGORY, buildDigitalOfferMerchantExtras } from '@/lib/seo/productOfferSchema';
 import { localeToPath, localeFromPathSegment } from '@/lib/seo/hreflang';
 import { fetchRelatedSheets } from '@/lib/relatedSheets';
 import { createPublicServerClient } from '@/lib/supabase/publicServer';
@@ -262,7 +262,7 @@ export default async function SheetDetailPage({ params }: PageProps) {
         name: `${displayTitle} - ${sheet.artist} Drum Sheet Music`,
         ...(productImage ? { image: [productImage] } : {}),
         description: `Drum sheet music (PDF) for ${displayTitle} by ${sheet.artist}.`,
-        category: sheet.categories?.name || 'Drum Sheet Music',
+        category: [GOOGLE_SHEET_MUSIC_CATEGORY, sheet.categories?.name || 'Drum Sheet Music'],
         brand: { '@type': 'Brand', name: 'COPYDRUM' },
         ...(reviewStats.reviewCount > 0
           ? {

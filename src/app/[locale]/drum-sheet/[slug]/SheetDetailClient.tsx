@@ -598,6 +598,113 @@ export default function SheetDetailClient({
     </div>
   );
 
+  // 이미지·미리보기 (PC 왼쪽). 책은 모바일에서 그림이 위라서 HTML 에서도 먼저 보낸다
+  // (글이 먼저 그려졌다가 그림에 밀려 내려가는 화면 흔들림을 막는다)
+  const mediaColumn = (
+    <div className="flex flex-col gap-5 lg:order-1">
+      {hasGallery && cover && (
+        <BookGallery
+          key={`${sheet.id}-${i18n.language}`}
+          title={displaySheetTitle}
+          cover={cover}
+          pages={insideImages}
+          renderFooter={previewFooter}
+        />
+      )}
+      {songPreview && (
+        <SheetPreview
+          key={sheet.id}
+          title={displaySheetTitle}
+          preview={songPreview}
+          videoId={videoId}
+          onEnlarge={() => setShowPreviewModal(true)}
+          onImageError={handlePreviewImageError}
+        />
+      )}
+      {!hasGallery && !songPreview && (
+      <div className={`overflow-hidden rounded-2xl border border-gray-100 bg-gray-50 ${isYouTubeCategory ? '' : 'hidden lg:block'}`}>
+        <div className={`relative ${isYouTubeCategory ? 'aspect-video' : isBookProduct ? 'aspect-[3/4]' : 'aspect-square'}`}>
+          <img src={imageSrc} alt={`${displaySheetTitle} - ${sheet.artist}`} className="h-full w-full object-cover" onError={imageFallback} />
+          {isYouTubeCategory && videoId && (
+            <a
+              href="#video"
+              aria-label={t('sheetDetail.performanceVideo')}
+              className="absolute inset-0 flex items-center justify-center"
+            >
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 text-rose-600 shadow-lg transition-transform hover:scale-110">
+                <i className="ri-play-fill text-3xl" />
+              </span>
+            </a>
+          )}
+        </div>
+      </div>
+      )}
+
+      {!hasGallery && !songPreview && pickPreview(sheet, i18n.language) && (
+        <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white">
+          <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
+            <h2 className="flex items-center gap-1.5 text-sm font-bold text-gray-900 lg:text-base">
+              <i className="ri-file-music-line text-lg text-blue-600" />
+              {t('sheetDetail.sheetMusicPreview')}
+            </h2>
+            <button
+              type="button"
+              onClick={() => setShowPreviewModal(true)}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-gray-600 hover:text-gray-900 lg:text-sm"
+            >
+              <i className="ri-zoom-in-line text-base" />
+              {t('sheetDetail.enlargePreview')}
+            </button>
+          </div>
+          <button type="button" onClick={() => setShowPreviewModal(true)} className="relative block w-full p-3">
+            <img
+              src={getPreviewImageUrl(sheet)}
+              alt={`${displaySheetTitle} ${t('sheetDetail.sheetMusicPreview')}`}
+              className="max-h-[520px] w-full rounded-lg object-cover object-top"
+              onError={handlePreviewImageError}
+            />
+            <span className="pointer-events-none absolute inset-x-3 bottom-3 h-1/3 rounded-b-lg bg-gradient-to-t from-white via-white/80 to-transparent" />
+            <span className="absolute inset-x-6 bottom-6 rounded-lg bg-white/90 px-3 py-2 text-center text-xs font-medium text-gray-700 shadow-sm lg:text-sm">
+              {t('sheetDetail.fullSheetAfterPurchase')}
+            </span>
+          </button>
+        </section>
+      )}
+
+      {/* 연주 영상: 미리보기 악보 바로 아래 (전에는 페이지 맨 아래라 잘 안 보였음) */}
+      {sheet.youtube_url && videoId && (
+        <section id="video" className="scroll-mt-[180px] rounded-2xl border border-gray-100 p-4 lg:scroll-mt-[140px] lg:p-6">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            <h2 className="flex items-center gap-1.5 text-base font-bold text-gray-900 lg:text-lg">
+              <i className="ri-youtube-fill text-xl text-rose-600" />
+              {isBookProduct ? t('freeSheets.actions.viewYoutubeLesson') : t('sheetDetail.performanceVideo')}
+            </h2>
+            <a
+              href={sheet.youtube_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex flex-shrink-0 items-center gap-1 text-xs font-semibold text-gray-600 hover:text-gray-900 lg:text-sm"
+            >
+              {t('sheetDetail.watchOnYouTubeShort')}
+              <i className="ri-external-link-line" />
+            </a>
+          </div>
+          <div className="aspect-video overflow-hidden rounded-xl bg-gray-100">
+            <iframe
+              src={`https://www.youtube.com/embed/${videoId}`}
+              title={`${displaySheetTitle} - ${sheet.artist} ${t('sheetDetail.performanceVideo')}`}
+              className="h-full w-full"
+              frameBorder="0"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            ></iframe>
+          </div>
+        </section>
+      )}
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-white">
       <MainHeader user={user} />
@@ -625,8 +732,9 @@ export default function SheetDetailClient({
         </nav>
 
         <div className={`mt-4 grid grid-cols-1 gap-6 lg:mt-6 ${hasGallery || songPreview ? 'lg:grid-cols-2 lg:gap-10' : 'lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12'}`}>
+          {hasGallery && mediaColumn}
           {/* 정보·구매 (모바일에서는 맨 위, PC에서는 오른쪽). 책속 그림이 있는 책은 모바일에서 그림 다음 */}
-          <div className={`flex flex-col gap-5 lg:order-2 ${hasGallery ? 'order-2' : ''}`}>
+          <div className="flex flex-col gap-5 lg:order-2">
             <div className="flex items-start gap-4">
               {!isYouTubeCategory && !hasGallery && (
                 <img
@@ -795,109 +903,7 @@ export default function SheetDetailClient({
             <div className="hidden lg:block">{includesCard}</div>
           </div>
 
-          {/* 이미지·미리보기 (PC 왼쪽) */}
-          <div className={`flex flex-col gap-5 lg:order-1 ${hasGallery ? 'order-1' : ''}`}>
-            {hasGallery && cover && (
-              <BookGallery
-                key={`${sheet.id}-${i18n.language}`}
-                title={displaySheetTitle}
-                cover={cover}
-                pages={insideImages}
-                renderFooter={previewFooter}
-              />
-            )}
-            {songPreview && (
-              <SheetPreview
-                key={sheet.id}
-                title={displaySheetTitle}
-                preview={songPreview}
-                videoId={videoId}
-                onEnlarge={() => setShowPreviewModal(true)}
-                onImageError={handlePreviewImageError}
-              />
-            )}
-            {!hasGallery && !songPreview && (
-            <div className={`overflow-hidden rounded-2xl border border-gray-100 bg-gray-50 ${isYouTubeCategory ? '' : 'hidden lg:block'}`}>
-              <div className={`relative ${isYouTubeCategory ? 'aspect-video' : isBookProduct ? 'aspect-[3/4]' : 'aspect-square'}`}>
-                <img src={imageSrc} alt={`${displaySheetTitle} - ${sheet.artist}`} className="h-full w-full object-cover" onError={imageFallback} />
-                {isYouTubeCategory && videoId && (
-                  <a
-                    href="#video"
-                    aria-label={t('sheetDetail.performanceVideo')}
-                    className="absolute inset-0 flex items-center justify-center"
-                  >
-                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 text-rose-600 shadow-lg transition-transform hover:scale-110">
-                      <i className="ri-play-fill text-3xl" />
-                    </span>
-                  </a>
-                )}
-              </div>
-            </div>
-            )}
-
-            {!hasGallery && !songPreview && pickPreview(sheet, i18n.language) && (
-              <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white">
-                <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
-                  <h2 className="flex items-center gap-1.5 text-sm font-bold text-gray-900 lg:text-base">
-                    <i className="ri-file-music-line text-lg text-blue-600" />
-                    {t('sheetDetail.sheetMusicPreview')}
-                  </h2>
-                  <button
-                    type="button"
-                    onClick={() => setShowPreviewModal(true)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-gray-600 hover:text-gray-900 lg:text-sm"
-                  >
-                    <i className="ri-zoom-in-line text-base" />
-                    {t('sheetDetail.enlargePreview')}
-                  </button>
-                </div>
-                <button type="button" onClick={() => setShowPreviewModal(true)} className="relative block w-full p-3">
-                  <img
-                    src={getPreviewImageUrl(sheet)}
-                    alt={`${displaySheetTitle} ${t('sheetDetail.sheetMusicPreview')}`}
-                    className="max-h-[520px] w-full rounded-lg object-cover object-top"
-                    onError={handlePreviewImageError}
-                  />
-                  <span className="pointer-events-none absolute inset-x-3 bottom-3 h-1/3 rounded-b-lg bg-gradient-to-t from-white via-white/80 to-transparent" />
-                  <span className="absolute inset-x-6 bottom-6 rounded-lg bg-white/90 px-3 py-2 text-center text-xs font-medium text-gray-700 shadow-sm lg:text-sm">
-                    {t('sheetDetail.fullSheetAfterPurchase')}
-                  </span>
-                </button>
-              </section>
-            )}
-
-            {/* 연주 영상: 미리보기 악보 바로 아래 (전에는 페이지 맨 아래라 잘 안 보였음) */}
-            {sheet.youtube_url && videoId && (
-              <section id="video" className="scroll-mt-[180px] rounded-2xl border border-gray-100 p-4 lg:scroll-mt-[140px] lg:p-6">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                  <h2 className="flex items-center gap-1.5 text-base font-bold text-gray-900 lg:text-lg">
-                    <i className="ri-youtube-fill text-xl text-rose-600" />
-                    {isBookProduct ? t('freeSheets.actions.viewYoutubeLesson') : t('sheetDetail.performanceVideo')}
-                  </h2>
-                  <a
-                    href={sheet.youtube_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex flex-shrink-0 items-center gap-1 text-xs font-semibold text-gray-600 hover:text-gray-900 lg:text-sm"
-                  >
-                    {t('sheetDetail.watchOnYouTubeShort')}
-                    <i className="ri-external-link-line" />
-                  </a>
-                </div>
-                <div className="aspect-video overflow-hidden rounded-xl bg-gray-100">
-                  <iframe
-                    src={`https://www.youtube.com/embed/${videoId}`}
-                    title={`${displaySheetTitle} - ${sheet.artist} ${t('sheetDetail.performanceVideo')}`}
-                    className="h-full w-full"
-                    frameBorder="0"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  ></iframe>
-                </div>
-              </section>
-            )}
-          </div>
+          {!hasGallery && mediaColumn}
         </div>
 
         {/* 상세 설명 · 목차 */}

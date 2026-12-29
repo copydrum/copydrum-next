@@ -25,6 +25,13 @@ const LOCALE_TO_COUNTRY: Record<string, string> = {
   uk: 'UA',
 };
 
+/** 구글 상품 분류표의 Media > Sheet Music */
+export const GOOGLE_SHEET_MUSIC_CATEGORY = {
+  '@type': 'CategoryCode',
+  inCodeSet: 'https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt',
+  codeValue: '887',
+} as const;
+
 /** 미다운로드 시 환불 가능 기간(일) — refundPolicy.json 과 동일 */
 const MERCHANT_RETURN_DAYS = 7;
 
