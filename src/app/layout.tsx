@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     google: 'google-site-verification=-rcYbyDQYm1eyHBKXEXCjdyrVhmzA3fnVzorZTx1CUg',
     other: {
       'p:domain_verify': '9e40cd0675293ed6bb3bc9006a2a9a46',
+      'naver-site-verification': '6f66ed6f65c242dfab08d2d446326bde6070ad47',
     },
   },
   // canonical·hreflang 은 각 페이지가 자기 주소로 정한다. (예전엔 여기서 홈으로 고정돼
