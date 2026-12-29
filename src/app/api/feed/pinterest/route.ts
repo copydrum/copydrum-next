@@ -14,9 +14,9 @@ const BATCH_SIZE = 1000;
 
 /** title_en / title_translations 이 있으면 우선 사용 (없으면 프로브 후 최소 컬럼만 조회) */
 const FEED_SELECT_WITH_I18N =
-  'id, title, title_en, title_translations, price, slug, thumbnail_url, preview_image_url, thumbnail_url_en, preview_image_url_en';
+  'id, title, title_en, title_translations, artist, page_count, price, slug, thumbnail_url, preview_image_url, thumbnail_url_en, preview_image_url_en';
 const FEED_SELECT_MINIMAL =
-  'id, title, price, slug, thumbnail_url, preview_image_url, thumbnail_url_en, preview_image_url_en';
+  'id, title, title_translations, artist, page_count, price, slug, thumbnail_url, preview_image_url, thumbnail_url_en, preview_image_url_en';
 
 const CSV_COLUMNS = [
   'id',
@@ -30,14 +30,16 @@ const CSV_COLUMNS = [
   'google_product_category',
 ] as const;
 
-/** Google Product Taxonomy — Sheet Music (핀터레스트/구글 카탈로그 표준 ID) */
-const GOOGLE_PRODUCT_CATEGORY_SHEET_MUSIC = '6083';
+/** Google Product Taxonomy: 887 = Media > Sheet Music (예전 값 6083 은 오토바이 경보기 분류였다) */
+const GOOGLE_PRODUCT_CATEGORY_SHEET_MUSIC = '887';
 
 type SheetFeedRow = {
   id: string;
   title: string | null;
   title_en?: string | null;
   title_translations?: Record<string, string> | null;
+  artist: string | null;
+  page_count: number | null;
   price: number | null;
   slug: string | null;
   thumbnail_url: string | null;
@@ -144,6 +146,28 @@ function resolveFeedTitle(row: SheetFeedRow): string {
   return 'Drum sheet music';
 }
 
+/** 핀만 보고도 드럼 악보인 줄 알 수 있게 가수·상품 종류를 붙인다. 책은 가수가 COPYDRUM */
+function describeSheet(row: SheetFeedRow): { title: string; description: string } {
+  const name = resolveFeedTitle(row);
+  const artist = row.artist?.trim() ?? '';
+  const pages = row.page_count && row.page_count > 0
+    ? `, ${row.page_count} ${row.page_count === 1 ? 'page' : 'pages'}`
+    : '';
+
+  if (artist.toUpperCase() === 'COPYDRUM') {
+    return {
+      title: `${name} (PDF Book)`,
+      description: `${name}. Drum book by COPYDRUM (PDF${pages}). Instant download.`,
+    };
+  }
+
+  const hasArtist = artist !== '' && artist !== name;
+  return {
+    title: `${hasArtist ? `${artist} - ` : ''}${name} Drum Sheet Music (PDF)`,
+    description: `Drum sheet music for "${name}"${hasArtist ? ` by ${artist}` : ''} (PDF${pages}). Instant download from COPYDRUM.`,
+  };
+}
+
 function buildSheetLink(slug: string | null | undefined): string | null {
   const s = slug?.trim();
   if (!s) return null;
@@ -166,8 +190,7 @@ function rowToCsvLine(row: SheetFeedRow): string | null {
     return null;
   }
 
-  const title = resolveFeedTitle(row);
-  const description = `High-quality drum sheet music for ${title} by Copydrum.`;
+  const { title, description } = describeSheet(row);
   const imageLink = resolveImageLink(pickPreview(row, FEED_LOCALE), pickCover(row, FEED_LOCALE));
   const price = formatUsdPrice(row.price);
 
@@ -228,6 +251,7 @@ export async function GET() {
             .or('sales_type.is.null,sales_type.neq.PREORDER')
             .not('slug', 'is', null)
             .neq('slug', '')
+            .gt('price', 0) // 0원 상품은 핀터레스트가 가격 오류로 거절한다
             .order('id', { ascending: true })
             .range(offset, offset + BATCH_SIZE - 1);
 
