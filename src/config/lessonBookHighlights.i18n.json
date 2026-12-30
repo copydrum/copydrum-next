@@ -79,6 +79,14 @@
     "右手、左手、キックをR、L、Kで表記",
     "リズムは叩けるのに、サビへの入りがぎこちない方"
    ]
+  },
+  "b8e68438-6d8b-4b4a-829e-88386fecca12": {
+   "tagline": "ビルドアップからエンディングまで、1曲を導くドラム",
+   "points": [
+    "10週間で50レッスン：大事な小節を個別に覚えてから、同じページで8小節の通し練習（レッスン45と50は40小節）",
+    "右手、左手、キックをR、L、Kで表記",
+    "サビの前でどう盛り上げればよいか迷う方"
+   ]
   }
  },
  "zh-CN": {
@@ -160,6 +168,14 @@
     "10 周共 50 课：要连接的节奏、进入的加花、返回的加花和 8 小节连奏练习都在同一页",
     "右手、左手和底鼓分别用 R、L、K 标注",
     "节奏能打稳、但进副歌时不够自然的人"
+   ]
+  },
+  "b8e68438-6d8b-4b4a-829e-88386fecca12": {
+   "tagline": "从渐强到结尾，用鼓带领整首歌",
+   "points": [
+    "10 周共 50 课：先单独练好关键小节，再在同一页进行 8 小节连奏练习（第 45 课和第 50 课为 40 小节）",
+    "右手、左手和底鼓分别用 R、L、K 标注",
+    "不知道副歌前该怎样推起来的人"
    ]
   }
  },
@@ -243,6 +259,14 @@
     "右手、左手和大鼓分別以 R、L、K 標示",
     "節奏能打穩、但進副歌時不夠自然的人"
    ]
+  },
+  "b8e68438-6d8b-4b4a-829e-88386fecca12": {
+   "tagline": "從漸強到結尾，用鼓帶領整首歌",
+   "points": [
+    "10 週共 50 課：先單獨練好關鍵小節，再在同一頁進行 8 小節連奏練習（第 45 課和第 50 課為 40 小節）",
+    "右手、左手和大鼓分別以 R、L、K 標示",
+    "不知道副歌前該怎樣推起來的人"
+   ]
   }
  },
  "de": {
@@ -324,6 +348,14 @@
     "50 Lektionen in 10 Wochen: Grooves zum Verbinden, ein Fill zum Überleiten, ein Fill zurück und eine 8-Takt-Übung auf einer Seite",
     "Rechte Hand, linke Hand und Kick mit R, L und K gekennzeichnet",
     "Für alle, die den Groove halten, sich beim Wechsel in den Refrain aber unsicher fühlen"
+   ]
+  },
+  "b8e68438-6d8b-4b4a-829e-88386fecca12": {
+   "tagline": "Schlagzeug, das ein ganzes Lied trägt: vom Aufbau bis zum Schluss",
+   "points": [
+    "50 Lektionen in 10 Wochen: erst die wichtigen Takte einzeln, dann eine 8-Takt-Übung auf derselben Seite (Lektionen 45 und 50 haben 40 Takte)",
+    "Rechte Hand, linke Hand und Kick mit R, L und K gekennzeichnet",
+    "Für alle, die nicht recht wissen, wie sie zum Refrain hin steigern sollen"
    ]
   }
  },
@@ -407,6 +439,14 @@
     "Main droite, main gauche et grosse caisse notées R, L et K",
     "Les batteurs qui tiennent le rythme mais hésitent au moment du refrain"
    ]
+  },
+  "b8e68438-6d8b-4b4a-829e-88386fecca12": {
+   "tagline": "Une batterie qui porte tout le chant, de la montée à la fin",
+   "points": [
+    "50 leçons sur 10 semaines : d'abord les mesures importantes séparément, puis un exercice de 8 mesures sur la même page (les leçons 45 et 50 comptent 40 mesures)",
+    "Main droite, main gauche et grosse caisse notées R, L et K",
+    "Les batteurs qui ne savent pas comment monter vers le refrain"
+   ]
   }
  },
  "es": {
@@ -488,6 +528,14 @@
     "50 lecciones en 10 semanas: ritmos para conectar, un fill de entrada, un fill de vuelta y un ejercicio de 8 compases en una sola página",
     "Mano derecha, mano izquierda y bombo marcados con R, L y K",
     "Bateristas que mantienen el ritmo pero se sienten inseguros al entrar en el coro"
+   ]
+  },
+  "b8e68438-6d8b-4b4a-829e-88386fecca12": {
+   "tagline": "Batería que guía toda la canción, del crescendo al final",
+   "points": [
+    "50 lecciones en 10 semanas: primero los compases clave por separado y luego un ejercicio de 8 compases en la misma página (las lecciones 45 y 50 tienen 40 compases)",
+    "Mano derecha, mano izquierda y bombo marcados con R, L y K",
+    "Bateristas que no saben bien cómo crecer hacia el coro"
    ]
   }
  },
@@ -571,6 +619,14 @@
     "Tay phải, tay trái và kick được ghi bằng R, L và K",
     "Người giữ được điệu nhưng còn lúng túng khi vào điệp khúc"
    ]
+  },
+  "b8e68438-6d8b-4b4a-829e-88386fecca12": {
+   "tagline": "Tiếng trống dẫn dắt cả bài, từ đoạn dâng lên đến đoạn kết",
+   "points": [
+    "50 bài học trong 10 tuần: tập riêng những ô nhịp quan trọng, rồi chơi bài tập 8 ô nhịp trên cùng một trang (bài 45 và 50 dài 40 ô nhịp)",
+    "Tay phải, tay trái và kick được ghi bằng R, L và K",
+    "Người chưa biết cách dâng lên trước điệp khúc"
+   ]
   }
  },
  "th": {
@@ -652,6 +708,14 @@
     "50 บทเรียนใน 10 สัปดาห์: จังหวะสำหรับเล่นต่อกัน ฟิลขาไป ฟิลขากลับ และแบบฝึก 8 ห้อง ในหน้าเดียว",
     "มือขวา มือซ้าย และกระเดื่อง กำกับด้วย R, L และ K",
     "คนที่ตีจังหวะได้ แต่ยังติดขัดตอนเข้าคอรัส"
+   ]
+  },
+  "b8e68438-6d8b-4b4a-829e-88386fecca12": {
+   "tagline": "กลองที่พาทั้งเพลงไป ตั้งแต่ช่วงไต่ระดับจนถึงตอนจบ",
+   "points": [
+    "50 บทเรียนใน 10 สัปดาห์: ฝึกห้องสำคัญแยกก่อน แล้วเล่นต่อกันเป็นแบบฝึก 8 ห้องในหน้าเดียวกัน (บทที่ 45 และ 50 ยาว 40 ห้อง)",
+    "มือขวา มือซ้าย และกระเดื่อง กำกับด้วย R, L และ K",
+    "คนที่ไม่แน่ใจว่าจะไต่เสียงก่อนเข้าคอรัสอย่างไร"
    ]
   }
  },
@@ -735,6 +799,14 @@
     "दायाँ हाथ, बायाँ हाथ और किक R, L और K से दिखाए गए हैं",
     "जो ग्रूव बजा लेते हैं पर कोरस में जाते समय अटकते हैं"
    ]
+  },
+  "b8e68438-6d8b-4b4a-829e-88386fecca12": {
+   "tagline": "बिल्ड-अप से अंत तक, पूरे गीत को आगे ले जाने वाली ड्रमिंग",
+   "points": [
+    "10 हफ़्तों में 50 लेसन: पहले ज़रूरी बार अलग से सीखें, फिर उसी पेज पर 8 बार का अभ्यास बजाएँ (लेसन 45 और 50 में 40 बार हैं)",
+    "दायाँ हाथ, बायाँ हाथ और किक R, L और K से दिखाए गए हैं",
+    "जिन्हें समझ नहीं आता कि कोरस से पहले आवाज़ कैसे बढ़ाएँ"
+   ]
   }
  },
  "id": {
@@ -816,6 +888,14 @@
     "50 pelajaran selama 10 minggu: groove untuk disambung, fill untuk masuk, fill untuk kembali, dan latihan 8 birama dalam satu halaman",
     "Tangan kanan, tangan kiri, dan kick ditandai R, L, dan K",
     "Drummer yang bisa menjaga groove tetapi canggung saat masuk chorus"
+   ]
+  },
+  "b8e68438-6d8b-4b4a-829e-88386fecca12": {
+   "tagline": "Permainan drum yang memimpin satu lagu, dari build-up sampai akhir",
+   "points": [
+    "50 pelajaran selama 10 minggu: pelajari dulu birama pentingnya, lalu mainkan latihan 8 birama di halaman yang sama (pelajaran 45 dan 50 berisi 40 birama)",
+    "Tangan kanan, tangan kiri, dan kick ditandai R, L, dan K",
+    "Drummer yang bingung cara membangun suasana menuju chorus"
    ]
   }
  },
@@ -899,6 +979,14 @@
     "Mão direita, mão esquerda e bumbo marcados com R, L e K",
     "Bateristas que seguram a levada, mas ficam inseguros ao entrar no refrão"
    ]
+  },
+  "b8e68438-6d8b-4b4a-829e-88386fecca12": {
+   "tagline": "Bateria que conduz a música inteira, da subida ao final",
+   "points": [
+    "50 lições em 10 semanas: primeiro os compassos importantes separados, depois um exercício de 8 compassos na mesma página (as lições 45 e 50 têm 40 compassos)",
+    "Mão direita, mão esquerda e bumbo marcados com R, L e K",
+    "Bateristas que não sabem bem como crescer até o refrão"
+   ]
   }
  },
  "ru": {
@@ -980,6 +1068,14 @@
     "50 уроков на 10 недель: ритмы для соединения, филл для перехода, филл для возвращения и упражнение на 8 тактов на одной странице",
     "Правая рука, левая рука и бочка обозначены буквами R, L и K",
     "Тем, кто держит ритм, но неуверенно входит в припев"
+   ]
+  },
+  "b8e68438-6d8b-4b4a-829e-88386fecca12": {
+   "tagline": "Барабаны, которые ведут всю песню: от нарастания до концовки",
+   "points": [
+    "50 уроков на 10 недель: сначала важные такты отдельно, затем упражнение на 8 тактов на той же странице (в уроках 45 и 50 по 40 тактов)",
+    "Правая рука, левая рука и бочка обозначены буквами R, L и K",
+    "Тем, кто не знает, как нарастить звук перед припевом"
    ]
   }
  },
@@ -1063,6 +1159,14 @@
     "Mano destra, mano sinistra e cassa indicate con R, L e K",
     "Batteristi che tengono il groove ma si sentono incerti entrando nel ritornello"
    ]
+  },
+  "b8e68438-6d8b-4b4a-829e-88386fecca12": {
+   "tagline": "La batteria che guida tutto il canto, dal crescendo al finale",
+   "points": [
+    "50 lezioni in 10 settimane: prima le battute importanti da sole, poi un esercizio di 8 battute nella stessa pagina (le lezioni 45 e 50 hanno 40 battute)",
+    "Mano destra, mano sinistra e cassa indicate con R, L e K",
+    "Batteristi che non sanno bene come crescere verso il ritornello"
+   ]
   }
  },
  "tr": {
@@ -1145,6 +1249,14 @@
     "Sağ el, sol el ve kick R, L ve K ile gösterilir",
     "Ritmi tutan ama nakarata girerken zorlananlar"
    ]
+  },
+  "b8e68438-6d8b-4b4a-829e-88386fecca12": {
+   "tagline": "Yükselişten bitişe, bütün ilahiyi taşıyan davul",
+   "points": [
+    "10 haftada 50 ders: önce önemli ölçüler tek tek, ardından aynı sayfada 8 ölçülük bir alıştırma (45. ve 50. dersler 40 ölçüdür)",
+    "Sağ el, sol el ve kick R, L ve K ile gösterilir",
+    "Nakarattan önce nasıl yükseleceğini bilemeyenler"
+   ]
   }
  },
  "uk": {
@@ -1226,6 +1338,14 @@
     "50 уроків на 10 тижнів: ритми для поєднання, філ для переходу, філ для повернення та вправа на 8 тактів на одній сторінці",
     "Права рука, ліва рука та бочка позначені літерами R, L і K",
     "Тим, хто тримає ритм, але невпевнено входить у приспів"
+   ]
+  },
+  "b8e68438-6d8b-4b4a-829e-88386fecca12": {
+   "tagline": "Барабани, що ведуть усю пісню: від наростання до завершення",
+   "points": [
+    "50 уроків на 10 тижнів: спочатку важливі такти окремо, потім вправа на 8 тактів на тій самій сторінці (в уроках 45 і 50 по 40 тактів)",
+    "Права рука, ліва рука та бочка позначені літерами R, L і K",
+    "Тим, хто не знає, як наростити звук перед приспівом"
    ]
   }
  }

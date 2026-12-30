@@ -203,6 +203,25 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       ],
     },
   },
+  // 바로 써먹는 예배 드럼 VOL.3
+  'b8e68438-6d8b-4b4a-829e-88386fecca12': {
+    ko: {
+      tagline: '빌드업부터 끝맺음까지, 한 곡을 이끄는 드럼',
+      points: [
+        '50레슨, 10주 구성: 레슨마다 중요한 마디를 따로 익힌 뒤 8마디로 이어 치기를 한 쪽에 (45번과 50번은 40마디)',
+        '헷갈리기 쉬운 오른손, 왼손, 킥 순서를 R, L, K로 표시',
+        '후렴 앞에서 소리를 어떻게 키울지 막막한 분께 추천',
+      ],
+    },
+    en: {
+      tagline: 'Drumming that leads a whole song, from build-up to ending',
+      points: [
+        '50 lessons over 10 weeks: learn the key bars on their own, then play them in an 8-bar exercise on the same page (Lessons 45 and 50 are 40 bars long)',
+        'Right hand, left hand and kick marked as R, L and K',
+        'For drummers who are not sure how to build into a chorus',
+      ],
+    },
+  },
 };
 
 export function getLessonBookHighlight(sheetId: string, language: string): HighlightText | null {
