@@ -298,6 +298,25 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       ],
     },
   },
+  // 마이클 잭슨 드럼 악보집
+  '1b37d750-85f7-41f4-8826-300d608e48b5': {
+    ko: {
+      tagline: '마이클 잭슨 대표곡 26곡을 쉬운 곡부터 한 곡씩',
+      points: [
+        'Billie Jean, Beat It, Smooth Criminal 등 수록',
+        '곡마다 연습할 곳 3군데와 치는 방법 정리',
+        '8비트, 셔플, 16비트 리듬을 곡으로 익히고 싶은 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '26 Michael Jackson songs, arranged from easy to challenging',
+      points: [
+        'Includes Billie Jean, Beat It, Smooth Criminal and more',
+        '3 practice spots with playing tips for every song',
+        'For drummers who want to learn 8th-note, shuffle and 16th-note beats through real songs',
+      ],
+    },
+  },
 };
 
 export function getLessonBookHighlight(sheetId: string, language: string): HighlightText | null {
