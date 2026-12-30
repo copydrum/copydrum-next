@@ -820,7 +820,7 @@ export default function SheetDetailClient({
                 </ul>
                 {lessonDetailToShow && (
                   <a href="#book-intro" className="mt-2.5 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 hover:underline">
-                    {t('sheetDetail.bookIntro')}
+                    {isLessonBook ? t('sheetDetail.bookIntro') : t('sheetDetail.tableOfContents')}
                     <i className="ri-arrow-down-s-line" />
                   </a>
                 )}

@@ -222,6 +222,63 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       ],
     },
   },
+  // 퀸 드럼 악보집
+  '86949c5e-6e76-4833-a245-92fd3eef2681': {
+    ko: {
+      tagline: '퀸 대표곡 26곡을 쉬운 곡부터 한 곡씩',
+      points: [
+        "Bohemian Rhapsody, Don't Stop Me Now, We Will Rock You 등 수록",
+        '곡마다 연습할 곳 3군데와 치는 방법 정리',
+        'Live Aid 공연 버전 4곡 포함',
+      ],
+    },
+    en: {
+      tagline: '26 Queen songs, arranged from easy to challenging',
+      points: [
+        "Includes Bohemian Rhapsody, Don't Stop Me Now, We Will Rock You and more",
+        '3 practice spots with playing tips for every song',
+        '4 songs in their Live Aid versions',
+      ],
+    },
+  },
+  // 토토 드럼 악보집
+  '517338fe-60fb-485c-aebf-0138bbe81608': {
+    ko: {
+      tagline: '토토 대표곡 26곡을 쉬운 곡부터 한 곡씩',
+      points: [
+        'Africa, Rosanna, Hold the Line 등 수록',
+        '곡마다 연습할 곳 3군데와 치는 방법 정리',
+        '셔플과 그루브를 곡으로 익히고 싶은 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '26 Toto songs, arranged from easy to challenging',
+      points: [
+        'Includes Africa, Rosanna, Hold the Line and more',
+        '3 practice spots with playing tips for every song',
+        'For drummers who want to learn shuffles and grooves through real songs',
+      ],
+    },
+  },
+  // 그린데이 드럼 악보집
+  '4d9c795f-e41a-455a-9cec-4c1a77b537ce': {
+    ko: {
+      tagline: '그린데이 대표곡 26곡을 쉬운 곡부터 한 곡씩',
+      points: [
+        'Basket Case, American Idiot, Boulevard of Broken Dreams 등 수록',
+        '곡마다 연습할 곳 3군데와 치는 방법 정리',
+        '빠르고 힘 있는 펑크 록 드럼을 치고 싶은 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '26 Green Day songs, arranged from easy to challenging',
+      points: [
+        'Includes Basket Case, American Idiot, Boulevard of Broken Dreams and more',
+        '3 practice spots with playing tips for every song',
+        'For drummers who want to play fast, powerful punk rock',
+      ],
+    },
+  },
 };
 
 export function getLessonBookHighlight(sheetId: string, language: string): HighlightText | null {
