@@ -71,6 +71,14 @@
     "右手、左手、キックをR、L、Kで表記",
     "賛美チームでドラムを担当し始めた方に"
    ]
+  },
+  "d8532d78-cc3a-4806-93e2-8abd11c5087a": {
+   "tagline": "Aメロからサビへつなぐリズムとフィル",
+   "points": [
+    "10週間で50レッスン：つなげるリズム、進むフィルと戻るフィル、8小節の通し練習を1ページに",
+    "右手、左手、キックをR、L、Kで表記",
+    "リズムは叩けるのに、サビへの入りがぎこちない方"
+   ]
   }
  },
  "zh-CN": {
@@ -144,6 +152,14 @@
     "10 周共 50 课：一个节奏、三个加花和 8 小节连奏练习都在同一页",
     "右手、左手和底鼓分别用 R、L、K 标注",
     "适合刚开始在敬拜团打鼓的人"
+   ]
+  },
+  "d8532d78-cc3a-4806-93e2-8abd11c5087a": {
+   "tagline": "从主歌走向副歌的节奏与加花",
+   "points": [
+    "10 周共 50 课：要连接的节奏、进入的加花、返回的加花和 8 小节连奏练习都在同一页",
+    "右手、左手和底鼓分别用 R、L、K 标注",
+    "节奏能打稳、但进副歌时不够自然的人"
    ]
   }
  },
@@ -219,6 +235,14 @@
     "右手、左手和大鼓分別以 R、L、K 標示",
     "適合剛開始在敬拜團打鼓的人"
    ]
+  },
+  "d8532d78-cc3a-4806-93e2-8abd11c5087a": {
+   "tagline": "從主歌走向副歌的節奏與過門",
+   "points": [
+    "10 週共 50 課：要連接的節奏、進入的過門、返回的過門和 8 小節連奏練習都在同一頁",
+    "右手、左手和大鼓分別以 R、L、K 標示",
+    "節奏能打穩、但進副歌時不夠自然的人"
+   ]
   }
  },
  "de": {
@@ -292,6 +316,14 @@
     "50 Lektionen in 10 Wochen: ein Groove, drei Fills und eine 8-Takt-Übung auf einer Seite",
     "Rechte Hand, linke Hand und Kick mit R, L und K gekennzeichnet",
     "Für alle, die neu als Drummer im Lobpreisteam sind"
+   ]
+  },
+  "d8532d78-cc3a-4806-93e2-8abd11c5087a": {
+   "tagline": "Grooves und Fills für den Weg von der Strophe in den Refrain",
+   "points": [
+    "50 Lektionen in 10 Wochen: Grooves zum Verbinden, ein Fill zum Überleiten, ein Fill zurück und eine 8-Takt-Übung auf einer Seite",
+    "Rechte Hand, linke Hand und Kick mit R, L und K gekennzeichnet",
+    "Für alle, die den Groove halten, sich beim Wechsel in den Refrain aber unsicher fühlen"
    ]
   }
  },
@@ -367,6 +399,14 @@
     "Main droite, main gauche et grosse caisse notées R, L et K",
     "Pour les batteurs qui débutent dans une équipe de louange"
    ]
+  },
+  "d8532d78-cc3a-4806-93e2-8abd11c5087a": {
+   "tagline": "Rythmes et fills pour passer du couplet au refrain",
+   "points": [
+    "50 leçons sur 10 semaines : des rythmes à enchaîner, un fill pour y aller, un fill pour revenir et un exercice de 8 mesures sur une seule page",
+    "Main droite, main gauche et grosse caisse notées R, L et K",
+    "Les batteurs qui tiennent le rythme mais hésitent au moment du refrain"
+   ]
   }
  },
  "es": {
@@ -440,6 +480,14 @@
     "50 lecciones en 10 semanas: un ritmo, tres fills y un ejercicio de 8 compases en una sola página",
     "Mano derecha, mano izquierda y bombo marcados con R, L y K",
     "Para bateristas que acaban de entrar en un equipo de alabanza"
+   ]
+  },
+  "d8532d78-cc3a-4806-93e2-8abd11c5087a": {
+   "tagline": "Ritmos y fills para pasar de la estrofa al coro",
+   "points": [
+    "50 lecciones en 10 semanas: ritmos para conectar, un fill de entrada, un fill de vuelta y un ejercicio de 8 compases en una sola página",
+    "Mano derecha, mano izquierda y bombo marcados con R, L y K",
+    "Bateristas que mantienen el ritmo pero se sienten inseguros al entrar en el coro"
    ]
   }
  },
@@ -515,6 +563,14 @@
     "Tay phải, tay trái và kick được ghi bằng R, L và K",
     "Cho người mới chơi trống trong ban thờ phượng"
    ]
+  },
+  "d8532d78-cc3a-4806-93e2-8abd11c5087a": {
+   "tagline": "Điệu trống và fill để chuyển từ phiên khúc sang điệp khúc",
+   "points": [
+    "50 bài học trong 10 tuần: các điệu để nối, câu fill chuyển đi, câu fill trở về và bài tập 8 ô nhịp trên cùng một trang",
+    "Tay phải, tay trái và kick được ghi bằng R, L và K",
+    "Người giữ được điệu nhưng còn lúng túng khi vào điệp khúc"
+   ]
   }
  },
  "th": {
@@ -588,6 +644,14 @@
     "50 บทเรียนใน 10 สัปดาห์: 1 จังหวะ 3 ฟิล และแบบฝึก 8 ห้อง ในหน้าเดียว",
     "มือขวา มือซ้าย และกระเดื่อง กำกับด้วย R, L และ K",
     "สำหรับมือกลองที่เพิ่งเข้าทีมนมัสการ"
+   ]
+  },
+  "d8532d78-cc3a-4806-93e2-8abd11c5087a": {
+   "tagline": "จังหวะและฟิลสำหรับเปลี่ยนจากท่อนเวิร์สไปท่อนคอรัส",
+   "points": [
+    "50 บทเรียนใน 10 สัปดาห์: จังหวะสำหรับเล่นต่อกัน ฟิลขาไป ฟิลขากลับ และแบบฝึก 8 ห้อง ในหน้าเดียว",
+    "มือขวา มือซ้าย และกระเดื่อง กำกับด้วย R, L และ K",
+    "คนที่ตีจังหวะได้ แต่ยังติดขัดตอนเข้าคอรัส"
    ]
   }
  },
@@ -663,6 +727,14 @@
     "दायाँ हाथ, बायाँ हाथ और किक R, L और K से दिखाए गए हैं",
     "उनके लिए जो वर्शिप टीम में नए ड्रमर हैं"
    ]
+  },
+  "d8532d78-cc3a-4806-93e2-8abd11c5087a": {
+   "tagline": "वर्स से कोरस तक ले जाने वाले ग्रूव और फिल",
+   "points": [
+    "10 हफ़्तों में 50 लेसन: एक ही पेज पर जोड़ने वाले ग्रूव, आगे ले जाने वाला फिल, वापस लाने वाला फिल और 8 बार का अभ्यास",
+    "दायाँ हाथ, बायाँ हाथ और किक R, L और K से दिखाए गए हैं",
+    "जो ग्रूव बजा लेते हैं पर कोरस में जाते समय अटकते हैं"
+   ]
   }
  },
  "id": {
@@ -736,6 +808,14 @@
     "50 pelajaran selama 10 minggu: satu groove, tiga fill, dan latihan 8 birama dalam satu halaman",
     "Tangan kanan, tangan kiri, dan kick ditandai R, L, dan K",
     "Untuk drummer yang baru bergabung di tim pujian"
+   ]
+  },
+  "d8532d78-cc3a-4806-93e2-8abd11c5087a": {
+   "tagline": "Groove dan fill untuk berpindah dari verse ke chorus",
+   "points": [
+    "50 pelajaran selama 10 minggu: groove untuk disambung, fill untuk masuk, fill untuk kembali, dan latihan 8 birama dalam satu halaman",
+    "Tangan kanan, tangan kiri, dan kick ditandai R, L, dan K",
+    "Drummer yang bisa menjaga groove tetapi canggung saat masuk chorus"
    ]
   }
  },
@@ -811,6 +891,14 @@
     "Mão direita, mão esquerda e bumbo marcados com R, L e K",
     "Para bateristas que acabaram de entrar em uma equipe de louvor"
    ]
+  },
+  "d8532d78-cc3a-4806-93e2-8abd11c5087a": {
+   "tagline": "Levadas e viradas para ir do verso ao refrão",
+   "points": [
+    "50 lições em 10 semanas: levadas para ligar, uma virada de entrada, uma virada de volta e um exercício de 8 compassos em uma única página",
+    "Mão direita, mão esquerda e bumbo marcados com R, L e K",
+    "Bateristas que seguram a levada, mas ficam inseguros ao entrar no refrão"
+   ]
   }
  },
  "ru": {
@@ -884,6 +972,14 @@
     "50 уроков на 10 недель: один ритм, три филла и упражнение на 8 тактов на одной странице",
     "Правая рука, левая рука и бочка обозначены буквами R, L и K",
     "Для барабанщиков, которые недавно пришли в группу прославления"
+   ]
+  },
+  "d8532d78-cc3a-4806-93e2-8abd11c5087a": {
+   "tagline": "Ритмы и филлы для перехода от куплета к припеву",
+   "points": [
+    "50 уроков на 10 недель: ритмы для соединения, филл для перехода, филл для возвращения и упражнение на 8 тактов на одной странице",
+    "Правая рука, левая рука и бочка обозначены буквами R, L и K",
+    "Тем, кто держит ритм, но неуверенно входит в припев"
    ]
   }
  },
@@ -959,6 +1055,14 @@
     "Mano destra, mano sinistra e cassa indicate con R, L e K",
     "Per batteristi appena entrati in un gruppo di lode"
    ]
+  },
+  "d8532d78-cc3a-4806-93e2-8abd11c5087a": {
+   "tagline": "Groove e fill per passare dalla strofa al ritornello",
+   "points": [
+    "50 lezioni in 10 settimane: groove da collegare, un fill per entrare, un fill per tornare e un esercizio di 8 battute in una sola pagina",
+    "Mano destra, mano sinistra e cassa indicate con R, L e K",
+    "Batteristi che tengono il groove ma si sentono incerti entrando nel ritornello"
+   ]
   }
  },
  "tr": {
@@ -1033,6 +1137,14 @@
     "Sağ el, sol el ve kick R, L ve K ile gösterilir",
     "İlahi ekibinde davula yeni başlayanlar için"
    ]
+  },
+  "d8532d78-cc3a-4806-93e2-8abd11c5087a": {
+   "tagline": "Kıtadan nakarata geçiren ritimler ve fill'ler",
+   "points": [
+    "10 haftada 50 ders: tek sayfada bağlanacak ritimler, geçiş fill'i, dönüş fill'i ve 8 ölçülük bir alıştırma",
+    "Sağ el, sol el ve kick R, L ve K ile gösterilir",
+    "Ritmi tutan ama nakarata girerken zorlananlar"
+   ]
   }
  },
  "uk": {
@@ -1106,6 +1218,14 @@
     "50 уроків на 10 тижнів: один ритм, три філи та вправа на 8 тактів на одній сторінці",
     "Права рука, ліва рука та бочка позначені літерами R, L і K",
     "Для барабанщиків, які нещодавно прийшли до гурту прославлення"
+   ]
+  },
+  "d8532d78-cc3a-4806-93e2-8abd11c5087a": {
+   "tagline": "Ритми та філи для переходу від куплета до приспіву",
+   "points": [
+    "50 уроків на 10 тижнів: ритми для поєднання, філ для переходу, філ для повернення та вправа на 8 тактів на одній сторінці",
+    "Права рука, ліва рука та бочка позначені літерами R, L і K",
+    "Тим, хто тримає ритм, але невпевнено входить у приспів"
    ]
   }
  }

@@ -184,6 +184,25 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       ],
     },
   },
+  // 바로 써먹는 예배 드럼 VOL.2
+  'd8532d78-cc3a-4806-93e2-8abd11c5087a': {
+    ko: {
+      tagline: '절에서 후렴으로 넘어가는 리듬과 필인',
+      points: [
+        '50레슨, 10주 구성: 레슨마다 이어 칠 리듬, 넘어가는 필인과 돌아오는 필인, 8마디로 이어 치기를 한 쪽에',
+        '헷갈리기 쉬운 오른손, 왼손, 킥 순서를 R, L, K로 표시',
+        '리듬은 치는데 후렴으로 넘어갈 때 어색한 분께 추천',
+      ],
+    },
+    en: {
+      tagline: 'Grooves and fills that take you from verse to chorus',
+      points: [
+        '50 lessons over 10 weeks: grooves to connect, a fill to lead in, a fill to return and an 8-bar exercise on a single page',
+        'Right hand, left hand and kick marked as R, L and K',
+        'For drummers who can hold a groove but feel awkward going into the chorus',
+      ],
+    },
+  },
 };
 
 export function getLessonBookHighlight(sheetId: string, language: string): HighlightText | null {
