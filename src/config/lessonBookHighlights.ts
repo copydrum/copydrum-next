@@ -222,6 +222,25 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       ],
     },
   },
+  // 처음 배우는 드럼 리듬 50
+  '0845c1d8-e064-4dcc-a33b-56087c7e2226': {
+    ko: {
+      tagline: '4분음표부터 셔플까지, 쉬운 것부터 차례로',
+      points: [
+        '50레슨: 레슨마다 리듬 하나를 네 가지로 나눠서 익힌 뒤 8마디로 이어 치기를 한 쪽에',
+        '헷갈리기 쉬운 오른손, 왼손, 킥 순서를 R, L, K로 표시',
+        '드럼을 이제 막 시작한 분께 추천',
+      ],
+    },
+    en: {
+      tagline: 'From quarter notes to a shuffle, easiest first',
+      points: [
+        '50 lessons: learn one groove in four small parts, then play it in an 8-bar exercise on the same page',
+        'Right hand, left hand and kick marked as R, L and K',
+        'For anyone just starting the drums',
+      ],
+    },
+  },
   // 퀸 드럼 악보집
   '86949c5e-6e76-4833-a245-92fd3eef2681': {
     ko: {
