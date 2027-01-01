@@ -336,6 +336,44 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       ],
     },
   },
+  // 재즈 드럼 악보집 VOL.1
+  '53c18e5f-8962-4d3c-ba99-be7702ca2630': {
+    ko: {
+      tagline: '스윙과 보사노바 명곡 26곡을 쉬운 곡부터 한 곡씩',
+      points: [
+        'Take Five, Autumn Leaves, Fly Me To The Moon 등 수록',
+        '곡마다 연습할 곳 3군데와 치는 방법 정리',
+        '라이드 스윙과 보사노바를 곡으로 익히고 싶은 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '26 swing and bossa nova standards, arranged from easy to challenging',
+      points: [
+        'Includes Take Five, Autumn Leaves, Fly Me To The Moon and more',
+        '3 practice spots with playing tips for every song',
+        'For drummers who want to learn swing and bossa nova through real songs',
+      ],
+    },
+  },
+  // 재즈 드럼 악보집 VOL.2
+  '35e4330b-a1ab-4aee-8578-0d999239357e': {
+    ko: {
+      tagline: '퓨전, 펑크, 재즈 팝 명곡 26곡을 쉬운 곡부터 한 곡씩',
+      points: [
+        'Spain, Chameleon, Birdland 등 수록',
+        '곡마다 연습할 곳 3군데와 치는 방법 정리',
+        '16분음표 그루브와 고스트 노트를 곡으로 익히고 싶은 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '26 fusion, funk and jazz-pop classics, arranged from easy to challenging',
+      points: [
+        'Includes Spain, Chameleon, Birdland and more',
+        '3 practice spots with playing tips for every song',
+        'For drummers who want to learn 16th-note grooves and ghost notes through real songs',
+      ],
+    },
+  },
 };
 
 export function getLessonBookHighlight(sheetId: string, language: string): HighlightText | null {
