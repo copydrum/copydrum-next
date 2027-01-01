@@ -222,6 +222,25 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       ],
     },
   },
+  // 예배 드럼 고급편 VOL.1
+  '08ebdbaa-59e7-4634-9fa2-5ac1820e85f2': {
+    ko: {
+      tagline: '찬양에 바로 쓰는 고급 리듬과 필인 70레슨',
+      points: [
+        '70레슨, 7장 구성: 레슨마다 리듬 2개와 필인 2개, 8마디로 이어 치기를 한 쪽에',
+        '필인마다 오른손, 왼손, 킥 순서를 R, L, K로 표시',
+        '기본 리듬은 익숙하고, 이제 화려한 필인을 치고 싶은 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '70 lessons of advanced grooves and fills for worship',
+      points: [
+        '70 lessons in 7 chapters: each page has two grooves, two fills and an 8-bar exercise that joins them',
+        'Right hand, left hand and kick marked as R, L and K',
+        'For drummers who know the basic grooves and want bigger fills',
+      ],
+    },
+  },
   // 처음 배우는 드럼 리듬 50
   '0845c1d8-e064-4dcc-a33b-56087c7e2226': {
     ko: {
