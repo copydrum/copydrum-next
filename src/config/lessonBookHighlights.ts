@@ -412,6 +412,25 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       ],
     },
   },
+  // 장범준·버스커 버스커 드럼 악보집 (65곡)
+  'ffb71c91-076d-480d-a950-7a30de6e785b': {
+    ko: {
+      tagline: '장범준·버스커 버스커 노래 65곡을 쉬운 곡부터 한 곡씩',
+      points: [
+        '벚꽃 엔딩, 여수 밤바다, 흔들리는 꽃들 속에서 네 샴푸향이 느껴진거야 등 수록',
+        '곡마다 연습할 곳 3군데와 치는 방법 정리',
+        '8비트, 셔플, 16비트 리듬을 곡으로 익히고 싶은 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '65 Jang Beom June & Busker Busker songs, arranged from easy to challenging',
+      points: [
+        'Includes Cherry Blossom Ending, Yeosu Night Sea, Your Shampoo Scent in the Flowers and more',
+        '3 practice spots with playing tips for every song',
+        'For drummers who want to learn 8th-note, shuffle and 16th-note beats through real songs',
+      ],
+    },
+  },
 };
 
 export function getLessonBookHighlight(sheetId: string, language: string): HighlightText | null {
