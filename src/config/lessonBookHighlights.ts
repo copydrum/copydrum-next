@@ -488,6 +488,25 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       ],
     },
   },
+  // 콜드플레이 드럼 악보집 (58곡)
+  'c7b601be-8ee2-40e6-aafb-6a3c9fe56d92': {
+    ko: {
+      tagline: '콜드플레이 노래 58곡을 쉬운 곡부터 한 곡씩',
+      points: [
+        'Viva La Vida, Yellow, Fix You 등 수록',
+        '곡마다 연습할 곳 3군데와 치는 방법 정리',
+        '8비트, 16비트, 12/8박자 리듬을 곡으로 익히고 싶은 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '58 Coldplay songs, arranged from easy to challenging',
+      points: [
+        'Includes Viva La Vida, Yellow, Fix You and more',
+        '3 practice spots with playing tips for every song',
+        'For drummers who want to learn 8th-note, 16th-note and 12/8 beats through real songs',
+      ],
+    },
+  },
 };
 
 export function getLessonBookHighlight(sheetId: string, language: string): HighlightText | null {
