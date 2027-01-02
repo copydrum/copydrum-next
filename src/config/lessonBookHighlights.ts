@@ -393,6 +393,25 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       ],
     },
   },
+  // 브루노 마스 드럼 악보집
+  'c0d3a7f1-06ed-4b50-b274-80eb3a7a887d': {
+    ko: {
+      tagline: '브루노 마스 노래 41곡을 쉬운 곡부터 한 곡씩',
+      points: [
+        'Just the Way You Are, Uptown Funk, Die With A Smile 등 수록',
+        '곡마다 연습할 곳 3군데와 치는 방법 정리',
+        '디스코, 펑크(Funk), 16비트 리듬을 곡으로 익히고 싶은 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '41 Bruno Mars songs, arranged from easy to challenging',
+      points: [
+        'Includes Just the Way You Are, Uptown Funk, Die With A Smile and more',
+        '3 practice spots with playing tips for every song',
+        'For drummers who want to learn disco, funk and 16th-note grooves through real songs',
+      ],
+    },
+  },
 };
 
 export function getLessonBookHighlight(sheetId: string, language: string): HighlightText | null {
