@@ -450,6 +450,44 @@ const LESSON_BOOK_HIGHLIGHTS: Record<string, { ko: HighlightText; en: HighlightT
       ],
     },
   },
+  // 토토 드럼 악보집 (56곡)
+  '2bf183e8-374c-4de1-ae67-0f614113f284': {
+    ko: {
+      tagline: '토토 노래 56곡을 쉬운 곡부터 한 곡씩',
+      points: [
+        'Africa, Rosanna, Hold the Line 등 수록',
+        '곡마다 연습할 곳 3군데와 치는 방법 정리',
+        '8비트, 셔플, 16비트 리듬을 곡으로 익히고 싶은 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '56 Toto songs, arranged from easy to challenging',
+      points: [
+        'Includes Africa, Rosanna, Hold the Line and more',
+        '3 practice spots with playing tips for every song',
+        'For drummers who want to learn 8th-note, shuffle and 16th-note beats through real songs',
+      ],
+    },
+  },
+  // 그린데이 드럼 악보집 (72곡)
+  '4dbe975b-b20c-4c87-a29d-1a12c13bce8d': {
+    ko: {
+      tagline: '그린데이 노래 72곡을 쉬운 곡부터 한 곡씩',
+      points: [
+        'Basket Case, American Idiot, Boulevard of Broken Dreams 등 수록',
+        '곡마다 연습할 곳 3군데와 치는 방법 정리',
+        '빠르고 힘 있는 펑크 록 드럼을 치고 싶은 분께 추천',
+      ],
+    },
+    en: {
+      tagline: '72 Green Day songs, arranged from easy to challenging',
+      points: [
+        'Includes Basket Case, American Idiot, Boulevard of Broken Dreams and more',
+        '3 practice spots with playing tips for every song',
+        'For drummers who want to play fast, powerful punk rock',
+      ],
+    },
+  },
 };
 
 export function getLessonBookHighlight(sheetId: string, language: string): HighlightText | null {
